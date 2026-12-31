@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !139
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.h ; 2 uses
-  %i.n = sub nuw i64 %i.j, %i.h                   ; 3 uses
+  %i.n = sub nuw i64 %i.j, %i.h                   ; 2 uses
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %.preheader.i.preheader, %._crit_edge.i
@@ -223,35 +223,41 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %exitcond27.not.i, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread, label %.preheader.i, !llvm.loop !903
 
 _ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit: ; preds = %.preheader.i, %.preheader.i
-  %2 = icmp eq i8 %i.p, 13
+  %2 = icmp ne i8 %i.p, 13
   %i.r = icmp eq i64 %.01224.i, -1
   br i1 %i.r, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread, label %_ZNK2c415basic_substringIcE8right_ofEm.exit
 
 _ZNK2c415basic_substringIcE8right_ofEm.exit:      ; preds = %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit
-  %i.s = add nuw i64 %.01224.i, 1                 ; 3 uses
-  %i.t = icmp eq i64 %i.n, %i.s
+  %i.s = add nuw i64 %.01224.i, 1                 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.s ; 3 uses
+  %4 = sub nuw i64 %i.n, %i.s                     ; 3 uses
+  %i.t = icmp eq i64 %4, 0
   br i1 %i.t, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a
 
 _ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a: ; preds = %_ZNK2c415basic_substringIcE8right_ofEm.exit
-  %3 = sub nuw i64 %i.n, %i.s
-  %4 = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.s ; 2 uses
-  %i.u = load i8, ptr %4, align 1, !tbaa !85      ; 2 uses
-  %5 = icmp eq i8 %i.p, 10
-  %6 = icmp eq i8 %i.u, 13
-  %or.cond.i.not29.not48 = and i1 %5, %6
-  %7 = icmp eq i8 %i.u, 10
-  %.not31.not51 = and i1 %2, %7
-  %narrow.not.not = or i1 %or.cond.i.not29.not48, %.not31.not51 ; 2 uses
-  %8 = sext i1 %narrow.not.not to i64
-  %.sroa.4.0 = add i64 %3, %8                     ; 5 uses
-  %.sroa.022.0.idx = zext i1 %narrow.not.not to i64
-  %.sroa.022.0 = getelementptr inbounds nuw i8, ptr %4, i64 %.sroa.022.0.idx ; 6 uses
-  %9 = icmp eq i64 %.sroa.4.0, 0
-  br i1 %9, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread, label %.preheader
+  %i.u = load i8, ptr %3, align 1, !tbaa !85      ; 2 uses
+  %5 = icmp ne i8 %i.p, 10
+  %6 = icmp ne i8 %i.u, 13
+  %narrow.not.not = or i1 %5, %6
+  %7 = icmp ne i8 %i.u, 10
+  %.not31 = or i1 %2, %7
+  %narrow.not = and i1 %narrow.not.not, %.not31
+  br i1 %narrow.not, label %.preheader.lr.ph, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit
 
-.preheader:                                       ; preds = %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a, %._crit_edge
-  %.01224 = phi i64 [ %i.x, %._crit_edge ], [ 0, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a ] ; 5 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.022.0, i64 %.01224
+_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit: ; preds = %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a
+  %8 = getelementptr inbounds nuw i8, ptr %3, i64 1
+  %9 = add i64 %4, -1                             ; 2 uses
+  %10 = icmp eq i64 %9, 0
+  br i1 %10, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread, label %.preheader.lr.ph
+
+.preheader.lr.ph:                                 ; preds = %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit
+  %.sroa.022.049 = phi ptr [ %8, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit ], [ %3, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a ] ; 6 uses
+  %.sroa.4.048 = phi i64 [ %9, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit ], [ %4, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a ] ; 4 uses
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader.lr.ph, %._crit_edge
+  %.01224 = phi i64 [ %i.x, %._crit_edge ], [ 0, %.preheader.lr.ph ] ; 5 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.022.049, i64 %.01224
   %i.w = load i8, ptr %i.v, align 1, !tbaa !85    ; 3 uses
   switch i8 %i.w, label %._crit_edge [
     i8 13, label %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25
@@ -259,8 +265,8 @@ _ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a: ; pred
   ]
 
 ._crit_edge:                                      ; preds = %.preheader
-  %i.x = add nuw i64 %.01224, 1                   ; 2 uses
-  %exitcond27.not = icmp eq i64 %i.x, %.sroa.4.0
+  %i.x = add i64 %.01224, 1                       ; 2 uses
+  %exitcond27.not = icmp eq i64 %i.x, %.sroa.4.048
   br i1 %exitcond27.not, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread, label %.preheader, !llvm.loop !903
 
 _ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25: ; preds = %.preheader, %.preheader
@@ -270,11 +276,11 @@ _ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25: ; preds = %.preheader, %
 
 bb.d:                                             ; preds = %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25
   %i.z = add nuw i64 %.01224, 1                   ; 3 uses
-  %i.aa = icmp ult i64 %i.z, %.sroa.4.0
+  %i.aa = icmp ult i64 %i.z, %.sroa.4.048
   br i1 %i.aa, label %bb.e, label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread
 
 bb.e:                                             ; preds = %bb.d
-  %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.022.0, i64 %i.z
+  %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.022.049, i64 %i.z
   %i.ac = load i8, ptr %i.ab, align 1, !tbaa !85  ; 2 uses
   %i.ad = icmp eq i8 %i.w, 10
   %i.ae = icmp eq i8 %i.ac, 13
@@ -287,9 +293,9 @@ bb.e:                                             ; preds = %bb.d
   %.pre = add nuw i64 %i.ai, 1
   br label %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread
 
-_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread: ; preds = %._crit_edge.i, %._crit_edge, %bb.e, %bb.d, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit, %_ZNK2c415basic_substringIcE8right_ofEm.exit, %bb.c, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a
-  %.sroa.3.0 = phi i64 [ %.pre, %bb.e ], [ 0, %bb.c ], [ 0, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a ], [ 0, %_ZNK2c415basic_substringIcE8right_ofEm.exit ], [ 0, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit ], [ %.sroa.4.0, %._crit_edge ], [ %.sroa.4.0, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25 ], [ %i.z, %bb.d ], [ 0, %._crit_edge.i ]
-  %.sroa.036.0 = phi ptr [ %.sroa.022.0, %bb.e ], [ null, %bb.c ], [ null, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.a ], [ null, %_ZNK2c415basic_substringIcE8right_ofEm.exit ], [ null, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit ], [ %.sroa.022.0, %._crit_edge ], [ %.sroa.022.0, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25 ], [ %.sroa.022.0, %bb.d ], [ null, %._crit_edge.i ]
+_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit.thread: ; preds = %._crit_edge.i, %._crit_edge, %bb.e, %bb.d, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit, %_ZNK2c415basic_substringIcE8right_ofEm.exit, %bb.c, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit
+  %.sroa.3.0 = phi i64 [ %.pre, %bb.e ], [ 0, %bb.c ], [ 0, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit ], [ 0, %_ZNK2c415basic_substringIcE8right_ofEm.exit ], [ 0, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit ], [ %.sroa.4.048, %._crit_edge ], [ %.sroa.4.048, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25 ], [ %i.z, %bb.d ], [ 0, %._crit_edge.i ]
+  %.sroa.036.0 = phi ptr [ %.sroa.022.049, %bb.e ], [ null, %bb.c ], [ null, %_ZN2c43yml12_GLOBAL__N_114from_next_lineENS_15basic_substringIcEE.exit ], [ null, %_ZNK2c415basic_substringIcE8right_ofEm.exit ], [ null, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit ], [ %.sroa.022.049, %._crit_edge ], [ %.sroa.022.049, %_ZNK2c415basic_substringIcE8first_ofENS0_IKcEEm.exit25 ], [ %.sroa.022.049, %bb.d ], [ null, %._crit_edge.i ]
   %.fca.0.insert = insertvalue { ptr, i64 } poison, ptr %.sroa.036.0, 0
   %.fca.1.insert = insertvalue { ptr, i64 } %.fca.0.insert, i64 %.sroa.3.0, 1
   ret { ptr, i64 } %.fca.1.insert
@@ -692,8 +698,9 @@ _ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread: ; preds = %bb.e, %_ZNK2c
 
 _ZNK2c415basic_substringIKcE12first_not_ofES2_.exit: ; preds = %.preheader.i84
   %.not.i74 = icmp eq i64 %.01326.i, -1
-  %spec.select399 = select i1 %.not.i74, i64 %.sroa.12.0171, i64 %.01326.i
-  br label %_ZNK2c415basic_substringIKcE7left_ofEm.exit
+  %spec.select399 = select i1 %.not.i74, i64 %.sroa.12.0171, i64 %.01326.i ; 2 uses
+  %5 = icmp eq i64 %spec.select399, 0
+  br i1 %5, label %_ZNK2c415basic_substringIKcE7left_ofEm.exit.thread, label %_ZNK2c415basic_substringIKcE7left_ofEm.exit
 
 bb.f:                                             ; preds = %.preheader.i84
   %i.ah = add nuw i64 %.01326.i, 1                ; 2 uses
@@ -702,16 +709,14 @@ bb.f:                                             ; preds = %.preheader.i84
 
 _ZNK2c415basic_substringIKcE7left_ofEm.exit:      ; preds = %bb.f, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit
   %.sroa.5159.0 = phi i64 [ %spec.select399, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ %.sroa.12.0171, %bb.f ] ; 2 uses
-  switch i64 %.sroa.5159.0, label %bb.g [
-    i64 0, label %_ZNK2c415basic_substringIKcE7left_ofEm.exit.thread
-    i64 1, label %bb.h
-  ], !prof !285
+  %6 = icmp ugt i64 %.sroa.5159.0, 1
+  br i1 %6, label %bb.g, label %bb.h, !prof !72
 
 bb.g:                                             ; preds = %_ZNK2c415basic_substringIKcE7left_ofEm.exit
   tail call void @_ZNK2c43yml11ParseEngineINS0_16EventHandlerTreeEE4_errIJA33_cEEEvNS_15basic_substringIKcEEDprRKT_(ptr noundef nonnull align 8 dereferenceable(256) %0, ptr nonnull @.str.160, i64 9, ptr noundef nonnull align 1 dereferenceable(33) @.str.175)
   br label %bb.h
 
-bb.h:                                             ; preds = %_ZNK2c415basic_substringIKcE7left_ofEm.exit, %bb.g
+bb.h:                                             ; preds = %bb.g, %_ZNK2c415basic_substringIKcE7left_ofEm.exit
   %i.ai = call noundef zeroext i1 @_ZN2c44atouImEEbNS_15basic_substringIKcEEPT_(ptr nonnull %.sroa.0134.0169, i64 %.sroa.5159.0, ptr noundef nonnull %i.b) #59
   br i1 %i.ai, label %bb.j, label %bb.i, !prof !88
 
@@ -743,13 +748,13 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %.pre305 = load i64, ptr %.phi.trans.insert, align 8, !tbaa !138
   br label %_ZNK2c415basic_substringIKcE7left_ofEm.exit.thread
 
-_ZNK2c415basic_substringIKcE7left_ofEm.exit.thread: ; preds = %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread, %_ZNK2c415basic_substringIKcE7left_ofEm.exit, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread, %bb.l, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread
-  %.sroa.7148.0341 = phi i64 [ %i.u, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %i.u, %bb.l ], [ %i.u, %_ZNK2c415basic_substringIKcE7left_ofEm.exit ], [ %i.u, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ 0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ] ; 3 uses
-  %i.ar = phi i64 [ -1, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %i.aq, %bb.l ], [ -1, %_ZNK2c415basic_substringIKcE7left_ofEm.exit ], [ -1, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ -1, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ] ; 3 uses
-  %i.as = phi i64 [ %i.u, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %.pre305, %bb.l ], [ %i.u, %_ZNK2c415basic_substringIKcE7left_ofEm.exit ], [ %i.u, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ %i.n, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ]
-  %i.at = phi ptr [ %.sroa.0145.0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %.pre304, %bb.l ], [ %.sroa.0145.0, %_ZNK2c415basic_substringIKcE7left_ofEm.exit ], [ %.sroa.0145.0, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ %i.m, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ]
-  %i.au = phi ptr [ %i.f, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %i.an, %bb.l ], [ %i.f, %_ZNK2c415basic_substringIKcE7left_ofEm.exit ], [ %i.f, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ %i.f, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ] ; 16 uses
-  %.2 = phi i32 [ 0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %.1173, %bb.l ], [ %.1173, %_ZNK2c415basic_substringIKcE7left_ofEm.exit ], [ %.1, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ 0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ]
+_ZNK2c415basic_substringIKcE7left_ofEm.exit.thread: ; preds = %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit, %bb.l, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread
+  %.sroa.7148.0341 = phi i64 [ %i.u, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %i.u, %bb.l ], [ %i.u, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ %i.u, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ 0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ] ; 3 uses
+  %i.ar = phi i64 [ -1, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %i.aq, %bb.l ], [ -1, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ -1, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ -1, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ] ; 3 uses
+  %i.as = phi i64 [ %i.u, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %.pre305, %bb.l ], [ %i.u, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ %i.u, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ %i.n, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ]
+  %i.at = phi ptr [ %.sroa.0145.0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %.pre304, %bb.l ], [ %.sroa.0145.0, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ %.sroa.0145.0, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ %i.m, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ]
+  %i.au = phi ptr [ %i.f, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %i.an, %bb.l ], [ %i.f, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ %i.f, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ %i.f, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ] ; 16 uses
+  %.2 = phi i32 [ 0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread ], [ %.1173, %bb.l ], [ %.1173, %_ZNK2c415basic_substringIKcE12first_not_ofES2_.exit ], [ %.1, %_ZNK2c415basic_substringIKcE8first_ofES2_m.exit.thread ], [ 0, %_ZNK2c415basic_substringIKcE5trimlEc.exit.thread.thread ]
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 56 ; 4 uses
   %i.aw = load i64, ptr %i.av, align 8, !tbaa !210
   %i.ax = add i64 %i.aw, %.sroa.7148.0341
@@ -1152,7 +1157,7 @@ _ZNK2c415basic_substringIKcE11begins_withEc.exit.thread.i: ; preds = %_ZNK2c415b
   switch i8 %i.ac, label %bb.d [
     i8 32, label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE13_skip_commentEv.exit
     i8 9, label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE13_skip_commentEv.exit
-  ], !prof !286
+  ], !prof !285
 
 bb.d:                                             ; preds = %_ZNK2c415basic_substringIKcE11begins_withEc.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #59
@@ -1171,7 +1176,7 @@ bb.d:                                             ; preds = %_ZNK2c415basic_subs
   %i.ae = getelementptr inbounds nuw i8, ptr %i.c, i64 2480
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !97
   %i.ag = load ptr, ptr %i.ad, align 8, !tbaa !94
-  call void %i.af(ptr noundef nonnull %i.a, i64 noundef 34, ptr noundef nonnull byval(%"struct.c4::yml::Location") align 8 %1, ptr noundef %i.ag), !inline_history !287
+  call void %i.af(ptr noundef nonnull %i.a, i64 noundef 34, ptr noundef nonnull byval(%"struct.c4::yml::Location") align 8 %1, ptr noundef %i.ag), !inline_history !286
   call void @abort() #61
   unreachable
 
@@ -1546,7 +1551,7 @@ bb.a:
   switch i64 %i.b, label %bb.c [
     i64 0, label %bb.d
     i64 1, label %bb.b
-  ], !prof !285
+  ], !prof !287
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
@@ -1582,7 +1587,7 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
   switch i64 %i.n, label %bb.f [
     i64 0, label %bb.g
     i64 1, label %bb.e
-  ], !prof !285
+  ], !prof !287
 
 bb.e:                                             ; preds = %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -1985,7 +1990,7 @@ bb.a:
   switch i64 %i.b, label %bb.c [
     i64 0, label %bb.d
     i64 1, label %bb.b
-  ], !prof !285
+  ], !prof !287
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
@@ -2021,7 +2026,7 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
   switch i64 %i.n, label %bb.f [
     i64 0, label %bb.g
     i64 1, label %bb.e
-  ], !prof !285
+  ], !prof !287
 
 bb.e:                                             ; preds = %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -2424,7 +2429,7 @@ _ZNK2c415basic_substringIKcE11begins_withEc.exit.thread.i: ; preds = %_ZNK2c415b
   switch i8 %i.as, label %bb.c [
     i8 32, label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE13_skip_commentEv.exit
     i8 9, label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE13_skip_commentEv.exit
-  ], !prof !286
+  ], !prof !285
 
 bb.c:                                             ; preds = %_ZNK2c415basic_substringIKcE11begins_withEc.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #59
@@ -2443,7 +2448,7 @@ bb.c:                                             ; preds = %_ZNK2c415basic_subs
   %i.au = getelementptr inbounds nuw i8, ptr %i.z, i64 2480
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !97
   %i.aw = load ptr, ptr %i.at, align 8, !tbaa !94
-  call void %i.av(ptr noundef nonnull %i.a, i64 noundef 34, ptr noundef nonnull byval(%"struct.c4::yml::Location") align 8 %3, ptr noundef %i.aw), !inline_history !287
+  call void %i.av(ptr noundef nonnull %i.a, i64 noundef 34, ptr noundef nonnull byval(%"struct.c4::yml::Location") align 8 %3, ptr noundef %i.aw), !inline_history !286
   call void @abort() #61
   unreachable
 
@@ -2846,7 +2851,7 @@ _ZNK2c415basic_substringIKcE11begins_withEc.exit.thread: ; preds = %bb.a, %_ZNK2
   switch i8 %i.k, label %bb.b [
     i8 32, label %bb.c
     i8 9, label %bb.c
-  ], !prof !286
+  ], !prof !285
 
 bb.b:                                             ; preds = %_ZNK2c415basic_substringIKcE11begins_withEc.exit.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #59
@@ -3249,9 +3254,9 @@ begin_hunk_6_@llvm.assume
 !282 = !{!281, !65, i64 0}
 !283 = !{!281, !66, i64 16}
 !284 = !{!"llvm.loop.peeled.count", i32 1}
-!285 = !{!"branch_weights", i32 1, i32 2001, i32 2000}
-!286 = !{!"branch_weights", i32 1, i32 1000, i32 1000}
-!287 = !{ptr @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE13_skip_commentEv, ptr @_ZN2c43yml5errorERKNS0_9CallbacksEPKcmNS0_8LocationE}
+!285 = !{!"branch_weights", i32 1, i32 1000, i32 1000}
+!286 = !{ptr @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE13_skip_commentEv, ptr @_ZN2c43yml5errorERKNS0_9CallbacksEPKcmNS0_8LocationE}
+!287 = !{!"branch_weights", i32 1, i32 2001, i32 2000}
 !288 = !{!222, !78, i64 2544}
 !289 = !{!168, !65, i64 24}
 !290 = !{!222, !66, i64 2528}

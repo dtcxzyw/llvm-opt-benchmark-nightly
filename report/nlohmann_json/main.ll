@@ -204,14 +204,16 @@ bb.f:                                             ; preds = %.critedge
 
 .thread110:                                       ; preds = %bb.f
   store i32 32, ptr %i.ks, align 8, !tbaa !284
-  br label %bb.l
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 180
+  store i8 0, ptr %2, align 4, !tbaa !295
+  br label %bb.m
 
 bb.g:                                             ; preds = %.critedge
   br i1 %.not4, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.ku = getelementptr inbounds nuw i8, ptr %i.js, i64 59
-  %i.kv = load i8, ptr %i.ku, align 1, !tbaa !295, !range !37, !noundef !38
+  %i.kv = load i8, ptr %i.ku, align 1, !tbaa !296, !range !37, !noundef !38
   %i.kw = trunc nuw i8 %i.kv to i1
   br i1 %i.kw, label %.sink.split, label %bb.i
 
@@ -233,28 +235,27 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %.sink.split, %bb.i
-  %i.lc = phi i32 [ %i.kt, %bb.i ], [ %i.lb, %.sink.split ] ; 2 uses
+  %i.lc = phi i32 [ %i.kt, %bb.i ], [ %i.lb, %.sink.split ] ; 3 uses
   %i.ld = and i32 %i.lc, 576
   %or.cond = icmp eq i32 %i.ld, 0
   br i1 %or.cond, label %bb.l, label %.thread
 
 .thread:                                          ; preds = %bb.k
   %i.le = getelementptr inbounds nuw i8, ptr %0, i64 180
-  store i8 1, ptr %i.le, align 4, !tbaa !296
+  store i8 1, ptr %i.le, align 4, !tbaa !295
   br label %bb.n
 
-bb.l:                                             ; preds = %.thread110, %bb.k
-  %2 = phi i32 [ 32, %.thread110 ], [ %i.lc, %bb.k ] ; 2 uses
-  %i.lf = and i32 %2, 256
+bb.l:                                             ; preds = %bb.k
+  %i.lf = and i32 %i.lc, 256
   %i.lg = icmp ne i32 %i.lf, 0
-  %i.lh = icmp eq i32 %2, 0
+  %i.lh = icmp eq i32 %i.lc, 0
   %.not105 = or i1 %i.lh, %i.lg                   ; 2 uses
   %i.li = getelementptr inbounds nuw i8, ptr %0, i64 180
   %i.lj = zext i1 %.not105 to i8
-  store i8 %i.lj, ptr %i.li, align 4, !tbaa !296
+  store i8 %i.lj, ptr %i.li, align 4, !tbaa !295
   br i1 %.not105, label %bb.n, label %bb.m
 
-bb.m:                                             ; preds = %bb.l
+bb.m:                                             ; preds = %.thread110, %bb.l
   %i.lk = getelementptr inbounds nuw i8, ptr %0, i64 148 ; 2 uses
   %i.ll = load i32, ptr %i.lk, align 4, !tbaa !271
   %i.lm = add i32 %i.ll, 1
@@ -657,7 +658,7 @@ bb.d:                                             ; preds = %.noexc.i38
   store i8 0, ptr %i.ad, align 1, !tbaa !52
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #49
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 20
-  %i.af = load i8, ptr %i.ae, align 4, !tbaa !296, !range !37, !noundef !38
+  %i.af = load i8, ptr %i.ae, align 4, !tbaa !295, !range !37, !noundef !38
   %i.ag = trunc nuw i8 %i.af to i1
   %i.ah = invoke fastcc noundef nonnull align 8 dereferenceable(72) ptr @_ZN7doctest12_GLOBAL__N_19XmlWriter14writeAttributeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr noundef nonnull align 8 dereferenceable(72) %i.e, ptr noundef nonnull align 8 dereferenceable(32) %5, i1 noundef zeroext %i.ag)
           to label %bb.e unwind label %bb.m       ; 0 uses
@@ -1060,7 +1061,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit124: ; preds = %bb
 
 bb.ac:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit106, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit99
   %i.ew = getelementptr inbounds nuw i8, ptr %1, i64 59
-  %i.ex = load i8, ptr %i.ew, align 1, !tbaa !295, !range !37, !noundef !38
+  %i.ex = load i8, ptr %i.ew, align 1, !tbaa !296, !range !37, !noundef !38
   %i.ey = trunc nuw i8 %i.ex to i1
   br i1 %i.ey, label %bb.ad, label %bb.ag
 
@@ -1463,8 +1464,8 @@ begin_hunk_3_@llvm.umax.i32
 !292 = !{!91, !21, i64 16}
 !293 = !{!106, !21, i64 0}
 !294 = !{!106, !21, i64 4}
-!295 = !{!153, !27, i64 59}
-!296 = !{!106, !27, i64 20}
+!295 = !{!106, !27, i64 20}
+!296 = !{!153, !27, i64 59}
 !297 = !{!267, !21, i64 0}
 !298 = !{!165, !164, i64 24}
 !299 = !{!165, !164, i64 16}

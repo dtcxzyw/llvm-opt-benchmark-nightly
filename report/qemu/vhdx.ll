@@ -202,26 +202,22 @@ bb.e:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.k = load i8, ptr %i.j, align 8, !range !9, !noundef !10
   %i.l = trunc nuw i8 %i.k to i1
-  br i1 %i.l, label %bb.f, label %bb.h
+  br i1 %i.l, label %bb.f, label %bb.j
 
 bb.f:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.n = load i64, ptr %i.m, align 8              ; 2 uses
+  %i.n = load i64, ptr %i.m, align 8              ; 3 uses
   %i.o = icmp ugt i64 %i.n, 4294967295
-  br i1 %i.o, label %bb.g, label %2
+  br i1 %i.o, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %1, ptr noundef nonnull @.str.1, i32 noundef 1944, ptr noundef nonnull @__func__.vhdx_co_create, ptr noundef nonnull @.str.35) #16
   br label %bb.am
 
-2:                                                ; preds = %bb.f
-  %3 = trunc nuw i64 %i.n to i32
-  br label %bb.h
-
-bb.h:                                             ; preds = %bb.e, %2
-  %.074 = phi i32 [ %3, %2 ], [ 1048576, %bb.e ]  ; 4 uses
-  %i.p = icmp ugt i32 %.074, 1048575
-  %i.q = and i32 %.074, 1048575
+bb.h:                                             ; preds = %bb.f
+  %2 = trunc nuw i64 %i.n to i32                  ; 2 uses
+  %i.p = icmp samesign ugt i64 %i.n, 1048575
+  %i.q = and i32 %2, 1048575
   %.not = icmp eq i32 %i.q, 0
   %or.cond = and i1 %i.p, %.not
   br i1 %or.cond, label %bb.j, label %bb.i
@@ -230,7 +226,8 @@ bb.i:                                             ; preds = %bb.h
   tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %1, ptr noundef nonnull @.str.1, i32 noundef 1950, ptr noundef nonnull @__func__.vhdx_co_create, ptr noundef nonnull @.str.36) #16
   br label %bb.am
 
-bb.j:                                             ; preds = %bb.h
+bb.j:                                             ; preds = %bb.e, %bb.h
+  %.07497 = phi i32 [ %2, %bb.h ], [ 1048576, %bb.e ] ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.s = load i8, ptr %i.r, align 8, !range !9, !noundef !10
   %i.t = trunc nuw i8 %i.s to i1
@@ -278,19 +275,24 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.o
   %i.ah = icmp samesign ugt i64 %i.h, 35184372088832
-  br i1 %i.ah, label %bb.t, label %bb.r
+  br i1 %i.ah, label %.thread98, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.ai = icmp samesign ugt i64 %i.h, 107374182400
-  br i1 %i.ai, label %bb.t, label %bb.s
+  br i1 %i.ai, label %.thread98, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
   %i.aj = icmp samesign ugt i64 %i.h, 1073741824
   %. = select i1 %i.aj, i32 16777216, i32 8388608
   br label %bb.t
 
-bb.t:                                             ; preds = %bb.s, %bb.r, %bb.q, %bb.p
-  %.073 = phi i32 [ %i.ag, %bb.p ], [ 33554432, %bb.r ], [ 67108864, %bb.q ], [ %., %bb.s ] ; 5 uses
+.thread98:                                        ; preds = %bb.r, %bb.q
+  %.073.ph = phi i32 [ 67108864, %bb.q ], [ 33554432, %bb.r ] ; 2 uses
+  %3 = zext nneg i32 %.073.ph to i64
+  br label %bb.v
+
+bb.t:                                             ; preds = %bb.s, %bb.p
+  %.073 = phi i32 [ %i.ag, %bb.p ], [ %., %bb.s ] ; 3 uses
   %i.ak = zext i32 %.073 to i64                   ; 2 uses
   %i.al = icmp ugt i32 %.073, 1048575
   %i.am = and i64 %i.ak, 1048575
@@ -302,8 +304,10 @@ bb.u:                                             ; preds = %bb.t
   tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %1, ptr noundef nonnull @.str.1, i32 noundef 1992, ptr noundef nonnull @__func__.vhdx_co_create, ptr noundef nonnull @.str.37) #16
   br label %bb.am
 
-bb.v:                                             ; preds = %bb.t
-  %i.an = tail call range(i64 1, 13) i64 @llvm.ctpop.i64(i64 range(i64 1048576, 4294967296) %i.ak)
+bb.v:                                             ; preds = %.thread98, %bb.t
+  %4 = phi i64 [ %3, %.thread98 ], [ %i.ak, %bb.t ]
+  %.073102 = phi i32 [ %.073.ph, %.thread98 ], [ %.073, %bb.t ] ; 3 uses
+  %i.an = tail call range(i64 1, 33) i64 @llvm.ctpop.i64(i64 range(i64 1048576, 4294967296) %4)
   %.not93 = icmp samesign ult i64 %i.an, 2
   br i1 %.not93, label %bb.x, label %bb.w
 
@@ -312,7 +316,7 @@ bb.w:                                             ; preds = %bb.v
   br label %bb.am
 
 bb.x:                                             ; preds = %bb.v
-  %i.ao = icmp ugt i32 %.073, 268435456
+  %i.ao = icmp ugt i32 %.073102, 268435456
   br i1 %i.ao, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %bb.x
@@ -362,7 +366,7 @@ bb.af:                                            ; preds = %bb.ae
   br label %bb.al
 
 bb.ag:                                            ; preds = %bb.ae, %bb.ad
-  %i.bc = call i32 @vhdx_create_new_headers(ptr noundef nonnull %i.as, i64 poison, i32 noundef %.074) ; 3 uses
+  %i.bc = call i32 @vhdx_create_new_headers(ptr noundef nonnull %i.as, i64 poison, i32 noundef %.07497) ; 3 uses
   %i.bd = icmp slt i32 %i.bc, 0
   br i1 %i.bd, label %bb.ah, label %bb.ai
 
@@ -373,13 +377,13 @@ bb.ah:                                            ; preds = %bb.ag
 
 bb.ai:                                            ; preds = %bb.ag
   store i64 0, ptr %i.b, align 8, !annotation !8
-  %i.bf = call i32 @vhdx_create_new_region_table(ptr noundef nonnull %i.as, i64 noundef %i.h, i32 noundef %.073, i32 noundef 512, i32 noundef %.074, i1 noundef zeroext %.072, i32 noundef %i.aa, ptr noundef nonnull %i.b, ptr noundef %1) ; 2 uses
+  %i.bf = call i32 @vhdx_create_new_region_table(ptr noundef nonnull %i.as, i64 noundef %i.h, i32 noundef %.073102, i32 noundef 512, i32 noundef %.07497, i1 noundef zeroext %.072, i32 noundef %i.aa, ptr noundef nonnull %i.b, ptr noundef %1) ; 2 uses
   %i.bg = icmp slt i32 %i.bf, 0
   br i1 %i.bg, label %bb.al, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
   %i.bh = load i64, ptr %i.b, align 8
-  %i.bi = call i32 @vhdx_create_new_metadata(ptr noundef nonnull %i.as, i64 noundef %i.h, i32 noundef %.073, i32 noundef 512, i64 noundef %i.bh, i32 noundef %i.aa) ; 3 uses
+  %i.bi = call i32 @vhdx_create_new_metadata(ptr noundef nonnull %i.as, i64 noundef %i.h, i32 noundef %.073102, i32 noundef 512, i64 noundef %i.bh, i32 noundef %i.aa) ; 3 uses
   %i.bj = icmp slt i32 %i.bi, 0
   br i1 %i.bj, label %bb.ak, label %bb.al
 

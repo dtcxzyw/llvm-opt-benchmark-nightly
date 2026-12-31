@@ -204,7 +204,7 @@ _ZN3gmxL15sc_jClusterSizeENS_15NbnxmKernelTypeE.exit: ; preds = %_ZN3gmxL18nbnxm
   %i.cc = phi ptr [ %i.ad, %bb.ak ], [ %i.ad, %bb.ah ], [ %i.ad, %bb.al ], [ %i.ad, %bb.ai ], [ %i.ad, %bb.aj ], [ %i.ad, %bb.ae ], [ %i.h, %bb.f ], [ %i.g, %bb.e ], [ %i.h, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ %i.ad, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ]
   %switch = phi i1 [ false, %bb.ak ], [ false, %bb.ah ], [ false, %bb.al ], [ false, %bb.ai ], [ false, %bb.aj ], [ false, %bb.ae ], [ true, %bb.f ], [ true, %bb.e ], [ true, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ false, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ]
   %i.cd = phi i32 [ %.ph, %bb.ak ], [ %.ph, %bb.ah ], [ %.ph, %bb.al ], [ %.ph, %bb.ai ], [ %.ph, %bb.aj ], [ 1, %bb.ae ], [ 8, %bb.f ], [ 8, %bb.e ], [ 8, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ 4, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ]
-  %.sroa.09.02031 = phi i32 [ %.sroa.09.0.extract.trunc, %bb.ak ], [ %.sroa.09.0.extract.trunc, %bb.ah ], [ %.sroa.09.0.extract.trunc, %bb.al ], [ %.sroa.09.0.extract.trunc, %bb.ai ], [ %.sroa.09.0.extract.trunc, %bb.aj ], [ %.sroa.09.0.extract.trunc, %bb.ae ], [ 5, %bb.f ], [ 4, %bb.e ], [ 5, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ 1, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ] ; 9 uses
+  %.sroa.09.02031 = phi i32 [ %.sroa.09.0.extract.trunc, %bb.ak ], [ %.sroa.09.0.extract.trunc, %bb.ah ], [ %.sroa.09.0.extract.trunc, %bb.al ], [ %.sroa.09.0.extract.trunc, %bb.ai ], [ %.sroa.09.0.extract.trunc, %bb.aj ], [ %.sroa.09.0.extract.trunc, %bb.ae ], [ 5, %bb.f ], [ 4, %bb.e ], [ 5, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ 1, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ] ; 11 uses
   %.sroa.12.02328 = phi i64 [ %.sroa.12.0.extract.shift, %bb.ak ], [ %.sroa.12.0.extract.shift, %bb.ah ], [ %.sroa.12.0.extract.shift, %bb.al ], [ %.sroa.12.0.extract.shift, %bb.ai ], [ %.sroa.12.0.extract.shift, %bb.aj ], [ %.sroa.12.0.extract.shift, %bb.ae ], [ 3, %bb.f ], [ 3, %bb.e ], [ 3, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ 1, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ]
   %i.ce = phi i32 [ 1, %bb.ak ], [ 4, %bb.ah ], [ 0, %bb.al ], [ 16, %bb.ai ], [ 8, %bb.aj ], [ 1, %bb.ae ], [ 4, %bb.f ], [ 4, %bb.e ], [ 4, %_ZN3gmx14LogEntryWriterD2Ev.exit ], [ 4, %_ZN3gmxL18nbnxmSimdSupportedERKNS_8MDLoggerERK10t_inputrec.exit ]
   %i.cf = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
@@ -294,12 +294,12 @@ _ZN3gmx14LogEntryWriterD2Ev.exit53:               ; preds = %.body, %_ZNKSt7__cx
   br label %common.resume
 
 bb.as:                                            ; preds = %_ZN3gmxL15sc_jClusterSizeENS_15NbnxmKernelTypeE.exit, %_ZN3gmx14LogEntryWriterD2Ev.exit50
-  br i1 %switch, label %bb.at, label %bb.ax
+  br i1 %switch, label %bb.at, label %41
 
 bb.at:                                            ; preds = %bb.as
   %i.db = load ptr, ptr %i.cf, align 8, !tbaa !161 ; 3 uses
   %i.dc = icmp eq ptr %i.db, null
-  br i1 %i.dc, label %bb.ax, label %bb.au
+  br i1 %i.dc, label %41, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #19
@@ -333,7 +333,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i56
 
 _ZN3gmx14LogEntryWriterD2Ev.exit58:               ; preds = %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit55, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i56
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #19
-  br label %bb.ax
+  br label %41
 
 bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.do = landingpad { ptr, i32 }
@@ -352,14 +352,18 @@ _ZN3gmx14LogEntryWriterD2Ev.exit61:               ; preds = %bb.aw, %_ZNKSt7__cx
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #19
   br label %common.resume
 
-bb.ax:                                            ; preds = %_ZN3gmx14LogEntryWriterD2Ev.exit58, %bb.at, %bb.as
-  switch i32 %.sroa.09.02031, label %_ZN3gmxL17pick_nbnxn_kernelERKNS_8MDLoggerEbRK13gmx_hw_info_tNS_12PairlistTypeERKNS_17NonbondedResourceERK10t_inputrec.exit [
+41:                                               ; preds = %_ZN3gmx14LogEntryWriterD2Ev.exit58, %bb.at, %bb.as
+  switch i32 %.sroa.09.02031, label %bb.ax [
     i32 6, label %_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread
     i32 1, label %_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread
-    i32 0, label %bb.ba
   ]
 
-_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread: ; preds = %bb.ax, %bb.ax
+bb.ax:                                            ; preds = %41
+  %42 = and i32 %.sroa.09.02031, -2
+  %43 = icmp eq i32 %42, 2
+  br i1 %43, label %_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread, label %44
+
+_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread: ; preds = %41, %41, %bb.ax
   %.old = and i32 %.sroa.09.02031, -2
   %.old42 = icmp eq i32 %.old, 2
   br i1 %.old42, label %_ZN3gmxL17pick_nbnxn_kernelERKNS_8MDLoggerEbRK13gmx_hw_info_tNS_12PairlistTypeERKNS_17NonbondedResourceERK10t_inputrec.exit, label %bb.ay
@@ -424,11 +428,15 @@ _ZN3gmx14LogEntryWriterD2Ev.exit72:               ; preds = %.body64, %_ZNKSt7__
   call void @llvm.lifetime.end.p0(ptr nonnull %32) #19
   br label %common.resume
 
-bb.ba:                                            ; preds = %bb.ax
+44:                                               ; preds = %bb.ax
+  %.not45 = icmp eq i32 %.sroa.09.02031, 0
+  br i1 %.not45, label %bb.ba, label %_ZN3gmxL17pick_nbnxn_kernelERKNS_8MDLoggerEbRK13gmx_hw_info_tNS_12PairlistTypeERKNS_17NonbondedResourceERK10t_inputrec.exit
+
+bb.ba:                                            ; preds = %44
   call void @_ZN3gmx8internal13assertHandlerEPKcS2_S2_S2_i(ptr noundef nonnull @.str.27, ptr noundef nonnull @.str.28, ptr noundef nonnull @"__PRETTY_FUNCTION__._ZZN3gmxL17pick_nbnxn_kernelERKNS_8MDLoggerEbRK13gmx_hw_info_tNS_12PairlistTypeERKNS_17NonbondedResourceERK10t_inputrecENK3$_0clEv", ptr noundef nonnull @.str.7, i32 noundef 361) #20
   unreachable
 
-_ZN3gmxL17pick_nbnxn_kernelERKNS_8MDLoggerEbRK13gmx_hw_info_tNS_12PairlistTypeERKNS_17NonbondedResourceERK10t_inputrec.exit: ; preds = %bb.ax, %_ZN3gmx14LogEntryWriterD2Ev.exit71, %bb.ay, %_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread
+_ZN3gmxL17pick_nbnxn_kernelERKNS_8MDLoggerEbRK13gmx_hw_info_tNS_12PairlistTypeERKNS_17NonbondedResourceERK10t_inputrec.exit: ; preds = %44, %bb.ay, %_ZN3gmxL28kernelTypeUsesSimplePairlistENS_15NbnxmKernelTypeE.exit.thread, %_ZN3gmx14LogEntryWriterD2Ev.exit71
   %.sroa.12.0.insert.shift = shl nuw nsw i64 %.sroa.12.02328, 32
   %.sroa.09.0.insert.ext = zext i32 %.sroa.09.02031 to i64
   %.sroa.09.0.insert.insert = or disjoint i64 %.sroa.12.0.insert.shift, %.sroa.09.0.insert.ext

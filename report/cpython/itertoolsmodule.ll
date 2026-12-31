@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.s, label %bb.g, label %bb.l
 
 bb.g:                                             ; preds = %bb.f
-  br i1 %.not56, label %bb.t, label %bb.h
+  br i1 %.not56, label %bb.v, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.u = load ptr, ptr @PyExc_OverflowError, align 8, !tbaa !241
@@ -270,9 +270,9 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   call void @PyErr_SetString(ptr noundef %i.ai, ptr noundef nonnull @.str.83) #8
   br label %Py_DECREF.exit
 
-bb.t:                                             ; preds = %.thread, %bb.p, %bb.g, %bb.h
-  %.139 = phi i64 [ 0, %bb.h ], [ 0, %bb.g ], [ %.03862, %bb.p ], [ %.03862, %.thread ] ; 2 uses
-  %.037 = phi i64 [ %i.v, %bb.h ], [ -1, %bb.g ], [ %i.af, %bb.p ], [ -1, %.thread ] ; 2 uses
+bb.t:                                             ; preds = %.thread, %bb.p, %bb.h
+  %.139 = phi i64 [ 0, %bb.h ], [ %.03862, %.thread ], [ %.03862, %bb.p ] ; 2 uses
+  %.037 = phi i64 [ %i.v, %bb.h ], [ -1, %.thread ], [ %i.af, %bb.p ] ; 2 uses
   %i.aj = icmp slt i64 %.139, 0
   %i.ak = icmp slt i64 %.037, -1
   %or.cond4 = or i1 %i.aj, %i.ak
@@ -283,7 +283,9 @@ bb.u:                                             ; preds = %bb.t
   call void @PyErr_SetString(ptr noundef %i.al, ptr noundef nonnull @.str.84) #8
   br label %Py_DECREF.exit
 
-bb.v:                                             ; preds = %bb.t
+bb.v:                                             ; preds = %bb.g, %bb.t
+  %.03768 = phi i64 [ %.037, %bb.t ], [ -1, %bb.g ]
+  %.13967 = phi i64 [ %.139, %bb.t ], [ 0, %bb.g ]
   %i.am = load ptr, ptr %i.d, align 8, !tbaa !241 ; 3 uses
   %.not57 = icmp eq ptr %i.am, null
   %.not58 = icmp eq ptr %i.am, @_Py_NoneStruct
@@ -347,9 +349,9 @@ bb.ae:                                            ; preds = %bb.aa
   %i.bd = getelementptr i8, ptr %i.ay, i64 16
   store ptr %i.au, ptr %i.bd, align 8, !tbaa !330
   %i.be = getelementptr i8, ptr %i.ay, i64 24
-  store i64 %.139, ptr %i.be, align 8, !tbaa !333
+  store i64 %.13967, ptr %i.be, align 8, !tbaa !333
   %i.bf = getelementptr i8, ptr %i.ay, i64 32
-  store i64 %.037, ptr %i.bf, align 8, !tbaa !331
+  store i64 %.03768, ptr %i.bf, align 8, !tbaa !331
   %i.bg = getelementptr i8, ptr %i.ay, i64 40
   store i64 %.170, ptr %i.bg, align 8, !tbaa !334
   %i.bh = getelementptr i8, ptr %i.ay, i64 48

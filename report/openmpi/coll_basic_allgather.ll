@@ -200,22 +200,25 @@ bb.o:                                             ; preds = %.lr.ph169, %bb.n
   %i.ce = trunc nuw nsw i64 %indvars.iv179 to i32
   %i.cf = call i32 %i.cb(ptr noundef nonnull %i.bm, i64 noundef %i.bt, ptr noundef nonnull %2, i32 noundef %i.ce, i32 noundef -10, i32 noundef 4, ptr noundef nonnull %6, ptr noundef %i.cd) #5 ; 2 uses
   %.not133 = icmp eq i32 %i.cf, 0
-  br i1 %.not133, label %bb.n, label %.loopexit.a
+  br i1 %.not133, label %bb.n, label %.loopexit
 
 ._crit_edge170:                                   ; preds = %bb.n, %.preheader
   %i.cg = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ompi_request_functions, i64 48), align 8, !tbaa !65
   %i.ch = add nsw i32 %i.l, -1
   %i.ci = sext i32 %i.ch to i64
   %i.cj = call i32 %i.cg(i64 noundef %i.ci, ptr noundef nonnull %i.x, ptr noundef null) #5
-  br label %.loopexit.a
+  br label %.loopexit
 
-.loopexit.a:                                      ; preds = %.lr.ph167, %bb.o, %._crit_edge170, %bb.m, %bb.l, %bb.k, %opal_datatype_span.exit, %._crit_edge, %bb.f, %bb.e
-  %.0103 = phi i32 [ %i.bq, %bb.k ], [ %i.bw, %bb.m ], [ -2, %opal_datatype_span.exit ], [ %i.cf, %bb.o ], [ %i.ag, %bb.f ], [ %i.cj, %._crit_edge170 ], [ %i.bu, %bb.l ], [ %i.ad, %bb.e ], [ %i.ap, %._crit_edge ], [ %i.am, %.lr.ph167 ] ; 3 uses
-  %.1100 = phi ptr [ %i.bj, %bb.k ], [ %i.bj, %bb.m ], [ null, %opal_datatype_span.exit ], [ %i.bj, %bb.o ], [ null, %bb.f ], [ %i.bj, %._crit_edge170 ], [ %i.bj, %bb.l ], [ null, %bb.e ], [ null, %._crit_edge ], [ null, %.lr.ph167 ] ; 2 uses
-  %8 = icmp ne i32 %.0103, 0
+.loopexit:                                        ; preds = %bb.o, %._crit_edge170
+  %.0103 = phi i32 [ %i.cj, %._crit_edge170 ], [ %i.cf, %bb.o ] ; 3 uses
+  %.not224 = icmp eq i32 %.0103, 0
+  br i1 %.not224, label %bb.u, label %.loopexit.a
+
+.loopexit.a:                                      ; preds = %.lr.ph167, %._crit_edge, %bb.f, %bb.e, %bb.l, %opal_datatype_span.exit, %bb.m, %bb.k, %.loopexit
+  %.1100158 = phi ptr [ %i.bj, %.loopexit ], [ %i.bj, %bb.k ], [ %i.bj, %bb.m ], [ null, %opal_datatype_span.exit ], [ %i.bj, %bb.l ], [ null, %bb.e ], [ null, %bb.f ], [ null, %._crit_edge ], [ null, %.lr.ph167 ] ; 2 uses
+  %.0103156 = phi i32 [ %.0103, %.loopexit ], [ %i.bq, %bb.k ], [ %i.bw, %bb.m ], [ -2, %opal_datatype_span.exit ], [ %i.bu, %bb.l ], [ %i.ad, %bb.e ], [ %i.ag, %bb.f ], [ %i.ap, %._crit_edge ], [ %i.am, %.lr.ph167 ] ; 2 uses
   %i.ck = icmp sgt i32 %i.l, -1
-  %or.cond161 = select i1 %8, i1 %i.ck, i1 false, !prof !72
-  br i1 %or.cond161, label %.lr.ph.preheader, label %ompi_coll_base_free_reqs.exit, !prof !73
+  br i1 %i.ck, label %.lr.ph.preheader, label %ompi_coll_base_free_reqs.exit, !prof !72
 
 .lr.ph.preheader:                                 ; preds = %.loopexit.a
   %i.cl = add nuw nsw i32 %i.l, 1
@@ -225,20 +228,20 @@ bb.o:                                             ; preds = %.lr.ph169, %bb.n
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.t
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.t ] ; 2 uses
   %i.cm = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %indvars.iv ; 3 uses
-  %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !75 ; 5 uses
+  %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !74 ; 5 uses
   %.not142 = icmp eq ptr %i.cn, @ompi_request_null
   br i1 %.not142, label %bb.t, label %bb.p
 
 bb.p:                                             ; preds = %.lr.ph
   %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 72
-  %i.cp = load i32, ptr %i.co, align 8, !tbaa !82
+  %i.cp = load i32, ptr %i.co, align 8, !tbaa !81
   %.off = add i32 %i.cp, -75
   %switch = icmp ult i32 %.off, 3
   br i1 %switch, label %bb.q, label %bb.s
 
 bb.q:                                             ; preds = %bb.p
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cn, i64 128
-  %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !83 ; 2 uses
+  %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !82 ; 2 uses
   %.not20 = icmp eq ptr %i.cr, null
   br i1 %.not20, label %ompi_request_cancel.exit, label %bb.r
 
@@ -253,7 +256,7 @@ ompi_request_cancel.exit:                         ; preds = %bb.r, %bb.q
 
 bb.s:                                             ; preds = %bb.p
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cn, i64 120
-  %i.cw = load ptr, ptr %i.cv, align 8, !tbaa !84
+  %i.cw = load ptr, ptr %i.cv, align 8, !tbaa !83
   %i.cx = call i32 %i.cw(ptr noundef nonnull %i.cm) #5, !inline_history !12 ; 0 uses
   br label %bb.t
 
@@ -263,15 +266,17 @@ bb.t:                                             ; preds = %.lr.ph, %bb.s, %omp
   br i1 %exitcond.not, label %ompi_coll_base_free_reqs.exit, label %.lr.ph, !llvm.loop !13
 
 ompi_coll_base_free_reqs.exit:                    ; preds = %bb.t, %.loopexit.a
-  %.not135 = icmp eq ptr %.1100, null
+  %.not135 = icmp eq ptr %.1100158, null
   br i1 %.not135, label %ompi_coll_base_free_reqs.exit.thread, label %bb.u
 
-bb.u:                                             ; preds = %ompi_coll_base_free_reqs.exit
-  call void @free(ptr noundef nonnull %.1100) #5
+bb.u:                                             ; preds = %.loopexit, %ompi_coll_base_free_reqs.exit
+  %.0103155220 = phi i32 [ %.0103156, %ompi_coll_base_free_reqs.exit ], [ %.0103, %.loopexit ]
+  %.1100157219 = phi ptr [ %.1100158, %ompi_coll_base_free_reqs.exit ], [ %i.bj, %.loopexit ]
+  call void @free(ptr noundef nonnull %.1100157219) #5
   br label %ompi_coll_base_free_reqs.exit.thread
 
-ompi_coll_base_free_reqs.exit.thread:             ; preds = %ompi_coll_base_free_reqs.exit.thread207, %bb.c, %bb.d, %bb.u, %ompi_coll_base_free_reqs.exit
-  %.0103155160 = phi i32 [ %.0103, %ompi_coll_base_free_reqs.exit ], [ %.0103, %bb.u ], [ -2, %bb.d ], [ %i.o, %bb.c ], [ %i.ca, %ompi_coll_base_free_reqs.exit.thread207 ]
+ompi_coll_base_free_reqs.exit.thread:             ; preds = %ompi_coll_base_free_reqs.exit.thread207, %bb.d, %bb.c, %bb.u, %ompi_coll_base_free_reqs.exit
+  %.0103155160 = phi i32 [ %.0103156, %ompi_coll_base_free_reqs.exit ], [ %.0103155220, %bb.u ], [ %i.o, %bb.c ], [ -2, %bb.d ], [ %i.ca, %ompi_coll_base_free_reqs.exit.thread207 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   ret i32 %.0103155160
 }
@@ -374,17 +379,16 @@ attributes #6 = { nounwind allocsize(0) }
 !69 = !{!55, !18, i64 40}
 !70 = !{!49, !14, i64 72}
 !71 = !{!64, !14, i64 32}
-!72 = !{!"branch_weights", i32 2000, i32 6004}
-!73 = !{!"branch_weights", i32 1073205222, i32 1074278426}
-!74 = !{!"p1 _ZTS14ompi_request_t", !14, i64 0}
-!75 = !{!74, !74, i64 0}
-!76 = !{!"p1 _ZTS16opal_list_item_t", !14, i64 0}
-!77 = !{!"opal_list_item_t", !16, i64 0, !76, i64 16, !76, i64 24, !5, i64 32}
-!78 = !{!"p1 _ZTS30mca_rcache_base_registration_t", !14, i64 0}
-!79 = !{!"opal_free_list_item_t", !77, i64 0, !78, i64 40, !14, i64 48}
-!80 = !{!"ompi_status_public_t", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !18, i64 16}
-!81 = !{!"ompi_request_t", !79, i64 0, !5, i64 56, !80, i64 64, !14, i64 88, !5, i64 96, !40, i64 100, !5, i64 104, !14, i64 112, !14, i64 120, !14, i64 128, !14, i64 136, !14, i64 144, !4, i64 152}
-!82 = !{!81, !5, i64 72}
-!83 = !{!81, !14, i64 128}
-!84 = !{!81, !14, i64 120}
+!72 = !{!"branch_weights", i32 2000, i32 2002}
+!73 = !{!"p1 _ZTS14ompi_request_t", !14, i64 0}
+!74 = !{!73, !73, i64 0}
+!75 = !{!"p1 _ZTS16opal_list_item_t", !14, i64 0}
+!76 = !{!"opal_list_item_t", !16, i64 0, !75, i64 16, !75, i64 24, !5, i64 32}
+!77 = !{!"p1 _ZTS30mca_rcache_base_registration_t", !14, i64 0}
+!78 = !{!"opal_free_list_item_t", !76, i64 0, !77, i64 40, !14, i64 48}
+!79 = !{!"ompi_status_public_t", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !18, i64 16}
+!80 = !{!"ompi_request_t", !78, i64 0, !5, i64 56, !79, i64 64, !14, i64 88, !5, i64 96, !40, i64 100, !5, i64 104, !14, i64 112, !14, i64 120, !14, i64 128, !14, i64 136, !14, i64 144, !4, i64 152}
+!81 = !{!80, !5, i64 72}
+!82 = !{!80, !14, i64 128}
+!83 = !{!80, !14, i64 120}
 end_hunk_0

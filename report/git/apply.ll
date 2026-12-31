@@ -205,7 +205,7 @@ recount_diff.exit:                                ; preds = %.thread48, %.loopex
   %i.mg = icmp ne i64 %.0135254, 0
   %i.mh = icmp ne i64 %.0133255, 0
   %or.cond90 = select i1 %i.mg, i1 true, i1 %i.mh
-  br i1 %or.cond90, label %.preheader222.preheader, label %._crit_edge
+  br i1 %or.cond90, label %.preheader222.preheader, label %bb.dv
 
 .preheader222:                                    ; preds = %.preheader222.preheader
   %i.mi = add i64 %.03.i187851, -1                ; 2 uses
@@ -564,26 +564,31 @@ check_whitespace.exit:                            ; preds = %bb.dc, %bb.cz, %bb.
   %.not159 = icmp eq i64 %i.rp, 0
   br i1 %.not159, label %._crit_edge, label %.lr.ph, !llvm.loop !185
 
-._crit_edge:                                      ; preds = %check_whitespace.exit, %.lr.ph, %recount_diff.exit
-  %.0143.lcssa = phi i32 [ 0, %recount_diff.exit ], [ %.1144, %check_whitespace.exit ], [ %.0143251, %.lr.ph ] ; 2 uses
-  %.0141.lcssa = phi i32 [ 0, %recount_diff.exit ], [ %.1142, %check_whitespace.exit ], [ %.0141252, %.lr.ph ] ; 2 uses
-  %.0138.lcssa = phi i32 [ %i.jy, %recount_diff.exit ], [ %i.rn, %check_whitespace.exit ], [ %.0138253, %.lr.ph ] ; 4 uses
-  %.0135.lcssa = phi i64 [ %i.md, %recount_diff.exit ], [ %.1136, %check_whitespace.exit ], [ 0, %.lr.ph ]
-  %.0133.lcssa = phi i64 [ %i.me, %recount_diff.exit ], [ %.1134, %check_whitespace.exit ], [ 0, %.lr.ph ]
-  %20 = phi i64 [ 0, %recount_diff.exit ], [ %.292, %check_whitespace.exit ], [ %.0131256, %.lr.ph ] ; 2 uses
-  %21 = phi i64 [ 0, %recount_diff.exit ], [ %.193155, %check_whitespace.exit ], [ %.0130257, %.lr.ph ] ; 2 uses
+._crit_edge:                                      ; preds = %check_whitespace.exit, %recount_diff.exit
+  %.0143.lcssa = phi i32 [ 0, %recount_diff.exit ], [ %.1144, %check_whitespace.exit ]
+  %.0141.lcssa = phi i32 [ 0, %recount_diff.exit ], [ %.1142, %check_whitespace.exit ]
+  %.0138.lcssa = phi i32 [ %i.jy, %recount_diff.exit ], [ %i.rn, %check_whitespace.exit ]
+  %.0135.lcssa = phi i64 [ %i.md, %recount_diff.exit ], [ %.1136, %check_whitespace.exit ]
+  %.0133.lcssa = phi i64 [ %i.me, %recount_diff.exit ], [ %.1134, %check_whitespace.exit ]
+  %.0131.lcssa = phi i64 [ 0, %recount_diff.exit ], [ %.292, %check_whitespace.exit ]
+  %.0130.lcssa = phi i64 [ 0, %recount_diff.exit ], [ %.193155, %check_whitespace.exit ]
   %i.rr = icmp ne i64 %.0135.lcssa, 0
   %i.rs = icmp ne i64 %.0133.lcssa, 0
   %or.cond594 = select i1 %i.rr, i1 true, i1 %i.rs
   br i1 %or.cond594, label %parse_fragment.exit.thread, label %bb.dv
 
-bb.dv:                                            ; preds = %._crit_edge
+bb.dv:                                            ; preds = %.lr.ph, %._crit_edge
+  %.0143243 = phi i32 [ %.0143.lcssa, %._crit_edge ], [ %.0143251, %.lr.ph ] ; 2 uses
+  %.0141240 = phi i32 [ %.0141.lcssa, %._crit_edge ], [ %.0141252, %.lr.ph ] ; 2 uses
+  %.0138237 = phi i32 [ %.0138.lcssa, %._crit_edge ], [ %.0138253, %.lr.ph ] ; 4 uses
+  %20 = phi i64 [ %.0131.lcssa, %._crit_edge ], [ %.0131256, %.lr.ph ] ; 2 uses
+  %21 = phi i64 [ %.0130.lcssa, %._crit_edge ], [ %.0130257, %.lr.ph ] ; 2 uses
   %i.rt = load i16, ptr %i.bb, align 8
   %i.ru = and i16 %i.rt, 32
   %i.rv = icmp ne i16 %i.ru, 0
-  %i.rw = icmp ne i32 %.0141.lcssa, 0
+  %i.rw = icmp ne i32 %.0141240, 0
   %or.cond7 = select i1 %i.rv, i1 true, i1 %i.rw
-  %i.rx = icmp ne i32 %.0143.lcssa, 0
+  %i.rx = icmp ne i32 %.0143243, 0
   %or.cond9 = select i1 %or.cond7, i1 true, i1 %i.rx
   br i1 %or.cond9, label %parse_fragment.exit, label %parse_fragment.exit.thread
 
@@ -592,12 +597,12 @@ parse_fragment.exit:                              ; preds = %bb.dv
   %i.ry = getelementptr inbounds nuw i8, ptr %i.jq, i64 8
   store i64 %21, ptr %i.ry, align 8, !tbaa !124
   %i.rz = load i32, ptr %i.jl, align 8, !tbaa !125
-  %i.sa = add nsw i32 %i.rz, %.0143.lcssa
+  %i.sa = add nsw i32 %i.rz, %.0143243
   store i32 %i.sa, ptr %i.jl, align 8, !tbaa !125
   %i.sb = load i32, ptr %i.jm, align 4, !tbaa !126
-  %i.sc = add nsw i32 %i.sb, %.0141.lcssa
+  %i.sc = add nsw i32 %i.sb, %.0141240
   store i32 %i.sc, ptr %i.jm, align 4, !tbaa !126
-  %i.sd = icmp sgt i32 %.0138.lcssa, 0
+  %i.sd = icmp sgt i32 %.0138237, 0
   br i1 %i.sd, label %bb.dx, label %parse_fragment.exit.thread
 
 parse_fragment.exit.thread:                       ; preds = %bb.by, %._crit_edge, %bb.bz, %bb.dv, %parse_fragment_header.exit118, %parse_fragment.exit, %adjust_incomplete.exit, %linelen.exit191, %bb.cp
@@ -621,7 +626,7 @@ bb.dx:                                            ; preds = %parse_fragment.exit
   %i.sj = getelementptr inbounds nuw i8, ptr %i.jq, i64 48
   store ptr %.077143, ptr %i.sj, align 8, !tbaa !70
   %i.sk = getelementptr inbounds nuw i8, ptr %i.jq, i64 60
-  store i32 %.0138.lcssa, ptr %i.sk, align 4, !tbaa !127
+  store i32 %.0138237, ptr %i.sk, align 4, !tbaa !127
   %i.sl = load i64, ptr %i.kn, align 8, !tbaa !202
   %i.sm = add i64 %i.sl, %.069146                 ; 2 uses
   %i.sn = load i64, ptr %i.kq, align 8, !tbaa !203
@@ -630,8 +635,8 @@ bb.dx:                                            ; preds = %parse_fragment.exit
   %i.sq = add i64 %i.sp, %21                      ; 2 uses
   store ptr %i.jq, ptr %.064149, align 8, !tbaa !204
   %i.sr = getelementptr inbounds nuw i8, ptr %i.jq, i64 72
-  %i.ss = zext nneg i32 %.0138.lcssa to i64       ; 2 uses
-  %i.st = add i32 %.0138.lcssa, %.071145          ; 2 uses
+  %i.ss = zext nneg i32 %.0138237 to i64          ; 2 uses
+  %i.st = add i32 %.0138237, %.071145             ; 2 uses
   %i.su = getelementptr inbounds nuw i8, ptr %.077143, i64 %i.ss
   %i.sv = sub i64 %.075144, %i.ss                 ; 2 uses
   %i.sw = icmp ugt i64 %i.sv, 4

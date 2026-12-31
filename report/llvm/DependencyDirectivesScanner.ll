@@ -204,7 +204,7 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 2 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %.thread32, %bb.a
+bb.b:                                             ; preds = %.thread.thread.backedge, %bb.a
   %i.x = load ptr, ptr %2, align 8, !tbaa !98
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #13
   %i.y = call noundef zeroext i1 @_ZN5clang5Lexer3LexERNS_5TokenE(ptr noundef nonnull align 8 dereferenceable(204) %i.p, ptr noundef nonnull align 8 dereferenceable(20) %6) #13 ; 0 uses
@@ -284,7 +284,10 @@ bb.e:                                             ; preds = %_ZN12_GLOBAL__N_17S
   %i.bj = load i16, ptr %i.bi, align 2, !tbaa !128
   %i.bk = and i16 %i.bj, 1
   %.not = icmp eq i16 %i.bk, 0
-  br i1 %.not, label %.thread32, label %bb.f
+  br i1 %.not, label %.thread.thread.backedge, label %bb.f
+
+.thread.thread.backedge:                          ; preds = %bb.e, %.thread32
+  br label %bb.b
 
 bb.f:                                             ; preds = %bb.e
   %i.bl = add i32 %i.bc, -1
@@ -321,9 +324,9 @@ _ZN12_GLOBAL__N_17Scanner11reportErrorEPKcj.exit: ; preds = %bb.h, %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   br label %.thread
 
-.thread32:                                        ; preds = %bb.e, %bb.g
+.thread32:                                        ; preds = %bb.g
   %i.bx = icmp eq i16 %i.bh, 64
-  br i1 %i.bx, label %bb.j, label %bb.b
+  br i1 %i.bx, label %bb.j, label %.thread.thread.backedge
 
 bb.j:                                             ; preds = %.thread32
   %i.by = and i8 %1, 30

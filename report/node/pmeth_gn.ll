@@ -77,7 +77,7 @@ bb.h:                                             ; preds = %bb.g
   tail call void @ERR_new() #6
   tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef 50, ptr noundef nonnull @__func__.gen_init) #6
   tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 6, i32 noundef 134, ptr noundef null) #6
-  br label %bb.q
+  br label %bb.r
 
 bb.i:                                             ; preds = %bb.b, %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 120
@@ -123,19 +123,20 @@ bb.p:                                             ; preds = %bb.o
   %i.ab = tail call i32 %i.aa(ptr noundef nonnull %0) #6
   br label %bb.q
 
-bb.q:                                             ; preds = %bb.n, %bb.p, %bb.h, %bb.s
-  %.0 = phi i32 [ -2, %bb.s ], [ %i.ab, %bb.p ], [ %i.y, %bb.n ], [ 0, %bb.h ] ; 3 uses
+bb.q:                                             ; preds = %bb.n, %bb.p, %bb.s
+  %.0 = phi i32 [ -2, %bb.s ], [ %i.ab, %bb.p ], [ %i.y, %bb.n ] ; 3 uses
   %i.ac = icmp slt i32 %.0, 1
   %or.cond = and i1 %i.a, %i.ac
   br i1 %or.cond, label %bb.r, label %.thread
 
-bb.r:                                             ; preds = %bb.q
+bb.r:                                             ; preds = %bb.h, %bb.q
+  %.041 = phi i32 [ 0, %bb.h ], [ %.0, %bb.q ]
   tail call void @evp_pkey_ctx_free_old_ops(ptr noundef nonnull %0) #6
   store i32 0, ptr %0, align 8, !tbaa !32
   br label %.thread
 
 .thread:                                          ; preds = %bb.g, %bb.o, %bb.m, %bb.j, %bb.r, %bb.q
-  %.037 = phi i32 [ %.0, %bb.q ], [ %.0, %bb.r ], [ 1, %bb.j ], [ 1, %bb.m ], [ 1, %bb.o ], [ 1, %bb.g ]
+  %.037 = phi i32 [ %.0, %bb.q ], [ %.041, %bb.r ], [ 1, %bb.j ], [ 1, %bb.m ], [ 1, %bb.o ], [ 1, %bb.g ]
   ret i32 %.037
 
 bb.s:                                             ; preds = %bb.i, %bb.k, %bb.l, %bb.a

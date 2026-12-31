@@ -204,7 +204,7 @@ define hidden void @_ZN4cvc58internal6theory5arith2nl14transcendental10SineSolve
   %54 = alloca %"class.cvc5::internal::TypeNode", align 8 ; 7 uses
   %55 = alloca %"class.std::vector", align 8      ; 13 uses
   %56 = alloca [5 x %"class.cvc5::internal::NodeTemplate"], align 8 ; 22 uses
-  %57 = alloca %"class.cvc5::internal::NodeTemplate", align 8 ; 9 uses
+  %57 = alloca %"class.cvc5::internal::NodeTemplate", align 8 ; 11 uses
   %58 = alloca %"class.cvc5::internal::NodeTemplate", align 8 ; 9 uses
   %59 = alloca %"class.std::vector", align 8      ; 15 uses
   %60 = alloca [2 x %"class.cvc5::internal::NodeTemplate"], align 8 ; 14 uses
@@ -607,8 +607,8 @@ bb.gg:                                            ; preds = %.body181, %bb.fs
   br label %.body152
 
 .loopexit349:                                     ; preds = %bb.bb, %bb.ba, %bb.gg
-  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.gg ], [ %i.dq, %bb.ba ], [ %i.dq, %bb.bb ]
-  %.863 = phi ptr [ %.762, %bb.gg ], [ %i.co, %bb.ba ], [ %i.co, %bb.bb ]
+  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.gg ], [ %i.dq, %bb.ba ], [ %i.dq, %bb.bb ] ; 2 uses
+  %.863 = phi ptr [ %.762, %bb.gg ], [ %i.co, %bb.ba ], [ %i.co, %bb.bb ] ; 2 uses
   %.11 = phi i1 [ %.10, %bb.gg ], [ false, %bb.ba ], [ false, %bb.bb ]
   %i.rs = getelementptr inbounds nuw i8, ptr %60, i64 8
   call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.rs) #20
@@ -618,25 +618,31 @@ bb.gg:                                            ; preds = %.body181, %bb.fs
   call void @llvm.lifetime.end.p0(ptr nonnull %60) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %59) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %58) #20
-  br label %.body152
+  call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %57) #20
+  call void @llvm.lifetime.end.p0(ptr nonnull %57) #20
+  %70 = icmp eq ptr %56, %.863
+  %or.cond7 = select i1 %.11, i1 true, i1 %70
+  br i1 %or.cond7, label %.loopexit, label %.preheader.preheader
 
 .body152.thread341:                               ; preds = %bb.fm, %bb.af
   %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.ph = phi { ptr, i32 } [ %i.qt, %bb.fm ], [ %i.bz, %bb.af ]
   call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %57) #20
   br label %.loopexit.sink.split
 
-.body152:                                         ; preds = %.loopexit349, %.thread, %.loopexit349.thread, %bb.am, %bb.fo, %bb.fn, %bb.aj
-  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.qv, %bb.fo ], [ %i.cn, %bb.am ], [ %i.ch, %bb.aj ], [ %i.qu, %bb.fn ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn311.ph, %.thread ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.loopexit349 ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.ph, %.loopexit349.thread ] ; 2 uses
-  %.1469 = phi ptr [ %i.ci, %bb.fo ], [ %i.ci, %bb.am ], [ %i.ca, %bb.aj ], [ %i.ca, %bb.fn ], [ %i.co, %.thread ], [ %.863, %.loopexit349 ], [ %i.co, %.loopexit349.thread ] ; 2 uses
-  %.17 = phi i1 [ false, %bb.fo ], [ false, %bb.am ], [ false, %bb.aj ], [ false, %bb.fn ], [ false, %.thread ], [ %.11, %.loopexit349 ], [ false, %.loopexit349.thread ]
+.body152:                                         ; preds = %bb.fo, %bb.am, %bb.aj, %bb.fn, %.thread, %.loopexit349.thread
+  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.ph384 = phi { ptr, i32 } [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.ph, %.loopexit349.thread ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn311.ph, %.thread ], [ %i.qu, %bb.fn ], [ %i.ch, %bb.aj ], [ %i.cn, %bb.am ], [ %i.qv, %bb.fo ]
+  %.1469.ph = phi ptr [ %i.co, %.loopexit349.thread ], [ %i.co, %.thread ], [ %i.ca, %bb.fn ], [ %i.ca, %bb.aj ], [ %i.ci, %bb.am ], [ %i.ci, %bb.fo ]
   call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %57) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %57) #20
-  %70 = icmp eq ptr %56, %.1469
-  %or.cond7 = select i1 %.17, i1 true, i1 %70
-  br i1 %or.cond7, label %.loopexit, label %.preheader
+  br label %.preheader.preheader
 
-.preheader:                                       ; preds = %.body152, %.preheader
-  %i.rt = phi ptr [ %i.ru, %.preheader ], [ %.1469, %.body152 ]
+.preheader.preheader:                             ; preds = %.body152, %.loopexit349
+  %.1469391 = phi ptr [ %.1469.ph, %.body152 ], [ %.863, %.loopexit349 ]
+  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn390 = phi { ptr, i32 } [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.ph384, %.body152 ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.loopexit349 ]
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader.preheader, %.preheader
+  %i.rt = phi ptr [ %i.ru, %.preheader ], [ %.1469391, %.preheader.preheader ]
   %i.ru = getelementptr inbounds i8, ptr %i.rt, i64 -8 ; 3 uses
   call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.ru) #20
   %i.rv = icmp eq ptr %i.ru, %56
@@ -647,8 +653,8 @@ bb.gg:                                            ; preds = %.body181, %bb.fs
   call void @llvm.lifetime.end.p0(ptr nonnull %57) #20
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader, %.loopexit.sink.split, %.body152
-  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn339 = phi { ptr, i32 } [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.body152 ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn339.ph, %.loopexit.sink.split ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.preheader ]
+.loopexit:                                        ; preds = %.preheader, %.loopexit.sink.split, %.loopexit349
+  %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn339 = phi { ptr, i32 } [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.loopexit349 ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn339.ph, %.loopexit.sink.split ], [ %.pn120.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn390, %.preheader ]
   call void @llvm.lifetime.end.p0(ptr nonnull %56) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %55) #20
   call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %53) #20

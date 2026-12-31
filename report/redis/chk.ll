@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %bb.i
   %i.be = icmp eq i32 %.344.ph.199.i, -1
   br i1 %i.be, label %bb.l, label %checkHeavyEntries.exit
 
-checkHeavyEntries.exit.thread211:                 ; preds = %bb.c, %bb.e, %bb.g, %bb.j
+checkHeavyEntries.exit.thread211:                 ; preds = %bb.j, %bb.g, %bb.e, %bb.c
   %.03786.lcssa.i = phi i32 [ 0, %bb.c ], [ 0, %bb.e ], [ 1, %bb.g ], [ 1, %bb.j ]
   %.083.lcssa.wide.i = phi i32 [ 0, %bb.c ], [ 1, %bb.e ], [ 0, %bb.g ], [ 1, %bb.j ]
   %.lcssa90.i = phi ptr [ %i.ac, %bb.c ], [ %i.ah, %bb.e ], [ %i.as, %bb.g ], [ %i.ay, %bb.j ]
@@ -212,7 +212,7 @@ checkHeavyEntries.exit.thread211:                 ; preds = %bb.c, %bb.e, %bb.g,
   %i.bf = add i64 %.lcssa.i, %3
   store i64 %i.bf, ptr %.lcssa90.i, align 8, !tbaa !42
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  br label %checkLobbyEntries.exit
+  br label %bb.ad
 
 checkHeavyEntries.exit:                           ; preds = %bb.k, %.thread67.i
   %.3.ph.1.1107.i = phi i32 [ %.3.ph.1100.i, %.thread67.i ], [ %spec.select229, %bb.k ] ; 2 uses
@@ -322,7 +322,7 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.s
   %i.cz = tail call i32 @tryPromoteAndKickout(ptr noundef nonnull %0, ptr noundef nonnull byval(%struct.fpAndIdx) align 8 %5, i64 noundef %3, i32 noundef %.0103173.lcssa.wide) ; 2 uses
   %.not113 = icmp eq i32 %i.cz, -1
-  br i1 %.not113, label %bb.v, label %checkLobbyEntries.exit
+  br i1 %.not113, label %bb.v, label %bb.ad
 
 bb.v:                                             ; preds = %bb.u
   store i8 16, ptr %i.cv, align 2, !tbaa !49
@@ -462,16 +462,18 @@ bb.ac:                                            ; preds = %select.unfold
   %spec.select = select i1 %.not116, i32 -1, i32 %i.dg
   br label %checkLobbyEntries.exit
 
-checkLobbyEntries.exit:                           ; preds = %.thread.sink.split.i, %bb.p, %checkHeavyEntries.exit, %checkHeavyEntries.exit.thread211, %bb.u, %bb.ac
-  %.sroa.050.4 = phi i32 [ %.344.ph.1.1106.i, %checkHeavyEntries.exit ], [ %.03786.lcssa.i, %checkHeavyEntries.exit.thread211 ], [ %spec.select, %bb.ac ], [ %.0103173.lcssa.wide, %bb.u ], [ %.02435.lcssa.wide.i, %bb.p ], [ %.02435.lcssa.wide.i, %.thread.sink.split.i ] ; 2 uses
-  %.sroa.10.6 = phi i32 [ %.3.ph.1.1107.i, %checkHeavyEntries.exit ], [ %.083.lcssa.wide.i, %checkHeavyEntries.exit.thread211 ], [ %i.fo, %bb.ac ], [ %i.cz, %bb.u ], [ -1, %.thread.sink.split.i ], [ %i.ce, %bb.p ] ; 2 uses
+checkLobbyEntries.exit:                           ; preds = %.thread.sink.split.i, %bb.p, %checkHeavyEntries.exit, %bb.ac
+  %.sroa.050.4 = phi i32 [ %.344.ph.1.1106.i, %checkHeavyEntries.exit ], [ %spec.select, %bb.ac ], [ %.02435.lcssa.wide.i, %bb.p ], [ %.02435.lcssa.wide.i, %.thread.sink.split.i ] ; 2 uses
+  %.sroa.10.6 = phi i32 [ %.3.ph.1.1107.i, %checkHeavyEntries.exit ], [ %i.fo, %bb.ac ], [ -1, %.thread.sink.split.i ], [ %i.ce, %bb.p ] ; 2 uses
   %i.fp = icmp eq i32 %.sroa.050.4, -1
   %i.fq = icmp eq i32 %.sroa.10.6, -1
   %or.cond = select i1 %i.fp, i1 true, i1 %i.fq
   br i1 %or.cond, label %chkHeapifyDown.exit, label %bb.ad
 
-bb.ad:                                            ; preds = %checkLobbyEntries.exit
-  %i.fr = zext nneg i32 %.sroa.050.4 to i64       ; 2 uses
+bb.ad:                                            ; preds = %checkHeavyEntries.exit.thread211, %bb.u, %checkLobbyEntries.exit
+  %.sroa.10.6168 = phi i32 [ %.sroa.10.6, %checkLobbyEntries.exit ], [ %i.cz, %bb.u ], [ %.083.lcssa.wide.i, %checkHeavyEntries.exit.thread211 ]
+  %.sroa.050.4167 = phi i32 [ %.sroa.050.4, %checkLobbyEntries.exit ], [ %.0103173.lcssa.wide, %bb.u ], [ %.03786.lcssa.i, %checkHeavyEntries.exit.thread211 ]
+  %i.fr = zext nneg i32 %.sroa.050.4167 to i64    ; 2 uses
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %i.fr
   %i.ft = load i64, ptr %i.fs, align 8, !tbaa !24
   %i.fu = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -482,7 +484,7 @@ bb.ad:                                            ; preds = %checkLobbyEntries.e
   %i.fz = shl i64 %i.ft, 32
   %i.ga = ashr exact i64 %i.fz, 32
   %i.gb = getelementptr inbounds [40 x i8], ptr %i.fy, i64 %i.ga
-  %i.gc = zext nneg i32 %.sroa.10.6 to i64
+  %i.gc = zext nneg i32 %.sroa.10.6168 to i64
   %i.gd = getelementptr inbounds nuw [16 x i8], ptr %i.gb, i64 %i.gc
   %i.ge = load i64, ptr %i.gd, align 8, !tbaa !42 ; 6 uses
   %i.gf = icmp ult i64 %i.ge, %i.fw

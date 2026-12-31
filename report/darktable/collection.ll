@@ -204,7 +204,7 @@ bb.a:
   %i.e = alloca i32, align 4                      ; 5 uses
   %i.f = alloca i32, align 4                      ; 5 uses
   %i.g = alloca [400 x i8], align 16              ; 6 uses
-  %.not = icmp eq i32 %1, 0                       ; 3 uses
+  %.not = icmp eq i32 %1, 0                       ; 4 uses
   %i.h = select i1 %.not, ptr @.str.115, ptr @.str.114 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
@@ -262,13 +262,14 @@ bb.e:                                             ; preds = %bb.d
   %i.v = icmp eq i8 %i.r, 58
   %spec.select.idx = zext i1 %i.v to i64
   %spec.select = getelementptr inbounds nuw i8, ptr %.057, i64 %spec.select.idx ; 2 uses
-  br i1 %.not, label %.lr.ph.split.split, label %.lr.ph.split.us
+  %or.cond.v = select i1 %.not, i32 3, i32 5      ; 2 uses
+  br i1 %.not, label %.lr.ph.split.us, label %.lr.ph.split.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %.critedge9.us
-  %.05670.us = phi i32 [ %i.af, %.critedge9.us ], [ 0, %.lr.ph ] ; 7 uses
+  %.05670.us = phi i32 [ %i.af, %.critedge9.us ], [ 0, %.lr.ph ] ; 5 uses
   %.269.us = phi ptr [ %spec.select63.us, %.critedge9.us ], [ %spec.select, %.lr.ph ] ; 2 uses
-  %2 = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef %.269.us, ptr noundef nonnull @.str.128, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f, ptr noundef nonnull %i.g) #16
-  %i.w = icmp eq i32 %2, 5
+  %2 = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef %.269.us, ptr noundef nonnull @.str.129, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.g) #16
+  %i.w = icmp eq i32 %2, %or.cond.v
   br i1 %i.w, label %bb.f, label %.split.us
 
 bb.f:                                             ; preds = %.lr.ph.split.us
@@ -278,12 +279,6 @@ bb.f:                                             ; preds = %.lr.ph.split.us
   %i.z = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.118, ptr noundef nonnull %i.h, i32 noundef %.05670.us) #16 ; 0 uses
   %i.aa = load i32, ptr %i.d, align 4, !tbaa !21
   call void @dt_conf_set_int(ptr noundef nonnull %i.a, i32 noundef %i.aa) #16
-  %3 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.119, ptr noundef nonnull @.str.114, i32 noundef %.05670.us) #16 ; 0 uses
-  %4 = load i32, ptr %i.e, align 4, !tbaa !21
-  call void @dt_conf_set_int(ptr noundef nonnull %i.a, i32 noundef %4) #16
-  %5 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.120, ptr noundef nonnull @.str.114, i32 noundef %.05670.us) #16 ; 0 uses
-  %6 = load i32, ptr %i.f, align 4, !tbaa !21
-  call void @dt_conf_set_int(ptr noundef nonnull %i.a, i32 noundef %6) #16
   %i.ab = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.121, ptr noundef nonnull %i.h, i32 noundef %.05670.us) #16 ; 0 uses
   call void @dt_conf_set_string(ptr noundef nonnull %i.a, ptr noundef nonnull %i.g) #16
   br label %bb.g
@@ -310,10 +305,10 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.ah, label %.lr.ph.split.us, label %.critedge65
 
 .lr.ph.split.split:                               ; preds = %.lr.ph, %.critedge9
-  %.05670 = phi i32 [ %i.ax, %.critedge9 ], [ 0, %.lr.ph ] ; 5 uses
+  %.05670 = phi i32 [ %i.ax, %.critedge9 ], [ 0, %.lr.ph ] ; 7 uses
   %.269 = phi ptr [ %spec.select63, %.critedge9 ], [ %spec.select, %.lr.ph ] ; 2 uses
-  %7 = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef %.269, ptr noundef nonnull @.str.129, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.g) #16
-  %i.ai = icmp eq i32 %7, 3
+  %3 = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef %.269, ptr noundef nonnull @.str.128, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f, ptr noundef nonnull %i.g) #16
+  %i.ai = icmp eq i32 %3, %or.cond.v
   br i1 %i.ai, label %bb.i, label %.split.us
 
 bb.i:                                             ; preds = %.lr.ph.split.split
@@ -323,12 +318,18 @@ bb.i:                                             ; preds = %.lr.ph.split.split
   %i.al = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.118, ptr noundef nonnull %i.h, i32 noundef %.05670) #16 ; 0 uses
   %i.am = load i32, ptr %i.d, align 4, !tbaa !21
   call void @dt_conf_set_int(ptr noundef nonnull %i.a, i32 noundef %i.am) #16
+  %4 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.119, ptr noundef nonnull @.str.114, i32 noundef %.05670) #16 ; 0 uses
+  %5 = load i32, ptr %i.e, align 4, !tbaa !21
+  call void @dt_conf_set_int(ptr noundef nonnull %i.a, i32 noundef %5) #16
+  %6 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.120, ptr noundef nonnull @.str.114, i32 noundef %.05670) #16 ; 0 uses
+  %7 = load i32, ptr %i.f, align 4, !tbaa !21
+  call void @dt_conf_set_int(ptr noundef nonnull %i.a, i32 noundef %7) #16
   %i.an = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 200, ptr noundef nonnull @.str.121, ptr noundef nonnull %i.h, i32 noundef %.05670) #16 ; 0 uses
   call void @dt_conf_set_string(ptr noundef nonnull %i.a, ptr noundef nonnull %i.g) #16
   br label %bb.l
 
-.split.us:                                        ; preds = %.lr.ph.split.us, %.lr.ph.split.split
-  %.us-phi71 = phi i32 [ %.05670, %.lr.ph.split.split ], [ %.05670.us, %.lr.ph.split.us ] ; 4 uses
+.split.us:                                        ; preds = %.lr.ph.split.split, %.lr.ph.split.us
+  %.us-phi71 = phi i32 [ %.05670.us, %.lr.ph.split.us ], [ %.05670, %.lr.ph.split.split ] ; 4 uses
   %i.ao = load i32, ptr %i.b, align 4
   %i.ap = icmp eq i32 %i.ao, 1
   %or.cond7 = select i1 %.not, i1 %i.ap, i1 false
@@ -369,7 +370,7 @@ bb.m:                                             ; preds = %bb.l
   %i.az = icmp slt i32 %i.ax, %i.ay
   br i1 %i.az, label %.lr.ph.split.split, label %.critedge65
 
-.critedge65:                                      ; preds = %.critedge9.us, %.critedge9, %.critedge, %bb.j, %bb.k
+.critedge65:                                      ; preds = %.critedge9, %.critedge9.us, %.critedge, %bb.j, %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #16

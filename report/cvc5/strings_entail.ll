@@ -204,7 +204,8 @@ bb.a:
   %i.a = icmp eq i32 %4, 0
   %i.b = icmp eq i32 %4, 1
   %i.c = icmp eq i32 %4, -1
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
+  %32 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %31, i64 8 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %31, i64 16 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
@@ -235,25 +236,31 @@ bb.e:                                             ; preds = %bb.b
   br i1 %i.o, label %.thread484, label %.thread483
 
 .thread483:                                       ; preds = %bb.d, %bb.e
-  %32 = load <2 x ptr>, ptr %0, align 8, !tbaa !46 ; 2 uses
-  %33 = load <2 x ptr>, ptr %1, align 8, !tbaa !46 ; 2 uses
-  %34 = shufflevector <2 x ptr> %32, <2 x ptr> %33, <2 x i32> <i32 1, i32 3>
-  %35 = ptrtoint <2 x ptr> %34 to <2 x i64>
-  %36 = shufflevector <2 x ptr> %32, <2 x ptr> %33, <2 x i32> <i32 0, i32 2>
-  %37 = ptrtoint <2 x ptr> %36 to <2 x i64>
-  %38 = sub <2 x i64> %35, %37
-  %39 = lshr exact <2 x i64> %38, splat (i64 3)
-  %40 = add nuw nsw <2 x i64> %39, splat (i64 4294967295)
-  %41 = and <2 x i64> %40, splat (i64 4294967295)
+  %33 = load ptr, ptr %i.d, align 8, !tbaa !34
+  %34 = load ptr, ptr %0, align 8, !tbaa !35
+  %35 = ptrtoint ptr %33 to i64
+  %36 = ptrtoint ptr %34 to i64
+  %37 = sub i64 %35, %36
+  %38 = lshr exact i64 %37, 3
+  %39 = add nuw nsw i64 %38, 4294967295
+  %40 = and i64 %39, 4294967295
+  %41 = load ptr, ptr %32, align 8, !tbaa !34
+  %42 = load ptr, ptr %1, align 8, !tbaa !35
+  %43 = ptrtoint ptr %41 to i64
+  %44 = ptrtoint ptr %42 to i64
+  %45 = sub i64 %43, %44
+  %46 = lshr exact i64 %45, 3
+  %47 = add nuw nsw i64 %46, 4294967295
+  %48 = and i64 %47, 4294967295
   br label %.thread484
 
 .thread484:                                       ; preds = %bb.c, %bb.e, %.thread483
+  %49 = phi i64 [ %40, %.thread483 ], [ 0, %bb.e ], [ 0, %bb.c ] ; 4 uses
   %i.p = phi i1 [ false, %.thread483 ], [ true, %bb.e ], [ true, %bb.c ] ; 5 uses
-  %42 = phi <2 x i64> [ %41, %.thread483 ], [ zeroinitializer, %bb.e ], [ zeroinitializer, %bb.c ] ; 3 uses
+  %50 = phi i64 [ %48, %.thread483 ], [ 0, %bb.e ], [ 0, %bb.c ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   %i.q = load ptr, ptr %0, align 8, !tbaa !35
-  %43 = extractelement <2 x i64> %42, i64 0       ; 4 uses
-  %i.r = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %43
+  %i.r = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %49
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !18   ; 5 uses
   store ptr %i.s, ptr %5, align 8, !tbaa !18
   %i.t = load i64, ptr %i.s, align 8              ; 3 uses
@@ -500,8 +507,7 @@ bb.ah:                                            ; preds = %_ZN4cvc58internal12
 bb.ai:                                            ; preds = %bb.ah
   %i.dc = trunc i64 %i.db to i32                  ; 4 uses
   %i.dd = load ptr, ptr %1, align 8, !tbaa !35
-  %44 = extractelement <2 x i64> %42, i64 1       ; 2 uses
-  %i.de = getelementptr inbounds nuw [8 x i8], ptr %i.dd, i64 %44
+  %i.de = getelementptr inbounds nuw [8 x i8], ptr %i.dd, i64 %50
   %i.df = invoke noundef zeroext i1 @_ZNK4cvc58internal12NodeTemplateILb1EE7isConstEv(ptr noundef nonnull align 8 dereferenceable(8) %i.de)
           to label %bb.aj unwind label %bb.ax
 
@@ -511,7 +517,7 @@ bb.aj:                                            ; preds = %bb.ai
 bb.ak:                                            ; preds = %bb.aj
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #21
   %i.dg = load ptr, ptr %1, align 8, !tbaa !35
-  %i.dh = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %44
+  %i.dh = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %50
   %i.di = load ptr, ptr %i.dh, align 8, !tbaa !18 ; 12 uses
   store ptr %i.di, ptr %14, align 8, !tbaa !18
   %i.dj = load i64, ptr %i.di, align 8            ; 3 uses
@@ -795,7 +801,7 @@ _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit329: ; preds = %_ZNSt6vectorIN4cvc
 
 bb.bv:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit329
   %i.gm = load ptr, ptr %0, align 8, !tbaa !35
-  %i.gn = getelementptr inbounds nuw [8 x i8], ptr %i.gm, i64 %43 ; 2 uses
+  %i.gn = getelementptr inbounds nuw [8 x i8], ptr %i.gm, i64 %49 ; 2 uses
   %i.go = load ptr, ptr %i.gn, align 8, !tbaa !18 ; 4 uses
   %i.gp = load ptr, ptr %25, align 8, !tbaa !18
   %.not.i330 = icmp eq ptr %i.go, %i.gp
@@ -999,7 +1005,7 @@ _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit346: ; preds = %_ZNSt6vectorIN4cvc
 
 bb.cv:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit346
   %i.iz = load ptr, ptr %0, align 8, !tbaa !35
-  %i.ja = getelementptr inbounds nuw [8 x i8], ptr %i.iz, i64 %43 ; 2 uses
+  %i.ja = getelementptr inbounds nuw [8 x i8], ptr %i.iz, i64 %49 ; 2 uses
   %i.jb = load ptr, ptr %i.ja, align 8, !tbaa !18 ; 4 uses
   %i.jc = load ptr, ptr %29, align 8, !tbaa !18
   %.not.i347 = icmp eq ptr %i.jb, %i.jc
@@ -1168,8 +1174,7 @@ bb.dr:                                            ; preds = %bb.ac
 
 bb.ds:                                            ; preds = %bb.dr
   %i.kz = load ptr, ptr %1, align 8, !tbaa !35
-  %45 = extractelement <2 x i64> %42, i64 1       ; 2 uses
-  %i.la = getelementptr inbounds nuw [8 x i8], ptr %i.kz, i64 %45
+  %i.la = getelementptr inbounds nuw [8 x i8], ptr %i.kz, i64 %50
   %i.lb = invoke noundef zeroext i1 @_ZNK4cvc58internal12NodeTemplateILb1EE7isConstEv(ptr noundef nonnull align 8 dereferenceable(8) %i.la)
           to label %bb.dt unwind label %bb.en
 
@@ -1179,7 +1184,7 @@ bb.dt:                                            ; preds = %bb.ds
 bb.du:                                            ; preds = %bb.dt
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #21
   %i.lc = load ptr, ptr %1, align 8, !tbaa !35
-  %i.ld = getelementptr inbounds nuw [8 x i8], ptr %i.lc, i64 %45
+  %i.ld = getelementptr inbounds nuw [8 x i8], ptr %i.lc, i64 %50
   %i.le = load ptr, ptr %i.ld, align 8, !tbaa !18
   %i.lf = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNK4cvc58internal4expr9NodeValue8getConstINS0_6StringEEERKT_v(ptr noundef nonnull align 8 dereferenceable(24) %i.le)
           to label %_ZNK4cvc58internal12NodeTemplateILb1EE8getConstINS0_6StringEEERKT_v.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
@@ -1308,7 +1313,7 @@ bb.eg:                                            ; preds = %bb.ef, %bb.ee
 _ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit380: ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit358, %bb.eg
   %.2113657 = phi i1 [ %.1112, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit358 ], [ %.0111603, %bb.eg ]
   %i.my = load ptr, ptr %0, align 8, !tbaa !35
-  %i.mz = getelementptr inbounds nuw [8 x i8], ptr %i.my, i64 %43 ; 4 uses
+  %i.mz = getelementptr inbounds nuw [8 x i8], ptr %i.my, i64 %49 ; 4 uses
   br i1 %i.p, label %bb.eh, label %bb.eo
 
 bb.eh:                                            ; preds = %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit380

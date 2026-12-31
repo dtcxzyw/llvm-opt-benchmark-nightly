@@ -204,7 +204,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.g
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !267
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 32
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !1289 ; 3 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !1289 ; 4 uses
   %.not = icmp eq ptr %i.k, null
   br i1 %.not, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit, label %bb.b
 
@@ -214,12 +214,9 @@ bb.b:                                             ; preds = %bb.a
   %i.n = icmp eq i64 %i.m, 0
   br i1 %i.n, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit, label %.lr.ph22
 
-.lr.ph22:                                         ; preds = %bb.b, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit
-  %.sroa.8.020 = phi i64 [ %storemerge.lcssa, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit ], [ 0, %bb.b ] ; 2 uses
-  %.sroa.011.019 = phi ptr [ %.sroa.011.2, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit ], [ %i.k, %bb.b ] ; 4 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %.sroa.011.019, i64 16
-  %3 = getelementptr inbounds nuw [8 x i8], ptr %i.o, i64 %.sroa.8.020
-  %i.p = load ptr, ptr %3, align 8, !tbaa !1291   ; 3 uses
+.lr.ph22:                                         ; preds = %bb.b
+  %i.o = getelementptr inbounds nuw i8, ptr %i.k, i64 16
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !1291 ; 3 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !238
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.s = load ptr, ptr %i.r, align 8
@@ -228,17 +225,19 @@ bb.b:                                             ; preds = %bb.a
   %i.v = icmp eq ptr %i.u, %2
   br i1 %i.v, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit, label %.lr.ph.preheader
 
-.lr.ph.preheader:                                 ; preds = %.lr.ph22
-  %i.w = add i64 %.sroa.8.020, 1                  ; 2 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %.sroa.011.019, i64 8
+.lr.ph.preheader:                                 ; preds = %.lr.ph22, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit
+  %.sroa.011.0198 = phi ptr [ %.sroa.011.2, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit ], [ %i.k, %.lr.ph22 ] ; 3 uses
+  %.sroa.8.0207 = phi i64 [ %storemerge.lcssa, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit ], [ 0, %.lr.ph22 ]
+  %i.w = add i64 %.sroa.8.0207, 1                 ; 2 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %.sroa.011.0198, i64 8
   %i.y = load i64, ptr %i.x, align 8, !tbaa !572
   %i.z = icmp eq i64 %i.w, %i.y
   br i1 %i.z, label %bb.c, label %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit
 
 bb.c:                                             ; preds = %.lr.ph.preheader
-  %i.aa = load ptr, ptr %.sroa.011.019, align 8, !tbaa !1292 ; 2 uses
+  %i.aa = load ptr, ptr %.sroa.011.0198, align 8, !tbaa !1292 ; 2 uses
   %.not.peel = icmp eq ptr %i.aa, null
-  br i1 %.not.peel, label %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit, label %.lr.ph
+  br i1 %.not.peel, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.c, %bb.d
   %.sroa.011.1 = phi ptr [ %i.ae, %bb.d ], [ %i.aa, %bb.c ] ; 3 uses
@@ -250,19 +249,25 @@ bb.c:                                             ; preds = %.lr.ph.preheader
 bb.d:                                             ; preds = %.lr.ph
   %i.ae = load ptr, ptr %.sroa.011.1, align 8, !tbaa !1292 ; 2 uses
   %.not9 = icmp eq ptr %i.ae, null
-  br i1 %.not9, label %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit, label %.lr.ph, !llvm.loop !1288
+  br i1 %.not9, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit, label %.lr.ph, !llvm.loop !1288
 
-_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit: ; preds = %bb.d, %.lr.ph, %bb.c, %.lr.ph.preheader
-  %.sroa.011.2 = phi ptr [ %.sroa.011.019, %.lr.ph.preheader ], [ null, %bb.c ], [ null, %bb.d ], [ %.sroa.011.1, %.lr.ph ] ; 2 uses
-  %storemerge.lcssa = phi i64 [ %i.w, %.lr.ph.preheader ], [ 0, %bb.c ], [ 0, %.lr.ph ], [ 0, %bb.d ] ; 2 uses
-  %4 = icmp ne ptr %.sroa.011.2, null
-  %5 = icmp ne i64 %storemerge.lcssa, 0
-  %.not3 = or i1 %4, %5
-  br i1 %.not3, label %.lr.ph22, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit
+_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit: ; preds = %.lr.ph, %.lr.ph.preheader
+  %.sroa.011.2 = phi ptr [ %.sroa.011.0198, %.lr.ph.preheader ], [ %.sroa.011.1, %.lr.ph ] ; 2 uses
+  %storemerge.lcssa = phi i64 [ %i.w, %.lr.ph.preheader ], [ 0, %.lr.ph ] ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.011.2, i64 16
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %storemerge.lcssa
+  %5 = load ptr, ptr %4, align 8, !tbaa !1291     ; 3 uses
+  %6 = load ptr, ptr %5, align 8, !tbaa !238
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 16
+  %8 = load ptr, ptr %7, align 8
+  %9 = tail call { i64, ptr } %8(ptr noundef nonnull align 8 dereferenceable(8) %5), !inline_history !1287
+  %10 = extractvalue { i64, ptr } %9, 1
+  %11 = icmp eq ptr %10, %2
+  br i1 %11, label %_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit, label %.lr.ph.preheader
 
-_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit: ; preds = %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit, %.lr.ph22, %bb.a, %bb.b
-  %6 = phi ptr [ null, %bb.b ], [ null, %bb.a ], [ null, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit ], [ %i.p, %.lr.ph22 ]
-  ret ptr %6
+_ZNK9grpc_core21ServiceConfigCallData16GetCallAttributeENS_14UniqueTypeNameE.exit: ; preds = %bb.c, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit, %bb.d, %.lr.ph22, %bb.a, %bb.b
+  %12 = phi ptr [ null, %bb.b ], [ null, %bb.a ], [ null, %bb.d ], [ %i.p, %.lr.ph22 ], [ null, %bb.c ], [ %5, %_ZN9grpc_core13ChunkedVectorIPNS_21ServiceConfigCallData22CallAttributeInterfaceELm4EE20ConstForwardIteratorppEv.exit ]
+  ret ptr %12
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable

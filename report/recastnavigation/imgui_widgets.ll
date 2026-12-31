@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.ab = getelementptr inbounds nuw i8, ptr %10, i64 8
   store <2 x float> %i.aa, ptr %i.ab, align 8, !tbaa !193
   %i.ac = and i32 %7, 128
-  %i.ad = icmp eq i32 %i.ac, 0                    ; 4 uses
+  %i.ad = icmp eq i32 %i.ac, 0                    ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #34
   %i.ae = fsub <2 x float> %i.aa, %i.p
   store <2 x float> %i.ae, ptr %8, align 8
@@ -247,7 +247,7 @@ _ZN5ImGui17TempInputIsActiveEj.exit:              ; preds = %bb.h
   br i1 %i.av, label %.thread186, label %_ZN5ImGui17TempInputIsActiveEj.exit.thread
 
 _ZN5ImGui17TempInputIsActiveEj.exit.thread:       ; preds = %bb.h, %bb.g, %_ZN5ImGui17TempInputIsActiveEj.exit
-  br i1 %i.ao, label %bb.i, label %bb.k
+  br i1 %i.ao, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %_ZN5ImGui17TempInputIsActiveEj.exit.thread
   %i.aw = call noundef zeroext i1 @_ZN5ImGui14IsMouseClickedEiij(i32 noundef 0, i32 noundef 0, i32 noundef %i.i) #34 ; 2 uses
@@ -260,43 +260,39 @@ bb.j:                                             ; preds = %bb.i
   %i.ba = call noundef zeroext i1 @_ZN5ImGui12TestKeyOwnerE8ImGuiKeyj(i32 noundef 656, i32 noundef %i.i) #34
   br label %bb.k
 
-bb.k:                                             ; preds = %_ZN5ImGui17TempInputIsActiveEj.exit.thread, %bb.j, %bb.i
-  %12 = phi i1 [ %i.aw, %bb.i ], [ %i.aw, %bb.j ], [ false, %_ZN5ImGui17TempInputIsActiveEj.exit.thread ] ; 2 uses
-  %13 = phi i1 [ false, %bb.i ], [ %i.ba, %bb.j ], [ false, %_ZN5ImGui17TempInputIsActiveEj.exit.thread ] ; 3 uses
-  %or.cond = or i1 %12, %13
-  br i1 %or.cond, label %bb.l, label %.thread176
-
-.thread176:                                       ; preds = %bb.k
-  %14 = getelementptr inbounds nuw i8, ptr %i.b, i64 8096
-  %15 = load i32, ptr %14, align 8, !tbaa !226
-  %16 = icmp eq i32 %15, %i.i                     ; 2 uses
-  %.not167177 = xor i1 %16, true
-  br label %bb.m
+bb.k:                                             ; preds = %bb.j, %bb.i
+  %12 = phi i1 [ false, %bb.i ], [ %i.ba, %bb.j ] ; 3 uses
+  %or.cond = or i1 %i.aw, %12
+  br i1 %or.cond, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
   call void @_ZN5ImGui11SetKeyOwnerE8ImGuiKeyji(i32 noundef 656, i32 noundef %i.i, i32 noundef 0) #34
-  br label %bb.m
+  br i1 %i.ad, label %bb.n, label %bb.x
 
-bb.m:                                             ; preds = %.thread176, %bb.l
-  %.not167180 = phi i1 [ %.not167177, %.thread176 ], [ false, %bb.l ]
-  %17 = phi i1 [ %16, %.thread176 ], [ true, %bb.l ] ; 2 uses
-  %or.cond5 = and i1 %i.ad, %17
-  br i1 %or.cond5, label %bb.n, label %bb.s
+bb.m:                                             ; preds = %_ZN5ImGui17TempInputIsActiveEj.exit.thread, %bb.k
+  %13 = getelementptr inbounds nuw i8, ptr %i.b, i64 8096
+  %14 = load i32, ptr %13, align 8, !tbaa !226
+  %15 = icmp eq i32 %14, %i.i                     ; 4 uses
+  %.not167182 = xor i1 %15, true                  ; 2 uses
+  %or.cond5 = and i1 %i.ad, %15
+  br i1 %or.cond5, label %bb.q, label %bb.s
 
-bb.n:                                             ; preds = %bb.m
-  br i1 %12, label %bb.o, label %bb.p
+bb.n:                                             ; preds = %bb.l
+  br i1 %i.aw, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
   %i.bb = getelementptr inbounds nuw i8, ptr %i.b, i64 252
   %i.bc = load i8, ptr %i.bb, align 4, !tbaa !217, !range !187, !noundef !188
   %i.bd = trunc nuw i8 %i.bc to i1
-  %or.cond7 = or i1 %13, %i.bd
-  br i1 %or.cond7, label %.thread181, label %bb.q
+  %or.cond7 = or i1 %12, %i.bd
+  br i1 %or.cond7, label %bb.x, label %bb.q
 
 bb.p:                                             ; preds = %bb.n
-  br i1 %13, label %.thread181, label %bb.q
+  br i1 %12, label %bb.x, label %bb.q
 
-bb.q:                                             ; preds = %bb.o, %bb.p
+bb.q:                                             ; preds = %bb.m, %bb.o, %bb.p
+  %.not167185223226 = phi i1 [ false, %bb.o ], [ false, %bb.p ], [ %.not167182, %bb.m ] ; 3 uses
+  %16 = phi i1 [ true, %bb.o ], [ true, %bb.p ], [ %15, %bb.m ] ; 3 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.b, i64 8096
   %i.bf = load i32, ptr %i.be, align 8, !tbaa !226
   %i.bg = icmp eq i32 %i.bf, %i.i
@@ -309,7 +305,9 @@ bb.r:                                             ; preds = %bb.q
   %.not165 = icmp eq i32 %i.bj, 0
   br i1 %.not165, label %bb.s, label %.thread181
 
-bb.s:                                             ; preds = %bb.q, %bb.r, %bb.m
+bb.s:                                             ; preds = %bb.m, %bb.q, %bb.r
+  %17 = phi i1 [ %15, %bb.m ], [ %16, %bb.q ], [ %16, %bb.r ] ; 5 uses
+  %.not167185222 = phi i1 [ %.not167182, %bb.m ], [ %.not167185223226, %bb.q ], [ %.not167185223226, %bb.r ] ; 5 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.b, i64 93
   %i.bl = load i8, ptr %i.bk, align 1, !tbaa !654, !range !187, !noundef !188
   %i.bm = trunc nuw i8 %i.bl to i1
@@ -341,13 +339,17 @@ bb.w:                                             ; preds = %bb.v
   store i32 %i.i, ptr %i.bx, align 8, !tbaa !226
   %i.by = getelementptr inbounds nuw i8, ptr %i.b, i64 8108
   store i32 1, ptr %i.by, align 4, !tbaa !231
-  br label %.thread181
+  br i1 %17, label %bb.x, label %.thread186
 
-.thread181:                                       ; preds = %bb.r, %bb.p, %bb.o, %bb.t, %bb.u, %bb.v, %bb.w, %bb.s
-  %.1157 = phi i1 [ false, %bb.s ], [ false, %bb.v ], [ true, %bb.w ], [ false, %bb.u ], [ false, %bb.t ], [ true, %bb.o ], [ true, %bb.p ], [ true, %bb.r ] ; 2 uses
-  br i1 %17, label %bb.x, label %bb.y
+.thread181:                                       ; preds = %bb.r, %bb.t, %bb.u, %bb.v, %bb.s
+  %18 = phi i1 [ %17, %bb.s ], [ %17, %bb.v ], [ %16, %bb.r ], [ %17, %bb.u ], [ %17, %bb.t ]
+  %.not167185221 = phi i1 [ %.not167185222, %bb.s ], [ %.not167185222, %bb.v ], [ %.not167185223226, %bb.r ], [ %.not167185222, %bb.u ], [ %.not167185222, %bb.t ] ; 2 uses
+  %.1157 = phi i1 [ false, %bb.s ], [ false, %bb.v ], [ true, %bb.r ], [ false, %bb.u ], [ false, %bb.t ] ; 2 uses
+  br i1 %18, label %bb.x, label %bb.y
 
-bb.x:                                             ; preds = %.thread181
+bb.x:                                             ; preds = %bb.l, %bb.p, %bb.o, %bb.w, %.thread181
+  %.1157238 = phi i1 [ true, %bb.w ], [ %.1157, %.thread181 ], [ true, %bb.o ], [ true, %bb.p ], [ false, %bb.l ]
+  %.not167185221236 = phi i1 [ %.not167185222, %bb.w ], [ %.not167185221, %.thread181 ], [ false, %bb.o ], [ false, %bb.p ], [ false, %bb.l ]
   %i.bz = getelementptr inbounds nuw i8, ptr %i.b, i64 5356
   %i.ca = sext i32 %1 to i64
   %i.cb = getelementptr inbounds [32 x i8], ptr @_ZL13GDataTypeInfo, i64 %i.ca
@@ -356,7 +358,9 @@ bb.x:                                             ; preds = %.thread181
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %.thread181
-  %or.cond19 = or i1 %.not167180, %.1157
+  %.1157237 = phi i1 [ %.1157238, %bb.x ], [ %.1157, %.thread181 ] ; 2 uses
+  %.not167185221235 = phi i1 [ %.not167185221236, %bb.x ], [ %.not167185221, %.thread181 ]
+  %or.cond19 = or i1 %.not167185221235, %.1157237
   br i1 %or.cond19, label %bb.z, label %.thread188
 
 .thread188:                                       ; preds = %bb.y
@@ -368,9 +372,9 @@ bb.y:                                             ; preds = %bb.x, %.thread181
   br label %bb.ae
 
 bb.z:                                             ; preds = %bb.y
-  br i1 %.1157, label %.thread186, label %bb.ae
+  br i1 %.1157237, label %.thread186, label %bb.ae
 
-.thread186:                                       ; preds = %_ZN5ImGui17TempInputIsActiveEj.exit, %bb.z
+.thread186:                                       ; preds = %bb.w, %_ZN5ImGui17TempInputIsActiveEj.exit, %bb.z
   %i.ce = and i32 %7, 512
   %.not166 = icmp eq i32 %i.ce, 0
   br i1 %.not166, label %.thread194, label %bb.aa
@@ -773,7 +777,7 @@ bb.j:                                             ; preds = %bb.i
   call void @_ZN5ImGui11SetKeyOwnerE8ImGuiKeyji(i32 noundef 656, i32 noundef %i.i, i32 noundef 0) #34
   br i1 %i.ad, label %bb.k, label %.thread119
 
-.thread:                                          ; preds = %_ZN5ImGui17TempInputIsActiveEj.exit.thread, %bb.i
+.thread:                                          ; preds = %bb.i, %_ZN5ImGui17TempInputIsActiveEj.exit.thread
   %i.ax = getelementptr inbounds nuw i8, ptr %i.b, i64 8096
   %i.ay = load i32, ptr %i.ax, align 8, !tbaa !226
   %i.az = icmp eq i32 %i.ay, %i.i                 ; 3 uses
@@ -1176,14 +1180,12 @@ bb.de:                                            ; preds = %bb.df
 bb.df:                                            ; preds = %bb.dd, %bb.df
   %i.vq = phi i32 [ %i.qz, %bb.dd ], [ %i.wo, %bb.df ]
   %indvars.iv = phi i64 [ 0, %bb.dd ], [ %indvars.iv.next, %bb.df ] ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 4 uses
   %i.vr = trunc nuw nsw i64 %indvars.iv to i32
   %i.vs = uitofp nneg i32 %i.vr to float
-  %41 = trunc nuw nsw i64 %indvars.iv.next to i32
-  %42 = uitofp nneg i32 %41 to float
-  %43 = insertelement <2 x float> poison, float %i.vs, i64 0
-  %44 = insertelement <2 x float> %43, float %42, i64 1
-  %i.vt = fdiv nnan <2 x float> %44, splat (float 6.000000e+00)
+  %41 = insertelement <2 x float> poison, float %i.vs, i64 0
+  %42 = shufflevector <2 x float> %41, <2 x float> poison, <2 x i32> zeroinitializer
+  %43 = fadd nnan <2 x float> %42, <float -0.000000e+00, float 1.000000e+00>
+  %i.vt = fdiv nnan <2 x float> %43, splat (float 6.000000e+00)
   %i.vu = fmul nnan <2 x float> %i.vt, splat (float 2.000000e+00)
   %i.vv = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.vu, <2 x float> splat (float f0x40490FDB), <2 x float> %i.sj) ; 2 uses
   %i.vw = load i32, ptr %i.sb, align 8, !tbaa !746
@@ -1206,6 +1208,7 @@ bb.df:                                            ; preds = %bb.dd, %bb.df
   %i.wk = insertelement <2 x float> poison, float %i.we, i64 0
   %i.wl = insertelement <2 x float> %i.wk, float %i.wf, i64 1
   %i.wm = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.wl, <2 x float> %i.sh, <2 x float> %i.wg)
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.wn = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %indvars.iv.next
   %i.wo = load i32, ptr %i.wn, align 4, !tbaa !211 ; 2 uses
   call void @_ZN5ImGui38ShadeVertsLinearColorGradientKeepAlphaEP10ImDrawListii6ImVec2S2_jj(ptr noundef nonnull %i.ae, i32 noundef %i.vw, i32 noundef %i.wb, <2 x float> %i.wj, <2 x float> %i.wm, i32 noundef %i.vq, i32 noundef %i.wo) #34
@@ -1608,7 +1611,7 @@ bb.s:                                             ; preds = %.thread102
   %spec.select97 = or i1 %i.bi, %i.bk
   br label %.thread109
 
-.thread109:                                       ; preds = %.thread102, %bb.s
+.thread109:                                       ; preds = %bb.s, %.thread102
   %.178 = phi i1 [ %i.bi, %.thread102 ], [ %spec.select97, %bb.s ]
   call void @llvm.lifetime.end.p0(ptr nonnull %13)
   %i.bl = zext i1 %.178 to i8                     ; 2 uses

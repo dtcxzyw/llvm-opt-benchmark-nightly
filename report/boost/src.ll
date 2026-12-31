@@ -206,7 +206,7 @@ bb.b:                                             ; preds = %bb.a
   %i.aw = lshr i128 %i.av, %i.ae
   %i.ax = trunc i128 %i.aw to i64                 ; 4 uses
   %i.ay = icmp ult i32 %i.n, 22
-  br i1 %i.ay, label %bb.c, label %bb.j
+  br i1 %i.ay, label %bb.c, label %bb.k
 
 bb.c:                                             ; preds = %bb.b
   %i.az = trunc i64 %i.f to i32
@@ -274,7 +274,7 @@ _ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196: ; preds = %.pre
   %i.bx = icmp uge i32 %.08, %i.n
   %.neg177 = sext i1 %i.bx to i64
   %i.by = add i64 %.neg177, %i.ag
-  br label %bb.j
+  br label %bb.k
 
 bb.g:                                             ; preds = %bb.a
   %i.bz = mul i32 %.0, -732923
@@ -332,7 +332,7 @@ bb.g:                                             ; preds = %bb.a
 
 bb.h:                                             ; preds = %bb.g
   %i.dr = icmp ult i32 %i.cc, 63
-  br i1 %i.dr, label %bb.i, label %bb.j
+  br i1 %i.dr, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %bb.h
   %i.ds = zext nneg i32 %i.cc to i64
@@ -342,13 +342,13 @@ bb.i:                                             ; preds = %bb.h
   %i.dv = icmp eq i64 %i.du, 0
   br label %bb.j
 
-bb.j:                                             ; preds = %bb.i, %bb.h, %bb.b, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit
-  %.0219 = phi i64 [ %i.ag, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.ag, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.by, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ], [ %i.ag, %bb.b ], [ %i.cx, %bb.h ], [ %i.cx, %bb.i ] ; 3 uses
-  %.0210 = phi i64 [ %i.aq, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.aq, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.aq, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ], [ %i.aq, %bb.b ], [ %i.dh, %bb.h ], [ %i.dh, %bb.i ] ; 3 uses
-  %.3141.shrunk = phi i1 [ %i.bj, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ false, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ false, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ], [ false, %bb.b ], [ false, %bb.h ], [ %i.dv, %bb.i ] ; 2 uses
-  %.3135.shrunk = phi i1 [ false, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.br, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ false, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ], [ false, %bb.b ], [ false, %bb.h ], [ false, %bb.i ] ; 2 uses
-  %.0131 = phi i32 [ %i.n, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.n, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.n, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ], [ %i.n, %bb.b ], [ %i.cd, %bb.h ], [ %i.cd, %bb.i ] ; 2 uses
-  %.0128 = phi i64 [ %i.ax, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.ax, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.ax, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ], [ %i.ax, %bb.b ], [ %i.do, %bb.h ], [ %i.do, %bb.i ] ; 4 uses
+bb.j:                                             ; preds = %bb.i, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit
+  %.0219 = phi i64 [ %i.ag, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.ag, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.cx, %bb.i ] ; 2 uses
+  %.0210 = phi i64 [ %i.aq, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.aq, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.dh, %bb.i ] ; 2 uses
+  %.3141.shrunk = phi i1 [ %i.bj, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ false, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.dv, %bb.i ] ; 2 uses
+  %.3135.shrunk = phi i1 [ false, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.br, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ false, %bb.i ] ; 2 uses
+  %.0131 = phi i32 [ %i.n, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.n, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.cd, %bb.i ] ; 2 uses
+  %.0128 = phi i64 [ %i.ax, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit ], [ %i.ax, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit193 ], [ %i.do, %bb.i ] ; 2 uses
   %i.dw = or i1 %.3141.shrunk, %.3135.shrunk
   br i1 %i.dw, label %.preheader264, label %bb.k
 
@@ -454,15 +454,19 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.b,
   %i.fl = add i64 %.5, %i.fk
   br label %bb.o
 
-bb.k:                                             ; preds = %bb.j
-  %i.fm = udiv i64 %.0219, 100                    ; 2 uses
-  %i.fn = udiv i64 %.0210, 100                    ; 2 uses
+bb.k:                                             ; preds = %bb.h, %bb.b, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196, %bb.j
+  %.0128335 = phi i64 [ %.0128, %bb.j ], [ %i.do, %bb.h ], [ %i.ax, %bb.b ], [ %i.ax, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ] ; 3 uses
+  %.0131334 = phi i32 [ %.0131, %bb.j ], [ %i.cd, %bb.h ], [ %i.n, %bb.b ], [ %i.n, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ]
+  %.0210332 = phi i64 [ %.0210, %bb.j ], [ %i.dh, %bb.h ], [ %i.aq, %bb.b ], [ %i.aq, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ] ; 2 uses
+  %.0219331 = phi i64 [ %.0219, %bb.j ], [ %i.cx, %bb.h ], [ %i.ag, %bb.b ], [ %i.by, %_ZN5boost4json6detail3ryu6detail18multipleOfPowerOf5Emj.exit196 ] ; 2 uses
+  %i.fm = udiv i64 %.0219331, 100                 ; 2 uses
+  %i.fn = udiv i64 %.0210332, 100                 ; 2 uses
   %i.fo = icmp samesign ugt i64 %i.fm, %i.fn
   br i1 %i.fo, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.fp = udiv i64 %.0128, 100                    ; 2 uses
-  %i.fq = trunc i64 %.0128 to i32
+  %i.fp = udiv i64 %.0128335, 100                 ; 2 uses
+  %i.fq = trunc i64 %.0128335 to i32
   %i.fr = trunc i64 %i.fp to i32
   %.neg179 = mul i32 %i.fr, -100
   %i.fs = add i32 %.neg179, %i.fq
@@ -471,10 +475,10 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
-  %.5224 = phi i64 [ %i.fm, %bb.l ], [ %.0219, %bb.k ]
-  %.6216 = phi i64 [ %i.fn, %bb.l ], [ %.0210, %bb.k ] ; 2 uses
+  %.5224 = phi i64 [ %i.fm, %bb.l ], [ %.0219331, %bb.k ]
+  %.6216 = phi i64 [ %i.fn, %bb.l ], [ %.0210332, %bb.k ] ; 2 uses
   %.5162 = phi i32 [ 2, %bb.l ], [ 0, %bb.k ]     ; 2 uses
-  %.6 = phi i64 [ %i.fp, %bb.l ], [ %.0128, %bb.k ] ; 2 uses
+  %.6 = phi i64 [ %i.fp, %bb.l ], [ %.0128335, %bb.k ] ; 2 uses
   %.0127 = phi i64 [ %i.fu, %bb.l ], [ 0, %bb.k ]
   %i.fv = udiv i64 %.5224, 10                     ; 2 uses
   %i.fw = udiv i64 %.6216, 10                     ; 2 uses
@@ -513,7 +517,7 @@ bb.n:                                             ; preds = %._crit_edge, %bb.m
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %.thread242
-  %.0131335 = phi i32 [ %.0131336, %.thread242 ], [ %.0131, %bb.n ]
+  %.0131335 = phi i32 [ %.0131336, %.thread242 ], [ %.0131334, %bb.n ]
   %.8165 = phi i32 [ %.4161, %.thread242 ], [ %.6163.lcssa, %bb.n ]
   %.0150 = phi i64 [ %i.fl, %.thread242 ], [ %i.gk, %bb.n ]
   %i.gl = add nsw i32 %.8165, %.0131335
@@ -916,7 +920,7 @@ bb.a:
   %i.a = ptrtoaddr ptr %1 to i64                  ; 3 uses
   %i.b = alloca i64, align 8                      ; 5 uses
   %4 = alloca %"struct.boost::json::detail::charconv::detail::fast_float::bigint", align 8 ; 6 uses
-  %5 = alloca %"struct.boost::json::detail::charconv::detail::fast_float::parsed_number_string_t", align 8 ; 16 uses
+  %5 = alloca %"struct.boost::json::detail::charconv::detail::fast_float::parsed_number_string_t", align 8 ; 17 uses
   %i.c = icmp eq ptr %0, %1
   br i1 %i.c, label %bb.bd, label %bb.b
 
@@ -1290,7 +1294,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab
   %.not84 = icmp ugt i64 %.8151.i, 9007199254740992
-  br i1 %.not84, label %bb.ao, label %bb.ad
+  br i1 %.not84, label %.thread320, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.en = uitofp nneg i64 %.8151.i to double      ; 3 uses
@@ -1329,7 +1333,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ey = getelementptr inbounds nuw [8 x i8], ptr @_ZN5boost4json6detail8charconv6detail10fast_float27binary_format_lookup_tablesIdvE12max_mantissaE, i64 %.6139.i
   %i.ez = load i64, ptr %i.ey, align 8, !tbaa !102
   %.not83 = icmp ugt i64 %.8151.i, %i.ez
-  br i1 %.not83, label %bb.ao, label %bb.ak
+  br i1 %.not83, label %.thread320, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.fa = icmp eq i64 %.8151.i, 0
@@ -1353,10 +1357,14 @@ bb.an:                                            ; preds = %bb.am
   store double %i.fg, ptr %2, align 8, !tbaa !329
   br label %bb.bc
 
-bb.ao:                                            ; preds = %bb.ac, %bb.aj, %bb.ai, %bb.aa
-  %i.fh = getelementptr inbounds nuw i8, ptr %5, i64 8
+.thread320:                                       ; preds = %bb.aj, %bb.ac
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  br label %.noexc102
+
+bb.ao:                                            ; preds = %bb.ai, %bb.aa
+  %i.fh = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.fi = icmp eq i64 %.8151.i, 0
-  %i.fj = icmp slt i64 %.6139.i, -342             ; 2 uses
+  %i.fj = icmp slt i64 %.6139.i, -342             ; 4 uses
   %or.cond180 = or i1 %i.fj, %i.fi
   br i1 %or.cond180, label %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit96, label %bb.ap
 
@@ -1364,7 +1372,9 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fk = icmp sgt i64 %.6139.i, 308
   br i1 %i.fk, label %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit96, label %.noexc102
 
-.noexc102:                                        ; preds = %bb.ap
+.noexc102:                                        ; preds = %.thread320, %bb.ap
+  %7 = phi ptr [ %6, %.thread320 ], [ %i.fh, %bb.ap ] ; 3 uses
+  %8 = phi i1 [ false, %.thread320 ], [ %i.fj, %bb.ap ] ; 3 uses
   %i.fl = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.8151.i, i1 true) ; 2 uses
   %i.fm = trunc nuw nsw i64 %i.fl to i32
   %i.fn = shl i64 %.8151.i, %i.fl                 ; 2 uses
@@ -1451,6 +1461,8 @@ bb.as:                                            ; preds = %_ZN5boost4json6deta
   br label %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit96
 
 _ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit96: ; preds = %bb.as, %bb.aq, %bb.ap, %bb.ao, %bb.ar
+  %9 = phi i1 [ %8, %bb.aq ], [ %i.fj, %bb.ao ], [ %i.fj, %bb.ap ], [ %8, %bb.ar ], [ %8, %bb.as ]
+  %10 = phi ptr [ %7, %bb.aq ], [ %i.fh, %bb.ao ], [ %i.fh, %bb.ap ], [ %7, %bb.ar ], [ %7, %bb.as ]
   %.sroa.0145.2 = phi i64 [ 0, %bb.aq ], [ 0, %bb.ao ], [ 0, %bb.ap ], [ %i.gy, %bb.ar ], [ %spec.select195, %bb.as ] ; 3 uses
   %.sroa.19151.1 = phi i32 [ 0, %bb.aq ], [ 0, %bb.ao ], [ 2047, %bb.ap ], [ %i.ha, %bb.ar ], [ %spec.select196, %bb.as ] ; 3 uses
   br i1 %i.ef, label %bb.at, label %.thread176
@@ -1458,7 +1470,7 @@ _ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_fo
 bb.at:                                            ; preds = %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit96
   %i.ho = add i64 %.8151.i, 1                     ; 3 uses
   %i.hp = icmp eq i64 %i.ho, 0
-  %or.cond187 = or i1 %i.fj, %i.hp
+  %or.cond187 = or i1 %9, %i.hp
   br i1 %or.cond187, label %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
@@ -1675,7 +1687,7 @@ _ZN5boost4json6detail8charconv6detail10fast_float10digit_compIdcEENS4_17adjusted
   %.fca.0.extract = extractvalue { i64, i32 } %.pn, 0
   %.fca.1.extract = extractvalue { i64, i32 } %.pn, 1
   %.pre = load i8, ptr %i.i, align 8, !tbaa !1016, !range !241
-  %.pre288 = load i64, ptr %i.fh, align 8, !tbaa !1021
+  %.pre288 = load i64, ptr %10, align 8, !tbaa !1021
   br label %.thread176
 
 .thread176:                                       ; preds = %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit96, %_ZN5boost4json6detail8charconv6detail10fast_float13compute_floatINS4_13binary_formatIdEEEENS4_17adjusted_mantissaElm.exit, %bb.ay, %_ZN5boost4json6detail8charconv6detail10fast_float10digit_compIdcEENS4_17adjusted_mantissaERNS4_22parsed_number_string_tIT0_EES6_.exit

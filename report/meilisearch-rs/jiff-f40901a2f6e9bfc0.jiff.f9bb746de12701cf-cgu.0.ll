@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.c
   %i.p = icmp eq ptr %i.j, null
   %i.q = icmp eq i32 %i.l, 0                      ; 3 uses
   %or.cond13 = and i1 %i.p, %i.q
-  br i1 %or.cond13, label %.thread653, label %bb.f
+  br i1 %or.cond13, label %bb.ea, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.r = sdiv i64 %.cast, 3600                    ; 3 uses
@@ -502,7 +502,7 @@ bb.ao:                                            ; preds = %bb.d
   %i.cq = icmp eq i64 %.sroa.0.0625, 0
   %i.cr = icmp eq i32 %.sroa.41.0624, 0           ; 3 uses
   %or.cond16 = and i1 %i.cq, %i.cr
-  br i1 %or.cond16, label %.thread653, label %bb.ap
+  br i1 %or.cond16, label %bb.ea, label %bb.ap
 
 bb.ap:                                            ; preds = %.thread
   %i.cs = sdiv i64 %.sroa.0.0625, 60              ; 3 uses
@@ -780,13 +780,13 @@ bb.bx:                                            ; preds = %bb.ao
     i8 0, label %bb.di
   ]
 
-.thread653:                                       ; preds = %bb.e, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit192", %.thread, %bb.ao
-  %.sroa.0.2657 = phi i64 [ %.cast, %bb.ao ], [ %.sroa.0.3, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit192" ], [ 0, %.thread ], [ 0, %bb.e ] ; 10 uses
-  %.sroa.41.2656 = phi i32 [ %i.l, %bb.ao ], [ %.sroa.41.3, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit192" ], [ 0, %.thread ], [ 0, %bb.e ] ; 12 uses
+.thread653:                                       ; preds = %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit192", %bb.ao
+  %.sroa.0.2657 = phi i64 [ %.cast, %bb.ao ], [ %.sroa.0.3, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit192" ] ; 10 uses
+  %.sroa.41.2656 = phi i32 [ %i.l, %bb.ao ], [ %.sroa.41.3, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit192" ] ; 12 uses
   %i.fj = icmp eq i64 %.sroa.0.2657, 0
   %i.fk = icmp eq i32 %.sroa.41.2656, 0           ; 3 uses
   %or.cond19 = and i1 %i.fj, %i.fk
-  br i1 %or.cond19, label %.thread686, label %bb.by
+  br i1 %or.cond19, label %bb.ea, label %bb.by
 
 bb.by:                                            ; preds = %.thread653
   %i.fl = icmp sgt i64 %.sroa.0.2657, 631107417600
@@ -986,13 +986,13 @@ bb.cr:                                            ; preds = %bb.cp
   store i8 %.sroa.0.1.i.i241717, ptr %.sroa.13398.0..sroa_idx, align 4
   br label %.thread686
 
-.thread686:                                       ; preds = %bb.bx, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit245", %.thread653
-  %.sroa.0.4690 = phi i64 [ %.cast, %bb.bx ], [ %.sroa.0.5, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit245" ], [ 0, %.thread653 ] ; 2 uses
-  %.sroa.41.4689 = phi i32 [ %i.l, %bb.bx ], [ %.sroa.41.5, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit245" ], [ 0, %.thread653 ] ; 3 uses
+.thread686:                                       ; preds = %bb.bx, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit245"
+  %.sroa.0.4690 = phi i64 [ %.cast, %bb.bx ], [ %.sroa.0.5, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit245" ] ; 2 uses
+  %.sroa.41.4689 = phi i32 [ %i.l, %bb.bx ], [ %.sroa.41.5, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit245" ] ; 3 uses
   %i.hd = icmp eq i64 %.sroa.0.4690, 0
   %i.he = icmp eq i32 %.sroa.41.4689, 0
   %or.cond22 = select i1 %i.hd, i1 %i.he, i1 false
-  br i1 %or.cond22, label %.thread719, label %bb.cs
+  br i1 %or.cond22, label %bb.ea, label %bb.cs
 
 bb.cs:                                            ; preds = %.thread686
   %i.hf = sext i64 %.sroa.0.4690 to i128
@@ -1195,21 +1195,21 @@ bb.dh:                                            ; preds = %bb.dg
   %i.jf = add nsw i32 %i.jb, 1000000000
   br label %.split
 
-bb.di:                                            ; preds = %bb.bx, %.thread719, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit329"
-  %.sroa.41.8 = phi i32 [ 0, %.thread719 ], [ %.sroa.41.9, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit329" ], [ %i.l, %bb.bx ] ; 2 uses
-  %.sroa.0.8 = phi i64 [ 0, %.thread719 ], [ %.sroa.0.9, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit329" ], [ %.cast, %bb.bx ] ; 2 uses
+bb.di:                                            ; preds = %bb.bx, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit329"
+  %.sroa.41.8 = phi i32 [ %i.l, %bb.bx ], [ %.sroa.41.9, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit329" ] ; 2 uses
+  %.sroa.0.8 = phi i64 [ %.cast, %bb.bx ], [ %.sroa.0.9, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit329" ] ; 2 uses
   %i.jg = icmp eq i64 %.sroa.0.8, 0
   %i.jh = icmp eq i32 %.sroa.41.8, 0
   %or.cond28 = select i1 %i.jg, i1 %i.jh, i1 false
   br i1 %or.cond28, label %bb.ea, label %bb.dz
 
-.thread719:                                       ; preds = %bb.bx, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit271", %.thread686
-  %.sroa.0.6724 = phi i64 [ %.cast, %bb.bx ], [ %.sroa.0.7, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit271" ], [ 0, %.thread686 ] ; 2 uses
-  %.sroa.41.6723 = phi i32 [ %i.l, %bb.bx ], [ %.sroa.41.7, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit271" ], [ 0, %.thread686 ] ; 3 uses
+.thread719:                                       ; preds = %bb.bx, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit271"
+  %.sroa.0.6724 = phi i64 [ %.cast, %bb.bx ], [ %.sroa.0.7, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit271" ] ; 2 uses
+  %.sroa.41.6723 = phi i32 [ %i.l, %bb.bx ], [ %.sroa.41.7, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h9dfb881f1a11257bE.exit271" ] ; 3 uses
   %i.ji = icmp eq i64 %.sroa.0.6724, 0
   %i.jj = icmp eq i32 %.sroa.41.6723, 0
   %or.cond25 = select i1 %i.ji, i1 %i.jj, i1 false
-  br i1 %or.cond25, label %bb.di, label %bb.dj
+  br i1 %or.cond25, label %bb.ea, label %bb.dj
 
 bb.dj:                                            ; preds = %.thread719
   %i.jk = sext i64 %.sroa.0.6724 to i128
@@ -1422,7 +1422,7 @@ bb.dz:                                            ; preds = %bb.di
   %i.lq = trunc nsw i128 %i.lo to i64             ; 4 uses
   br i1 %or.cond10, label %bb.eb, label %bb.ec
 
-bb.ea:                                            ; preds = %bb.di, %"_ZN92_$LT$core..result..Result$LT$T$C$E$GT$$u20$as$u20$jiff..error..ErrorContext$LT$T$C$E$GT$$GT$7context17h443385ba07f3854bE.exit"
+bb.ea:                                            ; preds = %bb.e, %.thread, %.thread653, %.thread686, %.thread719, %bb.di, %"_ZN92_$LT$core..result..Result$LT$T$C$E$GT$$u20$as$u20$jiff..error..ErrorContext$LT$T$C$E$GT$$GT$7context17h443385ba07f3854bE.exit"
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull align 8 dereferenceable(64) %4, i64 64, i1 false)
   br label %bb.ef
 
@@ -1825,13 +1825,14 @@ bb.dq:                                            ; preds = %bb.dj
   %i.ng = getelementptr inbounds nuw i8, ptr %.sroa.0.04.i.i, i64 3
   %i.nh = load i8, ptr %i.ng, align 1, !alias.scope !6182, !noalias !6164, !noundef !30
   %i.ni = icmp eq i8 %i.nh, 107
-  br i1 %i.ni, label %bb.dr, label %.thread10.thread106.i.i
+  br i1 %i.ni, label %bb.dr, label %.thread16.thread35.i.i
 
 bb.dr:                                            ; preds = %bb.dq
   %i.nj = getelementptr inbounds nuw i8, ptr %.sroa.0.04.i.i, i64 4
   %i.nk = load i8, ptr %i.nj, align 1, !alias.scope !6182, !noalias !6164, !noundef !30
   %i.nl = icmp eq i8 %i.nk, 115
-  br i1 %i.nl, label %.thread16.thread34.i.i, label %.thread10.thread106.i.i
+  %spec.select = select i1 %i.nl, i64 5, i64 4
+  br label %.thread16.thread34.i.i
 
 bb.ds:                                            ; preds = %bb.dk
   %i.nm = getelementptr inbounds nuw i8, ptr %.sroa.0.04.i.i, i64 2
@@ -2012,11 +2013,11 @@ bb.ei:                                            ; preds = %bb.dh
   %i.py = icmp eq i8 %.pre548.i, 101
   br i1 %i.py, label %.thread10.thread97.i.thread.i, label %.thread12.thread28.i.i
 
-.thread10.thread106.i.i:                          ; preds = %.thread10.i..thread10.thread106.i_crit_edge.i, %bb.dr, %bb.dq, %bb.dj
-  %4 = phi i8 [ %.pre544.i, %.thread10.i..thread10.thread106.i_crit_edge.i ], [ 101, %bb.dr ], [ 101, %bb.dq ], [ %i.md, %bb.dj ] ; 2 uses
-  %5 = phi i8 [ %.pre546.i, %.thread10.i..thread10.thread106.i_crit_edge.i ], [ 101, %bb.dr ], [ 101, %bb.dq ], [ %i.mf, %bb.dj ]
-  %i.pz = icmp eq i8 %4, 101
-  %i.qa = icmp eq i8 %5, 101
+.thread10.thread106.i.i:                          ; preds = %.thread10.i..thread10.thread106.i_crit_edge.i, %bb.dj
+  %4 = phi i8 [ %.pre546.i, %.thread10.i..thread10.thread106.i_crit_edge.i ], [ %i.mf, %bb.dj ]
+  %5 = phi i8 [ %.pre544.i, %.thread10.i..thread10.thread106.i_crit_edge.i ], [ %i.md, %bb.dj ] ; 2 uses
+  %i.pz = icmp eq i8 %5, 101
+  %i.qa = icmp eq i8 %4, 101
   %or.cond4.i.i.i = and i1 %i.qa, %i.pz
   br i1 %or.cond4.i.i.i, label %bb.ek, label %.thread12.thread116.i.i
 
@@ -2077,7 +2078,7 @@ bb.ej:                                            ; preds = %.thread2.i.i, %.thr
 
 bb.ek:                                            ; preds = %.thread10.thread106.i.i
   %i.qn = getelementptr inbounds nuw i8, ptr %.sroa.0.04.i.i, i64 3
-  %i.qo = load i8, ptr %i.qn, align 1, !alias.scope !6182, !noalias !6164, !noundef !30
+  %i.qo = load i8, ptr %i.qn, align 1, !alias.scope !6182, !noalias !6164
   %i.qp = icmp eq i8 %i.qo, 107
   br i1 %i.qp, label %.thread16.thread34.i.i, label %.thread16.thread35.i.i
 
@@ -2228,7 +2229,7 @@ bb.en:                                            ; preds = %bb.ei
   br i1 %i.sb, label %bb.eo, label %.thread14.i.i.thread21
 
 .thread12.thread116.i.i:                          ; preds = %.thread12.i..thread12.thread116.i_crit_edge.i, %.thread10.thread106.i.i
-  %i.sc = phi i8 [ %.pre553.i, %.thread12.i..thread12.thread116.i_crit_edge.i ], [ %4, %.thread10.thread106.i.i ]
+  %i.sc = phi i8 [ %.pre553.i, %.thread12.i..thread12.thread116.i_crit_edge.i ], [ %5, %.thread10.thread106.i.i ]
   %i.sd = icmp eq i8 %i.sc, 107
   br i1 %i.sd, label %bb.ep, label %.thread16.thread35.i.i
 
@@ -2393,7 +2394,7 @@ bb.eq:                                            ; preds = %.thread12.thread31.
   %i.tg = icmp ult i8 %switch.tableidx, 22
   br i1 %i.tg, label %switch.hole_check, label %.thread299.i
 
-.thread16.thread35.i.i:                           ; preds = %.thread12.thread116.i.i, %bb.ek, %.thread14.i.i.thread33
+.thread16.thread35.i.i:                           ; preds = %bb.dq, %.thread12.thread116.i.i, %bb.ek, %.thread14.i.i.thread33
   br label %.thread16.thread34.i.i
 
 .thread16.thread36.i.i:                           ; preds = %.thread8.thread26.i.thread.i.thread373, %.thread8.thread26.i.thread.i.thread375, %bb.ed, %bb.ee, %.thread10.thread88.i.thread.i, %.thread12.thread30.i.thread666.i, %.thread14.i.i.thread17
@@ -2414,9 +2415,9 @@ switch.lookup:                                    ; preds = %switch.hole_check
   %switch.load = load i8, ptr %switch.gep, align 1, !range !88
   br label %.thread16.thread34.i.i
 
-.thread16.thread34.i.i:                           ; preds = %switch.lookup, %bb.eq, %bb.ep, %bb.em, %.thread10.thread88.i.thread.i.thread385, %.thread10.thread.i.thread.i.thread, %.thread14.i.i.thread17.thread, %.thread12.thread123.i.thread.i.thread, %.thread16.i.i.thread56, %.thread16.i.i.thread, %.thread16.thread37.i.i, %.thread16.thread36.i.i, %.thread16.thread35.i.i, %.thread14.i.i.thread17.thread396, %.thread14.i.i.thread29, %.thread14.i.i.thread17, %.thread14.thread40.i.i, %.thread14.thread.i.i, %.thread14.i.i.thread33, %.thread14.i.i.thread21, %.thread12.thread32.i.thread.i, %.thread12.thread30.i.thread666.i, %.thread12.thread30.i.thread669.i.a, %.thread12.thread29.i.thread.i, %bb.eo, %.thread12.thread123.i.thread.i, %.thread10.thread103.i.thread.i.thread, %.thread10.thread88.i.thread647.i.thread, %.thread10.thread91.i.thread638.i.thread, %.thread10.thread91.i.thread.i.thread, %.thread10.thread100.i.thread.i.thread, %bb.ek, %.thread10.thread97.i.thread.i.thread, %bb.eh, %bb.ee, %bb.ed, %bb.ec, %bb.eb, %bb.dy, %bb.dx, %bb.du, %bb.dr, %bb.dp, %bb.dm, %bb.dg, %bb.de, %bb.dc, %bb.da, %bb.cw, %bb.co, %bb.bw, %bb.bp, %bb.ax, %bb.ap
-  %.sroa.58.0.i.ph.i.i = phi i64 [ 12, %bb.ap ], [ 11, %bb.bp ], [ 1, %.thread16.thread35.i.i ], [ 12, %bb.ax ], [ 11, %bb.bw ], [ 2, %.thread14.i.i.thread29 ], [ 6, %bb.de ], [ 6, %bb.dc ], [ 6, %bb.da ], [ 6, %bb.cw ], [ 1, %switch.lookup ], [ 7, %bb.co ], [ 5, %bb.ee ], [ 5, %bb.ed ], [ 5, %bb.ec ], [ 5, %bb.eb ], [ 5, %bb.dy ], [ 5, %bb.dx ], [ 5, %bb.du ], [ 5, %bb.dr ], [ 5, %bb.dp ], [ 5, %bb.dm ], [ 6, %bb.dg ], [ 4, %.thread10.thread103.i.thread.i.thread ], [ 2, %.thread14.i.i.thread17.thread ], [ 4, %.thread10.thread88.i.thread647.i.thread ], [ 4, %.thread10.thread91.i.thread638.i.thread ], [ 4, %.thread10.thread91.i.thread.i.thread ], [ %spec.select.a, %.thread10.thread.i.thread.i.thread ], [ 4, %.thread10.thread100.i.thread.i.thread ], [ 4, %bb.ek ], [ 4, %.thread10.thread97.i.thread.i.thread ], [ 5, %bb.eh ], [ %spec.select493, %bb.eq ], [ 3, %.thread12.thread30.i.thread666.i ], [ 3, %.thread12.thread30.i.thread669.i.a ], [ 3, %.thread12.thread29.i.thread.i ], [ %spec.select490, %.thread10.thread88.i.thread.i.thread385 ], [ 3, %bb.eo ], [ 3, %.thread12.thread123.i.thread.i ], [ %spec.select491, %bb.em ], [ 2, %.thread14.i.i.thread17 ], [ 2, %.thread14.i.i.thread17.thread396 ], [ 2, %.thread14.thread40.i.i ], [ 2, %.thread14.thread.i.i ], [ 2, %.thread14.i.i.thread33 ], [ %spec.select.i.i, %.thread14.i.i.thread21 ], [ 3, %.thread12.thread32.i.thread.i ], [ %spec.select492, %bb.ep ], [ 1, %.thread16.thread37.i.i ], [ 1, %.thread16.thread36.i.i ], [ 1, %.thread16.i.i.thread ], [ 1, %.thread16.i.i.thread56 ], [ 3, %.thread12.thread123.i.thread.i.thread ] ; 3 uses
-  %.sroa.0.0.i.ph.i.i = phi i8 [ 2, %bb.ap ], [ 2, %bb.bp ], [ 7, %.thread16.thread35.i.i ], [ 1, %bb.ax ], [ 1, %bb.bw ], [ 5, %.thread14.i.i.thread29 ], [ 2, %bb.de ], [ 4, %bb.dc ], [ 8, %bb.da ], [ 3, %bb.cw ], [ %switch.load, %switch.lookup ], [ 4, %bb.co ], [ 1, %bb.ee ], [ 2, %bb.ed ], [ 8, %bb.ec ], [ 2, %bb.eb ], [ 0, %bb.dy ], [ 0, %bb.dx ], [ 1, %bb.du ], [ 7, %bb.dr ], [ 9, %bb.dp ], [ 1, %bb.dm ], [ 1, %bb.dg ], [ 5, %.thread10.thread103.i.thread.i.thread ], [ 2, %.thread14.i.i.thread17.thread ], [ 2, %.thread10.thread88.i.thread647.i.thread ], [ 0, %.thread10.thread91.i.thread638.i.thread ], [ 0, %.thread10.thread91.i.thread.i.thread ], [ 3, %.thread10.thread.i.thread.i.thread ], [ 1, %.thread10.thread100.i.thread.i.thread ], [ 7, %bb.ek ], [ 9, %.thread10.thread97.i.thread.i.thread ], [ 5, %bb.eh ], [ 5, %bb.eq ], [ 4, %.thread12.thread30.i.thread666.i ], [ 8, %.thread12.thread30.i.thread669.i.a ], [ 3, %.thread12.thread29.i.thread.i ], [ 4, %.thread10.thread88.i.thread.i.thread385 ], [ 9, %bb.eo ], [ 1, %.thread12.thread123.i.thread.i ], [ 6, %bb.em ], [ 2, %.thread14.i.i.thread17 ], [ 8, %.thread14.i.i.thread17.thread396 ], [ 0, %.thread14.thread40.i.i ], [ 1, %.thread14.thread.i.i ], [ 7, %.thread14.i.i.thread33 ], [ 9, %.thread14.i.i.thread21 ], [ 6, %.thread12.thread32.i.thread.i ], [ 7, %bb.ep ], [ 5, %.thread16.thread37.i.i ], [ 4, %.thread16.thread36.i.i ], [ 3, %.thread16.i.i.thread ], [ 6, %.thread16.i.i.thread56 ], [ 1, %.thread12.thread123.i.thread.i.thread ]
+.thread16.thread34.i.i:                           ; preds = %switch.lookup, %bb.eq, %bb.ep, %bb.em, %.thread10.thread88.i.thread.i.thread385, %.thread10.thread.i.thread.i.thread, %bb.dr, %.thread14.i.i.thread17.thread, %.thread12.thread123.i.thread.i.thread, %.thread16.i.i.thread56, %.thread16.i.i.thread, %.thread16.thread37.i.i, %.thread16.thread36.i.i, %.thread16.thread35.i.i, %.thread14.i.i.thread17.thread396, %.thread14.i.i.thread29, %.thread14.i.i.thread17, %.thread14.thread40.i.i, %.thread14.thread.i.i, %.thread14.i.i.thread33, %.thread14.i.i.thread21, %.thread12.thread32.i.thread.i, %.thread12.thread30.i.thread666.i, %.thread12.thread30.i.thread669.i.a, %.thread12.thread29.i.thread.i, %bb.eo, %.thread12.thread123.i.thread.i, %.thread10.thread103.i.thread.i.thread, %.thread10.thread88.i.thread647.i.thread, %.thread10.thread91.i.thread638.i.thread, %.thread10.thread91.i.thread.i.thread, %.thread10.thread100.i.thread.i.thread, %bb.ek, %.thread10.thread97.i.thread.i.thread, %bb.eh, %bb.ee, %bb.ed, %bb.ec, %bb.eb, %bb.dy, %bb.dx, %bb.du, %bb.dp, %bb.dm, %bb.dg, %bb.de, %bb.dc, %bb.da, %bb.cw, %bb.co, %bb.bw, %bb.bp, %bb.ax, %bb.ap
+  %.sroa.58.0.i.ph.i.i = phi i64 [ 12, %bb.ap ], [ 11, %bb.bp ], [ 1, %.thread16.thread35.i.i ], [ 12, %bb.ax ], [ 11, %bb.bw ], [ 2, %.thread14.i.i.thread29 ], [ 6, %bb.de ], [ 6, %bb.dc ], [ 6, %bb.da ], [ 6, %bb.cw ], [ 1, %switch.lookup ], [ 7, %bb.co ], [ 5, %bb.ee ], [ 5, %bb.ed ], [ 5, %bb.ec ], [ 5, %bb.eb ], [ 5, %bb.dy ], [ 5, %bb.dx ], [ 5, %bb.du ], [ %spec.select, %bb.dr ], [ 5, %bb.dp ], [ 5, %bb.dm ], [ 6, %bb.dg ], [ 4, %.thread10.thread103.i.thread.i.thread ], [ %spec.select490, %.thread10.thread88.i.thread.i.thread385 ], [ 4, %.thread10.thread88.i.thread647.i.thread ], [ 4, %.thread10.thread91.i.thread638.i.thread ], [ 4, %.thread10.thread91.i.thread.i.thread ], [ 2, %.thread14.i.i.thread17.thread ], [ 4, %.thread10.thread100.i.thread.i.thread ], [ 4, %bb.ek ], [ 4, %.thread10.thread97.i.thread.i.thread ], [ 5, %bb.eh ], [ %spec.select493, %bb.eq ], [ 3, %.thread12.thread30.i.thread666.i ], [ 3, %.thread12.thread30.i.thread669.i.a ], [ 3, %.thread12.thread29.i.thread.i ], [ %spec.select.a, %.thread10.thread.i.thread.i.thread ], [ 3, %bb.eo ], [ 3, %.thread12.thread123.i.thread.i ], [ %spec.select491, %bb.em ], [ 2, %.thread14.i.i.thread17 ], [ 2, %.thread14.i.i.thread17.thread396 ], [ 2, %.thread14.thread40.i.i ], [ 2, %.thread14.thread.i.i ], [ 2, %.thread14.i.i.thread33 ], [ %spec.select.i.i, %.thread14.i.i.thread21 ], [ 3, %.thread12.thread32.i.thread.i ], [ 3, %.thread12.thread123.i.thread.i.thread ], [ 1, %.thread16.thread37.i.i ], [ 1, %.thread16.thread36.i.i ], [ 1, %.thread16.i.i.thread ], [ 1, %.thread16.i.i.thread56 ], [ %spec.select492, %bb.ep ] ; 3 uses
+  %.sroa.0.0.i.ph.i.i = phi i8 [ 2, %bb.ap ], [ 2, %bb.bp ], [ 7, %.thread16.thread35.i.i ], [ 1, %bb.ax ], [ 1, %bb.bw ], [ 5, %.thread14.i.i.thread29 ], [ 2, %bb.de ], [ 4, %bb.dc ], [ 8, %bb.da ], [ 3, %bb.cw ], [ %switch.load, %switch.lookup ], [ 4, %bb.co ], [ 1, %bb.ee ], [ 2, %bb.ed ], [ 8, %bb.ec ], [ 2, %bb.eb ], [ 0, %bb.dy ], [ 0, %bb.dx ], [ 1, %bb.du ], [ 7, %bb.dr ], [ 9, %bb.dp ], [ 1, %bb.dm ], [ 1, %bb.dg ], [ 5, %.thread10.thread103.i.thread.i.thread ], [ 4, %.thread10.thread88.i.thread.i.thread385 ], [ 2, %.thread10.thread88.i.thread647.i.thread ], [ 0, %.thread10.thread91.i.thread638.i.thread ], [ 0, %.thread10.thread91.i.thread.i.thread ], [ 2, %.thread14.i.i.thread17.thread ], [ 1, %.thread10.thread100.i.thread.i.thread ], [ 7, %bb.ek ], [ 9, %.thread10.thread97.i.thread.i.thread ], [ 5, %bb.eh ], [ 5, %bb.eq ], [ 4, %.thread12.thread30.i.thread666.i ], [ 8, %.thread12.thread30.i.thread669.i.a ], [ 3, %.thread12.thread29.i.thread.i ], [ 3, %.thread10.thread.i.thread.i.thread ], [ 9, %bb.eo ], [ 1, %.thread12.thread123.i.thread.i ], [ 6, %bb.em ], [ 2, %.thread14.i.i.thread17 ], [ 8, %.thread14.i.i.thread17.thread396 ], [ 0, %.thread14.thread40.i.i ], [ 1, %.thread14.thread.i.i ], [ 7, %.thread14.i.i.thread33 ], [ 9, %.thread14.i.i.thread21 ], [ 6, %.thread12.thread32.i.thread.i ], [ 1, %.thread12.thread123.i.thread.i.thread ], [ 5, %.thread16.thread37.i.i ], [ 4, %.thread16.thread36.i.i ], [ 3, %.thread16.i.i.thread ], [ 6, %.thread16.i.i.thread56 ], [ 7, %bb.ep ]
   %i.ti = icmp ugt i64 %.sroa.58.0.i.ph.i.i, %.sroa.5.03.i.i
   br i1 %i.ti, label %bb.er, label %.thread16.thread34.i.thread.i, !prof !6183
 

@@ -205,7 +205,7 @@ middle.block:                                     ; preds = %vector.body
   %i.al = icmp ugt i64 %.lcssa140, %i.ak
   br i1 %i.al, label %iso88591_to_utf8.exit, label %._crit_edge.i.thread
 
-._crit_edge.i.thread:                             ; preds = %bb.h, %._crit_edge.i
+._crit_edge.i.thread:                             ; preds = %._crit_edge.i, %bb.h
   %.030.lcssa.i2 = phi i64 [ %.lcssa140, %._crit_edge.i ], [ 0, %bb.h ]
   %i.am = add nuw nsw i64 %i.u, 1
   %i.an = add i64 %i.am, %.030.lcssa.i2
@@ -333,7 +333,7 @@ bb.r:                                             ; preds = %bb.q
   %i.bv = ptrtoint ptr %i.f to i64                ; 2 uses
   %i.bw = sub i64 %i.bv, %i.d                     ; 10 uses
   %.not4344 = icmp eq ptr %i.f, %.0.val           ; 2 uses
-  br i1 %.not4344, label %._crit_edge, label %.lr.ph.preheader
+  br i1 %.not4344, label %bb.s, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.r
   %min.iters.check147 = icmp ult i64 %i.bw, 4
@@ -384,17 +384,18 @@ middle.block157:                                  ; preds = %vector.body150
   %exitcond.not = icmp eq i64 %i.cl, %i.bw
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !242
 
-._crit_edge:                                      ; preds = %.lr.ph, %middle.block157, %bb.r
-  %.030.lcssa = phi i64 [ 0, %bb.r ], [ %i.cg, %middle.block157 ], [ %i.ck, %.lr.ph ] ; 2 uses
+._crit_edge:                                      ; preds = %.lr.ph, %middle.block157
+  %.lcssa138 = phi i64 [ %i.cg, %middle.block157 ], [ %i.ck, %.lr.ph ] ; 2 uses
   %i.cm = icmp eq i64 %i.bw, -1
   %i.cn = sub nuw i64 -2, %i.bw
-  %i.co = icmp ugt i64 %.030.lcssa, %i.cn
+  %i.co = icmp ugt i64 %.lcssa138, %i.cn
   %or.cond = select i1 %i.cm, i1 true, i1 %i.co
   br i1 %or.cond, label %iso88591_to_utf8.exit47.thread, label %bb.s
 
-bb.s:                                             ; preds = %._crit_edge
+bb.s:                                             ; preds = %bb.r, %._crit_edge
+  %.030.lcssa53 = phi i64 [ %.lcssa138, %._crit_edge ], [ 0, %bb.r ]
   %i.cp = add nuw i64 %i.bw, 1
-  %i.cq = add i64 %i.cp, %.030.lcssa
+  %i.cq = add i64 %i.cp, %.030.lcssa53
   %i.cr = call noalias ptr @av_malloc(i64 noundef %i.cq) #12 ; 7 uses
   %.not45 = icmp eq ptr %i.cr, null
   br i1 %.not45, label %iso88591_to_utf8.exit47.thread, label %.preheader

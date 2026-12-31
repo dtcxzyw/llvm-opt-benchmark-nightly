@@ -204,12 +204,12 @@ bb.h:                                             ; preds = %bb.d, %bb.e, %bb.c,
 
 bb.i:                                             ; preds = %bb.h
   %i.v = icmp ugt i32 %1, %i.t
-  br i1 %i.v, label %wc_RsaFunctionSync.exit, label %bb.j
+  br i1 %i.v, label %bb.n, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.w = load i32, ptr %3, align 4, !tbaa !18
   %i.x = icmp ugt i32 %i.t, %i.w
-  br i1 %i.x, label %wc_RsaFunctionSync.exit, label %bb.k
+  br i1 %i.x, label %bb.n, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.y = load i16, ptr %5, align 8, !tbaa !33
@@ -221,21 +221,22 @@ bb.l:                                             ; preds = %bb.k
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !22
   %i.ab = and i64 %i.aa, 1
   %i.ac = icmp eq i64 %i.ab, 0
-  br i1 %i.ac, label %wc_RsaFunctionSync.exit, label %bb.m
+  br i1 %i.ac, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
   store i32 %i.t, ptr %3, align 4, !tbaa !18
   %i.ad = tail call fastcc i32 @RsaFunctionSync(ptr noundef nonnull %0, i32 noundef range(i32 1, 0) %1, ptr noundef nonnull %2, ptr noundef nonnull %3, i32 noundef range(i32 0, -1) %4, ptr noundef nonnull %5, ptr noundef %6)
   br label %wc_RsaFunctionSync.exit
 
-wc_RsaFunctionSync.exit:                          ; preds = %bb.m, %bb.h, %bb.i, %bb.j, %bb.l
-  %.056 = phi i32 [ %i.ad, %bb.m ], [ %i.t, %bb.h ], [ -173, %bb.i ], [ -131, %bb.j ], [ -98, %bb.l ] ; 4 uses
+wc_RsaFunctionSync.exit:                          ; preds = %bb.m, %bb.h
+  %.056 = phi i32 [ %i.ad, %bb.m ], [ %i.t, %bb.h ] ; 4 uses
   %i.ae = icmp slt i32 %.056, 0
   %i.af = icmp ne i32 %.056, -108
   %or.cond11 = and i1 %i.ae, %i.af
   br i1 %or.cond11, label %bb.n, label %bb.u
 
-bb.n:                                             ; preds = %wc_RsaFunctionSync.exit
+bb.n:                                             ; preds = %bb.l, %bb.j, %bb.i, %wc_RsaFunctionSync.exit
+  %.05659 = phi i32 [ %.056, %wc_RsaFunctionSync.exit ], [ -98, %bb.l ], [ -131, %bb.j ], [ -173, %bb.i ]
   %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 8340
   store i32 0, ptr %i.ag, align 4, !tbaa !34
   %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8328 ; 3 uses
@@ -332,7 +333,7 @@ wc_RsaCleanup.exit:                               ; preds = %ForceZero.exit.i, %
   br label %bb.u
 
 bb.u:                                             ; preds = %wc_RsaFunctionSync.exit, %wc_RsaCleanup.exit, %bb.g, %bb.e, %bb.a, %bb.b
-  %.0 = phi i32 [ %i.s, %bb.g ], [ -173, %bb.a ], [ %i.o, %bb.e ], [ -173, %bb.b ], [ %.056, %wc_RsaCleanup.exit ], [ %.056, %wc_RsaFunctionSync.exit ]
+  %.0 = phi i32 [ %i.s, %bb.g ], [ -173, %bb.a ], [ %i.o, %bb.e ], [ -173, %bb.b ], [ %.05659, %wc_RsaCleanup.exit ], [ %.056, %wc_RsaFunctionSync.exit ]
   ret i32 %.0
 }
 
@@ -735,7 +736,7 @@ bb.s:                                             ; preds = %bb.r
   br label %_RsaPrivateKeyDecodeRaw.exit
 
 _RsaPrivateKeyDecodeRaw.exit:                     ; preds = %bb.a, %bb.d, %bb.c, %bb.b, %bb.s, %.thread114
-  %.2 = phi i32 [ 0, %bb.s ], [ -173, %bb.c ], [ -173, %bb.a ], [ -173, %bb.d ], [ %.7116, %.thread114 ], [ -173, %bb.b ]
+  %.2 = phi i32 [ %.7116, %.thread114 ], [ -173, %bb.c ], [ 0, %bb.s ], [ -173, %bb.d ], [ -173, %bb.b ], [ -173, %bb.a ]
   ret i32 %.2
 }
 

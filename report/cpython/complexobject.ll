@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a
   %i.w = fcmp ult double %i.f, %i.c
-  br i1 %i.w, label %bb.f, label %bb.e
+  br i1 %i.w, label %bb.g, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.x = fdiv double %2, %3                       ; 2 uses
@@ -220,8 +220,8 @@ bb.e:                                             ; preds = %bb.d
   %i.aj = fdiv <2 x double> %i.ag, %i.ai
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
-  %4 = phi <2 x double> [ splat (double +qnan), %bb.d ], [ %i.v, %bb.c ], [ %i.aj, %bb.e ] ; 4 uses
+bb.f:                                             ; preds = %bb.e, %bb.c
+  %4 = phi <2 x double> [ %i.aj, %bb.e ], [ %i.v, %bb.c ] ; 4 uses
   %i.ak = extractelement <2 x double> %4, i64 1
   %i.al = fcmp uno double %i.ak, 0.000000e+00
   %i.am = extractelement <2 x double> %4, i64 0
@@ -229,7 +229,8 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
   %or.cond = select i1 %i.al, i1 %i.an, i1 false
   br i1 %or.cond, label %bb.g, label %bb.k
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %bb.d, %bb.f
+  %5 = phi <2 x double> [ %4, %bb.f ], [ splat (double +qnan), %bb.d ]
   %i.ao = insertelement <2 x double> poison, double %1, i64 0
   %i.ap = insertelement <2 x double> %i.ao, double %0, i64 1 ; 4 uses
   %i.aq = tail call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.ap) ; 3 uses
@@ -287,7 +288,7 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %.thread.a, %bb.i, %bb.h, %bb.j, %bb.f
-  %i.cb = phi <2 x double> [ %i.bh, %bb.h ], [ %i.ca, %bb.j ], [ %4, %bb.i ], [ %4, %bb.f ], [ zeroinitializer, %.thread.a ] ; 2 uses
+  %i.cb = phi <2 x double> [ %i.bh, %bb.h ], [ %i.ca, %bb.j ], [ %5, %bb.i ], [ %4, %bb.f ], [ zeroinitializer, %.thread.a ] ; 2 uses
   %i.cc = extractelement <2 x double> %i.cb, i64 1
   %.fca.0.insert = insertvalue { double, double } poison, double %i.cc, 0
   %i.cd = extractelement <2 x double> %i.cb, i64 0

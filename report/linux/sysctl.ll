@@ -202,7 +202,7 @@ bb.w:                                             ; preds = %bb.v
   %i.by = add nsw i32 %i.q, -1                    ; 2 uses
   %i.bz = getelementptr i8, ptr %2, i64 %i.bw     ; 2 uses
   %.not72.peel = icmp eq i32 %i.by, 0
-  br i1 %.not72.peel, label %.critedge, label %.lr.ph241.peel.next
+  br i1 %.not72.peel, label %proc_skip_spaces.exit86.thread, label %.lr.ph241.peel.next
 
 bb.x:                                             ; preds = %.lr.ph241.peel.next
   %i.ca = add i32 %.in, -1                        ; 2 uses
@@ -247,17 +247,19 @@ proc_get_long.exit.thread:                        ; preds = %bb.p, %bb.n, %bb.l,
   %.not71 = icmp eq i64 %i.cn, 0
   br i1 %.not71, label %.critedge.thread, label %bb.x, !llvm.loop !29
 
-.critedge:                                        ; preds = %bb.x, %.split.us, %.split.us.preheader, %bb.w
-  %.us-phi = phi ptr [ %i.bz, %bb.w ], [ %2, %.split.us.preheader ], [ %2, %.split.us ], [ %i.cb, %bb.x ]
-  %.us-phi219 = phi i64 [ %i.bx, %bb.w ], [ %spec.select, %.split.us.preheader ], [ %i.bh, %.split.us ], [ %i.cn, %bb.x ] ; 2 uses
-  %.us-phi220 = phi ptr [ null, %bb.w ], [ %2, %.split.us.preheader ], [ %i.bg, %.split.us ], [ null, %bb.x ]
-  %.us-phi221 = phi i1 [ false, %bb.w ], [ true, %.split.us.preheader ], [ false, %.split.us ], [ false, %bb.x ] ; 2 uses
+.critedge:                                        ; preds = %bb.x, %.split.us, %.split.us.preheader
+  %.us-phi = phi ptr [ %2, %.split.us.preheader ], [ %2, %.split.us ], [ %i.cb, %bb.x ]
+  %.us-phi219 = phi i64 [ %spec.select, %.split.us.preheader ], [ %i.bh, %.split.us ], [ %i.cn, %bb.x ] ; 2 uses
+  %.us-phi220 = phi ptr [ %2, %.split.us.preheader ], [ %i.bg, %.split.us ], [ null, %bb.x ]
+  %.us-phi221 = phi i1 [ true, %.split.us.preheader ], [ false, %.split.us ], [ false, %bb.x ] ; 2 uses
   %or.cond5 = or i1 %i.l, %.us-phi221
   br i1 %or.cond5, label %.critedge.thread, label %proc_skip_spaces.exit86.thread
 
-proc_skip_spaces.exit86.thread:                   ; preds = %.critedge
-  store i8 10, ptr %.us-phi, align 1
-  %i.co = add i64 %.us-phi219, -1
+proc_skip_spaces.exit86.thread:                   ; preds = %bb.w, %.critedge
+  %.us-phi219313 = phi i64 [ %.us-phi219, %.critedge ], [ %i.bx, %bb.w ]
+  %.us-phi312 = phi ptr [ %.us-phi, %.critedge ], [ %i.bz, %bb.w ]
+  store i8 10, ptr %.us-phi312, align 1
+  %i.co = add i64 %.us-phi219313, -1
   br label %proc_skip_spaces.exit86.thread313
 
 .critedge.thread.loopexit:                        ; preds = %bb.k

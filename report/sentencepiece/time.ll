@@ -204,65 +204,75 @@ bb.a:
   br i1 %i.c, label %.preheader.i.1, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread
 
 .preheader.i.1:                                   ; preds = %bb.a
-  %scevgep.i = getelementptr i8, ptr %0, i64 2
+  %scevgep.i = getelementptr i8, ptr %0, i64 2    ; 3 uses
   %i.d = zext nneg i8 %i.a to i32
   %i.e = add nsw i32 %i.d, -48                    ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
-  %i.g = load i8, ptr %i.f, align 1, !tbaa !25    ; 2 uses
+  %i.g = load i8, ptr %i.f, align 1, !tbaa !25    ; 3 uses
   %i.h = add i8 %i.g, -48
-  %i.i = icmp ult i8 %i.h, 10                     ; 2 uses
-  %2 = mul nuw nsw i32 %i.e, 10
-  %3 = zext nneg i8 %i.g to i32
-  %4 = add nsw i32 %2, -48
-  %5 = add nsw i32 %4, %3
-  %.017.lcssa.i = select i1 %i.i, ptr %scevgep.i, ptr %i.f ; 5 uses
-  %.015.lcssa.i = select i1 %i.i, i32 %5, i32 %i.e ; 2 uses
-  %or.cond.i = icmp samesign ugt i32 %.015.lcssa.i, 23
-  %6 = icmp eq ptr %.017.lcssa.i, null
-  %or.cond = or i1 %6, %or.cond.i
-  br i1 %or.cond, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread, label %bb.b
+  %i.i = icmp ult i8 %i.h, 10
+  br i1 %i.i, label %2, label %.thread
 
-bb.b:                                             ; preds = %.preheader.i.1
-  %i.j = load i8, ptr %.017.lcssa.i, align 1, !tbaa !25
-  %.not = icmp eq i8 %i.j, 58
-  br i1 %.not, label %bb.c, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread
+2:                                                ; preds = %.preheader.i.1
+  %3 = mul nuw nsw i32 %i.e, 10
+  %4 = zext nneg i8 %i.g to i32
+  %5 = add nsw i32 %3, -48
+  %6 = add nsw i32 %5, %4                         ; 2 uses
+  %or.cond.i = icmp samesign ugt i32 %6, 23
+  %7 = icmp eq ptr %scevgep.i, null
+  %or.cond = or i1 %7, %or.cond.i
+  br i1 %or.cond, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread, label %thread-pre-split
+
+thread-pre-split:                                 ; preds = %2
+  %.pr = load i8, ptr %scevgep.i, align 1, !tbaa !25
+  br label %.thread
+
+.thread:                                          ; preds = %.preheader.i.1, %thread-pre-split
+  %8 = phi i8 [ %.pr, %thread-pre-split ], [ %i.g, %.preheader.i.1 ]
+  %.015.lcssa.i35 = phi i32 [ %6, %thread-pre-split ], [ %i.e, %.preheader.i.1 ]
+  %.017.lcssa.i34 = phi ptr [ %scevgep.i, %thread-pre-split ], [ %i.f, %.preheader.i.1 ] ; 3 uses
+  %.not = icmp eq i8 %8, 58
+  br i1 %.not, label %bb.b, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread
+
+bb.b:                                             ; preds = %.thread
+  %9 = getelementptr inbounds nuw i8, ptr %.017.lcssa.i34, i64 1
+  %i.j = load i8, ptr %9, align 1, !tbaa !25      ; 2 uses
+  %10 = add i8 %i.j, -48
+  %11 = icmp ult i8 %10, 10
+  br i1 %11, label %bb.c, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread
 
 bb.c:                                             ; preds = %bb.b
-  %i.k = getelementptr inbounds nuw i8, ptr %.017.lcssa.i, i64 1
+  %12 = zext nneg i8 %i.j to i32
+  %13 = add nsw i32 %12, -48                      ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %.017.lcssa.i34, i64 2 ; 2 uses
   %i.l = load i8, ptr %i.k, align 1, !tbaa !25    ; 2 uses
   %i.m = add i8 %i.l, -48
   %i.n = icmp ult i8 %i.m, 10
-  br i1 %i.n, label %.preheader.i11.1, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread
+  br i1 %i.n, label %.preheader.i11.1, label %bb.d
 
 .preheader.i11.1:                                 ; preds = %bb.c
-  %scevgep.i10 = getelementptr i8, ptr %.017.lcssa.i, i64 3
-  %7 = zext nneg i8 %i.l to i32
-  %8 = add nsw i32 %7, -48                        ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %.017.lcssa.i, i64 2 ; 2 uses
-  %9 = load i8, ptr %i.o, align 1, !tbaa !25      ; 2 uses
-  %10 = add i8 %9, -48
-  %11 = icmp ult i8 %10, 10                       ; 2 uses
-  %i.p = mul nuw nsw i32 %8, 10
-  %i.q = zext nneg i8 %9 to i32
+  %i.o = getelementptr i8, ptr %.017.lcssa.i34, i64 3 ; 2 uses
+  %i.p = mul nuw nsw i32 %13, 10
+  %i.q = zext nneg i8 %i.l to i32
   %i.r = add nsw i32 %i.p, -48
-  %i.s = add nsw i32 %i.r, %i.q
-  %.017.lcssa.i15 = select i1 %11, ptr %scevgep.i10, ptr %i.o ; 2 uses
-  %.015.lcssa.i16 = select i1 %11, i32 %i.s, i32 %8 ; 2 uses
-  %or.cond.i19 = icmp samesign ugt i32 %.015.lcssa.i16, 59
-  %i.t = icmp eq ptr %.017.lcssa.i15, null
+  %i.s = add nsw i32 %i.r, %i.q                   ; 2 uses
+  %or.cond.i19 = icmp samesign ugt i32 %i.s, 59
+  %i.t = icmp eq ptr %i.o, null
   %or.cond29 = or i1 %i.t, %or.cond.i19
   br i1 %or.cond29, label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread, label %bb.d
 
-bb.d:                                             ; preds = %.preheader.i11.1
-  %i.u = mul nuw nsw i32 %.015.lcssa.i, 60
-  %i.v = add nuw nsw i32 %.015.lcssa.i16, %i.u
+bb.d:                                             ; preds = %bb.c, %.preheader.i11.1
+  %.015.lcssa.i1642 = phi i32 [ %i.s, %.preheader.i11.1 ], [ %13, %bb.c ]
+  %.017.lcssa.i1541 = phi ptr [ %i.o, %.preheader.i11.1 ], [ %i.k, %bb.c ]
+  %i.u = mul nuw nsw i32 %.015.lcssa.i35, 60
+  %i.v = add nuw nsw i32 %.015.lcssa.i1642, %i.u
   %i.w = mul nuw nsw i32 %i.v, 60
   %i.x = zext nneg i32 %i.w to i64
   store i64 %i.x, ptr %1, align 8, !tbaa !20
   br label %_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread
 
-_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread: ; preds = %.preheader.i11.1, %bb.c, %.preheader.i.1, %bb.a, %bb.d, %bb.b
-  %.1 = phi ptr [ null, %.preheader.i.1 ], [ null, %.preheader.i11.1 ], [ null, %bb.b ], [ %.017.lcssa.i15, %bb.d ], [ null, %bb.c ], [ null, %bb.a ]
+_ZN6google8protobuf8internal12_GLOBAL__N_18ParseIntEPKciiiPi.exit.thread: ; preds = %.preheader.i11.1, %bb.b, %2, %bb.a, %bb.d, %.thread
+  %.1 = phi ptr [ null, %2 ], [ null, %.preheader.i11.1 ], [ null, %.thread ], [ %.017.lcssa.i1541, %bb.d ], [ null, %bb.b ], [ null, %bb.a ]
   ret ptr %.1
 }
 

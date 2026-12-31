@@ -202,7 +202,7 @@ bb.gh:                                            ; preds = %bb.ge
   %.sroa.30.8..sroa_idx642 = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.30, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.30.8..sroa_idx642, i64 16, i1 false), !noalias !2072
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ad), !noalias !1972
-  br label %bb.hi
+  br label %bb.hj
 
 bb.gi:                                            ; preds = %bb.gb
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa), !noalias !1972
@@ -491,17 +491,21 @@ bb.hh:                                            ; preds = %bb.hd
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !1972
   br label %_RINvXs0_NvXNvNtNtCset5b41vfmiv_13pingora_cache8eviction10simple_lru1__NtBb_4NodeNtNtCs54qMqBN3zRt_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1i_7Visitor9visit_mapQINtNtCsh8kAdcUVRtT_9rmp_serde6decode9MapAccessINtB2V_10ReadReaderRShENtNtB2X_6config13DefaultConfigEEBf_.exit
 
-bb.hi:                                            ; preds = %.loopexit165.i, %bb.gh, %.loopexit167.i, %bb.gu, %bb.gv, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i
-  %.sroa.28.1 = phi i64 [ %.sroa.28.2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %.sroa.12.i.sroa.4.0.copyload, %.loopexit165.i ], [ %.sroa.28.8.copyload640, %bb.gv ], [ %.sroa.577.0.copyload.i, %.loopexit167.i ], [ %.sroa.28.8.copyload637, %bb.gh ], [ %.sroa.28.8.copyload635, %bb.gu ] ; 3 uses
-  %.sroa.24.1 = phi i8 [ %.sroa.24.2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %.sroa.8141.0.copyload.i, %.loopexit165.i ], [ %.sroa.24.8.copyload627, %bb.gv ], [ %.sroa.24.9.copyload, %.loopexit167.i ], [ %.sroa.24.8.copyload624, %bb.gh ], [ %.sroa.24.8.copyload622, %bb.gu ] ; 3 uses
-  %.sroa.14.1 = phi i8 [ %.sroa.14.2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %.sroa.0140.0.copyload157.i, %.loopexit165.i ], [ %i.th, %bb.gv ], [ %i.tf, %.loopexit167.i ], [ %.sroa.14.8.copyload616, %bb.gh ], [ %.sroa.14.8.copyload615, %bb.gu ] ; 3 uses
-  %3 = phi ptr [ %i.tl, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %i.kr, %.loopexit165.i ], [ %i.kr, %bb.gv ], [ %i.kr, %.loopexit167.i ], [ %i.kr, %bb.gh ], [ %i.kr, %bb.gu ] ; 2 uses
-  %.sroa.058.6.i = phi i1 [ %i.tm, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ true, %.loopexit165.i ], [ true, %bb.gv ], [ true, %.loopexit167.i ], [ true, %bb.gh ], [ true, %bb.gu ]
+bb.hi:                                            ; preds = %.loopexit165.i, %.loopexit167.i, %bb.gu, %bb.gv, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i
+  %.sroa.28.1 = phi i64 [ %.sroa.28.2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %.sroa.12.i.sroa.4.0.copyload, %.loopexit165.i ], [ %.sroa.28.8.copyload640, %bb.gv ], [ %.sroa.28.8.copyload635, %bb.gu ], [ %.sroa.577.0.copyload.i, %.loopexit167.i ] ; 2 uses
+  %.sroa.24.1 = phi i8 [ %.sroa.24.2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %.sroa.8141.0.copyload.i, %.loopexit165.i ], [ %.sroa.24.8.copyload627, %bb.gv ], [ %.sroa.24.8.copyload622, %bb.gu ], [ %.sroa.24.9.copyload, %.loopexit167.i ] ; 2 uses
+  %.sroa.14.1 = phi i8 [ %.sroa.14.2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %.sroa.0140.0.copyload157.i, %.loopexit165.i ], [ %i.th, %bb.gv ], [ %.sroa.14.8.copyload615, %bb.gu ], [ %i.tf, %.loopexit167.i ] ; 2 uses
+  %3 = phi ptr [ %i.tl, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ %i.kr, %.loopexit165.i ], [ %i.kr, %bb.gv ], [ %i.kr, %bb.gu ], [ %i.kr, %.loopexit167.i ] ; 2 uses
+  %.sroa.058.6.i = phi i1 [ %i.tm, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCset5b41vfmiv_13pingora_cache3key15CompactCacheKeyEBF_.exit.i ], [ true, %.loopexit165.i ], [ true, %bb.gv ], [ true, %bb.gu ], [ true, %.loopexit167.i ]
   %i.tx = icmp ne ptr %3, null
   %or.cond.i = select i1 %i.tx, i1 %.sroa.058.6.i, i1 false
   br i1 %or.cond.i, label %bb.hj, label %_RINvXs0_NvXNvNtNtCset5b41vfmiv_13pingora_cache8eviction10simple_lru1__NtBb_4NodeNtNtCs54qMqBN3zRt_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1i_7Visitor9visit_mapQINtNtCsh8kAdcUVRtT_9rmp_serde6decode9MapAccessINtB2V_10ReadReaderRShENtNtB2X_6config13DefaultConfigEEBf_.exit.thread
 
-bb.hj:                                            ; preds = %bb.hi
+bb.hj:                                            ; preds = %bb.gh, %bb.hi
+  %4 = phi ptr [ %i.kr, %bb.gh ], [ %3, %bb.hi ]
+  %.sroa.14.11235 = phi i8 [ %.sroa.14.8.copyload616, %bb.gh ], [ %.sroa.14.1, %bb.hi ] ; 2 uses
+  %.sroa.24.11233 = phi i8 [ %.sroa.24.8.copyload624, %bb.gh ], [ %.sroa.24.1, %bb.hi ] ; 2 uses
+  %.sroa.28.11231 = phi i64 [ %.sroa.28.8.copyload637, %bb.gh ], [ %.sroa.28.1, %bb.hi ] ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !2091)
   %i.ty = getelementptr inbounds nuw i8, ptr %i.ae, i64 32
   %.val.i135.i = load ptr, ptr %i.ty, align 8, !alias.scope !2091, !noalias !1972, !noundef !5 ; 2 uses
@@ -519,13 +523,13 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6
   br i1 %i.ub, label %_RINvXs0_NvXNvNtNtCset5b41vfmiv_13pingora_cache8eviction10simple_lru1__NtBb_4NodeNtNtCs54qMqBN3zRt_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1i_7Visitor9visit_mapQINtNtCsh8kAdcUVRtT_9rmp_serde6decode9MapAccessINtB2V_10ReadReaderRShENtNtB2X_6config13DefaultConfigEEBf_.exit.thread, label %bb.hl
 
 bb.hl:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i
-  call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %3, i64 noundef range(i64 1, 0) %.val2.i137.i, i64 noundef 1) #17, !noalias !2092
+  call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %4, i64 noundef range(i64 1, 0) %.val2.i137.i, i64 noundef 1) #17, !noalias !2092
   br label %_RINvXs0_NvXNvNtNtCset5b41vfmiv_13pingora_cache8eviction10simple_lru1__NtBb_4NodeNtNtCs54qMqBN3zRt_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1i_7Visitor9visit_mapQINtNtCsh8kAdcUVRtT_9rmp_serde6decode9MapAccessINtB2V_10ReadReaderRShENtNtB2X_6config13DefaultConfigEEBf_.exit.thread
 
 _RINvXs0_NvXNvNtNtCset5b41vfmiv_13pingora_cache8eviction10simple_lru1__NtBb_4NodeNtNtCs54qMqBN3zRt_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1i_7Visitor9visit_mapQINtNtCsh8kAdcUVRtT_9rmp_serde6decode9MapAccessINtB2V_10ReadReaderRShENtNtB2X_6config13DefaultConfigEEBf_.exit.thread: ; preds = %.thread1224.a, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i, %bb.hl, %bb.hi
-  %.sroa.14.11232 = phi i8 [ %.sroa.6.i.sroa.0.0.copyload715, %.thread1224.a ], [ %.sroa.14.1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i ], [ %.sroa.14.1, %bb.hl ], [ %.sroa.14.1, %bb.hi ]
-  %.sroa.24.11231 = phi i8 [ %.sroa.6.i.sroa.7.0.copyload718, %.thread1224.a ], [ %.sroa.24.1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i ], [ %.sroa.24.1, %bb.hl ], [ %.sroa.24.1, %bb.hi ]
-  %.sroa.28.11230 = phi i64 [ %.sroa.6.i.sroa.9.0.copyload722, %.thread1224.a ], [ %.sroa.28.1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i ], [ %.sroa.28.1, %bb.hl ], [ %.sroa.28.1, %bb.hi ]
+  %.sroa.14.11232 = phi i8 [ %.sroa.14.11235, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i ], [ %.sroa.14.11235, %bb.hl ], [ %.sroa.14.1, %bb.hi ], [ %.sroa.6.i.sroa.0.0.copyload715, %.thread1224.a ]
+  %.sroa.24.11231 = phi i8 [ %.sroa.24.11233, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i ], [ %.sroa.24.11233, %bb.hl ], [ %.sroa.24.1, %bb.hi ], [ %.sroa.6.i.sroa.7.0.copyload718, %.thread1224.a ]
+  %.sroa.28.11230 = phi i64 [ %.sroa.28.11231, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxAhj10_EEECset5b41vfmiv_13pingora_cache.exit.i136.i ], [ %.sroa.28.11231, %bb.hl ], [ %.sroa.28.1, %bb.hi ], [ %.sroa.6.i.sroa.9.0.copyload722, %.thread1224.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !1972
   br label %bb.hm
 

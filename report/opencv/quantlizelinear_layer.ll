@@ -204,7 +204,7 @@ bb.ef:                                            ; preds = %bb.eb, %bb.dv
   %or.cond7 = select i1 %i.jp, i1 %i.qw, i1 false
   %or.cond9 = and i1 %i.ce, %or.cond7
   %or.cond11 = and i1 %i.cx, %or.cond9
-  %i.qx = icmp eq i32 %.1219, 5                   ; 3 uses
+  %i.qx = icmp eq i32 %.1219, 5                   ; 2 uses
   %or.cond13 = and i1 %i.qx, %or.cond11
   br i1 %or.cond13, label %bb.eg, label %bb.et
 
@@ -213,7 +213,7 @@ bb.eg:                                            ; preds = %.loopexit
           to label %bb.eh unwind label %bb.es
 
 bb.eh:                                            ; preds = %bb.eg
-  br i1 %i.qy, label %bb.ei, label %bb.et
+  br i1 %i.qy, label %bb.ei, label %bb.eu
 
 bb.ei:                                            ; preds = %bb.eh
   %i.qz = getelementptr inbounds nuw i8, ptr %39, i64 24
@@ -340,16 +340,18 @@ bb.es:                                            ; preds = %_ZNSt8functionIFvRK
           cleanup
   br label %.body
 
-bb.et:                                            ; preds = %.loopexit.thread, %bb.eh, %.loopexit
-  %75 = phi i1 [ %i.oy, %.loopexit.thread ], [ %i.qx, %bb.eh ], [ %i.qx, %.loopexit ] ; 2 uses
-  %.1646 = phi i32 [ %i.jo, %.loopexit.thread ], [ 1, %bb.eh ], [ %.1, %.loopexit ] ; 13 uses
-  %.2645 = phi i64 [ %.0213.lcssa, %.loopexit.thread ], [ %.2, %bb.eh ], [ %.2, %.loopexit ] ; 8 uses
-  %.1219644 = phi i32 [ %i.bx, %.loopexit.thread ], [ 5, %bb.eh ], [ %.1219, %.loopexit ] ; 2 uses
+bb.et:                                            ; preds = %.loopexit.thread, %.loopexit
+  %75 = phi i1 [ %i.oy, %.loopexit.thread ], [ %i.qx, %.loopexit ] ; 2 uses
+  %.1649 = phi i32 [ %i.jo, %.loopexit.thread ], [ %.1, %.loopexit ] ; 12 uses
+  %.2647 = phi i64 [ %.0213.lcssa, %.loopexit.thread ], [ %.2, %.loopexit ] ; 8 uses
+  %.1219646 = phi i32 [ %i.bx, %.loopexit.thread ], [ %.1219, %.loopexit ] ; 2 uses
   %or.cond15 = and i1 %i.cx, %75                  ; 2 uses
   %or.cond17 = and i1 %i.ce, %or.cond15
   br i1 %or.cond17, label %bb.eu, label %bb.fg
 
-bb.eu:                                            ; preds = %bb.et
+bb.eu:                                            ; preds = %bb.eh, %bb.et
+  %.1650 = phi i32 [ 1, %bb.eh ], [ %.1649, %bb.et ] ; 2 uses
+  %.2648 = phi i64 [ %.2, %bb.eh ], [ %.2647, %bb.et ]
   %i.sg = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.sh = load ptr, ptr %i.sg, align 8, !tbaa !178
   %i.si = getelementptr inbounds nuw i8, ptr %39, i64 24
@@ -370,13 +372,13 @@ bb.eu:                                            ; preds = %bb.et
   store ptr %i.sj, ptr %i.ah, align 8, !tbaa !76
   store ptr %i.sl, ptr %i.ai, align 8, !tbaa !77
   store ptr %i.sn, ptr %i.aj, align 8, !tbaa !77
-  store i32 %.1646, ptr %i.ak, align 4, !tbaa !66
-  store i64 %.2645, ptr %i.al, align 8, !tbaa !44
+  store i32 %.1650, ptr %i.ak, align 4, !tbaa !66
+  store i64 %.2648, ptr %i.al, align 8, !tbaa !44
   store i32 %4, ptr %i.am, align 4, !tbaa !66
   %.sroa.speculated = call i32 @llvm.smax.i32(i32 %4, i32 1) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an) #23
   %i.so = add nsw i32 %.sroa.speculated, -1
-  %i.sp = add i32 %i.so, %.1646
+  %i.sp = add i32 %i.so, %.1650
   %i.sq = sdiv i32 %i.sp, %.sroa.speculated       ; 2 uses
   store i32 %i.sq, ptr %i.an, align 4, !tbaa !66
   %i.sr = sext i32 %i.sq to i64
@@ -514,7 +516,7 @@ _ZN2cv3dnnL14quantizeLinearIffhEEvPKT_PKT0_PKT1_PS8_lili.exit: ; preds = %bb.fb,
   br label %bb.hx
 
 bb.fg:                                            ; preds = %bb.et
-  %i.tq = icmp eq i32 %.1219644, 7                ; 2 uses
+  %i.tq = icmp eq i32 %.1219646, 7                ; 2 uses
   %or.cond19 = and i1 %i.cx, %i.tq                ; 2 uses
   %or.cond21 = and i1 %i.ce, %or.cond19
   br i1 %or.cond21, label %bb.fh, label %bb.ft
@@ -540,13 +542,13 @@ bb.fh:                                            ; preds = %bb.fg
   store ptr %i.tu, ptr %i.z, align 8, !tbaa !94
   store ptr %i.tw, ptr %i.aa, align 8, !tbaa !77
   store ptr %i.ty, ptr %i.ab, align 8, !tbaa !77
-  store i32 %.1646, ptr %i.ac, align 4, !tbaa !66
-  store i64 %.2645, ptr %i.ad, align 8, !tbaa !44
+  store i32 %.1649, ptr %i.ac, align 4, !tbaa !66
+  store i64 %.2647, ptr %i.ad, align 8, !tbaa !44
   store i32 %4, ptr %i.ae, align 4, !tbaa !66
   %.sroa.speculated415 = call i32 @llvm.smax.i32(i32 %4, i32 1) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.af) #23
   %i.tz = add nsw i32 %.sroa.speculated415, -1
-  %i.ua = add i32 %i.tz, %.1646
+  %i.ua = add i32 %i.tz, %.1649
   %i.ub = sdiv i32 %i.ua, %.sroa.speculated415    ; 2 uses
   store i32 %i.ub, ptr %i.af, align 4, !tbaa !66
   %i.uc = sext i32 %i.ub to i64
@@ -708,13 +710,13 @@ bb.fu:                                            ; preds = %bb.ft
   store ptr %i.ve, ptr %i.r, align 8, !tbaa !76
   store ptr %i.vg, ptr %i.s, align 8, !tbaa !77
   store ptr %i.vi, ptr %i.t, align 8, !tbaa !77
-  store i32 %.1646, ptr %i.u, align 4, !tbaa !66
-  store i64 %.2645, ptr %i.v, align 8, !tbaa !44
+  store i32 %.1649, ptr %i.u, align 4, !tbaa !66
+  store i64 %.2647, ptr %i.v, align 8, !tbaa !44
   store i32 %4, ptr %i.w, align 4, !tbaa !66
   %.sroa.speculated435 = call i32 @llvm.smax.i32(i32 %4, i32 1) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x) #23
   %i.vj = add nsw i32 %.sroa.speculated435, -1
-  %i.vk = add i32 %i.vj, %.1646
+  %i.vk = add i32 %i.vj, %.1649
   %i.vl = sdiv i32 %i.vk, %.sroa.speculated435    ; 2 uses
   store i32 %i.vl, ptr %i.x, align 4, !tbaa !66
   %i.vm = sext i32 %i.vl to i64
@@ -876,13 +878,13 @@ bb.gh:                                            ; preds = %bb.gg
   store ptr %i.wo, ptr %i.j, align 8, !tbaa !94
   store ptr %i.wq, ptr %i.k, align 8, !tbaa !77
   store ptr %i.ws, ptr %i.l, align 8, !tbaa !77
-  store i32 %.1646, ptr %i.m, align 4, !tbaa !66
-  store i64 %.2645, ptr %i.n, align 8, !tbaa !44
+  store i32 %.1649, ptr %i.m, align 4, !tbaa !66
+  store i64 %.2647, ptr %i.n, align 8, !tbaa !44
   store i32 %4, ptr %i.o, align 4, !tbaa !66
   %.sroa.speculated455 = call i32 @llvm.smax.i32(i32 %4, i32 1) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p) #23
   %i.wt = add nsw i32 %.sroa.speculated455, -1
-  %i.wu = add i32 %i.wt, %.1646
+  %i.wu = add i32 %i.wt, %.1649
   %i.wv = sdiv i32 %i.wu, %.sroa.speculated455    ; 2 uses
   store i32 %i.wv, ptr %i.p, align 4, !tbaa !66
   %i.ww = sext i32 %i.wv to i64
@@ -1045,13 +1047,13 @@ bb.gu:                                            ; preds = %bb.gt
   store ptr %i.xy, ptr %i.b, align 8, !tbaa !76
   store ptr %i.ya, ptr %i.c, align 8, !tbaa !77
   store ptr %i.yc, ptr %i.d, align 8, !tbaa !77
-  store i32 %.1646, ptr %i.e, align 4, !tbaa !66
-  store i64 %.2645, ptr %i.f, align 8, !tbaa !44
+  store i32 %.1649, ptr %i.e, align 4, !tbaa !66
+  store i64 %.2647, ptr %i.f, align 8, !tbaa !44
   store i32 %4, ptr %i.g, align 4, !tbaa !66
   %.sroa.speculated475 = call i32 @llvm.smax.i32(i32 %4, i32 1) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #23
   %i.yd = add nsw i32 %.sroa.speculated475, -1
-  %i.ye = add i32 %i.yd, %.1646
+  %i.ye = add i32 %i.yd, %.1649
   %i.yf = sdiv i32 %i.ye, %.sroa.speculated475    ; 2 uses
   store i32 %i.yf, ptr %i.h, align 4, !tbaa !66
   %i.yg = sext i32 %i.yf to i64
@@ -1202,7 +1204,7 @@ bb.hh:                                            ; preds = %bb.hg
   %i.zk = load ptr, ptr %i.zj, align 8, !tbaa !178
   %i.zl = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.zm = load ptr, ptr %i.zl, align 8, !tbaa !178
-  invoke fastcc void @_ZN2cv3dnnL14quantizeLinearIfNS_6hfloatEaEEvPKT_PKT0_PKT1_PS9_lili(ptr noundef %i.zg, ptr noundef %i.zi, ptr noundef %i.zk, ptr noundef %i.zm, i64 noundef %.0215.lcssa, i32 noundef %.1646, i64 noundef %.2645, i32 noundef %4)
+  invoke fastcc void @_ZN2cv3dnnL14quantizeLinearIfNS_6hfloatEaEEvPKT_PKT0_PKT1_PS9_lili(ptr noundef %i.zg, ptr noundef %i.zi, ptr noundef %i.zk, ptr noundef %i.zm, i64 noundef %.0215.lcssa, i32 noundef %.1649, i64 noundef %.2647, i32 noundef %4)
           to label %bb.hx unwind label %bb.es
 
 bb.hi:                                            ; preds = %bb.hg
@@ -1218,7 +1220,7 @@ bb.hj:                                            ; preds = %bb.hi
   %i.zs = load ptr, ptr %i.zr, align 8, !tbaa !178
   %i.zt = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.zu = load ptr, ptr %i.zt, align 8, !tbaa !178
-  invoke fastcc void @_ZN2cv3dnnL14quantizeLinearINS_6hfloatEfaEEvPKT_PKT0_PKT1_PS9_lili(ptr noundef %i.zo, ptr noundef %i.zq, ptr noundef %i.zs, ptr noundef %i.zu, i64 noundef %.0215.lcssa, i32 noundef %.1646, i64 noundef %.2645, i32 noundef %4)
+  invoke fastcc void @_ZN2cv3dnnL14quantizeLinearINS_6hfloatEfaEEvPKT_PKT0_PKT1_PS9_lili(ptr noundef %i.zo, ptr noundef %i.zq, ptr noundef %i.zs, ptr noundef %i.zu, i64 noundef %.0215.lcssa, i32 noundef %.1649, i64 noundef %.2647, i32 noundef %4)
           to label %bb.hx unwind label %bb.es
 
 bb.hk:                                            ; preds = %bb.hi
@@ -1234,7 +1236,7 @@ bb.hl:                                            ; preds = %bb.hk
   %i.aaa = load ptr, ptr %i.zz, align 8, !tbaa !178
   %i.aab = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.aac = load ptr, ptr %i.aab, align 8, !tbaa !178
-  invoke fastcc void @_ZN2cv3dnnL14quantizeLinearINS_6hfloatES2_aEEvPKT_PKT0_PKT1_PS9_lili(ptr noundef %i.zw, ptr noundef %i.zy, ptr noundef %i.aaa, ptr noundef %i.aac, i64 noundef %.0215.lcssa, i32 noundef %.1646, i64 noundef %.2645, i32 noundef %4)
+  invoke fastcc void @_ZN2cv3dnnL14quantizeLinearINS_6hfloatES2_aEEvPKT_PKT0_PKT1_PS9_lili(ptr noundef %i.zw, ptr noundef %i.zy, ptr noundef %i.aaa, ptr noundef %i.aac, i64 noundef %.0215.lcssa, i32 noundef %.1649, i64 noundef %.2647, i32 noundef %4)
           to label %bb.hx unwind label %bb.es
 
 bb.hm:                                            ; preds = %bb.hk
@@ -1246,7 +1248,7 @@ bb.hm:                                            ; preds = %bb.hk
 bb.hn:                                            ; preds = %bb.hm
   %i.aad = load ptr, ptr %72, align 8, !tbaa !24
   call void @llvm.lifetime.start.p0(ptr nonnull %73) #23
-  invoke void @_ZN2cv12typeToStringB5cxx11Ei(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %73, i32 noundef %.1219644)
+  invoke void @_ZN2cv12typeToStringB5cxx11Ei(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %73, i32 noundef %.1219646)
           to label %bb.ho unwind label %bb.ht
 
 bb.ho:                                            ; preds = %bb.hn

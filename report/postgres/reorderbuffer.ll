@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.b
   %i.w = zext i32 %i.v to i64
   %i.x = shl nuw nsw i64 %i.w, 4
   %i.y = add nuw nsw i64 %i.x, 80
-  br label %ReorderBufferChangeSize.exit
+  br label %bb.k
 
 bb.i:                                             ; preds = %bb.b
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 32
@@ -225,14 +225,15 @@ bb.j:                                             ; preds = %bb.b
   %i.an = add i64 %i.am, 80
   br label %ReorderBufferChangeSize.exit
 
-ReorderBufferChangeSize.exit:                     ; preds = %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.b
-  %.2.i = phi i64 [ 80, %bb.b ], [ %i.an, %bb.j ], [ %i.t, %bb.g ], [ %i.y, %bb.h ], [ %i.aj, %bb.i ], [ %i.m, %bb.f ], [ %.0.i, %bb.e ] ; 4 uses
+ReorderBufferChangeSize.exit:                     ; preds = %bb.j, %bb.i, %bb.g, %bb.f, %bb.e, %bb.b
+  %.2.i = phi i64 [ 80, %bb.b ], [ %i.an, %bb.j ], [ %i.t, %bb.g ], [ %.0.i, %bb.e ], [ %i.aj, %bb.i ], [ %i.m, %bb.f ] ; 2 uses
   %i.ao = icmp eq i32 %i.b, 7
   %i.ap = icmp eq i64 %.2.i, 0
   %or.cond.i = or i1 %i.ao, %i.ap
   br i1 %or.cond.i, label %ReorderBufferChangeMemoryUpdate.exit, label %bb.k
 
-bb.k:                                             ; preds = %ReorderBufferChangeSize.exit
+bb.k:                                             ; preds = %bb.h, %ReorderBufferChangeSize.exit
+  %.2.i44 = phi i64 [ %i.y, %bb.h ], [ %.2.i, %ReorderBufferChangeSize.exit ] ; 3 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.ar = load ptr, ptr %i.aq, align 8            ; 4 uses
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 48
@@ -243,13 +244,13 @@ bb.k:                                             ; preds = %ReorderBufferChange
   %i.av = load i64, ptr %i.au, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 296 ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %.0..i, i64 320 ; 2 uses
-  %i.ay = sub i64 %i.av, %.2.i
+  %i.ay = sub i64 %i.av, %.2.i44
   store i64 %i.ay, ptr %i.au, align 8
   %i.az = load i64, ptr %i.aw, align 8
-  %i.ba = sub i64 %i.az, %.2.i
+  %i.ba = sub i64 %i.az, %.2.i44
   store i64 %i.ba, ptr %i.aw, align 8
   %i.bb = load i64, ptr %i.ax, align 8
-  %i.bc = sub i64 %i.bb, %.2.i
+  %i.bc = sub i64 %i.bb, %.2.i44
   store i64 %i.bc, ptr %i.ax, align 8
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8
@@ -536,7 +537,7 @@ bb.l:                                             ; preds = %dlist_push_tail.exi
   %i.aq = zext i32 %i.ap to i64
   %i.ar = shl nuw nsw i64 %i.aq, 4
   %i.as = add nuw nsw i64 %i.ar, 80
-  br label %ReorderBufferChangeSize.exit
+  br label %bb.o
 
 bb.m:                                             ; preds = %dlist_push_tail.exit
   %i.at = getelementptr inbounds nuw i8, ptr %3, i64 32
@@ -559,14 +560,15 @@ bb.n:                                             ; preds = %dlist_push_tail.exi
   %i.bh = add i64 %i.bg, 80
   br label %ReorderBufferChangeSize.exit
 
-ReorderBufferChangeSize.exit:                     ; preds = %bb.i, %bb.j, %bb.n, %bb.m, %bb.l, %bb.k, %dlist_push_tail.exit
-  %.2 = phi i64 [ 80, %dlist_push_tail.exit ], [ %i.bh, %bb.n ], [ %i.an, %bb.k ], [ %i.as, %bb.l ], [ %i.bd, %bb.m ], [ %i.ag, %bb.j ], [ %.0, %bb.i ] ; 4 uses
+ReorderBufferChangeSize.exit:                     ; preds = %bb.i, %bb.j, %bb.n, %bb.m, %bb.k, %dlist_push_tail.exit
+  %.2 = phi i64 [ 80, %dlist_push_tail.exit ], [ %i.bh, %bb.n ], [ %i.an, %bb.k ], [ %.0, %bb.i ], [ %i.bd, %bb.m ], [ %i.ag, %bb.j ] ; 2 uses
   %i.bi = icmp eq i32 %i.v, 7
   %i.bj = icmp eq i64 %.2, 0
   %or.cond = or i1 %i.bi, %i.bj
   br i1 %or.cond, label %ReorderBufferChangeMemoryUpdate.exit, label %bb.o
 
-bb.o:                                             ; preds = %ReorderBufferChangeSize.exit
+bb.o:                                             ; preds = %bb.l, %ReorderBufferChangeSize.exit
+  %.251 = phi i64 [ %i.as, %bb.l ], [ %.2, %ReorderBufferChangeSize.exit ] ; 3 uses
   %i.bk = load ptr, ptr %i.j, align 8             ; 5 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 48
   %i.bm = load ptr, ptr %i.bl, align 8            ; 2 uses
@@ -576,13 +578,13 @@ bb.o:                                             ; preds = %ReorderBufferChange
   %i.bo = load i64, ptr %i.bn, align 8            ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 296 ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %.0., i64 320 ; 2 uses
-  %i.br = add i64 %i.bo, %.2
+  %i.br = add i64 %i.bo, %.251
   store i64 %i.br, ptr %i.bn, align 8
   %i.bs = load i64, ptr %i.bp, align 8
-  %i.bt = add i64 %i.bs, %.2
+  %i.bt = add i64 %i.bs, %.251
   store i64 %i.bt, ptr %i.bp, align 8
   %i.bu = load i64, ptr %i.bq, align 8
-  %i.bv = add i64 %i.bu, %.2
+  %i.bv = add i64 %i.bu, %.251
   store i64 %i.bv, ptr %i.bq, align 8
   %.not37 = icmp eq i64 %i.bo, 0
   br i1 %.not37, label %bb.q, label %bb.p
@@ -985,7 +987,7 @@ bb.cv:                                            ; preds = %ReorderBufferChange
   %i.rs = zext i32 %i.rr to i64
   %i.rt = shl nuw nsw i64 %i.rs, 4
   %i.ru = add nuw nsw i64 %i.rt, 80
-  br label %ReorderBufferChangeSize.exit106
+  br label %bb.cy
 
 bb.cw:                                            ; preds = %ReorderBufferChangeMemoryUpdate.exit
   %i.rv = load ptr, ptr %i.hn, align 8            ; 2 uses
@@ -1006,14 +1008,15 @@ bb.cx:                                            ; preds = %ReorderBufferChange
   %i.sh = add i64 %i.sg, 80
   br label %ReorderBufferChangeSize.exit106
 
-ReorderBufferChangeSize.exit106:                  ; preds = %bb.cx, %bb.cw, %bb.cv, %bb.cu, %bb.ct, %bb.cs, %ReorderBufferChangeMemoryUpdate.exit
-  %.2.i102 = phi i64 [ 80, %ReorderBufferChangeMemoryUpdate.exit ], [ %i.sh, %bb.cx ], [ %i.rq, %bb.cu ], [ %i.ru, %bb.cv ], [ %i.se, %bb.cw ], [ %i.rl, %bb.ct ], [ %.0.i104, %bb.cs ] ; 4 uses
+ReorderBufferChangeSize.exit106:                  ; preds = %bb.cx, %bb.cw, %bb.cu, %bb.ct, %bb.cs, %ReorderBufferChangeMemoryUpdate.exit
+  %.2.i102 = phi i64 [ 80, %ReorderBufferChangeMemoryUpdate.exit ], [ %i.sh, %bb.cx ], [ %i.rq, %bb.cu ], [ %.0.i104, %bb.cs ], [ %i.se, %bb.cw ], [ %i.rl, %bb.ct ] ; 2 uses
   %i.si = icmp eq i32 %i.rb, 7
   %i.sj = icmp eq i64 %.2.i102, 0
   %or.cond.i108 = or i1 %i.si, %i.sj
   br i1 %or.cond.i108, label %ReorderBufferToastReplace.exit, label %bb.cy
 
-bb.cy:                                            ; preds = %ReorderBufferChangeSize.exit106
+bb.cy:                                            ; preds = %bb.cv, %ReorderBufferChangeSize.exit106
+  %.2.i102116 = phi i64 [ %i.ru, %bb.cv ], [ %.2.i102, %ReorderBufferChangeSize.exit106 ] ; 3 uses
   %i.sk = getelementptr inbounds nuw i8, ptr %.0245, i64 16
   %i.sl = load ptr, ptr %i.sk, align 8            ; 5 uses
   %i.sm = getelementptr inbounds nuw i8, ptr %i.sl, i64 48
@@ -1023,13 +1026,13 @@ bb.cy:                                            ; preds = %ReorderBufferChange
   %i.so = getelementptr inbounds nuw i8, ptr %i.sl, i64 312 ; 2 uses
   %i.sp = load i64, ptr %i.so, align 8            ; 2 uses
   %i.sq = getelementptr inbounds nuw i8, ptr %.0..i111, i64 320 ; 2 uses
-  %i.sr = add i64 %i.sp, %.2.i102
+  %i.sr = add i64 %i.sp, %.2.i102116
   store i64 %i.sr, ptr %i.so, align 8
   %i.ss = load i64, ptr %i.ee, align 8
-  %i.st = add i64 %i.ss, %.2.i102
+  %i.st = add i64 %i.ss, %.2.i102116
   store i64 %i.st, ptr %i.ee, align 8
   %i.su = load i64, ptr %i.sq, align 8
-  %i.sv = add i64 %i.su, %.2.i102
+  %i.sv = add i64 %i.su, %.2.i102116
   store i64 %i.sv, ptr %i.sq, align 8
   %.not37.i = icmp eq i64 %i.sp, 0
   br i1 %.not37.i, label %bb.da, label %bb.cz
@@ -1432,7 +1435,7 @@ bb.ar:                                            ; preds = %dlist_push_tail.exi
   %i.hv = zext i32 %i.hu to i64
   %i.hw = shl nuw nsw i64 %i.hv, 4
   %i.hx = add nuw nsw i64 %i.hw, 80
-  br label %ReorderBufferChangeSize.exit
+  br label %bb.au
 
 bb.as:                                            ; preds = %dlist_push_tail.exit
   %i.hy = getelementptr inbounds nuw i8, ptr %i.dl, i64 32
@@ -1455,14 +1458,15 @@ bb.at:                                            ; preds = %dlist_push_tail.exi
   %i.im = add i64 %i.il, 80
   br label %ReorderBufferChangeSize.exit
 
-ReorderBufferChangeSize.exit:                     ; preds = %bb.at, %bb.as, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %dlist_push_tail.exit
-  %.2.i = phi i64 [ 80, %dlist_push_tail.exit ], [ %i.im, %bb.at ], [ %i.hs, %bb.aq ], [ %i.hx, %bb.ar ], [ %i.ii, %bb.as ], [ %i.hl, %bb.ap ], [ %.0.i, %bb.ao ] ; 4 uses
+ReorderBufferChangeSize.exit:                     ; preds = %bb.at, %bb.as, %bb.aq, %bb.ap, %bb.ao, %dlist_push_tail.exit
+  %.2.i = phi i64 [ 80, %dlist_push_tail.exit ], [ %i.im, %bb.at ], [ %i.hs, %bb.aq ], [ %.0.i, %bb.ao ], [ %i.ii, %bb.as ], [ %i.hl, %bb.ap ] ; 2 uses
   %i.in = icmp eq i32 %i.ha, 7
   %i.io = icmp eq i64 %.2.i, 0
   %or.cond.i = or i1 %i.in, %i.io
   br i1 %or.cond.i, label %ReorderBufferRestoreChange.exit, label %bb.au
 
-bb.au:                                            ; preds = %ReorderBufferChangeSize.exit
+bb.au:                                            ; preds = %bb.ar, %ReorderBufferChangeSize.exit
+  %.2.i98 = phi i64 [ %i.hx, %bb.ar ], [ %.2.i, %ReorderBufferChangeSize.exit ] ; 3 uses
   %i.ip = getelementptr inbounds nuw i8, ptr %i.dl, i64 16
   %i.iq = load ptr, ptr %i.ip, align 8            ; 5 uses
   %i.ir = getelementptr inbounds nuw i8, ptr %i.iq, i64 48
@@ -1472,13 +1476,13 @@ bb.au:                                            ; preds = %ReorderBufferChange
   %i.it = getelementptr inbounds nuw i8, ptr %i.iq, i64 312 ; 2 uses
   %i.iu = load i64, ptr %i.it, align 8            ; 2 uses
   %i.iv = getelementptr inbounds nuw i8, ptr %.0..i, i64 320 ; 2 uses
-  %i.iw = add i64 %i.iu, %.2.i
+  %i.iw = add i64 %i.iu, %.2.i98
   store i64 %i.iw, ptr %i.it, align 8
   %i.ix = load i64, ptr %i.y, align 8
-  %i.iy = add i64 %i.ix, %.2.i
+  %i.iy = add i64 %i.ix, %.2.i98
   store i64 %i.iy, ptr %i.y, align 8
   %i.iz = load i64, ptr %i.iv, align 8
-  %i.ja = add i64 %i.iz, %.2.i
+  %i.ja = add i64 %i.iz, %.2.i98
   store i64 %i.ja, ptr %i.iv, align 8
   %.not37.i = icmp eq i64 %i.iu, 0
   br i1 %.not37.i, label %bb.aw, label %bb.av

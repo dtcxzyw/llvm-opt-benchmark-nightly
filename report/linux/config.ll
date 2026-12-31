@@ -202,7 +202,7 @@ bb.bq:                                            ; preds = %bb.bp
   br label %bb.em
 
 bb.br:                                            ; preds = %bb.bp, %bb.bo
-  %storemerge229 = phi i32 [ 9, %bb.bo ], [ 7, %bb.bp ] ; 2 uses
+  %storemerge229 = phi i64 [ 9, %bb.bo ], [ 7, %bb.bp ]
   %i.hk = getelementptr i8, ptr %.092162, i64 2
   %.val = load i8, ptr %i.hk, align 1
   %i.hl = and i8 %.val, 15
@@ -222,9 +222,8 @@ bb.bt:                                            ; preds = %bb.br
 bb.bu:                                            ; preds = %bb.bt
   %i.hp = load ptr, ptr %i.gx, align 8
   %i.hq = zext i8 %i.hn to i64
-  %i.hr = getelementptr [88 x i8], ptr %i.hp, i64 %i.hq ; 23 uses
-  %1 = zext nneg i32 %storemerge229 to i64
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef align 8 %i.hr, ptr noundef align 1 %.092162, i64 %1, i1 false)
+  %i.hr = getelementptr [88 x i8], ptr %i.hp, i64 %i.hq ; 24 uses
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef align 8 %i.hr, ptr noundef align 1 %.092162, i64 %storemerge229, i1 false)
   %i.hs = getelementptr i8, ptr %i.hr, i64 2      ; 17 uses
   %i.ht = load i8, ptr %i.hs, align 2             ; 2 uses
   %i.hu = zext i8 %i.ht to i32                    ; 3 uses
@@ -362,7 +361,7 @@ bb.ci:                                            ; preds = %bb.cg, %config_endp
   %i.jk = getelementptr i8, ptr %i.hr, i64 3      ; 13 uses
   %.val250 = load i8, ptr %i.jk, align 1
   %i.jl = and i8 %.val250, 3
-  switch i8 %i.jl, label %bb.cm [
+  switch i8 %i.jl, label %.thread [
     i8 3, label %bb.cj
     i8 1, label %bb.cl
   ]
@@ -412,17 +411,21 @@ fls.exit:                                         ; preds = %bb.ck
   %i.ke = select i1 %.not235, i32 %i.kd, i32 %.0217 ; 3 uses
   br label %bb.cm
 
+.thread:                                          ; preds = %bb.ci
+  %1 = getelementptr i8, ptr %i.hr, i64 6
+  br label %bb.co
+
 bb.cl:                                            ; preds = %bb.ci
   %i.kf = load i32, ptr %i.y, align 4
   %cond = icmp eq i32 %i.kf, 3
   %spec.select = select i1 %cond, i32 7, i32 4
   br label %bb.cm
 
-bb.cm:                                            ; preds = %bb.ci, %bb.cl, %bb.cj, %fls.exit, %bb.ck
-  %.1278 = phi i32 [ %storemerge229, %bb.ci ], [ 10, %bb.cj ], [ %spec.select, %bb.cl ], [ %i.ke, %fls.exit ], [ %.0277, %bb.ck ] ; 2 uses
-  %.1220 = phi i32 [ 0, %bb.ci ], [ 1, %bb.cj ], [ 1, %bb.cl ], [ %i.ke, %fls.exit ], [ %.0219, %bb.ck ]
-  %.1218 = phi i32 [ 255, %bb.ci ], [ 255, %bb.cj ], [ 16, %bb.cl ], [ %i.ke, %fls.exit ], [ %.0217, %bb.ck ]
-  %i.kg = getelementptr i8, ptr %i.hr, i64 6      ; 3 uses
+bb.cm:                                            ; preds = %bb.cl, %bb.cj, %fls.exit, %bb.ck
+  %.1278 = phi i32 [ %spec.select, %bb.cl ], [ 10, %bb.cj ], [ %.0277, %bb.ck ], [ %i.ke, %fls.exit ] ; 2 uses
+  %.1220 = phi i32 [ 1, %bb.cl ], [ 1, %bb.cj ], [ %.0219, %bb.ck ], [ %i.ke, %fls.exit ]
+  %.1218 = phi i32 [ 16, %bb.cl ], [ 255, %bb.cj ], [ %.0217, %bb.ck ], [ %i.ke, %fls.exit ]
+  %i.kg = getelementptr i8, ptr %i.hr, i64 6      ; 4 uses
   %i.kh = load i8, ptr %i.kg, align 2
   %i.ki = zext i8 %i.kh to i32                    ; 3 uses
   %i.kj = icmp samesign ugt i32 %.1220, %i.ki
@@ -438,7 +441,8 @@ bb.cn:                                            ; preds = %bb.cm
   store i8 %i.kn, ptr %i.kg, align 2
   br label %bb.co
 
-bb.co:                                            ; preds = %bb.cm, %bb.cn
+bb.co:                                            ; preds = %.thread, %bb.cm, %bb.cn
+  %2 = phi ptr [ %1, %.thread ], [ %i.kg, %bb.cm ], [ %i.kg, %bb.cn ]
   %i.ko = load i32, ptr %i.y, align 4
   %i.kp = icmp eq i32 %i.ko, 1
   br i1 %i.kp, label %bb.cp, label %bb.cs
@@ -454,7 +458,7 @@ bb.cq:                                            ; preds = %bb.cp
   %i.ks = zext i8 %i.kr to i32
   tail call void (ptr, ptr, ...) @_dev_notice(ptr noundef %i.c, ptr noundef @.str.39, i32 noundef range(i32 0, 256) %i.bd, i32 noundef range(i32 0, 256) %i.fb, i32 noundef range(i32 0, 256) %i.fo, i32 noundef %i.ks) #10
   store i8 3, ptr %i.jk, align 1
-  store i8 1, ptr %i.kg, align 2
+  store i8 1, ptr %2, align 2
   %i.kt = getelementptr i8, ptr %i.hr, i64 4      ; 2 uses
   %.val256 = load i16, ptr %i.kt, align 4
   %i.ku = and i16 %.val256, 2047

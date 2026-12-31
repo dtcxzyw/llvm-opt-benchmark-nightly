@@ -204,13 +204,13 @@ bb.nq:                                            ; preds = %bb.oa, %bb.nx, %bb.
   %.sroa.550.sroa.3.4.i = phi i32 [ %.sroa.550.sroa.3.5.i, %bb.oa ], [ %.sroa.550.sroa.3.5.i, %bb.nx ], [ %.sroa.550.sroa.3.0.i, %bb.ns ], [ %.sroa.550.sroa.3.0.i, %.loopexit.i ], [ %.sroa.550.sroa.3.0.i, %bb.np ], [ %.sroa.550.sroa.3.0.i, %bb.nv ] ; 2 uses
   %.sroa.550.sroa.2.4.i = phi i32 [ %.sroa.550.sroa.2.5.i, %bb.oa ], [ %.sroa.550.sroa.2.5.i, %bb.nx ], [ %.sroa.550.sroa.2.0.i, %bb.ns ], [ %.sroa.550.sroa.2.0.i, %.loopexit.i ], [ %.sroa.550.sroa.2.0.i, %bb.np ], [ %.sroa.550.sroa.2.0.i, %bb.nv ] ; 3 uses
   %.sroa.550.sroa.0.4.i = phi i64 [ %.sroa.550.sroa.0.5.i, %bb.oa ], [ %.sroa.550.sroa.0.5.i, %bb.nx ], [ %.sroa.550.sroa.0.0.i, %bb.ns ], [ %.sroa.550.sroa.0.0.i, %.loopexit.i ], [ %.sroa.550.sroa.0.0.i, %bb.np ], [ %.sroa.550.sroa.0.0.i, %bb.nv ]
-  %.sroa.8363.5.i = phi i32 [ %.sroa.8363.6.i, %bb.oa ], [ %.sroa.8363.6.i, %bb.nx ], [ %.sroa.8363.0.i, %bb.ns ], [ %.sroa.8363.0.i, %.loopexit.i ], [ %.sroa.8363.0.i, %bb.np ], [ %.sroa.8363.0.i, %bb.nv ] ; 5 uses
-  %.sroa.7360.5.i = phi i32 [ %.sroa.7360.6.i, %bb.oa ], [ %.sroa.7360.6.i, %bb.nx ], [ %.sroa.7360.0.i, %bb.ns ], [ %.sroa.7360.0.i, %.loopexit.i ], [ %.sroa.7360.0.i, %bb.np ], [ %.sroa.7360.0.i, %bb.nv ] ; 5 uses
-  %.sroa.7355.5.i = phi i64 [ %.sroa.7355.6.i, %bb.oa ], [ %.sroa.7355.6.i, %bb.nx ], [ %.sroa.7355.0.i, %bb.ns ], [ %.sroa.7355.0.i, %.loopexit.i ], [ %.sroa.7355.0.i, %bb.np ], [ %.sroa.7355.0.i, %bb.nv ] ; 5 uses
-  %.sroa.0350.5.i = phi i32 [ %.sroa.0350.6.i, %bb.oa ], [ %.sroa.0350.6.i, %bb.nx ], [ %.sroa.0350.0.i, %bb.ns ], [ %.sroa.0350.0.i, %.loopexit.i ], [ %.sroa.0350.0.i, %bb.np ], [ %.sroa.0350.0.i, %bb.nv ] ; 5 uses
+  %.sroa.8363.5.i = phi i32 [ %.sroa.8363.6.i, %bb.oa ], [ %.sroa.8363.6.i, %bb.nx ], [ %.sroa.8363.0.i, %bb.ns ], [ %.sroa.8363.0.i, %.loopexit.i ], [ %.sroa.8363.0.i, %bb.np ], [ %.sroa.8363.0.i, %bb.nv ] ; 2 uses
+  %.sroa.7360.5.i = phi i32 [ %.sroa.7360.6.i, %bb.oa ], [ %.sroa.7360.6.i, %bb.nx ], [ %.sroa.7360.0.i, %bb.ns ], [ %.sroa.7360.0.i, %.loopexit.i ], [ %.sroa.7360.0.i, %bb.np ], [ %.sroa.7360.0.i, %bb.nv ] ; 2 uses
+  %.sroa.7355.5.i = phi i64 [ %.sroa.7355.6.i, %bb.oa ], [ %.sroa.7355.6.i, %bb.nx ], [ %.sroa.7355.0.i, %bb.ns ], [ %.sroa.7355.0.i, %.loopexit.i ], [ %.sroa.7355.0.i, %bb.np ], [ %.sroa.7355.0.i, %bb.nv ] ; 2 uses
+  %.sroa.0350.5.i = phi i32 [ %.sroa.0350.6.i, %bb.oa ], [ %.sroa.0350.6.i, %bb.nx ], [ %.sroa.0350.0.i, %bb.ns ], [ %.sroa.0350.0.i, %.loopexit.i ], [ %.sroa.0350.0.i, %bb.np ], [ %.sroa.0350.0.i, %bb.nv ] ; 2 uses
   %.sroa.047.4.i = phi i32 [ %.sroa.047.5.i, %bb.oa ], [ %.sroa.047.5.i, %bb.nx ], [ %.sroa.047.0.i, %bb.ns ], [ %.sroa.047.0.i, %.loopexit.i ], [ %.sroa.047.0.i, %bb.np ], [ %.sroa.047.0.i, %bb.nv ] ; 2 uses
-  %.sroa.039.2.i = phi i8 [ 0, %bb.oa ], [ 0, %bb.nx ], [ 0, %bb.ns ], [ %.sroa.039.0.ph.i.ph3811, %.loopexit.i ], [ 1, %bb.np ], [ 0, %bb.nv ] ; 5 uses
-  %.sroa.036.3.i = phi i1 [ %i.apq, %bb.oa ], [ false, %bb.nx ], [ false, %bb.ns ], [ true, %.loopexit.i ], [ false, %bb.np ], [ %i.apo, %bb.nv ] ; 5 uses
+  %.sroa.039.2.i = phi i8 [ 0, %bb.oa ], [ 0, %bb.nx ], [ 0, %bb.ns ], [ %.sroa.039.0.ph.i.ph3811, %.loopexit.i ], [ 1, %bb.np ], [ 0, %bb.nv ]
+  %.sroa.036.3.i = phi i1 [ %i.apq, %bb.oa ], [ false, %bb.nx ], [ false, %bb.ns ], [ true, %.loopexit.i ], [ false, %bb.np ], [ %i.apo, %bb.nv ]
   %.not157.i = icmp eq i32 %.sroa.047.4.i, -2
   br i1 %.not157.i, label %.thread460.i, label %bb.ob
 
@@ -242,7 +242,7 @@ bb.nv:                                            ; preds = %bb.nu
   br label %bb.nq
 
 bb.nw:                                            ; preds = %bb.ix
-  br i1 %i.acl, label %bb.nx, label %.thread460.i
+  br i1 %i.acl, label %bb.nx, label %bb.qc
 
 bb.nx:                                            ; preds = %bb.nw, %._crit_edge.i23
   %.val189.i = phi i32 [ %i.ack, %bb.nw ], [ %.val189.pre.i, %._crit_edge.i23 ]
@@ -280,15 +280,9 @@ bb.ob:                                            ; preds = %bb.nq
   %i.apt = invoke noundef nonnull align 8 ptr @_RINvMs8_NvNtCs2O29vuvTAEJ_14ty_python_core10definition1__NtB8_10Definition4kindDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1k_(i32 noundef %i.apr, i32 noundef %i.aps, ptr noundef nonnull %i.abw, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.abv)
           to label %bb.oc unwind label %.thread453.loopexit.split-lp.loopexit.split-lp.i.loopexit
 
-.thread460.i:                                     ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i, %bb.op, %bb.oc, %bb.nw, %bb.nq
-  %.sroa.036.3477.i = phi i1 [ %.sroa.036.3.i, %bb.nq ], [ %.sroa.036.3.i, %bb.oc ], [ false, %bb.nw ], [ %.sroa.036.3.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i ], [ %.sroa.036.3.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i ], [ %.sroa.036.3.i, %bb.op ]
-  %.sroa.039.2476.i = phi i8 [ %.sroa.039.2.i, %bb.nq ], [ %.sroa.039.2.i, %bb.oc ], [ 0, %bb.nw ], [ %.sroa.039.2.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i ], [ %.sroa.039.2.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i ], [ %.sroa.039.2.i, %bb.op ]
-  %.sroa.0350.5475.i = phi i32 [ %.sroa.0350.5.i, %bb.nq ], [ %.sroa.0350.5.i, %bb.oc ], [ -2, %bb.nw ], [ %.sroa.0350.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i ], [ %.sroa.0350.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i ], [ %.sroa.0350.5.i, %bb.op ] ; 2 uses
-  %.sroa.7355.5474.i = phi i64 [ %.sroa.7355.5.i, %bb.nq ], [ %.sroa.7355.5.i, %bb.oc ], [ undef, %bb.nw ], [ %.sroa.7355.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i ], [ %.sroa.7355.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i ], [ %.sroa.7355.5.i, %bb.op ]
-  %.sroa.7360.5473.i = phi i32 [ %.sroa.7360.5.i, %bb.nq ], [ %.sroa.7360.5.i, %bb.oc ], [ undef, %bb.nw ], [ %.sroa.7360.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i ], [ %.sroa.7360.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i ], [ %.sroa.7360.5.i, %bb.op ]
-  %.sroa.8363.5472.i = phi i32 [ %.sroa.8363.5.i, %bb.nq ], [ %.sroa.8363.5.i, %bb.oc ], [ undef, %bb.nw ], [ %.sroa.8363.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i ], [ %.sroa.8363.5.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i ], [ %.sroa.8363.5.i, %bb.op ]
-  %i.apu = trunc nuw i8 %.sroa.039.2476.i to i1
-  %or.cond3.i = select i1 %.sroa.036.3477.i, i1 true, i1 %i.apu
+.thread460.i:                                     ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit52.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides23LocalOverrideDefinitionEBH_.exit.i.i, %bb.op, %bb.oc, %bb.nq
+  %i.apu = trunc nuw i8 %.sroa.039.2.i to i1
+  %or.cond3.i = select i1 %.sroa.036.3.i, i1 true, i1 %i.apu
   br i1 %or.cond3.i, label %bb.qb, label %bb.qc
 
 bb.oc:                                            ; preds = %bb.ob
@@ -691,11 +685,19 @@ bb.qa:                                            ; preds = %bb.ox, %bb.or
           to label %.thread.i277.i unwind label %bb.pz, !noalias !8362
 
 bb.qb:                                            ; preds = %_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides24check_explicit_overrides.exit.i, %bb.qd, %.thread460.i
+  %.sroa.8363.5472492.i = phi i32 [ %.sroa.8363.5472491.i, %_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides24check_explicit_overrides.exit.i ], [ %.sroa.8363.5472491.i, %bb.qd ], [ %.sroa.8363.5.i, %.thread460.i ]
+  %.sroa.7360.5473490.i = phi i32 [ %.sroa.7360.5473489.i, %_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides24check_explicit_overrides.exit.i ], [ %.sroa.7360.5473489.i, %bb.qd ], [ %.sroa.7360.5.i, %.thread460.i ]
+  %.sroa.7355.5474488.i = phi i64 [ %.sroa.7355.5474487.i, %_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides24check_explicit_overrides.exit.i ], [ %.sroa.7355.5474487.i, %bb.qd ], [ %.sroa.7355.5.i, %.thread460.i ]
+  %.sroa.0350.5475486.i = phi i32 [ %.sroa.0350.5475485.i, %_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides24check_explicit_overrides.exit.i ], [ %.sroa.0350.5475485.i, %bb.qd ], [ %.sroa.0350.5.i, %.thread460.i ] ; 2 uses
   %i.asb = load i32, ptr %i.ec, align 8, !range !52, !noalias !8273, !noundef !49
   %.not158.i = icmp eq i32 %i.asb, -2             ; 2 uses
   br i1 %.not158.i, label %bb.rr, label %bb.rt
 
-bb.qc:                                            ; preds = %.thread460.i
+bb.qc:                                            ; preds = %.thread460.i, %bb.nw
+  %.sroa.8363.5472491.i = phi i32 [ %.sroa.8363.5.i, %.thread460.i ], [ undef, %bb.nw ] ; 2 uses
+  %.sroa.7360.5473489.i = phi i32 [ %.sroa.7360.5.i, %.thread460.i ], [ undef, %bb.nw ] ; 2 uses
+  %.sroa.7355.5474487.i = phi i64 [ %.sroa.7355.5.i, %.thread460.i ], [ undef, %bb.nw ] ; 2 uses
+  %.sroa.0350.5475485.i = phi i32 [ %.sroa.0350.5.i, %.thread460.i ], [ -2, %bb.nw ] ; 2 uses
   %i.asc = load i32, ptr %i.xo, align 8, !range !60, !alias.scope !8272, !noundef !49
   %i.asd = load i32, ptr %i.xp, align 4, !alias.scope !8272, !noundef !49
   %i.ase = invoke noundef nonnull align 8 ptr @_RINvMs8_NvNtCs2O29vuvTAEJ_14ty_python_core10definition1__NtB8_10Definition4kindDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1k_(i32 noundef %i.asc, i32 noundef %i.asd, ptr noundef nonnull %i.abw, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.abv)
@@ -1037,7 +1039,7 @@ _RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types9overrides24check_explicit_overri
   br label %bb.qb
 
 bb.rr:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtCsheqz6YZvxwl_8smallvec8SmallVecANtNtNtCsoTR8nlGN3X_18ty_python_semantic5types8function12FunctionTypej1_EEB1h_.exit329.i, %bb.qb
-  %.not159.i = icmp eq i32 %.sroa.0350.5475.i, -2
+  %.not159.i = icmp eq i32 %.sroa.0350.5475486.i, -2
   br i1 %.not159.i, label %bb.rv, label %bb.rw
 
 bb.rs:                                            ; preds = %bb.rt
@@ -1081,13 +1083,13 @@ bb.rv:                                            ; preds = %bb.rx, %bb.rr
 
 bb.rw:                                            ; preds = %bb.rr
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dg), !noalias !8273
-  store i32 %.sroa.0350.5475.i, ptr %i.dg, align 4, !noalias !8273
-  store i64 %.sroa.7355.5474.i, ptr %.sroa.7355.0..sroa_idx358.i, align 4, !noalias !8273
+  store i32 %.sroa.0350.5475486.i, ptr %i.dg, align 4, !noalias !8273
+  store i64 %.sroa.7355.5474488.i, ptr %.sroa.7355.0..sroa_idx358.i, align 4, !noalias !8273
   %i.auj = load i32, ptr %i.xo, align 8, !range !60, !alias.scope !8272, !noundef !49
   %i.auk = load i32, ptr %i.xp, align 4, !alias.scope !8272, !noundef !49
   call void @llvm.lifetime.start.p0(ptr nonnull %i.co), !noalias !8273
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.co, ptr noundef nonnull readonly align 4 dereferenceable(12) %i.ij, i64 12, i1 false), !noalias !8298
-  invoke void @_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types10diagnostic32report_overridden_final_variable(ptr noundef nonnull align 8 %0, ptr noalias noundef nonnull readonly captures(address, read_provenance) %.sroa.01.0.i.i8, i64 noundef %.sroa.0.0.i.i7, i32 noundef %i.auj, i32 noundef %i.auk, ptr noalias noundef nonnull align 4 captures(address) dereferenceable(12) %i.dg, ptr noalias noundef nonnull align 4 captures(address) dereferenceable(12) %i.co, i32 noundef %.sroa.7360.5473.i, i32 %.sroa.8363.5472.i)
+  invoke void @_RNvNtNtCsoTR8nlGN3X_18ty_python_semantic5types10diagnostic32report_overridden_final_variable(ptr noundef nonnull align 8 %0, ptr noalias noundef nonnull readonly captures(address, read_provenance) %.sroa.01.0.i.i8, i64 noundef %.sroa.0.0.i.i7, i32 noundef %i.auj, i32 noundef %i.auk, ptr noalias noundef nonnull align 4 captures(address) dereferenceable(12) %i.dg, ptr noalias noundef nonnull align 4 captures(address) dereferenceable(12) %i.co, i32 noundef %.sroa.7360.5473490.i, i32 %.sroa.8363.5472492.i)
           to label %bb.rx unwind label %.thread453.loopexit.split-lp.loopexit.split-lp.i.loopexit
 
 bb.rx:                                            ; preds = %bb.rw

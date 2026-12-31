@@ -202,7 +202,7 @@ pmix_cmd_line_get_nth_instance.exit232:           ; preds = %bb.x, %bb.y, %pmix_
   %.0 = phi ptr [ %i.cu, %bb.y ], [ null, %pmix_cmd_line_get_param.exit ], [ null, %pmix_cmd_line_get_nth_instance.exit228 ], [ null, %bb.x ] ; 3 uses
   %.09.i.i233 = load ptr, ptr %i.ak, align 8, !tbaa !25 ; 5 uses
   %.not10.i.i234 = icmp eq ptr %.09.i.i233, %i.aj
-  br i1 %.not10.i.i234, label %pmix_cmd_line_is_taken.exit272, label %.lr.ph.i.i235
+  br i1 %.not10.i.i234, label %bb.af, label %.lr.ph.i.i235
 
 .lr.ph.i.i235:                                    ; preds = %pmix_cmd_line_get_nth_instance.exit232, %bb.z
   %.011.i.i236 = phi ptr [ %.0.i.i237, %bb.z ], [ %.09.i.i233, %pmix_cmd_line_get_nth_instance.exit232 ] ; 3 uses
@@ -220,7 +220,7 @@ bb.z:                                             ; preds = %.lr.ph.i.i235
 
 pmix_cmd_line_is_taken.exit:                      ; preds = %.lr.ph.i.i235, %bb.z
   %.08.i.ph.i = phi ptr [ null, %bb.z ], [ %.011.i.i236, %.lr.ph.i.i235 ]
-  %i.da = icmp ne ptr %.08.i.ph.i, null
+  %i.da = icmp ne ptr %.08.i.ph.i, null           ; 3 uses
   br label %.lr.ph.i.i242
 
 .lr.ph.i.i242:                                    ; preds = %pmix_cmd_line_is_taken.exit, %bb.aa
@@ -239,7 +239,7 @@ bb.aa:                                            ; preds = %.lr.ph.i.i242
 
 pmix_cmd_line_is_taken.exit250:                   ; preds = %.lr.ph.i.i242, %bb.aa
   %.08.i.ph.i247 = phi ptr [ null, %bb.aa ], [ %.011.i.i243, %.lr.ph.i.i242 ]
-  %i.dg = icmp ne ptr %.08.i.ph.i247, null
+  %i.dg = icmp ne ptr %.08.i.ph.i247, null        ; 3 uses
   br label %.lr.ph.i.i253
 
 .lr.ph.i.i253:                                    ; preds = %pmix_cmd_line_is_taken.exit250, %bb.ab
@@ -258,39 +258,35 @@ bb.ab:                                            ; preds = %.lr.ph.i.i253
 
 pmix_cmd_line_is_taken.exit261:                   ; preds = %.lr.ph.i.i253, %bb.ab
   %.08.i.ph.i258 = phi ptr [ null, %bb.ab ], [ %.011.i.i254, %.lr.ph.i.i253 ]
-  %i.dm = icmp ne ptr %.08.i.ph.i258, null
+  %i.dm = icmp ne ptr %.08.i.ph.i258, null        ; 3 uses
   br label %.lr.ph.i.i264
 
-.lr.ph.i.i264:                                    ; preds = %pmix_cmd_line_is_taken.exit261, %bb.ac
-  %.011.i.i265 = phi ptr [ %.0.i.i266, %bb.ac ], [ %.09.i.i233, %pmix_cmd_line_is_taken.exit261 ] ; 3 uses
+.lr.ph.i.i264:                                    ; preds = %pmix_cmd_line_is_taken.exit261, %pmix_cmd_line_get_param.exit.loopexit.i268.a
+  %.011.i.i265 = phi ptr [ %.0.i.i266, %pmix_cmd_line_get_param.exit.loopexit.i268.a ], [ %.09.i.i233, %pmix_cmd_line_is_taken.exit261 ] ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %.011.i.i265, i64 144
   %i.do = load ptr, ptr %i.dn, align 8, !tbaa !24
   %i.dp = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.do, ptr noundef nonnull readonly dereferenceable(9) @.str.17) #15
-  %i.dq = icmp eq i32 %i.dp, 0
-  br i1 %i.dq, label %pmix_cmd_line_get_param.exit.loopexit.i268.a, label %bb.ac
+  %i.dq = icmp eq i32 %i.dp, 0                    ; 2 uses
+  br i1 %i.dq, label %bb.ac, label %pmix_cmd_line_get_param.exit.loopexit.i268.a
 
 bb.ac:                                            ; preds = %.lr.ph.i.i264
+  %or.cond4427 = or i1 %i.da, %i.dg
+  %or.cond6428 = or i1 %or.cond4427, %i.dm
+  br label %bb.ad
+
+pmix_cmd_line_get_param.exit.loopexit.i268.a:     ; preds = %.lr.ph.i.i264
   %6 = getelementptr inbounds nuw i8, ptr %.011.i.i265, i64 120
   %.0.i.i266 = load ptr, ptr %6, align 8, !tbaa !25 ; 2 uses
   %.not.i.i267 = icmp eq ptr %.0.i.i266, %i.aj
-  br i1 %.not.i.i267, label %pmix_cmd_line_get_param.exit.loopexit.i268.a, label %.lr.ph.i.i264, !llvm.loop !0
+  br i1 %.not.i.i267, label %pmix_cmd_line_is_taken.exit272, label %.lr.ph.i.i264, !llvm.loop !0
 
-pmix_cmd_line_get_param.exit.loopexit.i268.a:     ; preds = %bb.ac, %.lr.ph.i.i264
-  %.08.i.ph.i269 = phi ptr [ null, %bb.ac ], [ %.011.i.i265, %.lr.ph.i.i264 ]
-  %7 = icmp ne ptr %.08.i.ph.i269, null
-  br label %pmix_cmd_line_is_taken.exit272
-
-pmix_cmd_line_is_taken.exit272:                   ; preds = %pmix_cmd_line_get_nth_instance.exit232, %pmix_cmd_line_get_param.exit.loopexit.i268.a
-  %.08.i.i260324 = phi i1 [ false, %pmix_cmd_line_get_nth_instance.exit232 ], [ %i.dm, %pmix_cmd_line_get_param.exit.loopexit.i268.a ] ; 2 uses
-  %.08.i.i314317323 = phi i1 [ false, %pmix_cmd_line_get_nth_instance.exit232 ], [ %i.da, %pmix_cmd_line_get_param.exit.loopexit.i268.a ] ; 2 uses
-  %.08.i.i249318322 = phi i1 [ false, %pmix_cmd_line_get_nth_instance.exit232 ], [ %i.dg, %pmix_cmd_line_get_param.exit.loopexit.i268.a ] ; 2 uses
-  %.08.i.i271 = phi i1 [ false, %pmix_cmd_line_get_nth_instance.exit232 ], [ %7, %pmix_cmd_line_get_param.exit.loopexit.i268.a ] ; 3 uses
-  %or.cond4 = or i1 %.08.i.i314317323, %.08.i.i249318322
-  %or.cond6.a = or i1 %or.cond4, %.08.i.i260324   ; 2 uses
-  %or.cond8 = or i1 %or.cond6.a, %.08.i.i271
+pmix_cmd_line_is_taken.exit272:                   ; preds = %pmix_cmd_line_get_param.exit.loopexit.i268.a
+  %or.cond6.a = or i1 %i.da, %i.dg
+  %or.cond8 = or i1 %or.cond6.a, %i.dm
   br i1 %or.cond8, label %bb.ad, label %bb.af
 
-bb.ad:                                            ; preds = %pmix_cmd_line_is_taken.exit272
+bb.ad:                                            ; preds = %bb.ac, %pmix_cmd_line_is_taken.exit272
+  %or.cond6430 = phi i1 [ %or.cond6428, %bb.ac ], [ true, %pmix_cmd_line_is_taken.exit272 ]
   %i.dr = insertelement <4 x ptr> poison, ptr %.0.i, i64 0
   %i.ds = insertelement <4 x ptr> %i.dr, ptr %.0.i217, i64 1
   %i.dt = insertelement <4 x ptr> %i.ds, ptr %.0.i226, i64 2
@@ -307,9 +303,14 @@ bb.ae:                                            ; preds = %bb.ad
   call void @exit(i32 noundef 1) #17
   unreachable
 
-bb.af:                                            ; preds = %bb.ad, %pmix_cmd_line_is_taken.exit272
+bb.af:                                            ; preds = %pmix_cmd_line_get_nth_instance.exit232, %bb.ad, %pmix_cmd_line_is_taken.exit272
+  %or.cond6350 = phi i1 [ false, %pmix_cmd_line_is_taken.exit272 ], [ %or.cond6430, %bb.ad ], [ false, %pmix_cmd_line_get_nth_instance.exit232 ]
+  %.08.i.i271349 = phi i1 [ false, %pmix_cmd_line_is_taken.exit272 ], [ %i.dq, %bb.ad ], [ false, %pmix_cmd_line_get_nth_instance.exit232 ] ; 2 uses
+  %.08.i.i249318322348 = phi i1 [ false, %pmix_cmd_line_is_taken.exit272 ], [ %i.dg, %bb.ad ], [ false, %pmix_cmd_line_get_nth_instance.exit232 ]
+  %.08.i.i314317323347 = phi i1 [ false, %pmix_cmd_line_is_taken.exit272 ], [ %i.da, %bb.ad ], [ false, %pmix_cmd_line_get_nth_instance.exit232 ]
+  %.08.i.i260324346 = phi i1 [ false, %pmix_cmd_line_is_taken.exit272 ], [ %i.dm, %bb.ad ], [ false, %pmix_cmd_line_get_nth_instance.exit232 ]
   %i.dy = icmp ne ptr %.0.i, null                 ; 2 uses
-  %or.cond20 = select i1 %or.cond6.a, i1 true, i1 %i.dy
+  %or.cond20 = select i1 %or.cond6350, i1 true, i1 %i.dy
   %i.dz = icmp ne ptr %.0.i217, null              ; 2 uses
   %or.cond22 = select i1 %or.cond20, i1 true, i1 %i.dz
   %i.ea = icmp ne ptr %.0.i226, null              ; 2 uses
@@ -331,7 +332,7 @@ bb.ah:                                            ; preds = %bb.ag
   unreachable
 
 bb.ai:                                            ; preds = %bb.ag
-  br i1 %.08.i.i314317323, label %bb.aj, label %bb.ak
+  br i1 %.08.i.i314317323347, label %bb.aj, label %bb.ak
 
 bb.aj:                                            ; preds = %bb.ai
   %i.eh = call i32 @pmix_register_client_attrs() #12 ; 0 uses
@@ -339,7 +340,7 @@ bb.aj:                                            ; preds = %bb.ai
   br label %bb.au
 
 bb.ak:                                            ; preds = %bb.ai
-  br i1 %.08.i.i249318322, label %bb.al, label %bb.am
+  br i1 %.08.i.i249318322348, label %bb.al, label %bb.am
 
 bb.al:                                            ; preds = %bb.ak
   %i.ej = call i32 @pmix_register_server_attrs() #12 ; 0 uses
@@ -347,7 +348,7 @@ bb.al:                                            ; preds = %bb.ak
   br label %bb.au
 
 bb.am:                                            ; preds = %bb.ak
-  br i1 %.08.i.i260324, label %bb.an, label %bb.ao
+  br i1 %.08.i.i260324346, label %bb.an, label %bb.ao
 
 bb.an:                                            ; preds = %bb.am
   %i.el = call i32 @pmix_register_tool_attrs() #12 ; 0 uses
@@ -401,7 +402,7 @@ bb.au:                                            ; preds = %bb.al, %bb.ap, %bb.
 
 bb.av:                                            ; preds = %bb.af
   %i.fa = icmp ne ptr %.0, null
-  %or.cond26.not = select i1 %.08.i.i271, i1 true, i1 %i.fa
+  %or.cond26.not = select i1 %.08.i.i271349, i1 true, i1 %i.fa
   br i1 %or.cond26.not, label %bb.az, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
@@ -706,7 +707,7 @@ pmix_obj_run_destructors.exit304:                 ; preds = %.lr.ph.i301, %bb.by
   call void @PMIx_Query_qualifiers_create(ptr noundef nonnull %5, i64 noundef 1) #12
   %i.jm = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.jn = load ptr, ptr %i.jm, align 8, !tbaa !66 ; 2 uses
-  br i1 %.08.i.i271, label %bb.bz, label %bb.ca
+  br i1 %.08.i.i271349, label %bb.bz, label %bb.ca
 
 bb.bz:                                            ; preds = %pmix_obj_run_destructors.exit304
   %i.jo = call i32 @PMIx_Info_load(ptr noundef %i.jn, ptr noundef nonnull @.str.51, ptr noundef null, i16 noundef zeroext 1) #12 ; 0 uses

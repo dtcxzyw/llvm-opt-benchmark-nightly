@@ -202,12 +202,12 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.w, %bb.x
   tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @quic_raise_non_normal_error(ptr noundef nonnull %1, ptr nonnull poison, i32 noundef 325, ptr noundef nonnull @__func__.expect_quic_as, i32 noundef 207, ptr noundef null)
-  br label %wrong_type.exit
+  br label %bb.ax
 
 quic_mutation_allowed.exit:                       ; preds = %bb.x
   %i.at = tail call fastcc i32 @quic_do_handshake(ptr noundef %1)
   %i.au = icmp slt i32 %i.at, 1
-  br i1 %i.au, label %wrong_type.exit, label %bb.z
+  br i1 %i.au, label %bb.ax, label %bb.z
 
 bb.z:                                             ; preds = %quic_mutation_allowed.exit
   %i.av = and i32 %2, 16
@@ -217,12 +217,12 @@ bb.z:                                             ; preds = %quic_mutation_allow
 bb.aa:                                            ; preds = %bb.z
   %i.aw = tail call fastcc i32 @qc_wait_for_default_xso_for_read(ptr noundef %1, i32 noundef 0)
   %.not99 = icmp eq i32 %i.aw, 0
-  br i1 %.not99, label %wrong_type.exit, label %qctx_lock_for_io.exit
+  br i1 %.not99, label %bb.ax, label %qctx_lock_for_io.exit
 
 bb.ab:                                            ; preds = %bb.z
   %i.ax = tail call fastcc i32 @qc_try_create_default_xso_for_write(ptr noundef %1)
   %.not98 = icmp eq i32 %i.ax, 0
-  br i1 %.not98, label %wrong_type.exit, label %qctx_lock_for_io.exit
+  br i1 %.not98, label %bb.ax, label %qctx_lock_for_io.exit
 
 qctx_lock_for_io.exit:                            ; preds = %bb.o, %bb.aa, %bb.ab, %bb.v
   %.0130 = phi i32 [ 1, %bb.aa ], [ 1, %bb.ab ], [ 1, %bb.v ], [ 0, %bb.o ] ; 3 uses
@@ -359,15 +359,16 @@ bb.aw:                                            ; preds = %bb.av
   store i32 0, ptr %i.bv, align 8, !tbaa !129
   br label %wrong_type.exit.thread
 
-wrong_type.exit:                                  ; preds = %bb.ah, %bb.ad, %bb.aq, %bb.ab, %bb.aa, %quic_mutation_allowed.exit, %bb.y
-  %or.cond3 = phi i1 [ false, %bb.aa ], [ false, %bb.ab ], [ %i.b, %bb.aq ], [ false, %bb.ah ], [ false, %bb.ad ], [ false, %quic_mutation_allowed.exit ], [ false, %bb.y ]
-  %.090 = phi i32 [ 0, %bb.aa ], [ 0, %bb.ab ], [ 1, %bb.aq ], [ 0, %bb.ah ], [ 0, %bb.ad ], [ 0, %quic_mutation_allowed.exit ], [ 0, %bb.y ] ; 2 uses
-  %.3 = phi i32 [ 1, %bb.aa ], [ 1, %bb.ab ], [ %.1, %bb.aq ], [ %.0130, %bb.ah ], [ %.0130, %bb.ad ], [ 1, %quic_mutation_allowed.exit ], [ 1, %bb.y ]
+wrong_type.exit:                                  ; preds = %bb.ah, %bb.ad, %bb.aq
+  %or.cond3 = phi i1 [ false, %bb.ah ], [ false, %bb.ad ], [ %i.b, %bb.aq ]
+  %.090 = phi i32 [ 0, %bb.ah ], [ 0, %bb.ad ], [ 1, %bb.aq ] ; 2 uses
+  %.3 = phi i32 [ %.0130, %bb.ah ], [ %.0130, %bb.ad ], [ %.1, %bb.aq ]
   %.not100 = icmp eq i32 %.3, 0
   %brmerge = or i1 %or.cond3, %.not100
   br i1 %brmerge, label %wrong_type.exit.thread, label %bb.ax
 
-bb.ax:                                            ; preds = %wrong_type.exit
+bb.ax:                                            ; preds = %bb.y, %bb.ab, %bb.aa, %quic_mutation_allowed.exit, %wrong_type.exit
+  %.090146 = phi i32 [ %.090, %wrong_type.exit ], [ 0, %quic_mutation_allowed.exit ], [ 0, %bb.aa ], [ 0, %bb.ab ], [ 0, %bb.y ]
   %.val104 = load ptr, ptr %1, align 8, !tbaa !163
   %i.bw = getelementptr i8, ptr %.val104, i64 88
   %.val104.val = load ptr, ptr %i.bw, align 8, !tbaa !149
@@ -375,8 +376,8 @@ bb.ax:                                            ; preds = %wrong_type.exit
   tail call void @ossl_crypto_mutex_unlock(ptr noundef %i.bx) #10
   br label %wrong_type.exit.thread
 
-wrong_type.exit.thread:                           ; preds = %bb.ar, %bb.at, %bb.aw, %bb.av, %bb.au, %bb.an, %bb.i, %bb.e, %bb.m, %.fold.split.i, %bb.aj, %bb.ap, %bb.b, %wrong_type.exit, %bb.ax
-  %.090138 = phi i32 [ %.090, %bb.ax ], [ %.090, %wrong_type.exit ], [ 0, %bb.b ], [ 0, %bb.ap ], [ 0, %bb.aj ], [ 0, %.fold.split.i ], [ 0, %bb.m ], [ 0, %bb.e ], [ 0, %bb.i ], [ 0, %bb.an ], [ 1, %bb.au ], [ 1, %bb.av ], [ 1, %bb.aw ], [ 1, %bb.at ], [ 1, %bb.ar ]
+wrong_type.exit.thread:                           ; preds = %bb.ar, %bb.aw, %bb.at, %bb.av, %bb.au, %bb.an, %bb.i, %bb.e, %bb.m, %.fold.split.i, %bb.aj, %bb.ap, %bb.b, %wrong_type.exit, %bb.ax
+  %.090138 = phi i32 [ %.090146, %bb.ax ], [ %.090, %wrong_type.exit ], [ 0, %bb.b ], [ 0, %bb.ap ], [ 0, %bb.aj ], [ 0, %.fold.split.i ], [ 0, %bb.m ], [ 0, %bb.e ], [ 0, %bb.i ], [ 0, %bb.an ], [ 1, %bb.au ], [ 1, %bb.av ], [ 1, %bb.at ], [ 1, %bb.aw ], [ 1, %bb.ar ]
   ret i32 %.090138
 }
 

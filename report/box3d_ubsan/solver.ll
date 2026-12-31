@@ -204,12 +204,12 @@ bb.az:                                            ; preds = %bb.ay, %bb.ap
   br i1 %i.rt, label %.lr.ph842.split.us.split.us, label %._crit_edge843, !llvm.loop !387
 
 ._crit_edge843:                                   ; preds = %bb.az, %bb.bc, %bb.bf, %bb.bi, %bb.bl, %bb.bo, %bb.br, %bb.bu, %bb.bx, %.loopexit.._crit_edge843_crit_edge
-  %.pre-phi1116 = phi i64 [ %.pre1115, %.loopexit.._crit_edge843_crit_edge ], [ %i.ps, %bb.bf ], [ %i.ps, %bb.bc ], [ %i.ps, %bb.bx ], [ %i.ps, %bb.bu ], [ %i.ps, %bb.br ], [ %i.ps, %bb.bo ], [ %i.ps, %bb.bl ], [ %i.ps, %bb.bi ], [ 0, %bb.az ]
-  %.pre-phi1114 = phi i64 [ %.pre1113, %.loopexit.._crit_edge843_crit_edge ], [ %i.pr, %bb.bf ], [ %i.pr, %bb.bc ], [ %i.pr, %bb.bx ], [ %i.pr, %bb.bu ], [ %i.pr, %bb.br ], [ %i.pr, %bb.bo ], [ %i.pr, %bb.bl ], [ %i.pr, %bb.bi ], [ %i.pr, %bb.az ]
+  %.pre-phi1116 = phi i64 [ %.pre1115, %.loopexit.._crit_edge843_crit_edge ], [ %i.ps, %bb.bx ], [ %i.ps, %bb.bc ], [ %i.ps, %bb.bu ], [ %i.ps, %bb.br ], [ %i.ps, %bb.bo ], [ %i.ps, %bb.bl ], [ %i.ps, %bb.bi ], [ %i.ps, %bb.bf ], [ 0, %bb.az ]
+  %.pre-phi1114 = phi i64 [ %.pre1113, %.loopexit.._crit_edge843_crit_edge ], [ %i.pr, %bb.bx ], [ %i.pr, %bb.bc ], [ %i.pr, %bb.bu ], [ %i.pr, %bb.br ], [ %i.pr, %bb.bo ], [ %i.pr, %bb.bl ], [ %i.pr, %bb.bi ], [ %i.pr, %bb.bf ], [ %i.pr, %bb.az ]
   %i.ru = icmp ne ptr %2, null, !nosanitize !9
   %i.rv = icmp eq i64 %.pre-phi1116, 0, !nosanitize !9
   %i.rw = and i1 %i.ru, %i.rv, !nosanitize !9
-  br i1 %i.rw, label %bb.bz, label %bb.by, !prof !10, !nosanitize !9
+  br i1 %i.rw, label %bb.bz, label %bb.by, !prof !394, !nosanitize !9
 
 .split845.us:                                     ; preds = %.lr.ph842.split.us.split.us, %bb.bx
   call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @373, i64 8) #11, !nosanitize !9
@@ -374,10 +374,10 @@ bb.bz:                                            ; preds = %._crit_edge843
   store <2 x i32> %i.ti, ptr %i.te, align 8, !tbaa !103
   %i.tj = getelementptr inbounds nuw i8, ptr %2, i64 152 ; 2 uses
   %i.tk = getelementptr inbounds nuw i8, ptr %4, i64 244
-  %i.tl = load i32, ptr %i.tj, align 8, !tbaa !394
+  %i.tl = load i32, ptr %i.tj, align 8, !tbaa !395
   %i.tm = load i32, ptr %i.tk, align 4, !tbaa !180
   %i.tn = call noundef i32 @llvm.smax.i32(i32 %i.tl, i32 %i.tm)
-  store i32 %i.tn, ptr %i.tj, align 8, !tbaa !394
+  store i32 %i.tn, ptr %i.tj, align 8, !tbaa !395
   %i.to = call float @b3GetMilliseconds(i64 noundef %i.a) #12 ; 2 uses
   %i.tp = call float @b3GetStallThreshold() #12
   %i.tq = fmul float %i.tp, 1.000000e+03
@@ -418,7 +418,7 @@ declare void @b3ComputeFatShapeAABB(ptr dead_on_unwind writable sret(%struct.b3A
 declare ptr @b3FindName(ptr noundef, i32 noundef) local_unnamed_addr #3
 
 ; Function Attrs: inlinehint nounwind uwtable
-define internal fastcc void @b3MakeRelativeSweep(ptr dead_on_unwind noalias nofree nonnull writable writeonly align 4 captures(none) %0, ptr noundef nonnull %1, <2 x float> %2, float %3) unnamed_addr #9 !func_sanitize !395 {
+define internal fastcc void @b3MakeRelativeSweep(ptr dead_on_unwind noalias nofree nonnull writable writeonly align 4 captures(none) %0, ptr noundef nonnull %1, <2 x float> %2, float %3) unnamed_addr #9 !func_sanitize !396 {
 bb.a:
   %i.a = ptrtoint ptr %1 to i64, !nosanitize !9   ; 2 uses
   %i.b = and i64 %i.a, 3, !nosanitize !9
@@ -466,7 +466,7 @@ declare void @b3ComputeShapeAABB(ptr dead_on_unwind writable sret(%struct.b3AABB
 declare i64 @b3DynamicTree_Query(ptr noundef, ptr noundef byval(%struct.b3AABB) align 8, i64 noundef, i1 noundef zeroext, ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal noundef zeroext i1 @b3ContinuousQueryCallback(i32 %0, i64 noundef %1, ptr noundef %2) #0 !func_sanitize !396 {
+define internal noundef zeroext i1 @b3ContinuousQueryCallback(i32 %0, i64 noundef %1, ptr noundef %2) #0 !func_sanitize !397 {
 bb.a:
   %3 = alloca %struct.b3Sweep, align 4            ; 4 uses
   %4 = alloca %struct.b3TOIOutput, align 4        ; 10 uses
@@ -716,7 +716,7 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %i.dq = getelementptr inbounds nuw i8, ptr %i.x, i64 4664
-  %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !397 ; 5 uses
+  %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !398 ; 5 uses
   %.not145 = icmp eq ptr %i.dr, null
   br i1 %.not145, label %.critedge, label %bb.af
 
@@ -769,7 +769,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.ak, %bb.aj
   %i.ep = getelementptr inbounds nuw i8, ptr %i.x, i64 4672
-  %i.eq = load ptr, ptr %i.ep, align 8, !tbaa !398
+  %i.eq = load ptr, ptr %i.ep, align 8, !tbaa !399
   %.sroa.532.0.insert.ext = zext i16 %i.ea to i64
   %.sroa.532.0.insert.shift = shl nuw i64 %.sroa.532.0.insert.ext, 48
   %.sroa.431.0.insert.ext = zext i16 %i.dy to i64
@@ -799,7 +799,7 @@ bb.am:                                            ; preds = %bb.ak, %bb.aj
   %i.ey = load float, ptr %i.ew, align 8, !tbaa !178
   call void @b3ShapeTimeOfImpact(ptr dead_on_unwind nonnull writable sret(%struct.b3TOIOutput) align 4 %4, ptr noundef nonnull %i.ag, ptr noundef nonnull %i.n, ptr noundef nonnull %3, ptr noundef nonnull %i.ex, float noundef %i.ey) #12
   %i.ez = getelementptr inbounds nuw i8, ptr %4, i64 28 ; 2 uses
-  %i.fa = load float, ptr %i.ez, align 4, !tbaa !400 ; 4 uses
+  %i.fa = load float, ptr %i.ez, align 4, !tbaa !401 ; 4 uses
   br i1 %.not, label %bb.ay, label %bb.an
 
 bb.an:                                            ; preds = %.critedge
@@ -932,7 +932,7 @@ bb.bg:                                            ; preds = %bb.be
   %i.gy = fadd <2 x float> %.sroa.011.0.copyload, %.sroa.09.0.copyload
   %i.gz = fadd float %.sroa.212.0.copyload, %.sroa.210.0.copyload
   %i.ha = getelementptr inbounds nuw i8, ptr %i.x, i64 4648
-  %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !401 ; 4 uses
+  %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !402 ; 4 uses
   %i.hc = getelementptr i8, ptr %i.hb, i64 -8
   %i.hd = load i32, ptr %i.hc, align 4, !nosanitize !9
   %i.he = icmp eq i32 %i.hd, -1056584962, !nosanitize !9
@@ -952,7 +952,7 @@ bb.bi:                                            ; preds = %bb.bh
 bb.bj:                                            ; preds = %bb.bg, %bb.bh
   %i.hj = getelementptr inbounds nuw i8, ptr %i.x, i64 4656
   %i.hk = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.hl = load ptr, ptr %i.hj, align 8, !tbaa !402
+  %i.hl = load ptr, ptr %i.hj, align 8, !tbaa !403
   %.sroa.518.0.insert.ext = zext i16 %i.gp to i64
   %.sroa.518.0.insert.shift = shl nuw i64 %.sroa.518.0.insert.ext, 48
   %.sroa.417.0.insert.ext = zext i16 %i.gn to i64
@@ -976,7 +976,7 @@ bb.bj:                                            ; preds = %bb.bg, %bb.bh
   %i.hq = load i32, ptr %i.hp, align 4, !tbaa !154
   %i.hr = or i32 %i.hq, 512
   store i32 %i.hr, ptr %i.hp, align 4, !tbaa !154
-  %i.hs = load float, ptr %i.ez, align 4, !tbaa !400
+  %i.hs = load float, ptr %i.ez, align 4, !tbaa !401
   store float %i.hs, ptr %i.ew, align 8, !tbaa !178
   %i.ht = getelementptr inbounds nuw i8, ptr %2, i64 236 ; 2 uses
   %i.hu = getelementptr inbounds nuw i8, ptr %4, i64 36
@@ -987,7 +987,7 @@ bb.bj:                                            ; preds = %bb.bg, %bb.bh
   %i.hy = getelementptr inbounds nuw i8, ptr %2, i64 244 ; 2 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %4, i64 44
   %i.ia = load i32, ptr %i.hy, align 4, !tbaa !180
-  %i.ib = load i32, ptr %i.hz, align 4, !tbaa !403
+  %i.ib = load i32, ptr %i.hz, align 4, !tbaa !404
   %i.ic = call noundef i32 @llvm.smax.i32(i32 %i.ia, i32 %i.ib)
   store i32 %i.ic, ptr %i.hy, align 4, !tbaa !180
   br label %bb.bk
@@ -1390,14 +1390,15 @@ begin_hunk_1_@llvm.smax.v2i32
 !391 = !{!385}
 !392 = !{!"branch_weights", i32 1, i32 1048574}
 !393 = !{!125, !6, i64 36}
-!394 = !{!125, !6, i64 152}
-!395 = !{i32 -1056584962, i32 -660171922}
-!396 = !{i32 -1056584962, i32 -1371165798}
-!397 = !{!69, !11, i64 4664}
-!398 = !{!69, !11, i64 4672}
-!399 = !{!"b3TOIOutput", !6, i64 0, !62, i64 4, !62, i64 16, !61, i64 28, !61, i64 32, !6, i64 36, !6, i64 40, !6, i64 44, !68, i64 48}
-!400 = !{!399, !61, i64 28}
-!401 = !{!69, !11, i64 4648}
-!402 = !{!69, !11, i64 4656}
-!403 = !{!399, !6, i64 44}
+!394 = !{!"branch_weights", i32 2147481600, i32 2048}
+!395 = !{!125, !6, i64 152}
+!396 = !{i32 -1056584962, i32 -660171922}
+!397 = !{i32 -1056584962, i32 -1371165798}
+!398 = !{!69, !11, i64 4664}
+!399 = !{!69, !11, i64 4672}
+!400 = !{!"b3TOIOutput", !6, i64 0, !62, i64 4, !62, i64 16, !61, i64 28, !61, i64 32, !6, i64 36, !6, i64 40, !6, i64 44, !68, i64 48}
+!401 = !{!400, !61, i64 28}
+!402 = !{!69, !11, i64 4648}
+!403 = !{!69, !11, i64 4656}
+!404 = !{!400, !6, i64 44}
 end_hunk_1

@@ -206,7 +206,7 @@ bb.t:                                             ; preds = %_RNvNtCs1xwejQucwHj
   br label %bb.u
 
 .thread80.i:                                      ; preds = %bb.cl, %.thread76.i, %bb.cj, %.body56.i, %bb.bn, %bb.bj, %.body.thread14.i.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.aq, %bb.ap, %bb.ai
-  %.pn.pn.i = phi { ptr, i32 } [ %i.dw, %bb.bj ], [ %lpad.thr_comm.split-lp.i, %bb.ai ], [ %eh.lpad-body57.i, %.body56.i ], [ %eh.lpad-body79.i, %.thread76.i ], [ %i.cv, %bb.ap ], [ %i.cw, %bb.aq ], [ %i.eh, %bb.bn ], [ %lpad.loopexit.split-lp55, %.body.thread14.i.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %eh.lpad-body79.i, %bb.cl ], [ %eh.lpad-body57.i, %bb.cj ]
+  %.pn.pn.i = phi { ptr, i32 } [ %i.dw, %bb.bj ], [ %lpad.thr_comm.split-lp.i, %bb.ai ], [ %eh.lpad-body57.i, %.body56.i ], [ %eh.lpad-body79.i, %.thread76.i ], [ %i.cv, %bb.ap ], [ %i.cw, %bb.aq ], [ %i.eh, %bb.bn ], [ %lpad.loopexit.split-lp55, %.body.thread14.i.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %eh.lpad-body79.i, %bb.cl ], [ %eh.lpad-body57.i55, %bb.cj ]
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(24) %i.n) #48
           to label %common.resume.i unwind label %bb.ck
 
@@ -609,7 +609,7 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNCNvYNtNtNtCs8frGy5WneL6_4fish5input5inp
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.666.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8.i)
-  %.pre.pre.i = load i64, ptr %i.k, align 8, !range !60, !noalias !3217 ; 6 uses
+  %.pre.pre.i = load i64, ptr %i.k, align 8, !range !60, !noalias !3217 ; 5 uses
   %i.el = and i64 %.sroa.5.0.i, 1099511627776
   %i.em = icmp ne i64 %i.el, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !3217
@@ -687,15 +687,15 @@ bb.ca:                                            ; preds = %bb.bw
           cleanup
   br label %.body56.i
 
-.loopexit.split-lp:                               ; preds = %bb.bz, %bb.ca
+.loopexit.split-lp:                               ; preds = %bb.ca, %bb.bz
   %lpad.loopexit.split-lp29 = landingpad { ptr, i32 }
           cleanup
-  br label %.body56.i
+  br label %bb.cj
 
-.body56.i:                                        ; preds = %.loopexit, %.loopexit.split-lp, %bb.cc
-  %.pre112.i = phi i64 [ %.pre114117.i, %bb.cc ], [ %.pre113.i.ph, %.loopexit ], [ %.pre.pre.i, %.loopexit.split-lp ]
-  %.sroa.06.0.lpad-body.i = phi i1 [ true, %bb.cc ], [ %.sroa.06.0.i.ph, %.loopexit ], [ true, %.loopexit.split-lp ]
-  %eh.lpad-body57.i = phi { ptr, i32 } [ %i.fh, %bb.cc ], [ %lpad.loopexit28, %.loopexit ], [ %lpad.loopexit.split-lp29, %.loopexit.split-lp ] ; 2 uses
+.body56.i:                                        ; preds = %.loopexit, %bb.cc
+  %.pre112.i = phi i64 [ %.pre114117.i, %bb.cc ], [ %.pre113.i.ph, %.loopexit ]
+  %.sroa.06.0.lpad-body.i = phi i1 [ true, %bb.cc ], [ %.sroa.06.0.i.ph, %.loopexit ]
+  %eh.lpad-body57.i = phi { ptr, i32 } [ %i.fh, %bb.cc ], [ %lpad.loopexit28, %.loopexit ] ; 2 uses
   %i.fd = icmp ne i64 %.pre112.i, -1
   %or.cond.i = and i1 %.sroa.06.0.lpad-body.i, %i.fd
   br i1 %or.cond.i, label %bb.cj, label %.thread80.i
@@ -783,7 +783,8 @@ bb.ci:                                            ; preds = %_RNCNCNvYNtNtNtCs8f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !3217
   br label %_RNCNCNvYNtNtNtCs8frGy5WneL6_4fish5input5input15InputEventQueueNtNtBa_6decode19InputEventQueuerExt12on_byte_reads0_00Bc_.exit.thread118.i
 
-bb.cj:                                            ; preds = %.body56.i
+bb.cj:                                            ; preds = %.loopexit.split-lp, %.body56.i
+  %eh.lpad-body57.i55 = phi { ptr, i32 } [ %lpad.loopexit.split-lp29, %.loopexit.split-lp ], [ %eh.lpad-body57.i, %.body56.i ]
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCs8frGy5WneL6_4fish5input5input9CharEventEBH_(ptr noalias nofree noundef align 8 dereferenceable(48) %i.k) #48
           to label %.thread80.i unwind label %bb.ck
 

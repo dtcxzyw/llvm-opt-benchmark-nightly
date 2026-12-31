@@ -202,7 +202,11 @@ bb.b:                                             ; preds = %bb.a
   %i.f = tail call noalias dereferenceable_or_null(358401) ptr @calloc(i64 noundef 1, i64 noundef 358401) #17 ; 2 uses
   store ptr %i.f, ptr %0, align 8, !tbaa !25
   %i.g = icmp eq ptr %i.f, null
-  br i1 %i.g, label %.sink.split, label %bb.c
+  br i1 %i.g, label %.thread74, label %bb.c
+
+.thread74:                                        ; preds = %bb.b
+  tail call void (i32, ptr, ...) @mprintf(i32 noundef 5, ptr noundef nonnull @.str.5) #14
+  br label %bb.o
 
 bb.c:                                             ; preds = %bb.b
   store i32 0, ptr %1, align 4, !tbaa !23
@@ -365,21 +369,22 @@ bb.m:                                             ; preds = %.loopexit
   store i32 %i.bo, ptr %i.bp, align 4, !tbaa !23
   br label %.sink.split
 
-.sink.split:                                      ; preds = %bb.b, %bb.a, %bb.m
-  %.str.4.sink = phi ptr [ @.str.1, %bb.m ], [ @.str.4, %bb.a ], [ @.str.5, %bb.b ]
-  %.04772.ph = phi i32 [ %.047.ph, %bb.m ], [ 8, %bb.a ], [ 8, %bb.b ]
-  %.ph111 = phi i1 [ %.ph, %bb.m ], [ true, %bb.a ], [ true, %bb.b ]
+.sink.split:                                      ; preds = %bb.a, %bb.m
+  %.str.4.sink = phi ptr [ @.str.1, %bb.m ], [ @.str.4, %bb.a ]
+  %.04772.ph = phi i32 [ %.047.ph, %bb.m ], [ 8, %bb.a ]
+  %.ph116 = phi i1 [ %.ph, %bb.m ], [ true, %bb.a ]
   tail call void (i32, ptr, ...) @mprintf(i32 noundef 5, ptr noundef nonnull %.str.4.sink) #14
   br label %bb.n
 
 bb.n:                                             ; preds = %.sink.split, %.loopexit
-  %.04772 = phi i32 [ %.047.ph, %.loopexit ], [ %.04772.ph, %.sink.split ]
-  %i.bq = phi i1 [ %.ph, %.loopexit ], [ %.ph111, %.sink.split ]
+  %.04772 = phi i32 [ %.047.ph, %.loopexit ], [ %.04772.ph, %.sink.split ] ; 2 uses
+  %i.bq = phi i1 [ %.ph, %.loopexit ], [ %.ph116, %.sink.split ]
   %.not96 = xor i1 %i.d, true
   %or.cond5 = and i1 %i.bq, %.not96
   br i1 %or.cond5, label %bb.o, label %bb.q
 
-bb.o:                                             ; preds = %bb.n
+bb.o:                                             ; preds = %.thread74, %bb.n
+  %.0477278 = phi i32 [ 8, %.thread74 ], [ %.04772, %bb.n ] ; 2 uses
   %i.br = load ptr, ptr %0, align 8, !tbaa !25    ; 2 uses
   %.not68 = icmp eq ptr %i.br, null
   br i1 %.not68, label %bb.q, label %bb.p
@@ -390,8 +395,9 @@ bb.p:                                             ; preds = %bb.o
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n
+  %.0477277 = phi i32 [ %.0477278, %bb.p ], [ %.0477278, %bb.o ], [ %.04772, %bb.n ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  ret i32 %.04772
+  ret i32 %.0477277
 }
 
 ; Function Attrs: mustprogress nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite, errnomem: write)

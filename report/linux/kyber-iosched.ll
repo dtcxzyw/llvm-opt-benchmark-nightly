@@ -204,7 +204,7 @@ find_next_bit.exit:                               ; preds = %bb.b
   %i.p = icmp sgt i32 %i.o, 3
   %i.q = select i1 %i.p, i1 true, i1 %i.n
   %spec.select.2 = select i1 %i.q, i1 true, i1 %i.l ; 6 uses
-  %i.r = getelementptr i8, ptr %0, i64 256        ; 2 uses
+  %i.r = getelementptr i8, ptr %0, i64 256        ; 3 uses
   %i.s = getelementptr i8, ptr %0, i64 -264       ; 2 uses
   %i.t = getelementptr i8, ptr %0, i64 -272       ; 3 uses
   %i.u = tail call fastcc i32 @calculate_percentile(ptr noundef %i.j, i32 noundef 0, i32 noundef 0, i32 noundef 99) #22, !srcloc !50 ; 5 uses
@@ -330,7 +330,11 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %.preheader59.preheader
   %i.dg = icmp slt i32 %i.u, 0
-  br i1 %i.dg, label %bb.g, label %bb.i
+  br i1 %i.dg, label %bb.g, label %.thread
+
+.thread:                                          ; preds = %bb.f
+  store i32 -1, ptr %i.r, align 4
+  br label %bb.j
 
 bb.g:                                             ; preds = %bb.f
   %i.dh = load i32, ptr %i.r, align 4
@@ -344,9 +348,9 @@ kyber_resize_domain.exit.thread:                  ; preds = %bb.h
   %i.dj = tail call fastcc i32 @calculate_percentile(ptr noundef %i.j, i32 noundef 1, i32 noundef 0, i32 noundef 99) #22, !srcloc !50
   br label %bb.o
 
-bb.i:                                             ; preds = %bb.h, %bb.f, %bb.g
-  %storemerge = phi i32 [ -1, %bb.f ], [ -1, %bb.g ], [ %i.u, %bb.h ]
-  %.1 = phi i32 [ %i.u, %bb.f ], [ %i.dh, %bb.g ], [ %i.u, %bb.h ] ; 3 uses
+bb.i:                                             ; preds = %bb.h, %bb.g
+  %storemerge = phi i32 [ %i.u, %bb.h ], [ -1, %bb.g ]
+  %.1 = phi i32 [ %i.u, %bb.h ], [ %i.dh, %bb.g ] ; 3 uses
   store i32 %storemerge, ptr %i.r, align 4
   %i.dk = icmp sgt i32 %.1, -1
   %i.dl = icmp sgt i32 %.1, 3
@@ -354,9 +358,10 @@ bb.i:                                             ; preds = %bb.h, %bb.f, %bb.g
   %or.cond55 = and i1 %i.dk, %or.cond
   br i1 %or.cond55, label %bb.j, label %kyber_resize_domain.exit
 
-bb.j:                                             ; preds = %bb.i
+bb.j:                                             ; preds = %.thread, %bb.i
+  %.190 = phi i32 [ %i.u, %.thread ], [ %.1, %bb.i ]
   %i.dm = load i32, ptr %i.s, align 8             ; 2 uses
-  %i.dn = add nuw i32 %.1, 1
+  %i.dn = add nuw i32 %.190, 1
   %i.do = mul i32 %i.dm, %i.dn
   %i.dp = lshr i32 %i.do, 2
   %i.dq = tail call i32 @llvm.umax.i32(i32 %i.dp, i32 1)

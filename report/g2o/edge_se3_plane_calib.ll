@@ -205,7 +205,7 @@ declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #17
 define linkonce_odr void @_ZN5Eigen8internal10AssignmentINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEENS_7ProductINS_9TransposeIKNS_3MapIS3_Li0ENS_6StrideILi0ELi0EEEEEEENS2_IdLi3ELi3ELi0ELi3ELi3EEELi0EEENS0_9assign_opIddEENS0_11Dense2DenseEvE3runERS3_RKSD_RKSF_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef nonnull align 1 dereferenceable(1) %2) local_unnamed_addr #18 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !99   ; 6 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !99   ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !107
   %.not = icmp eq i64 %i.d, %i.b
@@ -213,11 +213,19 @@ bb.a:
   %i.f = load i64, ptr %i.e, align 8
   %.not11 = icmp eq i64 %i.f, 3
   %or.cond15 = select i1 %.not, i1 %.not11, i1 false
-  br i1 %or.cond15, label %bb.d, label %bb.b
+  br i1 %or.cond15, label %.thread, label %bb.b
+
+.thread:                                          ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %4 = load ptr, ptr %3, align 8, !tbaa !280, !nonnull !86, !align !123
+  %.sroa.03.0.copyload25 = load ptr, ptr %1, align 8
+  %.sroa.4.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %.sroa.4.0.copyload27 = load i64, ptr %.sroa.4.0..sroa_idx26, align 8
+  br label %.preheader.lr.ph
 
 bb.b:                                             ; preds = %bb.a
   %i.g = icmp sgt i64 %i.b, 3074457345618258602
-  br i1 %i.g, label %bb.c, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit
+  br i1 %i.g, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.h = tail call ptr @__cxa_allocate_exception(i64 8) #27 ; 2 uses
@@ -225,30 +233,24 @@ bb.c:                                             ; preds = %bb.b
   tail call void @__cxa_throw(ptr nonnull %i.h, ptr nonnull @_ZTISt9bad_alloc, ptr nonnull @_ZNSt9bad_allocD1Ev) #29
   unreachable
 
-_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit: ; preds = %bb.b
-  %3 = mul nsw i64 %i.b, 3
-  tail call void @_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %3, i64 noundef %i.b, i64 noundef 3)
-  %.sroa.5.0.copyload.pre = load i64, ptr %i.a, align 8
-  %.pre18 = load i64, ptr %i.c, align 8, !tbaa !107
+bb.d:                                             ; preds = %bb.b
+  %5 = mul nsw i64 %i.b, 3
+  tail call void @_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %5, i64 noundef %i.b, i64 noundef 3)
+  %.sroa.5.0.copyload.pre = load i64, ptr %i.a, align 8 ; 4 uses
+  %.pre18 = load i64, ptr %i.c, align 8, !tbaa !107 ; 2 uses
   %.pre19 = load i64, ptr %i.e, align 8
-  %4 = icmp eq i64 %.pre19, 3
-  br label %bb.d
-
-bb.d:                                             ; preds = %bb.a, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit
-  %.not8 = phi i1 [ true, %bb.a ], [ %4, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit ]
-  %5 = phi i64 [ %i.b, %bb.a ], [ %.pre18, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit ] ; 2 uses
-  %.sroa.5.0.copyload = phi i64 [ %i.b, %bb.a ], [ %.sroa.5.0.copyload.pre, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit ] ; 4 uses
+  %6 = icmp eq i64 %.pre19, 3
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !280, !nonnull !86, !align !123
-  %.sroa.03.0.copyload = load ptr, ptr %1, align 8 ; 3 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !280, !nonnull !86, !align !123 ; 2 uses
+  %.sroa.03.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.4.0.copyload = load i64, ptr %.sroa.4.0..sroa_idx, align 8 ; 3 uses
-  %.not12 = icmp eq i64 %5, %.sroa.5.0.copyload
-  %or.cond = select i1 %.not12, i1 %.not8, i1 false
+  %.sroa.4.0.copyload = load i64, ptr %.sroa.4.0..sroa_idx, align 8 ; 2 uses
+  %.not12 = icmp eq i64 %.pre18, %.sroa.5.0.copyload.pre
+  %or.cond = select i1 %.not12, i1 %6, i1 false
   br i1 %or.cond, label %.preheader.lr.ph, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.k = icmp sgt i64 %.sroa.5.0.copyload, 3074457345618258602
+  %i.k = icmp sgt i64 %.sroa.5.0.copyload.pre, 3074457345618258602
   br i1 %i.k, label %.noexc, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit13
 
 .noexc:                                           ; preds = %bb.e
@@ -258,8 +260,8 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit13: ; preds = %bb.e
-  %i.m = mul nsw i64 %.sroa.5.0.copyload, 3
-  tail call void @_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.m, i64 noundef %.sroa.5.0.copyload, i64 noundef 3)
+  %i.m = mul nsw i64 %.sroa.5.0.copyload.pre, 3
+  tail call void @_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.m, i64 noundef %.sroa.5.0.copyload.pre, i64 noundef 3)
   %.pr = load i64, ptr %i.e, align 8, !tbaa !108  ; 2 uses
   %i.n = icmp sgt i64 %.pr, 0
   br i1 %i.n, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge, label %_ZN5Eigen8internal20generic_product_implINS_9TransposeIKNS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEEENS4_IdLi3ELi3ELi0ELi3ELi3EEENS_10DenseShapeESC_Li3EE6evalToIS5_EEvRT_RKSA_RKSB_.exit
@@ -268,27 +270,30 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %.pre = load i64, ptr %i.c, align 8, !tbaa !107
   br label %.preheader.lr.ph
 
-.preheader.lr.ph:                                 ; preds = %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge, %bb.d
-  %6 = phi i64 [ %.pre, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ %5, %bb.d ] ; 6 uses
-  %7 = phi i64 [ %.pr, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ 3, %bb.d ]
+.preheader.lr.ph:                                 ; preds = %.thread, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge, %bb.d
+  %.sroa.4.0.copyload31 = phi i64 [ %.sroa.4.0.copyload, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ %.sroa.4.0.copyload, %bb.d ], [ %.sroa.4.0.copyload27, %.thread ] ; 3 uses
+  %.sroa.03.0.copyload30 = phi ptr [ %.sroa.03.0.copyload, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ %.sroa.03.0.copyload, %bb.d ], [ %.sroa.03.0.copyload25, %.thread ] ; 3 uses
+  %7 = phi ptr [ %i.j, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ %i.j, %bb.d ], [ %4, %.thread ]
+  %8 = phi i64 [ %.pre, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ %.pre18, %bb.d ], [ %i.b, %.thread ] ; 6 uses
+  %9 = phi i64 [ %.pr, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit..preheader.lr.ph_crit_edge ], [ 3, %bb.d ], [ 3, %.thread ]
   %i.o = load ptr, ptr %0, align 8, !tbaa !106
-  %i.p = icmp sgt i64 %6, 0
+  %i.p = icmp sgt i64 %8, 0
   br i1 %i.p, label %.preheader.preheader, label %_ZN5Eigen8internal20generic_product_implINS_9TransposeIKNS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEEENS4_IdLi3ELi3ELi0ELi3ELi3EEENS_10DenseShapeESC_Li3EE6evalToIS5_EEvRT_RKSA_RKSB_.exit
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %xtraiter = and i64 %6, 1
-  %i.q = icmp eq i64 %6, 1
-  %unroll_iter = and i64 %6, 9223372036854775806
+  %xtraiter = and i64 %8, 1
+  %i.q = icmp eq i64 %8, 1
+  %unroll_iter = and i64 %8, 9223372036854775806
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  %lcmp.mod24 = trunc i64 %6 to i1
+  %lcmp.mod24 = trunc i64 %8 to i1
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
   %.0810 = phi i64 [ %i.af, %._crit_edge ], [ 0, %.preheader.preheader ] ; 3 uses
-  %i.r = mul nuw nsw i64 %.0810, %6
+  %i.r = mul nuw nsw i64 %.0810, %8
   %invariant.gep = getelementptr [8 x i8], ptr %i.o, i64 %i.r ; 3 uses
   %.idx.i = mul nuw nsw i64 %.0810, 24
-  %i.s = getelementptr inbounds nuw i8, ptr %i.j, i64 %.idx.i ; 4 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %7, i64 %.idx.i ; 4 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 16 ; 3 uses
   br i1 %i.q, label %.epil.preheader, label %.preheader.new
 
@@ -299,8 +304,8 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %.09.epil.init = phi i64 [ 0, %.preheader ], [ %i.bd, %._crit_edge.unr-lcssa ] ; 2 uses
   tail call void @llvm.assume(i1 %lcmp.mod24)
   %gep.epil = getelementptr [8 x i8], ptr %invariant.gep, i64 %.09.epil.init
-  %i.u = mul nsw i64 %.09.epil.init, %.sroa.4.0.copyload
-  %i.v = getelementptr inbounds [8 x i8], ptr %.sroa.03.0.copyload, i64 %i.u ; 2 uses
+  %i.u = mul nsw i64 %.09.epil.init, %.sroa.4.0.copyload31
+  %i.v = getelementptr inbounds [8 x i8], ptr %.sroa.03.0.copyload30, i64 %i.u ; 2 uses
   %i.w = load <2 x double>, ptr %i.v, align 1, !tbaa !8
   %i.x = load <2 x double>, ptr %i.s, align 8, !tbaa !8
   %i.y = fmul <2 x double> %i.w, %i.x             ; 2 uses
@@ -317,15 +322,15 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
 
 ._crit_edge:                                      ; preds = %._crit_edge.unr-lcssa, %.epil.preheader
   %i.af = add nuw nsw i64 %.0810, 1               ; 2 uses
-  %exitcond12.not = icmp eq i64 %i.af, %7
+  %exitcond12.not = icmp eq i64 %i.af, %9
   br i1 %exitcond12.not, label %_ZN5Eigen8internal20generic_product_implINS_9TransposeIKNS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEEENS4_IdLi3ELi3ELi0ELi3ELi3EEENS_10DenseShapeESC_Li3EE6evalToIS5_EEvRT_RKSA_RKSB_.exit, label %.preheader, !llvm.loop !276
 
 .preheader.new:                                   ; preds = %.preheader, %.preheader.new
   %.09 = phi i64 [ %i.bd, %.preheader.new ], [ 0, %.preheader ] ; 4 uses
   %niter = phi i64 [ %niter.next.1, %.preheader.new ], [ 0, %.preheader ]
   %gep = getelementptr [8 x i8], ptr %invariant.gep, i64 %.09
-  %i.ag = mul nsw i64 %.09, %.sroa.4.0.copyload
-  %i.ah = getelementptr inbounds [8 x i8], ptr %.sroa.03.0.copyload, i64 %i.ag ; 2 uses
+  %i.ag = mul nsw i64 %.09, %.sroa.4.0.copyload31
+  %i.ah = getelementptr inbounds [8 x i8], ptr %.sroa.03.0.copyload30, i64 %i.ag ; 2 uses
   %i.ai = load <2 x double>, ptr %i.ah, align 1, !tbaa !8
   %i.aj = load <2 x double>, ptr %i.s, align 8, !tbaa !8
   %i.ak = fmul <2 x double> %i.ai, %i.aj          ; 2 uses
@@ -340,8 +345,8 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   store double %i.aq, ptr %gep, align 8, !tbaa !43
   %i.ar = or disjoint i64 %.09, 1                 ; 2 uses
   %gep.1 = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.ar
-  %i.as = mul nsw i64 %i.ar, %.sroa.4.0.copyload
-  %i.at = getelementptr inbounds [8 x i8], ptr %.sroa.03.0.copyload, i64 %i.as ; 2 uses
+  %i.as = mul nsw i64 %i.ar, %.sroa.4.0.copyload31
+  %i.at = getelementptr inbounds [8 x i8], ptr %.sroa.03.0.copyload30, i64 %i.as ; 2 uses
   %i.au = load <2 x double>, ptr %i.at, align 1, !tbaa !8
   %i.av = load <2 x double>, ptr %i.s, align 8, !tbaa !8
   %i.aw = fmul <2 x double> %i.au, %i.av          ; 2 uses

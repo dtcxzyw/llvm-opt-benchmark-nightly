@@ -204,7 +204,7 @@ sub_0115:
   %i.c = getelementptr inbounds [8 x i8], ptr %5, i64 %i.b ; 6 uses
   %i.d = getelementptr inbounds i8, ptr %7, i64 -8 ; 28 uses
   %i.e = load i8, ptr %0, align 1                 ; 2 uses
-  switch i8 %i.e, label %.tail [
+  switch i8 %i.e, label %bb.d [
     i8 71, label %.tail114.thread
     i8 83, label %sub_1112
     i8 84, label %sub_1
@@ -213,7 +213,7 @@ sub_0115:
 .tail114.thread:                                  ; preds = %sub_0115
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.g = load i8, ptr %i.f, align 1
-  %14 = icmp ne i8 %i.g, 69
+  %14 = icmp eq i8 %i.g, 69
   br label %.tail
 
 sub_1112:                                         ; preds = %sub_0115
@@ -228,32 +228,38 @@ sub_1:                                            ; preds = %sub_0115
   %i.m = icmp eq i8 %i.l, 82
   br label %.tail
 
-.tail:                                            ; preds = %sub_0115, %sub_1112, %.tail114.thread, %sub_1
-  %15 = phi i1 [ false, %sub_0115 ], [ false, %sub_1 ], [ false, %.tail114.thread ], [ %i.j, %sub_1112 ] ; 3 uses
-  %.not = phi i1 [ true, %sub_0115 ], [ true, %sub_1 ], [ %14, %.tail114.thread ], [ true, %sub_1112 ]
-  %16 = phi i1 [ false, %sub_0115 ], [ %i.m, %sub_1 ], [ false, %.tail114.thread ], [ false, %sub_1112 ] ; 4 uses
-  %or.cond = select i1 %15, i1 true, i1 %16
+.tail:                                            ; preds = %sub_1112, %.tail114.thread, %sub_1
+  %15 = phi i1 [ false, %sub_1 ], [ false, %.tail114.thread ], [ %i.j, %sub_1112 ] ; 4 uses
+  %16 = phi i1 [ false, %sub_1 ], [ %14, %.tail114.thread ], [ false, %sub_1112 ] ; 3 uses
+  %17 = phi i1 [ %i.m, %sub_1 ], [ false, %.tail114.thread ], [ false, %sub_1112 ] ; 3 uses
+  %or.cond = select i1 %15, i1 true, i1 %17
   br i1 %or.cond, label %bb.a, label %bb.b
 
 bb.a:                                             ; preds = %.tail
   %i.n = load i8, ptr %1, align 1, !tbaa !11      ; 2 uses
-  %i.o = icmp ne i8 %i.n, 85
-  %17 = icmp ne i8 %i.n, 76
-  br label %bb.b
+  %i.o = icmp ne i8 %i.n, 85                      ; 2 uses
+  %18 = icmp eq i8 %i.n, 76
+  %19 = zext i1 %18 to i32                        ; 2 uses
+  br i1 %17, label %bb.c, label %bb.d
 
-bb.b:                                             ; preds = %.tail, %bb.a
-  %.not78 = phi i1 [ %i.o, %bb.a ], [ true, %.tail ] ; 2 uses
-  %.not101 = phi i1 [ %17, %bb.a ], [ true, %.tail ]
-  br i1 %16, label %bb.c, label %bb.d
+bb.b:                                             ; preds = %.tail
+  br i1 %17, label %bb.c, label %bb.d
 
-bb.c:                                             ; preds = %bb.b
+bb.c:                                             ; preds = %bb.a, %bb.b
+  %20 = phi i32 [ %19, %bb.a ], [ 0, %bb.b ]
+  %.not78257 = phi i1 [ %i.o, %bb.a ], [ true, %bb.b ]
   %i.p = load i8, ptr %2, align 1, !tbaa !11
   %i.q = icmp eq i8 %i.p, 85
   %i.r = zext i1 %i.q to i32
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %bb.b
-  %18 = phi i32 [ 0, %bb.b ], [ %i.r, %bb.c ]     ; 4 uses
+bb.d:                                             ; preds = %sub_0115, %bb.a, %bb.c, %bb.b
+  %21 = phi i32 [ 0, %bb.b ], [ %20, %bb.c ], [ %19, %bb.a ], [ 0, %sub_0115 ]
+  %.not78253 = phi i1 [ true, %bb.b ], [ %.not78257, %bb.c ], [ %i.o, %bb.a ], [ true, %sub_0115 ] ; 2 uses
+  %22 = phi i1 [ %15, %bb.b ], [ %15, %bb.c ], [ %15, %bb.a ], [ false, %sub_0115 ] ; 2 uses
+  %23 = phi i1 [ %16, %bb.b ], [ %16, %bb.c ], [ %16, %bb.a ], [ false, %sub_0115 ]
+  %24 = phi i1 [ false, %bb.b ], [ true, %bb.c ], [ false, %bb.a ], [ false, %sub_0115 ] ; 2 uses
+  %25 = phi i32 [ 0, %bb.b ], [ %i.r, %bb.c ], [ 0, %bb.a ], [ 0, %sub_0115 ] ; 4 uses
   %i.s = load i32, ptr %4, align 4, !tbaa !10     ; 2 uses
   %.not75160 = icmp slt i32 %i.s, 1
   br i1 %.not75160, label %sub_0119, label %.lr.ph166
@@ -262,13 +268,15 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %dbeg_.i__.promoted155 = load i32, ptr @dbeg_.i__, align 4
   %dbeg_.ic.promoted150 = load i32, ptr @dbeg_.ic, align 4
   %dbeg_.mi.promoted144 = load i1, ptr @dbeg_.mi, align 4
+  %.not = xor i1 %23, true
+  %.not101 = icmp eq i32 %21, 0
   %i.t = add i32 %i.a, 1                          ; 2 uses
-  %.not97 = icmp eq i32 %18, 0
+  %.not97 = icmp eq i32 %25, 0
   %dbeg_.mi.promoted144.fr = freeze i1 %dbeg_.mi.promoted144
   %i.u = sext i32 %i.a to i64
   %i.v = add nuw i32 %i.s, 1
   %wide.trip.count = zext i32 %i.v to i64
-  %brmerge = select i1 %15, i1 true, i1 %16
+  %brmerge = or i1 %22, %24
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph166, %bb.o
@@ -297,7 +305,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.k
   %dbeg_.i__.promoted.pre.fr.i = freeze i32 %dbeg_.i__.promoted.pre.i138140 ; 2 uses
   %i.y = zext nneg i32 %storemerge94143 to i64    ; 3 uses
   %.not100 = icmp samesign ult i64 %indvars.iv, %i.y
-  %or.cond106 = or i1 %.not78, %.not100
+  %or.cond106 = or i1 %.not78253, %.not100
   %or.cond130 = select i1 %.not, i1 %or.cond106, i1 false
   %.not102 = icmp samesign ugt i64 %indvars.iv, %i.y
   %or.cond109 = or i1 %.not101, %.not102
@@ -364,7 +372,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   br i1 %brmerge, label %.sink.split, label %bb.k
 
 .sink.split:                                      ; preds = %bb.j
-  %.mux269 = select i1 %15, double %i.as, double 0.000000e+00
+  %.mux269 = select i1 %22, double %i.as, double 0.000000e+00
   %i.at = mul nsw i32 %storemerge94143, %i.a
   %i.au = sext i32 %i.at to i64
   %i.av = getelementptr [8 x i8], ptr %.mux, i64 %i.au
@@ -386,7 +394,7 @@ bb.k:                                             ; preds = %bb.j, %.sink.split,
   %dbeg_.i__.promoted158 = phi i32 [ %dbeg_.i__.promoted159161, %bb.e ], [ %dbeg_.i__.promoted156, %bb.k ]
   %dbeg_.ic.promoted153 = phi i32 [ %dbeg_.ic.promoted154162, %bb.e ], [ %dbeg_.ic.promoted151, %bb.k ]
   %dbeg_.mi.promoted148 = phi i1 [ %dbeg_.mi.promoted149163, %bb.e ], [ %dbeg_.mi.promoted145, %bb.k ]
-  br i1 %16, label %bb.l, label %bb.m
+  br i1 %24, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %._crit_edge
   %i.ax = trunc nuw nsw i64 %indvars.iv to i32
@@ -672,16 +680,16 @@ bb.s:                                             ; preds = %.tail126, %.tail122
 bb.t:                                             ; preds = %.lr.ph188, %._crit_edge183
   %indvar = phi i32 [ 0, %.lr.ph188 ], [ %indvar.next, %._crit_edge183 ] ; 2 uses
   %indvars.iv221 = phi i64 [ 1, %.lr.ph188 ], [ %indvars.iv.next222, %._crit_edge183 ] ; 6 uses
-  %i.ed = add i32 %18, %indvar                    ; 7 uses
+  %i.ed = add i32 %25, %indvar                    ; 7 uses
   %i.ee = trunc i64 %indvars.iv221 to i32         ; 2 uses
-  br i1 %.not78, label %bb.u, label %.thread
+  br i1 %.not78253, label %bb.u, label %.thread
 
 .thread:                                          ; preds = %bb.t
-  %.sink268 = sub i32 %i.ee, %18
+  %.sink268 = sub i32 %i.ee, %25
   br label %._crit_edge171
 
 bb.u:                                             ; preds = %bb.t
-  %i.ef = add i32 %18, %i.ee                      ; 6 uses
+  %i.ef = add i32 %25, %i.ee                      ; 6 uses
   %i.eg = load i32, ptr %4, align 4, !tbaa !10    ; 4 uses
   %.not83.not167 = icmp sgt i32 %i.ef, 1
   br i1 %.not83.not167, label %iter.check311, label %._crit_edge171

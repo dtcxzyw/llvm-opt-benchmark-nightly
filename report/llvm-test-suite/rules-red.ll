@@ -205,16 +205,17 @@ red_ForwardSubsumption.exit263.thread:            ; preds = %bb.ab
 
 red_ForwardSubsumption.exit263:                   ; preds = %bb.ab
   store ptr %i.by, ptr %2, align 8
-  br i1 %i.cb, label %.loopexit, label %bb.ac
+  br i1 %i.cb, label %.loopexit, label %bb.ad
 
-bb.ac:                                            ; preds = %clause_IsEmptyClause.exit253.thread, %red_ForwardSubsumption.exit263, %bb.t, %bb.s, %bb.p
-  %or.cond = phi i1 [ true, %red_ForwardSubsumption.exit263 ], [ %i.az, %bb.p ], [ true, %clause_IsEmptyClause.exit253.thread ], [ %i.az, %bb.t ], [ %i.az, %bb.s ]
-  %.1 = phi i32 [ 1, %red_ForwardSubsumption.exit263 ], [ 0, %bb.p ], [ 1, %clause_IsEmptyClause.exit253.thread ], [ 0, %bb.t ], [ 0, %bb.s ] ; 3 uses
+bb.ac:                                            ; preds = %clause_IsEmptyClause.exit253.thread, %bb.t, %bb.s, %bb.p
+  %or.cond = phi i1 [ %i.az, %bb.s ], [ %i.az, %bb.p ], [ true, %clause_IsEmptyClause.exit253.thread ], [ %i.az, %bb.t ]
+  %.1 = phi i32 [ 0, %bb.s ], [ 0, %bb.p ], [ 1, %clause_IsEmptyClause.exit253.thread ], [ 0, %bb.t ] ; 2 uses
   %brmerge.not = and i1 %.not213, %or.cond
   %.1.mux = select i1 %.not213, i32 0, i32 %.1
   br i1 %brmerge.not, label %bb.ad, label %.thread
 
-bb.ad:                                            ; preds = %bb.ac
+bb.ad:                                            ; preds = %red_ForwardSubsumption.exit263, %bb.ac
+  %.1348 = phi i32 [ %.1, %bb.ac ], [ 1, %red_ForwardSubsumption.exit263 ] ; 2 uses
   br i1 %i.av, label %bb.af, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
@@ -337,7 +338,7 @@ red_ForwardSubsumption.exit282:                   ; preds = %.thread342
   br i1 %i.dg, label %.loopexit, label %.thread
 
 .thread:                                          ; preds = %bb.aa, %bb.ac, %clause_IsEmptyClause.exit272.thread, %red_ForwardSubsumption.exit282, %bb.ag, %bb.af
-  %.2 = phi i32 [ 1, %red_ForwardSubsumption.exit282 ], [ 1, %clause_IsEmptyClause.exit272.thread ], [ %.1, %bb.ag ], [ %.1, %bb.af ], [ %.1.mux, %bb.ac ], [ 1, %bb.aa ]
+  %.2 = phi i32 [ 1, %red_ForwardSubsumption.exit282 ], [ 1, %clause_IsEmptyClause.exit272.thread ], [ %.1348, %bb.ag ], [ %.1348, %bb.af ], [ %.1.mux, %bb.ac ], [ 1, %bb.aa ]
   %.not192 = icmp eq i32 %.2, 0
   br i1 %.not192, label %._crit_edge, label %bb.p, !llvm.loop !70
 

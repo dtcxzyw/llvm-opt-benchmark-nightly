@@ -160,9 +160,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 3168 ; 2 uses
   %i.f = load i32, ptr %i.e, align 8, !tbaa !36   ; 2 uses
   %.not13 = icmp eq i32 %i.f, 0
-  %1 = icmp slt i32 %.pre.pre, 34
-  %or.cond30 = select i1 %.not13, i1 %1, i1 false
-  br i1 %or.cond30, label %.thread22, label %bb.c
+  br i1 %.not13, label %1, label %bb.c
 
 .thread:                                          ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 3168 ; 2 uses
@@ -170,9 +168,13 @@ bb.b:                                             ; preds = %bb.a
   %.not1319 = icmp eq i32 %i.h, 0
   br i1 %.not1319, label %.thread22, label %.thread25
 
-.thread22:                                        ; preds = %bb.b, %.thread
-  %.pre2124 = phi i32 [ %.pre.pre, %bb.b ], [ 0, %.thread ]
-  %i.i = phi ptr [ %i.e, %bb.b ], [ %i.g, %.thread ]
+1:                                                ; preds = %bb.b
+  %2 = icmp slt i32 %.pre.pre, 34
+  br i1 %2, label %.thread22, label %bb.d
+
+.thread22:                                        ; preds = %.thread, %1
+  %.pre2124 = phi i32 [ %.pre.pre, %1 ], [ 0, %.thread ]
+  %i.i = phi ptr [ %i.e, %1 ], [ %i.g, %.thread ]
   store i32 %.pre2124, ptr %i.i, align 8, !tbaa !36
   br label %.thread25
 
@@ -188,8 +190,8 @@ bb.c:                                             ; preds = %bb.b
   tail call void @ff_jpeg2000_init_tier1_luts() #10
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %.thread25
-  %.0 = phi i32 [ 0, %.thread25 ], [ -22, %bb.c ]
+bb.d:                                             ; preds = %1, %bb.c, %.thread25
+  %.0 = phi i32 [ 0, %.thread25 ], [ -22, %bb.c ], [ -22, %1 ]
   ret i32 %.0
 }
 

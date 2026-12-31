@@ -205,7 +205,7 @@ declare void @BN_zero_ex(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define range(i32 0, 2) i32 @BN_GF2m_mod(ptr noundef %0, ptr nofree noundef readonly captures(address) %1, ptr noundef %2) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [6 x i32], align 16               ; 6 uses
+  %i.a = alloca [6 x i32], align 16               ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   %i.b = tail call i32 @BN_is_odd(ptr noundef %2) #5
   %.not.i = icmp eq i32 %i.b, 0
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.d = load i32, ptr %i.c, align 8, !tbaa !14   ; 2 uses
   %i.e = icmp sgt i32 %i.d, 0
-  br i1 %i.e, label %.lr.ph.i, label %BN_GF2m_poly2arr.exit
+  br i1 %i.e, label %.lr.ph.i, label %BN_GF2m_poly2arr.exit.thread17
 
 .lr.ph.i:                                         ; preds = %bb.b
   %i.f = load ptr, ptr %2, align 8, !tbaa !15
@@ -267,7 +267,7 @@ bb.h:                                             ; preds = %bb.g, %bb.d
   br i1 %.not41.i, label %.loopexit.i, label %bb.d, !llvm.loop !0
 
 .loopexit.i:                                      ; preds = %bb.h, %bb.c
-  %.3.i = phi i32 [ %.02637.i, %bb.c ], [ %.2.i, %bb.h ] ; 5 uses
+  %.3.i = phi i32 [ %.02637.i, %bb.c ], [ %.2.i, %bb.h ] ; 6 uses
   %i.s = icmp sgt i64 %indvars.iv.i, 1
   br i1 %i.s, label %bb.c, label %._crit_edge.i, !llvm.loop !1
 
@@ -280,14 +280,20 @@ bb.i:                                             ; preds = %._crit_edge.i
   %i.v = icmp slt i32 %i.u, 662
   %i.w = icmp samesign ult i32 %.3.i, 6
   %or.cond17 = select i1 %i.v, i1 %i.w, i1 false
-  br i1 %or.cond17, label %BN_GF2m_poly2arr.exit, label %BN_GF2m_poly2arr.exit.thread
+  br i1 %or.cond17, label %BN_GF2m_poly2arr.exit.thread17, label %BN_GF2m_poly2arr.exit.thread
 
-BN_GF2m_poly2arr.exit:                            ; preds = %bb.i, %._crit_edge.i, %bb.b
-  %.026.lcssa43.i9 = phi i32 [ %.3.i, %bb.i ], [ 0, %bb.b ], [ %.3.i, %._crit_edge.i ] ; 2 uses
-  %i.x = sext i32 %.026.lcssa43.i9 to i64
+BN_GF2m_poly2arr.exit.thread17:                   ; preds = %bb.i, %bb.b
+  %.026.lcssa43.i9.ph = phi i32 [ 0, %bb.b ], [ %.3.i, %bb.i ]
+  %3 = zext nneg i32 %.026.lcssa43.i9.ph to i64
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %3
+  store i32 -1, ptr %4, align 4, !tbaa !22
+  br label %bb.j
+
+BN_GF2m_poly2arr.exit:                            ; preds = %._crit_edge.i
+  %i.x = sext i32 %.3.i to i64
   %i.y = getelementptr inbounds [4 x i8], ptr %i.a, i64 %i.x
   store i32 -1, ptr %i.y, align 4, !tbaa !22
-  %i.z = icmp eq i32 %.026.lcssa43.i9, -1
+  %i.z = icmp eq i32 %.3.i, -1
   br i1 %i.z, label %BN_GF2m_poly2arr.exit.thread, label %bb.j
 
 BN_GF2m_poly2arr.exit.thread:                     ; preds = %bb.i, %bb.a, %BN_GF2m_poly2arr.exit
@@ -296,7 +302,7 @@ BN_GF2m_poly2arr.exit.thread:                     ; preds = %bb.i, %bb.a, %BN_GF
   tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 3, i32 noundef 106, ptr noundef null) #5
   br label %bb.k
 
-bb.j:                                             ; preds = %BN_GF2m_poly2arr.exit
+bb.j:                                             ; preds = %BN_GF2m_poly2arr.exit.thread17, %BN_GF2m_poly2arr.exit
   %i.aa = call i32 @BN_GF2m_mod_arr(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %i.a)
   br label %bb.k
 

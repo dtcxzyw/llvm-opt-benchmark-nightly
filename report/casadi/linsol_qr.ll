@@ -205,7 +205,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 168
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !88
   %i.f = icmp eq ptr %i.c, %i.e
-  %spec.select.i = select i1 %i.f, ptr null, ptr %i.c ; 5 uses
+  %spec.select.i = select i1 %i.f, ptr null, ptr %i.c ; 6 uses
   %spec.select.i213 = ptrtoaddr ptr %spec.select.i to i64 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 184
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !167  ; 6 uses
@@ -292,7 +292,8 @@ _ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit.thread192: ; preds = %.crited
 
 _ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit: ; preds = %.lr.ph56.split
   %i.am = zext nneg i32 %i.af to i64
-  %i.an = mul nsw i64 %i.m, %i.am
+  %i.an = mul nsw i64 %i.m, %i.am                 ; 2 uses
+  %3 = getelementptr inbounds [8 x i8], ptr %spec.select.i, i64 %i.an
   %.not143 = icmp eq ptr %spec.select.i, null
   br i1 %.not143, label %_ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit.thread, label %bb.e
 
@@ -683,7 +684,7 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit57:     ; preds = %.lr.ph.i50.prol.loo
   br label %bb.m
 
 _ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit.thread: ; preds = %bb.d, %.split.us, %bb.a, %_ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit
-  %.1132136 = phi ptr [ null, %_ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit ], [ null, %bb.a ], [ %i.ak, %.split.us ], [ %i.y, %bb.d ] ; 7 uses
+  %.1132136 = phi ptr [ %3, %_ZN6casadi11cache_checkIdEEiPKT_PS1_PixxxPS4_.exit ], [ null, %bb.a ], [ %i.ak, %.split.us ], [ %i.y, %bb.d ] ; 7 uses
   %.1132136261 = ptrtoaddr ptr %.1132136 to i64   ; 4 uses
   %i.gz = tail call noundef ptr @_ZNK6casadi8SparsitycvPKxEv(ptr noundef nonnull align 8 dereferenceable(8) %i.p)
   %i.ha = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 4 uses

@@ -204,7 +204,7 @@ bb.a:
   %i.d = alloca [9 x i8], align 1                 ; 6 uses
   %i.e = alloca [4096 x i8], align 16             ; 16 uses
   %i.f = alloca [4096 x i8], align 16             ; 48 uses
-  %i.g = alloca i32, align 4                      ; 12 uses
+  %i.g = alloca i32, align 4                      ; 13 uses
   %i.h = alloca i32, align 4                      ; 39 uses
   %i.i = alloca [16 x i8], align 16               ; 5 uses
   %i.j = alloca [12 x i8], align 1                ; 5 uses
@@ -607,26 +607,32 @@ bb.pa:                                            ; preds = %bb.ox, %bb.ow, %bb.
   %i.ajy = icmp ugt i32 %i.ajj, 25
   %.not2794 = icmp ugt i32 %i.ajn, %i.ajj
   %or.cond3041 = select i1 %i.ajy, i1 %.not2794, i1 false
-  br i1 %or.cond3041, label %cli_rawaddr.exit, label %bb.pb
+  br i1 %or.cond3041, label %5, label %bb.pb
 
 bb.pb:                                            ; preds = %bb.pa
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.154, i32 noundef %i.ajj, i32 noundef %i.ajn) #13
   call void @free(ptr noundef nonnull %i.em) #13
   br label %.critedge3020
 
-cli_rawaddr.exit:                                 ; preds = %bb.pa
-  %5 = icmp uge i32 %i.ajd, %i.fl
+5:                                                ; preds = %bb.pa
+  %6 = icmp ult i32 %i.ajd, %i.fl
+  br i1 %6, label %cli_rawaddr.exit, label %cli_rawaddr.exit.thread
+
+cli_rawaddr.exit.thread:                          ; preds = %5
+  store i32 1, ptr %i.g, align 4, !tbaa !7
+  br label %bb.pc
+
+cli_rawaddr.exit:                                 ; preds = %5
   %i.ajz = zext i32 %i.ajd to i64
-  %.not36.i = icmp ule i64 %i.ej, %i.ajz
-  %narrow3325 = select i1 %5, i1 true, i1 %.not36.i ; 3 uses
-  %.sink.i = zext i1 %narrow3325 to i32
-  %.030.i = select i1 %narrow3325, i32 0, i32 %i.ajd ; 3 uses
+  %.not36.i = icmp ule i64 %i.ej, %i.ajz          ; 3 uses
+  %.sink.i = zext i1 %.not36.i to i32
+  %.030.i = select i1 %.not36.i, i32 0, i32 %i.ajd ; 3 uses
   store i32 %.sink.i, ptr %i.g, align 4, !tbaa !7
   %i.aka = icmp eq i32 %.030.i, 0
-  %or.cond157 = and i1 %i.aka, %narrow3325
+  %or.cond157 = and i1 %.not36.i, %i.aka
   br i1 %or.cond157, label %bb.pc, label %bb.pd
 
-bb.pc:                                            ; preds = %cli_rawaddr.exit
+bb.pc:                                            ; preds = %cli_rawaddr.exit.thread, %cli_rawaddr.exit
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.169) #13
   br label %bb.qu
 

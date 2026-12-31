@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.u
   %i.dk = getelementptr inbounds nuw i8, ptr %i.dc, i64 48 ; 2 uses
   %i.dl = load i32, ptr %i.dk, align 8, !tbaa !30
   %.not.i149 = icmp eq i32 %i.dl, 0
-  br i1 %.not.i149, label %_ZL10stbi__get8P13stbi__context.exit154, label %bb.x
+  br i1 %.not.i149, label %.preheader190.preheader, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dc, i64 16
@@ -250,17 +250,22 @@ _ZL19stbi__refill_bufferP13stbi__context.exit.i151: ; preds = %bb.z, %bb.y
   store ptr %i.ej, ptr %i.dd, align 8, !tbaa !33
   br label %_ZL10stbi__get8P13stbi__context.exit154
 
-_ZL10stbi__get8P13stbi__context.exit154:          ; preds = %bb.v, %bb.w, %_ZL19stbi__refill_bufferP13stbi__context.exit.i151
-  %.0.i153 = phi i8 [ %i.dj, %bb.v ], [ %i.ei, %_ZL19stbi__refill_bufferP13stbi__context.exit.i151 ], [ 0, %bb.w ] ; 3 uses
-  %i.ek = and i8 %.0.i153, 15                     ; 3 uses
+_ZL10stbi__get8P13stbi__context.exit154:          ; preds = %bb.v, %_ZL19stbi__refill_bufferP13stbi__context.exit.i151
+  %.0.i153 = phi i8 [ %i.dj, %bb.v ], [ %i.ei, %_ZL19stbi__refill_bufferP13stbi__context.exit.i151 ] ; 3 uses
+  %i.ek = and i8 %.0.i153, 15                     ; 2 uses
   %i.el = icmp ugt i8 %.0.i153, 31
   %i.em = icmp samesign ugt i8 %i.ek, 3
   %or.cond4 = select i1 %i.el, i1 true, i1 %i.em
-  br i1 %or.cond4, label %.critedge141.sink.split, label %.preheader190
+  br i1 %or.cond4, label %.critedge141.sink.split, label %.preheader190.preheader
 
-.preheader190:                                    ; preds = %_ZL10stbi__get8P13stbi__context.exit154, %_ZL10stbi__get8P13stbi__context.exit160
-  %indvars.iv217 = phi i64 [ %indvars.iv.next218, %_ZL10stbi__get8P13stbi__context.exit160 ], [ 0, %_ZL10stbi__get8P13stbi__context.exit154 ] ; 2 uses
-  %.0112197 = phi i32 [ %i.fx, %_ZL10stbi__get8P13stbi__context.exit160 ], [ 0, %_ZL10stbi__get8P13stbi__context.exit154 ]
+.preheader190.preheader:                          ; preds = %bb.w, %_ZL10stbi__get8P13stbi__context.exit154
+  %2 = phi i8 [ %i.ek, %_ZL10stbi__get8P13stbi__context.exit154 ], [ 0, %bb.w ] ; 2 uses
+  %.0.i153376 = phi i8 [ %.0.i153, %_ZL10stbi__get8P13stbi__context.exit154 ], [ 0, %bb.w ]
+  br label %.preheader190
+
+.preheader190:                                    ; preds = %.preheader190.preheader, %_ZL10stbi__get8P13stbi__context.exit160
+  %indvars.iv217 = phi i64 [ 0, %.preheader190.preheader ], [ %indvars.iv.next218, %_ZL10stbi__get8P13stbi__context.exit160 ] ; 2 uses
+  %.0112197 = phi i32 [ 0, %.preheader190.preheader ], [ %i.fx, %_ZL10stbi__get8P13stbi__context.exit160 ]
   %i.en = load ptr, ptr %0, align 8, !tbaa !70    ; 11 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %i.en, i64 192 ; 4 uses
   %i.ep = load ptr, ptr %i.eo, align 8, !tbaa !33 ; 3 uses
@@ -340,8 +345,8 @@ bb.af:                                            ; preds = %_ZL10stbi__get8P13s
 
 bb.ag:                                            ; preds = %bb.af
   %i.fz = add nsw i32 %.2199, -17
-  %i.ga = icmp ult i8 %.0.i153, 16                ; 2 uses
-  %i.gb = zext nneg i8 %i.ek to i64               ; 3 uses
+  %i.ga = icmp ult i8 %.0.i153376, 16             ; 2 uses
+  %i.gb = zext nneg i8 %2 to i64                  ; 3 uses
   br i1 %i.ga, label %bb.ah, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ag
@@ -445,7 +450,7 @@ _ZL10stbi__get8P13stbi__context.exit166:          ; preds = %bb.ak, %bb.al, %_ZL
   br i1 %i.ga, label %_ZL19stbi__build_fast_acPsP13stbi__huffman.exit, label %bb.ap
 
 bb.ap:                                            ; preds = %._crit_edge
-  %i.hs = zext nneg i8 %i.ek to i64               ; 2 uses
+  %i.hs = zext nneg i8 %2 to i64                  ; 2 uses
   %i.ht = getelementptr inbounds nuw [1024 x i8], ptr %i.db, i64 %i.hs
   %i.hu = getelementptr inbounds nuw [1680 x i8], ptr %i.cz, i64 %i.hs ; 3 uses
   %i.hv = getelementptr inbounds nuw i8, ptr %i.hu, i64 1024

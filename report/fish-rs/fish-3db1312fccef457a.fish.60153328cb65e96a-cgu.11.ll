@@ -206,7 +206,7 @@ bb.a:
   %i.ad = alloca [24 x i8], align 8               ; 8 uses
   %i.ae = alloca [24 x i8], align 8               ; 5 uses
   %i.af = alloca [24 x i8], align 8               ; 32 uses
-  %i.ag = alloca [96 x i8], align 8               ; 15 uses
+  %i.ag = alloca [96 x i8], align 8               ; 17 uses
   %i.ah = alloca [8 x i8], align 8                ; 4 uses
   %i.ai = alloca [24 x i8], align 8               ; 4 uses
   %i.aj = alloca [24 x i8], align 8               ; 5 uses
@@ -326,7 +326,7 @@ bb.f:                                             ; preds = %bb.e, %bb.b
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs8frGy5WneL6_4fish5pager13PageRenderingEBF_(ptr noalias nofree noundef align 8 dereferenceable(296) %i.al) #35
           to label %bb.hl unwind label %bb.hk
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph313.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs8frGy5WneL6_4fish6screen4LineEBF_.exit.i.i, %.backedge.i.i, %.sink.split.sink.split.i, %.backedge747, %.split446.us.i.invoke, %.split470.us.i.invoke, %bb.gj, %bb.z, %bb.l, %bb.a, %bb.n
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph313.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs8frGy5WneL6_4fish6screen4LineEBF_.exit.i.i, %.backedge.i.i, %.backedge747, %.split446.us.i.invoke, %.split470.us.i.invoke, %.sink.split.sink.split.i, %bb.gj, %bb.z, %bb.l, %bb.a, %bb.n
   %lpad.loopexit.split-lp1820 = landingpad { ptr, i32 }
           cleanup
   br label %.body
@@ -441,7 +441,7 @@ bb.i:                                             ; preds = %bb.g
   %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 72
   %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 80
   %.sroa.16.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 88
-  %2 = getelementptr inbounds nuw i8, ptr %i.ag, <2 x i64> <i64 0, i64 96>
+  %2 = getelementptr inbounds nuw i8, ptr %i.ag, i64 96
   %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 3 uses
   %i.de = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.df = getelementptr inbounds nuw i8, ptr %i.k, i64 16
@@ -520,17 +520,11 @@ bb.i:                                             ; preds = %bb.g
   %spec.select1012 = select i1 %i.db, i64 %i.cy, i64 %..i137.i ; 2 uses
   %not.1001 = xor i1 %i.cl, true
   %i.ek = select i1 %not.1001, i1 true, i1 %i.cm
-  %invariant.op = sub i8 20, %.val.i.i
-  %.sroa.0.i.i.i.2.i.i.i.2.i.i.i.2.i.i.2.i.i.2.i.2.i.2..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i.i.i, i64 2
-  %.sroa.0.i.i.i.3.i.i.i.3.i.i.i.3.i.i.3.i.i.3.i.3.i.3..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i.i.i, i64 3
-  %.sroa.0.i.i.i.1.i.i.i.1.i.i.i.1.i.i.1.i.i.1.i.1.i.1..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i.i.i, i64 1
-  %3 = getelementptr inbounds nuw i8, ptr %i.v, i64 32
-  %4 = getelementptr inbounds nuw i8, ptr %i.v, i64 64
   br label %.backedge747
 
 .backedge747:                                     ; preds = %.backedge747.backedge, %bb.i
   %.sroa.4.0578 = phi i64 [ 6, %bb.i ], [ %i.el, %.backedge747.backedge ] ; 13 uses
-  %i.el = add i64 %.sroa.4.0578, -1               ; 5 uses
+  %i.el = add i64 %.sroa.4.0578, -1               ; 4 uses
   invoke void @_RNvMs_NtCs8frGy5WneL6_4fish6screenNtB4_10ScreenData11clear_lines(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.av)
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -584,9 +578,6 @@ bb.o:                                             ; preds = %bb.j
   %i.eu = icmp ult i64 %i.es, %.sroa.4.0578
   %or.cond129 = and i1 %i.et, %i.eu
   br i1 %or.cond129, label %.backedge747.backedge, label %bb.q
-
-.backedge747.backedge:                            ; preds = %.thread126, %bb.o, %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit
-  br label %.backedge747
 
 bb.p:                                             ; preds = %bb.n
   unreachable
@@ -708,8 +699,8 @@ bb.u:                                             ; preds = %_RNCINvNtNtNtCs3oUP
   br i1 %i.fs, label %.split470.us.i.invoke, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %.not.i52.not = icmp uge i64 %i.ba, %i.fr       ; 2 uses
-  br i1 %.not.i52.not, label %bb.w, label %bb.x
+  %.not.i52.not.not = icmp ult i64 %i.ba, %i.fr
+  br i1 %.not.i52.not.not, label %bb.x, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
   %.not114.i = icmp ugt i64 %.sroa.0.0.i204.fr813.i1016103210391049, %.sroa.08.1.i1019103110401045
@@ -717,7 +708,14 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.v
   %.not132.i = icmp eq i64 %.sroa.4.0578, 1
-  br i1 %.not132.i, label %bb.gj, label %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit, !prof !7
+  br i1 %.not132.i, label %bb.gj, label %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit.thread, !prof !7
+
+_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit.thread: ; preds = %bb.x
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !2822
+  br label %.backedge747.backedge
+
+.backedge747.backedge:                            ; preds = %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit.thread, %.thread126, %bb.o
+  br label %.backedge747
 
 bb.y:                                             ; preds = %bb.w
   %i.ft = sub nuw nsw i64 %.sroa.0.0.i204.fr813.i1016103210391049, %.sroa.08.1.i1019103110401045
@@ -776,13 +774,22 @@ _RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager32visual_selected_completion_index.
   %.sroa.7.0.i.i.i = phi i64 [ %.mux588, %bb.ac ], [ 0, %bb.ab ], [ undef, %bb.aa ], [ %i.ga, %bb.ad ], [ %i.cn, %.lr.ph.i.i.i ]
   %.sroa.0.0.i18.i.i = phi i1 [ %not., %bb.ac ], [ %i.cl, %bb.ab ], [ false, %bb.aa ], [ true, %.lr.ph.i.i.i ], [ true, %bb.ad ]
   %i.gb = icmp samesign ult i64 %.sroa.034.0214221.i, %.sroa.028.0215220.i
-  br i1 %i.gb, label %.lr.ph313.i.i, label %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager16completion_print.exit.i
+  br i1 %i.gb, label %.lr.ph313.i.i.preheader, label %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager16completion_print.exit.i
 
-.lr.ph313.i.i:                                    ; preds = %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager32visual_selected_completion_index.exit.i.i, %._crit_edge.i.i
-  %.sroa.08.0312.i.i = phi i64 [ %i.gc, %._crit_edge.i.i ], [ %.sroa.034.0214221.i, %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager32visual_selected_completion_index.exit.i.i ] ; 4 uses
+.lr.ph313.i.i.preheader:                          ; preds = %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager32visual_selected_completion_index.exit.i.i
+  %3 = insertelement <2 x ptr> poison, ptr %i.ag, i64 0
+  %4 = insertelement <2 x ptr> %3, ptr %2, i64 1
+  %invariant.op = sub i8 20, %.val.i.i
+  %.sroa.0.i.i.i.2.i.i.i.2.i.i.i.2.i.i.2.i.i.2.i.2.i.2..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i.i.i, i64 2
+  %.sroa.0.i.i.i.3.i.i.i.3.i.i.i.3.i.i.3.i.i.3.i.3.i.3..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i.i.i, i64 3
+  %.sroa.0.i.i.i.1.i.i.i.1.i.i.i.1.i.i.1.i.i.1.i.1.i.1..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i.i.i, i64 1
+  br label %.lr.ph313.i.i
+
+.lr.ph313.i.i:                                    ; preds = %.lr.ph313.i.i.preheader, %._crit_edge.i.i
+  %.sroa.08.0312.i.i = phi i64 [ %i.gc, %._crit_edge.i.i ], [ %.sroa.034.0214221.i, %.lr.ph313.i.i.preheader ] ; 4 uses
   %i.gc = add nuw nsw i64 %.sroa.08.0312.i.i, 1   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !2827
-  store <2 x ptr> %2, ptr %i.m, align 16, !noalias !2827
+  store <2 x ptr> %4, ptr %i.m, align 16, !noalias !2827
   store i64 0, ptr %.sroa.3.0..sroa_idx.i.i, align 16, !noalias !2827
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !2828
   invoke void @_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterNtNtCs8frGy5WneL6_4fish5pager6ColumnEENtNtNtB8_6traits8iterator8Iterator4nextB1v_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.k, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.m)
@@ -1185,11 +1192,13 @@ bb.dp:                                            ; preds = %bb.do
   unreachable
 
 .preheader.i:                                     ; preds = %.preheader.i.preheader
-  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1HV6ixfL8cZ_11fish_printf3arg3ArgECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(32) %3)
+  %5 = getelementptr inbounds nuw i8, ptr %i.v, i64 32
+  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1HV6ixfL8cZ_11fish_printf3arg3ArgECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(32) %5)
           to label %.preheader.i.1 unwind label %bb.dr, !noalias !2823
 
 .preheader.i.1:                                   ; preds = %.preheader.i
-  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1HV6ixfL8cZ_11fish_printf3arg3ArgECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(32) %4)
+  %6 = getelementptr inbounds nuw i8, ptr %i.v, i64 64
+  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1HV6ixfL8cZ_11fish_printf3arg3ArgECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(32) %6)
           to label %.preheader.i.2 unwind label %bb.dr, !noalias !2823
 
 .preheader.i.2:                                   ; preds = %.preheader.i.1
@@ -1592,7 +1601,7 @@ _RINvXs1V_NtCslLGyqsphxMB_10widestring9utfstringNtB7_11Utf32StringINtNtNtNtCs3oU
   %i.tr = invoke noundef nonnull align 8 ptr @_RNvMs_NtCs8frGy5WneL6_4fish6screenNtB4_10ScreenData20insert_line_at_index(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.av, i64 noundef 0)
           to label %bb.fh unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2823 ; 3 uses
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.fg, %bb.fo, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_cEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1h_8PeekableINtNtB1j_5chain5ChainNtNtNtCslLGyqsphxMB_10widestring6utfstr4iter10CharsUtf32NtNtNtB5_3str4iter5CharsEE4peek0ECs8frGy5WneL6_4fish.exit.i.i, %bb.ft, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters5chainINtB4_5ChainNtNtNtCslLGyqsphxMB_10widestring6utfstr4iter10CharsUtf32NtNtNtBa_3str4iter5CharsENtNtNtB8_6traits8iterator8Iterator4nextCs8frGy5WneL6_4fish.exit.i.i.thread, %.noexc182.i, %.sink.split.i.i, %bb.fh, %_RINvXs1V_NtCslLGyqsphxMB_10widestring9utfstringNtB7_11Utf32StringINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendcE6extendINtNtNtB18_7sources8repeat_n7RepeatNcEECs8frGy5WneL6_4fish.exit.i, %bb.fe, %bb.gg, %.invoke.i, %bb.ga, %.split.i.i.i.i.i.i.i.invoke.i
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.fo, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_cEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1h_8PeekableINtNtB1j_5chain5ChainNtNtNtCslLGyqsphxMB_10widestring6utfstr4iter10CharsUtf32NtNtNtB5_3str4iter5CharsEE4peek0ECs8frGy5WneL6_4fish.exit.i.i, %bb.ft, %bb.fg, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters5chainINtB4_5ChainNtNtNtCslLGyqsphxMB_10widestring6utfstr4iter10CharsUtf32NtNtNtBa_3str4iter5CharsENtNtNtB8_6traits8iterator8Iterator4nextCs8frGy5WneL6_4fish.exit.i.i.thread, %.noexc182.i, %.sink.split.i.i, %bb.fh, %_RINvXs1V_NtCslLGyqsphxMB_10widestring9utfstringNtB7_11Utf32StringINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendcE6extendINtNtNtB18_7sources8repeat_n7RepeatNcEECs8frGy5WneL6_4fish.exit.i, %bb.fe, %bb.gg, %.invoke.i, %bb.ga, %.split.i.i.i.i.i.i.i.invoke.i
   %lpad.loopexit.split-lp1838 = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(24) %i.s) #35
@@ -1969,11 +1978,7 @@ bb.gi:                                            ; preds = %bb.gh
 
 .sink.split.sink.split.i:                         ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs8frGy5WneL6_4fish.exit192.i, %bb.ew
   invoke void @_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVecmENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs8frGy5WneL6_4fish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.af)
-          to label %.noexc70 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2823
-
-.noexc70:                                         ; preds = %.sink.split.sink.split.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.af), !noalias !2822
-  br label %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit
+          to label %_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2823
 
 bb.gj:                                            ; preds = %bb.x
   invoke void @_RNvNtCs3oUPovFnLWP_4core9panicking9panic_fmt(ptr noundef nonnull @2872, ptr noundef nonnull inttoptr (i64 79 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2873) #37
@@ -2371,11 +2376,10 @@ bb.hj:                                            ; preds = %.split.5.i
 .split470.us.i.cont:                              ; preds = %.split470.us.i.invoke
   unreachable
 
-_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit: ; preds = %bb.x, %.noexc70
+_RNvMs_NtCs8frGy5WneL6_4fish5pagerNtB4_5Pager20completion_try_print.exit: ; preds = %.sink.split.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.af), !noalias !2822
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !2822
-  %.not.i = icmp eq i64 %i.el, 0
-  %or.cond = select i1 %.not.i52.not, i1 true, i1 %.not.i
-  br i1 %or.cond, label %.thread, label %.backedge747.backedge
+  br label %.thread
 
 bb.hk:                                            ; preds = %.body
   %i.acl = landingpad { ptr, i32 }

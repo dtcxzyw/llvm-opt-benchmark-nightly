@@ -205,19 +205,21 @@ bb.hf:                                            ; preds = %_ZN5clangneENS_22sp
   br i1 %.not6, label %select.unfold, label %bb.hg
 
 bb.hg:                                            ; preds = %.loopexit
-  %i.bbm = call noundef ptr @_ZN5clang7CodeGen15CodeGenFunction14EmitScalarExprEPKNS_4ExprEb(ptr noundef nonnull align 8 dereferenceable(6288) %1, ptr noundef nonnull %i.bbl, i1 noundef zeroext false) #26 ; 2 uses
+  %i.bbm = call noundef ptr @_ZN5clang7CodeGen15CodeGenFunction14EmitScalarExprEPKNS_4ExprEb(ptr noundef nonnull align 8 dereferenceable(6288) %1, ptr noundef nonnull %i.bbl, i1 noundef zeroext false) #26 ; 3 uses
   %i.bbn = getelementptr inbounds nuw i8, ptr %i.bbm, i64 1
   %i.bbo = load i8, ptr %i.bbn, align 1
   %i.bbp = icmp slt i8 %i.bbo, 0
-  br i1 %i.bbp, label %select.unfold, label %_ZN12_GLOBAL__N_124AssumeAlignedAttrEmitterC2ERN5clang7CodeGen15CodeGenFunctionEPKNS1_4DeclE.exit.thread
+  %.not1110603080 = icmp eq ptr %i.bbm, null
+  %.not111060 = or i1 %i.bbp, %.not1110603080
+  br i1 %.not111060, label %select.unfold, label %_ZN12_GLOBAL__N_124AssumeAlignedAttrEmitterC2ERN5clang7CodeGen15CodeGenFunctionEPKNS1_4DeclE.exit.thread
 
-select.unfold:                                    ; preds = %bb.hg, %.loopexit
+select.unfold:                                    ; preds = %.loopexit, %bb.hg
   %.sroa.0.0.copyload.i1062 = load i64, ptr %i.aze, align 8, !tbaa !64
   %i.bbq = and i64 %.sroa.0.0.copyload.i1062, 524288
   %.not.i.i.not = icmp eq i64 %i.bbq, 0
   br i1 %.not.i.i.not, label %bb.hh, label %_ZN12_GLOBAL__N_124AssumeAlignedAttrEmitterC2ERN5clang7CodeGen15CodeGenFunctionEPKNS1_4DeclE.exit.thread
 
-_ZN12_GLOBAL__N_124AssumeAlignedAttrEmitterC2ERN5clang7CodeGen15CodeGenFunctionEPKNS1_4DeclE.exit.thread: ; preds = %bb.he, %bb.hg, %_ZN5clangneENS_22specific_attr_iteratorINS_17AssumeAlignedAttrEN4llvm11SmallVectorIPNS_4AttrELj4EEEEES7_.exit, %bb.hd, %bb.hc, %_ZN4llvm16dyn_cast_or_nullIN5clang12FunctionDeclEKNS1_4DeclEEEDaPT0_.exit1045.thread, %select.unfold
+_ZN12_GLOBAL__N_124AssumeAlignedAttrEmitterC2ERN5clang7CodeGen15CodeGenFunctionEPKNS1_4DeclE.exit.thread: ; preds = %bb.he, %_ZN5clangneENS_22specific_attr_iteratorINS_17AssumeAlignedAttrEN4llvm11SmallVectorIPNS_4AttrELj4EEEEES7_.exit, %bb.hd, %bb.hc, %_ZN4llvm16dyn_cast_or_nullIN5clang12FunctionDeclEKNS1_4DeclEEEDaPT0_.exit1045.thread, %select.unfold, %bb.hg
   %.sroa.18.02682 = phi ptr [ %i.bbm, %bb.hg ], [ null, %select.unfold ], [ null, %_ZN4llvm16dyn_cast_or_nullIN5clang12FunctionDeclEKNS1_4DeclEEEDaPT0_.exit1045.thread ], [ null, %_ZN5clangneENS_22specific_attr_iteratorINS_17AssumeAlignedAttrEN4llvm11SmallVectorIPNS_4AttrELj4EEEEES7_.exit ], [ null, %bb.hc ], [ null, %bb.hd ], [ null, %bb.he ]
   %.sroa.15.02680 = phi ptr [ %i.bbj, %bb.hg ], [ %i.bbj, %select.unfold ], [ null, %_ZN4llvm16dyn_cast_or_nullIN5clang12FunctionDeclEKNS1_4DeclEEEDaPT0_.exit1045.thread ], [ null, %_ZN5clangneENS_22specific_attr_iteratorINS_17AssumeAlignedAttrEN4llvm11SmallVectorIPNS_4AttrELj4EEEEES7_.exit ], [ null, %bb.hc ], [ null, %bb.hd ], [ null, %bb.he ]
   %.sroa.71405.02678 = phi ptr [ %i.bbg, %bb.hg ], [ %i.bbg, %select.unfold ], [ null, %_ZN4llvm16dyn_cast_or_nullIN5clang12FunctionDeclEKNS1_4DeclEEEDaPT0_.exit1045.thread ], [ null, %_ZN5clangneENS_22specific_attr_iteratorINS_17AssumeAlignedAttrEN4llvm11SmallVectorIPNS_4AttrELj4EEEEES7_.exit ], [ null, %bb.hc ], [ null, %bb.hd ], [ null, %bb.he ]

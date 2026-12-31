@@ -205,24 +205,25 @@ bb.kg:                                            ; preds = %bb.kf
   %i.ahi = call fastcc i32 @run_root_metadata_preclass_hook(ptr noundef %0) ; 4 uses
   %i.ahj = icmp ne i32 %i.ahi, 0
   %or.cond23 = select i1 %i.ahj, i1 true, i1 %i.ahg
-  br i1 %or.cond23, label %bb.kh, label %bb.ki
+  br i1 %or.cond23, label %bb.kh, label %bb.kj
 
 bb.kh:                                            ; preds = %bb.kg
   store i32 %i.ahi, ptr %i.a, align 4, !tbaa !43
   br label %bb.ki
 
-bb.ki:                                            ; preds = %bb.kh, %bb.kg, %bb.kf
-  %2 = phi i32 [ %i.ahi, %bb.kh ], [ %i.ahf, %bb.kg ], [ %i.ahf, %bb.kf ] ; 2 uses
-  %.12 = phi i32 [ %i.ahi, %bb.kh ], [ 0, %bb.kg ], [ %i.ahd, %bb.kf ]
+bb.ki:                                            ; preds = %bb.kh, %bb.kf
+  %2 = phi i32 [ %i.ahi, %bb.kh ], [ %i.ahf, %bb.kf ] ; 2 uses
+  %.12 = phi i32 [ %i.ahi, %bb.kh ], [ %i.ahd, %bb.kf ]
   %i.ahk = icmp eq i32 %.12, 0
   %i.ahl = icmp ne i32 %2, 1
   %or.cond25 = select i1 %i.ahk, i1 %i.ahl, i1 false
   br i1 %or.cond25, label %bb.kj, label %bb.kk
 
-bb.kj:                                            ; preds = %bb.ki
+bb.kj:                                            ; preds = %bb.kg, %bb.ki
+  %3 = phi i32 [ %2, %bb.ki ], [ %i.ahf, %bb.kg ]
   %i.ahm = call fastcc i32 @scan_root_metadata_json_preclass(ptr noundef %0) ; 2 uses
   %i.ahn = icmp ne i32 %i.ahm, 0
-  %i.aho = icmp eq i32 %2, 0
+  %i.aho = icmp eq i32 %3, 0
   %or.cond27 = select i1 %i.ahn, i1 true, i1 %i.aho
   br i1 %or.cond27, label %.sink.split, label %bb.kk
 

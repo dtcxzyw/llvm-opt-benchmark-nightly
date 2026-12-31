@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.f
   %i.i = getelementptr i8, ptr %0, i64 1
-  %i.j = load i8, ptr %i.i, align 1, !tbaa !196
+  %i.j = load i8, ptr %i.i, align 1, !tbaa !196   ; 2 uses
   %i.k = add i8 %i.j, 1
   %or.cond67 = icmp ult i8 %i.k, -94
   br i1 %or.cond67, label %.thread86.thread121, label %bb.p
@@ -230,15 +230,19 @@ switch.early.test:                                ; preds = %bb.i
   %.not58 = icmp eq i8 %i.b, -1                   ; 2 uses
   %i.s = add nsw i8 %i.b, 1
   %or.cond71 = icmp ult i8 %i.s, -85
-  br i1 %or.cond71, label %.thread86.thread, label %.thread86.thread121
+  br i1 %or.cond71, label %.thread86.thread, label %.thread86..thread86.thread111_crit_edge
 
-.thread86.thread121:                              ; preds = %bb.g, %.thread86
-  %.not58124 = phi i1 [ %.not58, %.thread86 ], [ false, %bb.g ]
-  %2 = getelementptr i8, ptr %0, i64 1
-  %3 = load i8, ptr %2, align 1, !tbaa !196       ; 2 uses
-  %i.t = add i8 %3, 95
+.thread86..thread86.thread111_crit_edge:          ; preds = %.thread86
+  %.phi.trans.insert = getelementptr i8, ptr %0, i64 1
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !196
+  br label %.thread86.thread121
+
+.thread86.thread121:                              ; preds = %.thread86..thread86.thread111_crit_edge, %bb.g
+  %2 = phi i8 [ %.pre, %.thread86..thread86.thread111_crit_edge ], [ %i.j, %bb.g ] ; 2 uses
+  %.not58114 = phi i1 [ %.not58, %.thread86..thread86.thread111_crit_edge ], [ false, %bb.g ]
+  %i.t = add i8 %2, 95
   %or.cond72 = icmp ult i8 %i.t, -97
-  %.not59 = icmp eq i8 %3, 127
+  %.not59 = icmp eq i8 %2, 127
   %or.cond73 = or i1 %.not59, %or.cond72
   br i1 %or.cond73, label %.thread94, label %bb.p
 
@@ -258,7 +262,7 @@ bb.j:                                             ; preds = %.thread86.thread
   br i1 %or.cond76, label %.thread, label %bb.p
 
 .thread94:                                        ; preds = %.thread86.thread121, %.thread86.thread
-  %.not589297 = phi i1 [ %.not5892, %.thread86.thread ], [ %.not58124, %.thread86.thread121 ]
+  %.not589297 = phi i1 [ %.not5892, %.thread86.thread ], [ %.not58114, %.thread86.thread121 ]
   %i.y = add nsw i8 %i.b, 86
   %or.cond77 = icmp ult i8 %i.y, 6
   br i1 %or.cond77, label %bb.k, label %bb.l
@@ -661,10 +665,10 @@ bb.p:                                             ; preds = %bb.h
 
 .thread69.thread78:                               ; preds = %.thread69, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j
   %i.ay = getelementptr i8, ptr %0, i64 1         ; 2 uses
-  %i.az = load i8, ptr %i.ay, align 1, !tbaa !196
+  %i.az = load i8, ptr %i.ay, align 1, !tbaa !196 ; 2 uses
   %i.ba = and i8 %i.az, -32
   %or.cond64 = icmp eq i8 %i.ba, -96
-  br i1 %or.cond64, label %bb.q, label %.thread71.thread
+  br i1 %or.cond64, label %bb.q, label %.thread72
 
 bb.q:                                             ; preds = %.thread69.thread78
   store i64 3, ptr %2, align 8, !tbaa !199
@@ -696,14 +700,18 @@ bb.r:                                             ; preds = %bb.i, %.thread69
   %or.cond65 = icmp ult i8 %i.bt, 15
   br i1 %or.cond65, label %.thread71.thread, label %.critedge
 
-.thread71.thread:                                 ; preds = %.thread69.thread78, %.thread71
+.thread71.thread:                                 ; preds = %.thread71
   %i.bu = getelementptr i8, ptr %0, i64 1
-  %i.bv = load i8, ptr %i.bu, align 1, !tbaa !196 ; 2 uses
-  %3 = icmp slt i8 %i.bv, 0
-  br i1 %3, label %bb.s, label %.critedge
+  %i.bv = load i8, ptr %i.bu, align 1, !tbaa !196
+  br label %.thread72
 
-bb.s:                                             ; preds = %.thread71.thread, %bb.r
-  %i.bw = phi i8 [ %i.bv, %.thread71.thread ], [ %i.br, %bb.r ]
+.thread72:                                        ; preds = %.thread71.thread, %.thread69.thread78
+  %3 = phi i8 [ %i.bv, %.thread71.thread ], [ %i.az, %.thread69.thread78 ] ; 2 uses
+  %4 = icmp slt i8 %3, 0
+  br i1 %4, label %bb.s, label %.critedge
+
+bb.s:                                             ; preds = %.thread72, %bb.r
+  %i.bw = phi i8 [ %3, %.thread72 ], [ %i.br, %bb.r ]
   %i.bx = getelementptr i8, ptr %0, i64 1
   %i.by = icmp samesign ult i8 %i.bw, -64
   br i1 %i.by, label %bb.t, label %.critedge
@@ -731,7 +739,7 @@ bb.u:                                             ; preds = %bb.t
   %i.cn = or disjoint i32 %i.cj, %i.cm
   br label %bb.v
 
-.critedge:                                        ; preds = %bb.r, %bb.d, %bb.a, %bb.p, %bb.t, %bb.s, %.thread71.thread, %.thread71
+.critedge:                                        ; preds = %bb.r, %bb.d, %bb.a, %bb.p, %bb.t, %bb.s, %.thread72, %.thread71
   store i64 0, ptr %2, align 8, !tbaa !199
   br label %bb.v
 
