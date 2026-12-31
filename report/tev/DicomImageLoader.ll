@@ -205,7 +205,7 @@ define internal fastcc void @"_ZZN3tev14readDicomImageERKN4gdcm11ImageReaderERKN
   %10 = alloca %class.anon.596, align 8           ; 4 uses
   %11 = alloca %class.anon.597, align 8           ; 3 uses
   %12 = alloca %"class.gdcm::Tag", align 4        ; 6 uses
-  %i.b = tail call noalias noundef nonnull dereferenceable(960) ptr @_Znwm(i64 noundef 960) #44 ; 109 uses
+  %i.b = tail call noalias noundef nonnull dereferenceable(960) ptr @_Znwm(i64 noundef 960) #44 ; 108 uses
   store ptr @"_ZZN3tev14readDicomImageERKN4gdcm11ImageReaderERKNS_19ImageLoaderSettingsEiENK3$_0clEm.resume", ptr %i.b, align 8
   %destroy.addr = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @"_ZZN3tev14readDicomImageERKN4gdcm11ImageReaderERKNS_19ImageLoaderSettingsEiENK3$_0clEm.destroy", ptr %destroy.addr, align 8
@@ -303,13 +303,9 @@ bb.b:                                             ; preds = %bb.a
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 260
   store i32 1, ptr %i.ac, align 4, !tbaa !1434
   %i.ad = getelementptr inbounds nuw i8, ptr %i.b, i64 264 ; 2 uses
-  store i64 9223372034707292159, ptr %i.ad, align 8, !tbaa !105
-  %13 = getelementptr inbounds nuw i8, ptr %i.b, i64 272
-  store i64 -9223372034707292160, ptr %13, align 8, !tbaa !105
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 280 ; 3 uses
-  store i64 9223372034707292159, ptr %i.ae, align 8, !tbaa !105
-  %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 288 ; 2 uses
-  store i64 -9223372034707292160, ptr %i.af, align 8, !tbaa !105
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 280 ; 2 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 288
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.ad, align 8, !tbaa !105
   %i.ag = getelementptr inbounds nuw i8, ptr %i.b, i64 296 ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #41

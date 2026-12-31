@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.a
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !2671)
     #dbg_value(i64 80, !1169, !DIExpression(), !2674)
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !2724, !noalias !2709
-  %i.i = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !2725, !noalias !2709 ; 11 uses
+  %i.i = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !2725, !noalias !2709 ; 8 uses
   %i.j = icmp eq ptr %i.i, null, !dbg !2726
   br i1 %i.j, label %.noexc24, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxShEECs3roNzt6HBWW_12regex_syntax.exit, !dbg !2727, !prof !1189
 
@@ -279,13 +279,7 @@ bb.g:                                             ; preds = %bb.b, %bb.c
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxShEECs3roNzt6HBWW_12regex_syntax.exit: ; preds = %bb.d
     #dbg_value(ptr %i.i, !1105, !DIExpression(), !2694)
-  store i64 1, ptr %i.i, align 8, !dbg !2736
-  %.sroa.4.0..sroa_idx.i16 = getelementptr inbounds nuw i8, ptr %i.i, i64 8, !dbg !2736
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i16, align 8, !dbg !2736
-  %.sroa.5.0..sroa_idx.i17 = getelementptr inbounds nuw i8, ptr %i.i, i64 16, !dbg !2736
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i17, align 8, !dbg !2736
-  %.sroa.6.0..sroa_idx.i18 = getelementptr inbounds nuw i8, ptr %i.i, i64 24, !dbg !2736
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i18, align 8, !dbg !2736
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.i, align 8, !dbg !2736
   %.sroa.7.0..sroa_idx.i19 = getelementptr inbounds nuw i8, ptr %i.i, i64 32, !dbg !2736
   store i64 1, ptr %.sroa.7.0..sroa_idx.i19, align 8, !dbg !2736
   %.sroa.8.0..sroa_idx.i20 = getelementptr inbounds nuw i8, ptr %i.i, i64 40, !dbg !2736
@@ -688,7 +682,7 @@ bb.a:
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !3070)
     #dbg_value(i64 80, !1169, !DIExpression(), !3073)
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !3124, !noalias !3119
-  %i.b = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !3125, !noalias !3119 ; 11 uses
+  %i.b = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !3125, !noalias !3119 ; 8 uses
   %i.c = icmp eq ptr %i.b, null, !dbg !3126
   br i1 %i.c, label %bb.b, label %bb.d, !dbg !3127, !prof !1189
 
@@ -707,13 +701,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a
     #dbg_value(ptr %i.b, !1105, !DIExpression(), !3076)
-  store i64 1, ptr %i.b, align 8, !dbg !3130
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8, !dbg !3130
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !3130
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16, !dbg !3130
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !3130
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24, !dbg !3130
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 8, !dbg !3130
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.b, align 8, !dbg !3130
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32, !dbg !3130
   store i64 1, ptr %.sroa.7.0..sroa_idx.i, align 8, !dbg !3130
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !3130
@@ -1116,7 +1104,7 @@ bb.o:                                             ; preds = %bb.i
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !5031)
     #dbg_value(i64 80, !1169, !DIExpression(), !5034)
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !6398, !noalias !6008
-  %i.bi = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !6399, !noalias !6008 ; 11 uses
+  %i.bi = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !6399, !noalias !6008 ; 8 uses
   %i.bj = icmp eq ptr %i.bi, null, !dbg !6400
   br i1 %i.bj, label %.invoke, label %bb.an, !dbg !6401, !prof !1189
 
@@ -1519,13 +1507,7 @@ bb.am:                                            ; preds = %_RINvNtCsj6eKBz9Db1
 
 bb.an:                                            ; preds = %bb.o
     #dbg_value(ptr %i.bi, !1105, !DIExpression(), !5272)
-  store i64 1, ptr %i.bi, align 8, !dbg !6473
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 8, !dbg !6473
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !6473
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 16, !dbg !6473
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !6473
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 24, !dbg !6473
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 8, !dbg !6473
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.bi, align 8, !dbg !6473
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 32, !dbg !6473
   store i64 1, ptr %.sroa.7.0..sroa_idx.i, align 8, !dbg !6473
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 40, !dbg !6473
@@ -1928,7 +1910,7 @@ bb.bo:                                            ; preds = %_RNvXs4_NtNtCs4wP2H
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !5395)
     #dbg_value(i64 80, !1169, !DIExpression(), !5398)
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !6548, !noalias !6293
-  %i.gn = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !6549, !noalias !6293 ; 11 uses
+  %i.gn = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !6549, !noalias !6293 ; 8 uses
   %i.go = icmp eq ptr %i.gn, null, !dbg !6550
   br i1 %i.go, label %bb.bp, label %bb.br, !dbg !6551, !prof !1189
 
@@ -1947,13 +1929,7 @@ bb.bq:                                            ; preds = %bb.bp
 
 bb.br:                                            ; preds = %bb.bo
     #dbg_value(ptr %i.gn, !1105, !DIExpression(), !5401)
-  store i64 1, ptr %i.gn, align 8, !dbg !6554, !noalias !6291
-  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.gn, i64 8, !dbg !6554
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !dbg !6554, !noalias !6291
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.gn, i64 16, !dbg !6554
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !dbg !6554, !noalias !6291
-  %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.gn, i64 24, !dbg !6554
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !dbg !6554, !noalias !6291
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.gn, align 8, !dbg !6554, !noalias !6291
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.gn, i64 32, !dbg !6554
   store i64 1, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !dbg !6554, !noalias !6291
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.gn, i64 40, !dbg !6554
@@ -2356,7 +2332,7 @@ bb.dg:                                            ; preds = %.noexc292
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !5640)
     #dbg_value(i64 80, !1169, !DIExpression(), !5643)
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !6634, !noalias !6341
-  %i.iq = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !6635, !noalias !6341 ; 11 uses
+  %i.iq = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !6635, !noalias !6341 ; 8 uses
   %i.ir = icmp eq ptr %i.iq, null, !dbg !6636
   br i1 %i.ir, label %.noexc24.i, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxShEECs3roNzt6HBWW_12regex_syntax.exit.i, !dbg !6637, !prof !1189
 
@@ -2427,13 +2403,7 @@ bb.dh:                                            ; preds = %.noexc.i281
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxShEECs3roNzt6HBWW_12regex_syntax.exit.i: ; preds = %bb.dg
     #dbg_value(ptr %i.iq, !1105, !DIExpression(), !5664)
-  store i64 1, ptr %i.iq, align 8, !dbg !6645, !noalias !6342
-  %.sroa.4.0..sroa_idx.i16.i = getelementptr inbounds nuw i8, ptr %i.iq, i64 8, !dbg !6645
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i16.i, align 8, !dbg !6645, !noalias !6342
-  %.sroa.5.0..sroa_idx.i17.i = getelementptr inbounds nuw i8, ptr %i.iq, i64 16, !dbg !6645
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i17.i, align 8, !dbg !6645, !noalias !6342
-  %.sroa.6.0..sroa_idx.i18.i = getelementptr inbounds nuw i8, ptr %i.iq, i64 24, !dbg !6645
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i18.i, align 8, !dbg !6645, !noalias !6342
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.iq, align 8, !dbg !6645, !noalias !6342
   %.sroa.7.0..sroa_idx.i19.i = getelementptr inbounds nuw i8, ptr %i.iq, i64 32, !dbg !6645
   store i64 1, ptr %.sroa.7.0..sroa_idx.i19.i, align 8, !dbg !6645, !noalias !6342
   %.sroa.8.0..sroa_idx.i20.i = getelementptr inbounds nuw i8, ptr %i.iq, i64 40, !dbg !6645
@@ -2836,7 +2806,7 @@ bb.a:
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !8460)
     #dbg_value(i64 80, !1169, !DIExpression(), !8463)
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !8477, !noalias !8476
-  %i.a = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !8478, !noalias !8476 ; 13 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !8478, !noalias !8476 ; 10 uses
   %i.b = icmp eq ptr %i.a, null, !dbg !8479
   br i1 %i.b, label %bb.b, label %_RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit, !dbg !8480, !prof !1189
 
@@ -2846,13 +2816,7 @@ bb.b:                                             ; preds = %bb.a
 
 _RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
     #dbg_value(ptr %i.a, !1105, !DIExpression(), !8466)
-  store i64 1, ptr %i.a, align 8, !dbg !8482
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !8482
-  store i64 0, ptr %.sroa.4.0..sroa_idx, align 8, !dbg !8482
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !8482
-  store i64 1, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !8482
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24, !dbg !8482
-  store i64 0, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !8482
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.a, align 8, !dbg !8482
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32, !dbg !8482
   store i64 1, ptr %.sroa.7.0..sroa_idx, align 8, !dbg !8482
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 40, !dbg !8482
@@ -3112,7 +3076,7 @@ bb.a:
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !8615)
     #dbg_value(i64 80, !1169, !DIExpression(), !8618)
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !8625, !noalias !8624
-  %i.a = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !8626, !noalias !8624 ; 11 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !8626, !noalias !8624 ; 8 uses
   %i.b = icmp eq ptr %i.a, null, !dbg !8627
   br i1 %i.b, label %bb.b, label %_RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit, !dbg !8628, !prof !1189
 
@@ -3122,13 +3086,7 @@ bb.b:                                             ; preds = %bb.a
 
 _RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
     #dbg_value(ptr %i.a, !1105, !DIExpression(), !8621)
-  store i64 1, ptr %i.a, align 8, !dbg !8630
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !8630
-  store i64 0, ptr %.sroa.4.0..sroa_idx, align 8, !dbg !8630
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !8630
-  store i64 1, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !8630
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24, !dbg !8630
-  store i64 0, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !8630
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.a, align 8, !dbg !8630
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32, !dbg !8630
   store i64 1, ptr %.sroa.7.0..sroa_idx, align 8, !dbg !8630
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 40, !dbg !8630
@@ -3531,7 +3489,7 @@ _RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit: ; preds = %_RNvMs4_NtCs3r
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !13115)
     #dbg_value(i64 80, !1169, !DIExpression(), !13118)
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !13558, !noalias !13417
-  %i.aj = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !13559, !noalias !13417 ; 11 uses
+  %i.aj = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !13559, !noalias !13417 ; 8 uses
   %i.ak = icmp eq ptr %i.aj, null, !dbg !13560
   br i1 %i.ak, label %bb.i, label %bb.k, !dbg !13561, !prof !1189
 
@@ -3569,13 +3527,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %_RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit
     #dbg_value(ptr %i.aj, !1105, !DIExpression(), !13142)
-  store i64 1, ptr %i.aj, align 8, !dbg !13565
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 8, !dbg !13565
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !13565
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 16, !dbg !13565
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !13565
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 24, !dbg !13565
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 8, !dbg !13565
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.aj, align 8, !dbg !13565
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 32, !dbg !13565
   store i64 1, ptr %.sroa.7.0..sroa_idx.i, align 8, !dbg !13565
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 40, !dbg !13565
@@ -3779,7 +3731,7 @@ bb.v:                                             ; preds = %bb.o
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !13194)
     #dbg_value(i64 80, !1169, !DIExpression(), !13197)
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !13589, !noalias !13498
-  %i.bi = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !13590, !noalias !13498 ; 11 uses
+  %i.bi = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !13590, !noalias !13498 ; 8 uses
   %i.bj = icmp eq ptr %i.bi, null, !dbg !13591
   br i1 %i.bj, label %.invoke, label %bb.z, !dbg !13592, !prof !1189
 
@@ -3835,7 +3787,7 @@ bb.w:                                             ; preds = %bb.o
     #dbg_value(i1 false, !1168, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !13211)
     #dbg_value(i64 80, !1169, !DIExpression(), !13214)
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !dbg !13594, !noalias !13504
-  %i.bl = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !13595, !noalias !13504 ; 11 uses
+  %i.bl = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 1, 81) 80, i64 noundef range(i64 1, 9) 8) #23, !dbg !13595, !noalias !13504 ; 8 uses
   %i.bm = icmp eq ptr %i.bl, null, !dbg !13596
   br i1 %i.bm, label %.invoke, label %bb.ae, !dbg !13597, !prof !1189
 
@@ -3874,13 +3826,7 @@ bb.y:                                             ; preds = %bb.o
 
 bb.z:                                             ; preds = %bb.v
     #dbg_value(ptr %i.bi, !1105, !DIExpression(), !13217)
-  store i64 1, ptr %i.bi, align 8, !dbg !13603
-  %.sroa.4.0..sroa_idx.i48 = getelementptr inbounds nuw i8, ptr %i.bi, i64 8, !dbg !13603
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i48, align 8, !dbg !13603
-  %.sroa.5.0..sroa_idx.i49 = getelementptr inbounds nuw i8, ptr %i.bi, i64 16, !dbg !13603
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i49, align 8, !dbg !13603
-  %.sroa.6.0..sroa_idx.i50 = getelementptr inbounds nuw i8, ptr %i.bi, i64 24, !dbg !13603
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i50, align 8, !dbg !13603
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.bi, align 8, !dbg !13603
   %.sroa.7.0..sroa_idx.i51 = getelementptr inbounds nuw i8, ptr %i.bi, i64 32, !dbg !13603
   store i64 1, ptr %.sroa.7.0..sroa_idx.i51, align 8, !dbg !13603
   %.sroa.8.0..sroa_idx.i52 = getelementptr inbounds nuw i8, ptr %i.bi, i64 40, !dbg !13603
@@ -3940,13 +3886,7 @@ bb.ad:                                            ; preds = %bb.aa, %bb.z
 
 bb.ae:                                            ; preds = %bb.w
     #dbg_value(ptr %i.bl, !1105, !DIExpression(), !13241)
-  store i64 1, ptr %i.bl, align 8, !dbg !13618
-  %.sroa.4.0..sroa_idx.i58 = getelementptr inbounds nuw i8, ptr %i.bl, i64 8, !dbg !13618
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i58, align 8, !dbg !13618
-  %.sroa.5.0..sroa_idx.i59 = getelementptr inbounds nuw i8, ptr %i.bl, i64 16, !dbg !13618
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i59, align 8, !dbg !13618
-  %.sroa.6.0..sroa_idx.i60 = getelementptr inbounds nuw i8, ptr %i.bl, i64 24, !dbg !13618
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i60, align 8, !dbg !13618
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.bl, align 8, !dbg !13618
   %.sroa.7.0..sroa_idx.i61 = getelementptr inbounds nuw i8, ptr %i.bl, i64 32, !dbg !13618
   store i64 1, ptr %.sroa.7.0..sroa_idx.i61, align 8, !dbg !13618
   %.sroa.8.0..sroa_idx.i62 = getelementptr inbounds nuw i8, ptr %i.bl, i64 40, !dbg !13618

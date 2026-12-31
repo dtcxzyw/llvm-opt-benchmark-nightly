@@ -204,18 +204,18 @@ bb.a:
   %i.af = alloca [48 x i8], align 8               ; 5 uses
   %i.ag = alloca [80 x i8], align 8               ; 8 uses
   %i.ah = alloca [8 x i8], align 8                ; 79 uses
-  %i.ai = alloca [48 x i8], align 8               ; 9 uses
+  %i.ai = alloca [48 x i8], align 8               ; 6 uses
   %i.aj = alloca [80 x i8], align 8               ; 7 uses
   %i.ak = alloca [80 x i8], align 8               ; 8 uses
   %i.al = alloca [8 x i8], align 8                ; 11 uses
-  %i.am = alloca [48 x i8], align 8               ; 10 uses
+  %i.am = alloca [48 x i8], align 8               ; 7 uses
   %i.an = alloca [80 x i8], align 8               ; 8 uses
   %i.ao = alloca [8 x i8], align 8                ; 104 uses
-  %i.ap = alloca [48 x i8], align 8               ; 9 uses
+  %i.ap = alloca [48 x i8], align 8               ; 6 uses
   %i.aq = alloca [80 x i8], align 8               ; 7 uses
   %i.ar = alloca [80 x i8], align 8               ; 8 uses
   %i.as = alloca [8 x i8], align 8                ; 11 uses
-  %i.at = alloca [48 x i8], align 8               ; 8 uses
+  %i.at = alloca [48 x i8], align 8               ; 5 uses
   %i.au = alloca [80 x i8], align 8               ; 8 uses
   %i.av = alloca [8 x i8], align 8                ; 104 uses
   %i.aw = alloca [80 x i8], align 8               ; 7 uses
@@ -618,13 +618,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bb)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.av)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.au)
-  store i64 0, ptr %i.at, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.at, i64 8
-  store i64 576, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.at, i64 16
-  store i64 0, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.at, i64 24
-  store i64 576, ptr %4, align 8
+  store <4 x i64> <i64 0, i64 576, i64 0, i64 576>, ptr %i.at, align 8
   %i.hr = getelementptr inbounds nuw i8, ptr %i.at, i64 32
   store i64 0, ptr %i.hr, align 8
   %i.hs = getelementptr inbounds nuw i8, ptr %i.at, i64 40
@@ -633,13 +627,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ar)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ap)
-  store i64 0, ptr %i.ap, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
-  store i64 576, ptr %5, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %i.ap, i64 16
-  store i64 0, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.ap, i64 24
-  store i64 576, ptr %7, align 8
+  store <4 x i64> <i64 0, i64 576, i64 0, i64 576>, ptr %i.ap, align 8
   %i.ht = getelementptr inbounds nuw i8, ptr %i.ap, i64 32
   store i64 0, ptr %i.ht, align 8
   %i.hu = getelementptr inbounds nuw i8, ptr %i.ap, i64 40
@@ -779,13 +767,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ao)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am)
-  store i64 0, ptr %i.am, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %i.am, i64 8
-  store i64 576, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %i.am, i64 16
-  store i64 0, ptr %9, align 8
-  %10 = getelementptr inbounds nuw i8, ptr %i.am, i64 24
-  store i64 576, ptr %10, align 8
+  store <4 x i64> <i64 0, i64 576, i64 0, i64 576>, ptr %i.am, align 8
   %i.is = getelementptr inbounds nuw i8, ptr %i.am, i64 32
   store i64 1, ptr %i.is, align 8
   %i.it = getelementptr inbounds nuw i8, ptr %i.am, i64 40
@@ -794,13 +776,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ak)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aj)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ai)
-  store i64 0, ptr %i.ai, align 8
-  %11 = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
-  store i64 576, ptr %11, align 8
-  %12 = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
-  store i64 0, ptr %12, align 8
-  %13 = getelementptr inbounds nuw i8, ptr %i.ai, i64 24
-  store i64 576, ptr %13, align 8
+  store <4 x i64> <i64 0, i64 576, i64 0, i64 576>, ptr %i.ai, align 8
   %i.iu = getelementptr inbounds nuw i8, ptr %i.ai, i64 32
   store i64 1, ptr %i.iu, align 8
   %i.iv = getelementptr inbounds nuw i8, ptr %i.ai, i64 40

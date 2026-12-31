@@ -206,7 +206,7 @@ begin_hunk_0_@"_ZN15index_scheduler9scheduler23process_index_operation49_$LT$imp
   %.sroa.72131 = alloca [344 x i8], align 8       ; 7 uses
   %.sroa.7291 = alloca [344 x i8], align 8        ; 7 uses
   %.sroa.9294 = alloca [40 x i8], align 8         ; 5 uses
-  %i.gl = alloca [784 x i8], align 8              ; 83 uses
+  %i.gl = alloca [784 x i8], align 8              ; 80 uses
   %i.gm = alloca [24 x i8], align 8               ; 19 uses
   %i.gn = alloca [16 x i8], align 8               ; 5 uses
   %i.go = alloca [8 x i8], align 8                ; 4 uses
@@ -609,13 +609,7 @@ bb.jg:                                            ; preds = %bb.jc
   %i.acg = getelementptr inbounds nuw i8, ptr %i.gl, i64 780
   store i8 2, ptr %i.acg, align 4
   %.sroa.5339.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gl, i64 8
-  store i64 1, ptr %.sroa.5339.0..sroa_idx, align 8
-  %.sroa.6342.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gl, i64 16
-  store i64 0, ptr %.sroa.6342.0..sroa_idx, align 8
-  %.sroa.7345.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gl, i64 24
-  store i64 1, ptr %.sroa.7345.0..sroa_idx, align 8
-  %.sroa.8348.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gl, i64 32
-  store i64 0, ptr %.sroa.8348.0..sroa_idx, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %.sroa.5339.0..sroa_idx, align 8
   store i64 %.sroa.02173.0.copyload, ptr %i.abz, align 8
   store ptr %.sroa.22174.0.copyload, ptr %.sroa.22174.0..sroa_idx, align 8
   store i64 %.sroa.32175.0.copyload, ptr %.sroa.32175.0..sroa_idx, align 8

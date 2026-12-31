@@ -204,7 +204,7 @@ bb.az:                                            ; preds = %__cxx_global_var_in
 bb.ba:                                            ; preds = %bb.az
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #11
   %i.gg = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #13
-          to label %bb.bc unwind label %bb.bb     ; 6 uses
+          to label %bb.bc unwind label %bb.bb     ; 3 uses
 
 bb.bb:                                            ; preds = %bb.ba
   %i.gh = landingpad { ptr, i32 }
@@ -214,15 +214,9 @@ bb.bb:                                            ; preds = %bb.ba
 bb.bc:                                            ; preds = %bb.ba
   store ptr %i.gg, ptr %16, align 8, !tbaa !140
   %i.gi = getelementptr inbounds nuw i8, ptr %i.gg, i64 32 ; 2 uses
-  %28 = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 3 uses
-  store ptr %i.gi, ptr %28, align 8, !tbaa !141
-  store i64 64, ptr %i.gg, align 8
-  %.sroa.5.0..sroa_idx53 = getelementptr inbounds nuw i8, ptr %i.gg, i64 8
-  store i64 512, ptr %.sroa.5.0..sroa_idx53, align 8
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gg, i64 16
-  store i64 64, ptr %.sroa.6.0..sroa_idx, align 8
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gg, i64 24
-  store i64 512, ptr %.sroa.7.0..sroa_idx, align 8
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 3 uses
+  store ptr %i.gi, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !141
+  store <4 x i64> <i64 64, i64 512, i64 64, i64 512>, ptr %i.gg, align 8
   %i.gj = getelementptr inbounds nuw i8, ptr %16, i64 8
   store ptr %i.gi, ptr %i.gj, align 8, !tbaa !142
   %i.gk = invoke noundef ptr @_ZN9benchmark8internal9Benchmark6RangesERKSt6vectorISt4pairIllESaIS4_EE(ptr noundef nonnull align 8 dereferenceable(224) %i.gf, ptr noundef nonnull align 8 dereferenceable(24) %16)
@@ -234,7 +228,7 @@ bb.bd:                                            ; preds = %bb.bc
   br i1 %.not.i, label %_ZNSt6vectorISt4pairIllESaIS1_EED2Ev.exit, label %bb.be
 
 bb.be:                                            ; preds = %bb.bd
-  %i.gm = load ptr, ptr %28, align 8, !tbaa !141
+  %i.gm = load ptr, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !141
   %i.gn = ptrtoint ptr %i.gm to i64
   %i.go = ptrtoint ptr %i.gl to i64
   %i.gp = sub i64 %i.gn, %i.go
@@ -267,7 +261,7 @@ bb.bg:                                            ; preds = %bb.bc
   br i1 %.not.i13, label %.body58, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
-  %i.gx = load ptr, ptr %28, align 8, !tbaa !141
+  %i.gx = load ptr, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !141
   %i.gy = ptrtoint ptr %i.gx to i64
   %i.gz = ptrtoint ptr %i.gw to i64
   %i.ha = sub i64 %i.gy, %i.gz

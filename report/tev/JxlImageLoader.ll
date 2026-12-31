@@ -205,7 +205,7 @@ bb.de:                                            ; preds = %bb.ap
   %i.ul = zext i32 %i.uk to i64
   %i.um = load i32, ptr %i.hv, align 8, !tbaa !195
   store i32 %i.um, ptr %.spill.addr6158, align 8
-  %i.un = load ptr, ptr %i.hu, align 8, !tbaa !138 ; 24 uses
+  %i.un = load ptr, ptr %i.hu, align 8, !tbaa !138 ; 21 uses
   %i.uo = load ptr, ptr %i.ht, align 8, !tbaa !139
   %i.up = icmp ult ptr %i.un, %i.uo
   br i1 %i.up, label %bb.df, label %bb.dg
@@ -252,13 +252,7 @@ bb.df:                                            ; preds = %bb.de
   %i.ve = getelementptr inbounds nuw i8, ptr %i.un, i64 220
   store i32 1, ptr %i.ve, align 4, !tbaa !242
   %i.vf = getelementptr inbounds nuw i8, ptr %i.un, i64 224
-  store i64 9223372034707292159, ptr %i.vf, align 8, !tbaa !113
-  %46 = getelementptr inbounds nuw i8, ptr %i.un, i64 232
-  store i64 -9223372034707292160, ptr %46, align 8, !tbaa !113
-  %47 = getelementptr inbounds nuw i8, ptr %i.un, i64 240
-  store i64 9223372034707292159, ptr %47, align 8, !tbaa !113
-  %48 = getelementptr inbounds nuw i8, ptr %i.un, i64 248
-  store i64 -9223372034707292160, ptr %48, align 8, !tbaa !113
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.vf, align 8, !tbaa !113
   %i.vg = getelementptr inbounds nuw i8, ptr %i.un, i64 256
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.vg, i8 0, i64 24, i1 false)
   %i.vh = getelementptr inbounds nuw i8, ptr %i.un, i64 280
@@ -661,7 +655,7 @@ _ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIN3tev9ImageDataEEEEEDaRT_
 _ZNSt3__114__split_bufferIN3tev9ImageDataERNS_9allocatorIS2_EEEC2EmmS5_.exit: ; preds = %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIN3tev9ImageDataEEEEEDaRT_m.exit, %_ZNKSt3__16vectorIN3tev9ImageDataENS_9allocatorIS2_EEE11__recommendB8ne180100Em.exit
   %storemerge = phi ptr [ %i.u, %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIN3tev9ImageDataEEEEEDaRT_m.exit ], [ null, %_ZNKSt3__16vectorIN3tev9ImageDataENS_9allocatorIS2_EEE11__recommendB8ne180100Em.exit ] ; 3 uses
   store ptr %storemerge, ptr %1, align 8, !tbaa !454
-  %i.v = getelementptr inbounds nuw i8, ptr %storemerge, i64 %i.g ; 26 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %storemerge, i64 %i.g ; 23 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 16
   store ptr %i.v, ptr %i.w, align 8, !tbaa !455
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -710,13 +704,7 @@ bb.e:                                             ; preds = %_ZNSt3__114__split_
   %i.an = getelementptr inbounds nuw i8, ptr %i.v, i64 220
   store i32 1, ptr %i.an, align 4, !tbaa !242
   %i.ao = getelementptr inbounds nuw i8, ptr %i.v, i64 224
-  store i64 9223372034707292159, ptr %i.ao, align 8, !tbaa !113
-  %2 = getelementptr inbounds nuw i8, ptr %i.v, i64 232
-  store i64 -9223372034707292160, ptr %2, align 8, !tbaa !113
-  %3 = getelementptr inbounds nuw i8, ptr %i.v, i64 240
-  store i64 9223372034707292159, ptr %3, align 8, !tbaa !113
-  %4 = getelementptr inbounds nuw i8, ptr %i.v, i64 248
-  store i64 -9223372034707292160, ptr %4, align 8, !tbaa !113
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.ao, align 8, !tbaa !113
   %i.ap = getelementptr inbounds nuw i8, ptr %i.v, i64 256
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ap, i8 0, i64 24, i1 false)
   %i.aq = getelementptr inbounds nuw i8, ptr %i.v, i64 280 ; 2 uses
@@ -1119,7 +1107,7 @@ bb.bp:                                            ; preds = %bb.a
   %i.it = load i32, ptr %i.bjy, align 16, !tbaa !195
   %.spill.addr6158 = getelementptr inbounds nuw i8, ptr %0, i64 3360
   store i32 %i.it, ptr %.spill.addr6158, align 16
-  %i.iu = load ptr, ptr %i.in, align 8, !tbaa !138 ; 24 uses
+  %i.iu = load ptr, ptr %i.in, align 8, !tbaa !138 ; 21 uses
   %i.iv = load ptr, ptr %i.im, align 16, !tbaa !139
   %i.iw = icmp ult ptr %i.iu, %i.iv
   br i1 %i.iw, label %bb.bq, label %bb.br
@@ -1166,13 +1154,7 @@ bb.bq:                                            ; preds = %bb.bp
   %i.jl = getelementptr inbounds nuw i8, ptr %i.iu, i64 220
   store i32 1, ptr %i.jl, align 4, !tbaa !242
   %i.jm = getelementptr inbounds nuw i8, ptr %i.iu, i64 224
-  store i64 9223372034707292159, ptr %i.jm, align 8, !tbaa !113
-  %28 = getelementptr inbounds nuw i8, ptr %i.iu, i64 232
-  store i64 -9223372034707292160, ptr %28, align 8, !tbaa !113
-  %29 = getelementptr inbounds nuw i8, ptr %i.iu, i64 240
-  store i64 9223372034707292159, ptr %29, align 8, !tbaa !113
-  %30 = getelementptr inbounds nuw i8, ptr %i.iu, i64 248
-  store i64 -9223372034707292160, ptr %30, align 8, !tbaa !113
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.jm, align 8, !tbaa !113
   %i.jn = getelementptr inbounds nuw i8, ptr %i.iu, i64 256
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.jn, i8 0, i64 24, i1 false)
   %i.jo = getelementptr inbounds nuw i8, ptr %i.iu, i64 280

@@ -205,7 +205,7 @@ define internal fastcc void @"_ZZNK3tev14PngImageLoader4loadERNSt3__119basic_ist
   %i.b = alloca ptr, align 8                      ; 5 uses
   %6 = alloca %class.anon.388, align 8            ; 10 uses
   %7 = alloca %"class.std::__1::basic_string", align 8 ; 10 uses
-  %i.c = tail call noalias noundef nonnull dereferenceable(848) ptr @_Znwm(i64 noundef 848) #41 ; 92 uses
+  %i.c = tail call noalias noundef nonnull dereferenceable(848) ptr @_Znwm(i64 noundef 848) #41 ; 89 uses
   store ptr @"_ZZNK3tev14PngImageLoader4loadERNSt3__119basic_istringstreamIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKNS1_4__fs10filesystem4pathENS1_17basic_string_viewIcS4_EERKNS_19ImageLoaderSettingsEiENK3$_5clIhEENS_4TaskINS_9ImageDataEEEi.resume", ptr %i.c, align 8
   %destroy.addr = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @"_ZZNK3tev14PngImageLoader4loadERNSt3__119basic_istringstreamIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKNS1_4__fs10filesystem4pathENS1_17basic_string_viewIcS4_EERKNS_19ImageLoaderSettingsEiENK3$_5clIhEENS_4TaskINS_9ImageDataEEEi.destroy", ptr %destroy.addr, align 8
@@ -309,13 +309,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 260
   store i32 1, ptr %i.ad, align 4, !tbaa !296
   %i.ae = getelementptr inbounds nuw i8, ptr %i.c, i64 264
-  store i64 9223372034707292159, ptr %i.ae, align 8, !tbaa !102
-  %8 = getelementptr inbounds nuw i8, ptr %i.c, i64 272
-  store i64 -9223372034707292160, ptr %8, align 8, !tbaa !102
-  %9 = getelementptr inbounds nuw i8, ptr %i.c, i64 280
-  store i64 9223372034707292159, ptr %9, align 8, !tbaa !102
-  %10 = getelementptr inbounds nuw i8, ptr %i.c, i64 288
-  store i64 -9223372034707292160, ptr %10, align 8, !tbaa !102
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.ae, align 8, !tbaa !102
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 296 ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.af, i8 0, i64 24, i1 false)
   %i.ag = load ptr, ptr %1, align 8, !tbaa !303, !nonnull !170, !align !304 ; 3 uses
@@ -718,7 +712,7 @@ define internal fastcc void @"_ZZNK3tev14PngImageLoader4loadERNSt3__119basic_ist
   %i.b = alloca ptr, align 8                      ; 5 uses
   %6 = alloca %class.anon.871, align 8            ; 10 uses
   %7 = alloca %"class.std::__1::basic_string", align 8 ; 10 uses
-  %i.c = tail call noalias noundef nonnull dereferenceable(848) ptr @_Znwm(i64 noundef 848) #41 ; 92 uses
+  %i.c = tail call noalias noundef nonnull dereferenceable(848) ptr @_Znwm(i64 noundef 848) #41 ; 89 uses
   store ptr @"_ZZNK3tev14PngImageLoader4loadERNSt3__119basic_istringstreamIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKNS1_4__fs10filesystem4pathENS1_17basic_string_viewIcS4_EERKNS_19ImageLoaderSettingsEiENK3$_5clItEENS_4TaskINS_9ImageDataEEEi.resume", ptr %i.c, align 8
   %destroy.addr = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @"_ZZNK3tev14PngImageLoader4loadERNSt3__119basic_istringstreamIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKNS1_4__fs10filesystem4pathENS1_17basic_string_viewIcS4_EERKNS_19ImageLoaderSettingsEiENK3$_5clItEENS_4TaskINS_9ImageDataEEEi.destroy", ptr %destroy.addr, align 8
@@ -822,13 +816,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 260
   store i32 1, ptr %i.ad, align 4, !tbaa !296
   %i.ae = getelementptr inbounds nuw i8, ptr %i.c, i64 264
-  store i64 9223372034707292159, ptr %i.ae, align 8, !tbaa !102
-  %8 = getelementptr inbounds nuw i8, ptr %i.c, i64 272
-  store i64 -9223372034707292160, ptr %8, align 8, !tbaa !102
-  %9 = getelementptr inbounds nuw i8, ptr %i.c, i64 280
-  store i64 9223372034707292159, ptr %9, align 8, !tbaa !102
-  %10 = getelementptr inbounds nuw i8, ptr %i.c, i64 288
-  store i64 -9223372034707292160, ptr %10, align 8, !tbaa !102
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.ae, align 8, !tbaa !102
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 296 ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.af, i8 0, i64 24, i1 false)
   %i.ag = load ptr, ptr %1, align 8, !tbaa !303, !nonnull !170, !align !304 ; 3 uses

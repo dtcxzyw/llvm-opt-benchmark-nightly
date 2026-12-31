@@ -204,7 +204,7 @@ bb.a:
   %i.h = alloca [128 x i8], align 8               ; 4 uses
   %i.i = alloca [144 x i8], align 8               ; 21 uses
   %i.j = alloca [136 x i8], align 8               ; 6 uses
-  %i.k = alloca [128 x i8], align 8               ; 15 uses
+  %i.k = alloca [128 x i8], align 8               ; 12 uses
   %i.l = alloca [16 x i8], align 4                ; 7 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 5
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 7
@@ -218,25 +218,19 @@ bb.a:
   store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %i.p, align 1
   store i8 1, ptr %i.n, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
-  %3 = getelementptr inbounds nuw i8, ptr %i.k, i64 114
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 104
-  store i8 -1, ptr %.sroa.2.0..sroa_idx, align 8
-  %i.r = getelementptr inbounds nuw i8, ptr %i.k, i64 122
-  store i8 -1, ptr %i.r, align 2
-  %i.s = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store i64 1, ptr %i.s, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 24
-  store i64 10485760, ptr %i.t, align 8
+  %i.r = getelementptr inbounds nuw i8, ptr %i.k, i64 114
+  %i.s = getelementptr inbounds nuw i8, ptr %i.k, i64 104
+  store i8 -1, ptr %i.s, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 122
+  store i8 -1, ptr %i.t, align 2
   %i.u = getelementptr inbounds nuw i8, ptr %i.k, i64 32
   store i64 2, ptr %i.u, align 8
-  store i64 1, ptr %i.k, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 10485760, ptr %4, align 8
+  store <4 x i64> <i64 1, i64 10485760, i64 1, i64 10485760>, ptr %i.k, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %i.k, i64 48
   store i64 2, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.k, i64 64
   store i64 2, ptr %i.w, align 8
-  store <8 x i8> <i8 2, i8 0, i8 2, i8 2, i8 2, i8 2, i8 2, i8 2>, ptr %3, align 2
+  store <8 x i8> <i8 2, i8 0, i8 2, i8 2, i8 2, i8 2, i8 2, i8 2>, ptr %i.r, align 2
   %i.x = getelementptr inbounds nuw i8, ptr %i.k, i64 112
   store i8 0, ptr %i.x, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
@@ -639,7 +633,7 @@ bb.a:
   %i.f = alloca [128 x i8], align 8               ; 4 uses
   %i.g = alloca [144 x i8], align 8               ; 21 uses
   %i.h = alloca [136 x i8], align 8               ; 7 uses
-  %i.i = alloca [128 x i8], align 8               ; 15 uses
+  %i.i = alloca [128 x i8], align 8               ; 12 uses
   %i.j = alloca [16 x i8], align 4                ; 8 uses
   %i.k = alloca [72 x i8], align 8                ; 5 uses
   %i.l = alloca [24 x i8], align 8                ; 5 uses
@@ -663,25 +657,19 @@ bb.a:
   store i8 0, ptr %i.s, align 1, !noalias !926
   store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %i.r, align 1, !noalias !926
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !926
-  %2 = getelementptr inbounds nuw i8, ptr %i.i, i64 114
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.i, i64 104
-  store i8 -1, ptr %.sroa.2.0..sroa_idx.i, align 8, !noalias !926
-  %i.t = getelementptr inbounds nuw i8, ptr %i.i, i64 122
-  store i8 -1, ptr %i.t, align 2, !noalias !926
-  %i.u = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  store i64 1, ptr %i.u, align 8, !noalias !926
-  %i.v = getelementptr inbounds nuw i8, ptr %i.i, i64 24
-  store i64 10485760, ptr %i.v, align 8, !noalias !926
+  %i.t = getelementptr inbounds nuw i8, ptr %i.i, i64 114
+  %i.u = getelementptr inbounds nuw i8, ptr %i.i, i64 104
+  store i8 -1, ptr %i.u, align 8, !noalias !926
+  %i.v = getelementptr inbounds nuw i8, ptr %i.i, i64 122
+  store i8 -1, ptr %i.v, align 2, !noalias !926
   %i.w = getelementptr inbounds nuw i8, ptr %i.i, i64 32
   store i64 2, ptr %i.w, align 8, !noalias !926
-  store i64 1, ptr %i.i, align 8, !noalias !926
-  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  store i64 10485760, ptr %3, align 8, !noalias !926
+  store <4 x i64> <i64 1, i64 10485760, i64 1, i64 10485760>, ptr %i.i, align 8, !noalias !926
   %i.x = getelementptr inbounds nuw i8, ptr %i.i, i64 48
   store i64 2, ptr %i.x, align 8, !noalias !926
   %i.y = getelementptr inbounds nuw i8, ptr %i.i, i64 64
   store i64 2, ptr %i.y, align 8, !noalias !926
-  store <8 x i8> <i8 0, i8 0, i8 2, i8 2, i8 2, i8 2, i8 2, i8 2>, ptr %2, align 2, !noalias !926
+  store <8 x i8> <i8 0, i8 0, i8 2, i8 2, i8 2, i8 2, i8 2, i8 2>, ptr %i.t, align 2, !noalias !926
   %i.z = getelementptr inbounds nuw i8, ptr %i.i, i64 112
   store i8 0, ptr %i.z, align 8, !noalias !926
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !926
