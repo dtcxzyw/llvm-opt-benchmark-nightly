@@ -205,7 +205,7 @@ define internal fastcc void @_RNvNtCsbNLsQi0JuJ4_5tgrep5serve16ignore_digest_of(
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
-  %i.c = alloca [72 x i8], align 8                ; 12 uses
+  %i.c = alloca [72 x i8], align 16               ; 12 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
   %i.e = alloca [24 x i8], align 8                ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
@@ -256,17 +256,15 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   store i64 %i.f, ptr %i.e, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  store i64 8317987319222330741, ptr %i.c, align 8
-  %.sroa.422.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
-  store i64 7816392313619706465, ptr %.sroa.422.0..sroa_idx, align 8
+  %.sroa.422.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.c, align 16
   %.sroa.523.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  store i64 7237128888997146477, ptr %.sroa.523.0..sroa_idx, align 8
-  %.sroa.624.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
-  store i64 8387220255154660723, ptr %.sroa.624.0..sroa_idx, align 8
+  %.sroa.624.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 24
+  store <2 x i64> <i64 7237128888997146477, i64 8387220255154660723>, ptr %.sroa.523.0..sroa_idx, align 16
   %.sroa.725.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   %.sroa.926.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 48
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.725.0..sroa_idx, i8 0, i64 40, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.725.0..sroa_idx, i8 0, i64 40, i1 false)
   %i.p = load ptr, ptr %.sroa.48.0..sroa_idx, align 8, !nonnull !10, !noundef !10
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.r = load i64, ptr %i.q, align 8, !noundef !10 ; 4 uses
@@ -277,11 +275,11 @@ bb.e:                                             ; preds = %bb.a
   call fastcc void @_RNvXs3_NtNtCsf3Ta7LF998c_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsbNLsQi0JuJ4_5tgrep(ptr noalias nofree noundef align 8 dereferenceable(72) %i.c, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.p, i64 noundef %i.r)
   %i.s = icmp sgt i64 %i.r, -1
   call void @llvm.assume(i1 %i.s)
-  %.sroa.0.0.copyload.i = load i64, ptr %i.c, align 8, !alias.scope !2287
+  %.sroa.0.0.copyload.i = load i64, ptr %i.c, align 16, !alias.scope !2287
   %.sroa.10.0.copyload.i = load i64, ptr %.sroa.422.0..sroa_idx, align 8, !alias.scope !2287
-  %.sroa.17.0.copyload.i = load i64, ptr %.sroa.523.0..sroa_idx, align 8, !alias.scope !2287 ; 3 uses
+  %.sroa.17.0.copyload.i = load i64, ptr %.sroa.523.0..sroa_idx, align 16, !alias.scope !2287 ; 3 uses
   %.sroa.22.0.copyload.i = load i64, ptr %.sroa.624.0..sroa_idx, align 8, !alias.scope !2287
-  %i.t = load i64, ptr %.sroa.926.0..sroa_idx, align 8, !alias.scope !2287, !noundef !10
+  %i.t = load i64, ptr %.sroa.926.0..sroa_idx, align 16, !alias.scope !2287, !noundef !10
   %i.u = shl i64 %i.t, 56
   %i.v = load i64, ptr %.sroa.10.0..sroa_idx, align 8, !alias.scope !2287, !noundef !10
   %i.w = or i64 %i.u, %i.v                        ; 2 uses
@@ -684,15 +682,14 @@ bb.kn:                                            ; preds = %_RNvNtCsgCecv3eZDcN
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.559.0..sroa_idx, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.461.0..sroa_idx, align 8
   %.sroa.562.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gw, i64 88
-  store i64 0, ptr %.sroa.562.0..sroa_idx, align 8
   %i.acu = getelementptr inbounds nuw i8, ptr %i.gw, i64 120 ; 2 uses
   store i64 -1, ptr %i.acu, align 8
   %i.acv = getelementptr inbounds nuw i8, ptr %i.gw, i64 16
   store i64 0, ptr %i.acv, align 8
   %i.acw = getelementptr inbounds nuw i8, ptr %i.gw, i64 229
   store i8 0, ptr %i.acw, align 1
-  %i.acx = getelementptr inbounds nuw i8, ptr %i.gw, i64 96 ; 2 uses
-  store i64 0, ptr %i.acx, align 8
+  %i.acx = getelementptr inbounds nuw i8, ptr %i.gw, i64 96
+  store <2 x i64> zeroinitializer, ptr %.sroa.562.0..sroa_idx, align 8
   %.sroa.466.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gw, i64 104
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.466.0..sroa_idx, align 8
   %.sroa.567.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.gw, i64 112

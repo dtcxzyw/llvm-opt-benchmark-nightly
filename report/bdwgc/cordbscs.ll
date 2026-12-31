@@ -203,10 +203,8 @@ bb.ah:                                            ; preds = %bb.ag
   store i64 433494437, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 328), align 8
   store i64 701408733, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 336), align 16
   store i64 1134903170, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 344), align 8
-  store i64 1836311903, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 352), align 16
-  store i64 2971215073, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 360), align 8
-  store i64 4807526976, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 368), align 16
-  store i64 7778742049, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 376), align 8
+  store <2 x i64> <i64 1836311903, i64 2971215073>, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 352), align 16
+  store <2 x i64> <i64 4807526976, i64 7778742049>, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 368), align 16
   store i32 -811192544, ptr @CORD_max_len, align 4
   store i1 true, ptr @min_len_init, align 4
   br label %bb.ai
@@ -373,10 +371,8 @@ bb.d:                                             ; preds = %bb.c
   store i64 433494437, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 328), align 8
   store i64 701408733, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 336), align 16
   store i64 1134903170, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 344), align 8
-  store i64 1836311903, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 352), align 16
-  store i64 2971215073, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 360), align 8
-  store i64 4807526976, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 368), align 16
-  store i64 7778742049, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 376), align 8
+  store <2 x i64> <i64 1836311903, i64 2971215073>, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 352), align 16
+  store <2 x i64> <i64 4807526976, i64 7778742049>, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 368), align 16
   store i32 -811192544, ptr @CORD_max_len, align 4
   store i1 true, ptr @min_len_init, align 4
   br label %bb.e
@@ -779,10 +775,8 @@ bb.a:
   store i64 433494437, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 328), align 8
   store i64 701408733, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 336), align 16
   store i64 1134903170, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 344), align 8
-  store i64 1836311903, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 352), align 16
-  store i64 2971215073, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 360), align 8
-  store i64 4807526976, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 368), align 16
-  store i64 7778742049, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 376), align 8
+  store <2 x i64> <i64 1836311903, i64 2971215073>, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 352), align 16
+  store <2 x i64> <i64 4807526976, i64 7778742049>, ptr getelementptr inbounds nuw (i8, ptr @min_len, i64 368), align 16
   store i32 -811192544, ptr @CORD_max_len, align 4
   store i1 true, ptr @min_len_init, align 4
   ret void

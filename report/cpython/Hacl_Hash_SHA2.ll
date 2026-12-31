@@ -202,21 +202,13 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_sha512_init(ptr nofree noundef writeonly captures(none) initializes((0, 64)) %0) local_unnamed_addr #0 !guid !33 {
 bb.a:
-  store i64 7640891576956012808, ptr %0, align 8, !tbaa !15
-  %1 = getelementptr i8, ptr %0, i64 8
-  store i64 -4942790177534073029, ptr %1, align 8, !tbaa !15
+  store <2 x i64> <i64 7640891576956012808, i64 -4942790177534073029>, ptr %0, align 8, !tbaa !15
   %i.a = getelementptr i8, ptr %0, i64 16
-  store i64 4354685564936845355, ptr %i.a, align 8, !tbaa !15
-  %2 = getelementptr i8, ptr %0, i64 24
-  store i64 -6534734903238641935, ptr %2, align 8, !tbaa !15
+  store <2 x i64> <i64 4354685564936845355, i64 -6534734903238641935>, ptr %i.a, align 8, !tbaa !15
   %i.b = getelementptr i8, ptr %0, i64 32
-  store i64 5840696475078001361, ptr %i.b, align 8, !tbaa !15
-  %3 = getelementptr i8, ptr %0, i64 40
-  store i64 -7276294671716946913, ptr %3, align 8, !tbaa !15
+  store <2 x i64> <i64 5840696475078001361, i64 -7276294671716946913>, ptr %i.b, align 8, !tbaa !15
   %i.c = getelementptr i8, ptr %0, i64 48
-  store i64 2270897969802886507, ptr %i.c, align 8, !tbaa !15
-  %4 = getelementptr i8, ptr %0, i64 56
-  store i64 6620516959819538809, ptr %4, align 8, !tbaa !15
+  store <2 x i64> <i64 2270897969802886507, i64 6620516959819538809>, ptr %i.c, align 8, !tbaa !15
   ret void
 }
 
@@ -619,21 +611,13 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_sha384_init(ptr nofree noundef writeonly captures(none) initializes((0, 64)) %0) local_unnamed_addr #0 !guid !38 {
 bb.a:
-  store i64 -3766243637369397544, ptr %0, align 8, !tbaa !15
-  %1 = getelementptr i8, ptr %0, i64 8
-  store i64 7105036623409894663, ptr %1, align 8, !tbaa !15
+  store <2 x i64> <i64 -3766243637369397544, i64 7105036623409894663>, ptr %0, align 8, !tbaa !15
   %i.a = getelementptr i8, ptr %0, i64 16
-  store i64 -7973340178411365097, ptr %i.a, align 8, !tbaa !15
-  %2 = getelementptr i8, ptr %0, i64 24
-  store i64 1526699215303891257, ptr %2, align 8, !tbaa !15
+  store <2 x i64> <i64 -7973340178411365097, i64 1526699215303891257>, ptr %i.a, align 8, !tbaa !15
   %i.b = getelementptr i8, ptr %0, i64 32
-  store i64 7436329637833083697, ptr %i.b, align 8, !tbaa !15
-  %3 = getelementptr i8, ptr %0, i64 40
-  store i64 -8163818279084223215, ptr %3, align 8, !tbaa !15
+  store <2 x i64> <i64 7436329637833083697, i64 -8163818279084223215>, ptr %i.b, align 8, !tbaa !15
   %i.c = getelementptr i8, ptr %0, i64 48
-  store i64 -2662702644619276377, ptr %i.c, align 8, !tbaa !15
-  %4 = getelementptr i8, ptr %0, i64 56
-  store i64 5167115440072839076, ptr %4, align 8, !tbaa !15
+  store <2 x i64> <i64 -2662702644619276377, i64 5167115440072839076>, ptr %i.c, align 8, !tbaa !15
   ret void
 }
 
@@ -1036,7 +1020,7 @@ bb.a:
   br i1 %i.b, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #17 ; 11 uses
+  %i.c = tail call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #17 ; 7 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %bb.c, label %bb.d
 
@@ -1055,21 +1039,13 @@ bb.e:                                             ; preds = %bb.d
   store ptr %i.a, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !20
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 0, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !15
-  store i64 7640891576956012808, ptr %i.c, align 8, !tbaa !15
-  %0 = getelementptr i8, ptr %i.c, i64 8
-  store i64 -4942790177534073029, ptr %0, align 8, !tbaa !15
+  store <2 x i64> <i64 7640891576956012808, i64 -4942790177534073029>, ptr %i.c, align 8, !tbaa !15
   %i.f = getelementptr i8, ptr %i.c, i64 16
-  store i64 4354685564936845355, ptr %i.f, align 8, !tbaa !15
-  %1 = getelementptr i8, ptr %i.c, i64 24
-  store i64 -6534734903238641935, ptr %1, align 8, !tbaa !15
+  store <2 x i64> <i64 4354685564936845355, i64 -6534734903238641935>, ptr %i.f, align 8, !tbaa !15
   %i.g = getelementptr i8, ptr %i.c, i64 32
-  store i64 5840696475078001361, ptr %i.g, align 8, !tbaa !15
-  %2 = getelementptr i8, ptr %i.c, i64 40
-  store i64 -7276294671716946913, ptr %2, align 8, !tbaa !15
+  store <2 x i64> <i64 5840696475078001361, i64 -7276294671716946913>, ptr %i.g, align 8, !tbaa !15
   %i.h = getelementptr i8, ptr %i.c, i64 48
-  store i64 2270897969802886507, ptr %i.h, align 8, !tbaa !15
-  %3 = getelementptr i8, ptr %i.c, i64 56
-  store i64 6620516959819538809, ptr %3, align 8, !tbaa !15
+  store <2 x i64> <i64 2270897969802886507, i64 6620516959819538809>, ptr %i.h, align 8, !tbaa !15
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
@@ -1131,23 +1107,15 @@ bb.g:                                             ; preds = %bb.e, %bb.c, %bb.f,
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_reset_512(ptr nofree noundef captures(none) initializes((16, 24)) %0) local_unnamed_addr #11 !guid !58 {
 bb.a:
-  %.sroa.03.0.copyload = load ptr, ptr %0, align 8, !tbaa !23 ; 8 uses
+  %.sroa.03.0.copyload = load ptr, ptr %0, align 8, !tbaa !23 ; 4 uses
   %.sroa.55.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 7640891576956012808, ptr %.sroa.03.0.copyload, align 8, !tbaa !15
-  %1 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 8
-  store i64 -4942790177534073029, ptr %1, align 8, !tbaa !15
-  %2 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 16
-  store i64 4354685564936845355, ptr %2, align 8, !tbaa !15
-  %3 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 24
-  store i64 -6534734903238641935, ptr %3, align 8, !tbaa !15
-  %4 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 32
-  store i64 5840696475078001361, ptr %4, align 8, !tbaa !15
-  %i.a = getelementptr i8, ptr %.sroa.03.0.copyload, i64 40
-  store i64 -7276294671716946913, ptr %i.a, align 8, !tbaa !15
-  %i.b = getelementptr i8, ptr %.sroa.03.0.copyload, i64 48
-  store i64 2270897969802886507, ptr %i.b, align 8, !tbaa !15
-  %i.c = getelementptr i8, ptr %.sroa.03.0.copyload, i64 56
-  store i64 6620516959819538809, ptr %i.c, align 8, !tbaa !15
+  store <2 x i64> <i64 7640891576956012808, i64 -4942790177534073029>, ptr %.sroa.03.0.copyload, align 8, !tbaa !15
+  %i.a = getelementptr i8, ptr %.sroa.03.0.copyload, i64 16
+  store <2 x i64> <i64 4354685564936845355, i64 -6534734903238641935>, ptr %i.a, align 8, !tbaa !15
+  %i.b = getelementptr i8, ptr %.sroa.03.0.copyload, i64 32
+  store <2 x i64> <i64 5840696475078001361, i64 -7276294671716946913>, ptr %i.b, align 8, !tbaa !15
+  %i.c = getelementptr i8, ptr %.sroa.03.0.copyload, i64 48
+  store <2 x i64> <i64 2270897969802886507, i64 6620516959819538809>, ptr %i.c, align 8, !tbaa !15
   store i64 0, ptr %.sroa.55.0..sroa_idx, align 8, !tbaa !15
   ret void
 }
@@ -1426,21 +1394,13 @@ bb.a:
   %i.a = alloca [256 x i8], align 16              ; 9 uses
   %i.b = alloca [8 x i64], align 16               ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
-  store i64 7640891576956012808, ptr %i.b, align 16, !tbaa !15
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  store i64 -4942790177534073029, ptr %3, align 8, !tbaa !15
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  store i64 4354685564936845355, ptr %4, align 16, !tbaa !15
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
-  store i64 -6534734903238641935, ptr %5, align 8, !tbaa !15
-  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
-  store i64 5840696475078001361, ptr %6, align 16, !tbaa !15
-  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 40 ; 2 uses
-  store i64 -7276294671716946913, ptr %i.c, align 8, !tbaa !15
-  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 2 uses
-  store i64 2270897969802886507, ptr %i.d, align 16, !tbaa !15
-  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
-  store i64 6620516959819538809, ptr %i.e, align 8, !tbaa !15
+  store <2 x i64> <i64 7640891576956012808, i64 -4942790177534073029>, ptr %i.b, align 16, !tbaa !15
+  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  store <2 x i64> <i64 4354685564936845355, i64 -6534734903238641935>, ptr %i.c, align 16, !tbaa !15
+  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
+  store <2 x i64> <i64 5840696475078001361, i64 -7276294671716946913>, ptr %i.d, align 16, !tbaa !15
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 2 uses
+  store <2 x i64> <i64 2270897969802886507, i64 6620516959819538809>, ptr %i.e, align 16, !tbaa !15
   %i.f = and i32 %2, 127                          ; 2 uses
   %i.g = zext i32 %2 to i64                       ; 2 uses
   %i.h = lshr i32 %2, 7                           ; 2 uses
@@ -1488,22 +1448,26 @@ bb.b:                                             ; preds = %_Py_LibHacl_Hacl_Ha
   br label %_Py_LibHacl_Hacl_Hash_SHA2_sha512_update_last.exit
 
 _Py_LibHacl_Hacl_Hash_SHA2_sha512_update_last.exit: ; preds = %_Py_LibHacl_Hacl_Hash_SHA2_sha512_update_nblocks.exit, %bb.b
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 56
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
+  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   %i.s = load i64, ptr %i.b, align 16, !tbaa !15
   %i.t = tail call noundef i64 @llvm.bswap.i64(i64 %i.s)
-  %i.u = load i64, ptr %3, align 8, !tbaa !15
+  %i.u = load i64, ptr %6, align 8, !tbaa !15
   %i.v = tail call noundef i64 @llvm.bswap.i64(i64 %i.u)
-  %i.w = load i64, ptr %4, align 16, !tbaa !15
+  %i.w = load i64, ptr %i.c, align 16, !tbaa !15
   %i.x = tail call noundef i64 @llvm.bswap.i64(i64 %i.w)
   %i.y = load i64, ptr %5, align 8, !tbaa !15
   %i.z = tail call noundef i64 @llvm.bswap.i64(i64 %i.y)
-  %i.aa = load i64, ptr %6, align 16, !tbaa !15
+  %i.aa = load i64, ptr %i.d, align 16, !tbaa !15
   %i.ab = tail call noundef i64 @llvm.bswap.i64(i64 %i.aa)
-  %i.ac = load i64, ptr %i.c, align 8, !tbaa !15
+  %i.ac = load i64, ptr %4, align 8, !tbaa !15
   %i.ad = tail call noundef i64 @llvm.bswap.i64(i64 %i.ac)
-  %i.ae = load i64, ptr %i.d, align 16, !tbaa !15
+  %i.ae = load i64, ptr %i.e, align 16, !tbaa !15
   %i.af = tail call noundef i64 @llvm.bswap.i64(i64 %i.ae)
-  %i.ag = load i64, ptr %i.e, align 8, !tbaa !15
+  %i.ag = load i64, ptr %3, align 8, !tbaa !15
   %i.ah = tail call noundef i64 @llvm.bswap.i64(i64 %i.ag)
   store i64 %i.t, ptr %0, align 1
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1532,7 +1496,7 @@ bb.a:
   br i1 %i.b, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #17 ; 11 uses
+  %i.c = tail call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #17 ; 7 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %bb.c, label %bb.d
 
@@ -1551,21 +1515,13 @@ bb.e:                                             ; preds = %bb.d
   store ptr %i.a, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !20
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 0, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !15
-  store i64 -3766243637369397544, ptr %i.c, align 8, !tbaa !15
-  %0 = getelementptr i8, ptr %i.c, i64 8
-  store i64 7105036623409894663, ptr %0, align 8, !tbaa !15
+  store <2 x i64> <i64 -3766243637369397544, i64 7105036623409894663>, ptr %i.c, align 8, !tbaa !15
   %i.f = getelementptr i8, ptr %i.c, i64 16
-  store i64 -7973340178411365097, ptr %i.f, align 8, !tbaa !15
-  %1 = getelementptr i8, ptr %i.c, i64 24
-  store i64 1526699215303891257, ptr %1, align 8, !tbaa !15
+  store <2 x i64> <i64 -7973340178411365097, i64 1526699215303891257>, ptr %i.f, align 8, !tbaa !15
   %i.g = getelementptr i8, ptr %i.c, i64 32
-  store i64 7436329637833083697, ptr %i.g, align 8, !tbaa !15
-  %2 = getelementptr i8, ptr %i.c, i64 40
-  store i64 -8163818279084223215, ptr %2, align 8, !tbaa !15
+  store <2 x i64> <i64 7436329637833083697, i64 -8163818279084223215>, ptr %i.g, align 8, !tbaa !15
   %i.h = getelementptr i8, ptr %i.c, i64 48
-  store i64 -2662702644619276377, ptr %i.h, align 8, !tbaa !15
-  %3 = getelementptr i8, ptr %i.c, i64 56
-  store i64 5167115440072839076, ptr %3, align 8, !tbaa !15
+  store <2 x i64> <i64 -2662702644619276377, i64 5167115440072839076>, ptr %i.h, align 8, !tbaa !15
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
@@ -1581,23 +1537,15 @@ bb.g:                                             ; preds = %bb.c, %bb.f, %bb.e,
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_reset_384(ptr nofree noundef captures(none) initializes((16, 24)) %0) local_unnamed_addr #11 !guid !65 {
 bb.a:
-  %.sroa.03.0.copyload = load ptr, ptr %0, align 8, !tbaa !23 ; 8 uses
+  %.sroa.03.0.copyload = load ptr, ptr %0, align 8, !tbaa !23 ; 4 uses
   %.sroa.55.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 -3766243637369397544, ptr %.sroa.03.0.copyload, align 8, !tbaa !15
-  %1 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 8
-  store i64 7105036623409894663, ptr %1, align 8, !tbaa !15
-  %2 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 16
-  store i64 -7973340178411365097, ptr %2, align 8, !tbaa !15
-  %3 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 24
-  store i64 1526699215303891257, ptr %3, align 8, !tbaa !15
-  %4 = getelementptr i8, ptr %.sroa.03.0.copyload, i64 32
-  store i64 7436329637833083697, ptr %4, align 8, !tbaa !15
-  %i.a = getelementptr i8, ptr %.sroa.03.0.copyload, i64 40
-  store i64 -8163818279084223215, ptr %i.a, align 8, !tbaa !15
-  %i.b = getelementptr i8, ptr %.sroa.03.0.copyload, i64 48
-  store i64 -2662702644619276377, ptr %i.b, align 8, !tbaa !15
-  %i.c = getelementptr i8, ptr %.sroa.03.0.copyload, i64 56
-  store i64 5167115440072839076, ptr %i.c, align 8, !tbaa !15
+  store <2 x i64> <i64 -3766243637369397544, i64 7105036623409894663>, ptr %.sroa.03.0.copyload, align 8, !tbaa !15
+  %i.a = getelementptr i8, ptr %.sroa.03.0.copyload, i64 16
+  store <2 x i64> <i64 -7973340178411365097, i64 1526699215303891257>, ptr %i.a, align 8, !tbaa !15
+  %i.b = getelementptr i8, ptr %.sroa.03.0.copyload, i64 32
+  store <2 x i64> <i64 7436329637833083697, i64 -8163818279084223215>, ptr %i.b, align 8, !tbaa !15
+  %i.c = getelementptr i8, ptr %.sroa.03.0.copyload, i64 48
+  store <2 x i64> <i64 -2662702644619276377, i64 5167115440072839076>, ptr %i.c, align 8, !tbaa !15
   store i64 0, ptr %.sroa.55.0..sroa_idx, align 8, !tbaa !15
   ret void
 }
@@ -1715,23 +1663,15 @@ bb.a:
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_hash_384(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #2 !guid !69 {
 bb.a:
   %i.a = alloca [256 x i8], align 16              ; 9 uses
-  %i.b = alloca [8 x i64], align 16               ; 14 uses
+  %i.b = alloca [8 x i64], align 16               ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
-  store i64 -3766243637369397544, ptr %i.b, align 16, !tbaa !15
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  store i64 7105036623409894663, ptr %3, align 8, !tbaa !15
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  store i64 -7973340178411365097, ptr %4, align 16, !tbaa !15
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
-  store i64 1526699215303891257, ptr %5, align 8, !tbaa !15
-  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
-  store i64 7436329637833083697, ptr %6, align 16, !tbaa !15
-  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 40 ; 2 uses
-  store i64 -8163818279084223215, ptr %i.c, align 8, !tbaa !15
-  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store i64 -2662702644619276377, ptr %i.d, align 16, !tbaa !15
-  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  store i64 5167115440072839076, ptr %i.e, align 8, !tbaa !15
+  store <2 x i64> <i64 -3766243637369397544, i64 7105036623409894663>, ptr %i.b, align 16, !tbaa !15
+  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  store <2 x i64> <i64 -7973340178411365097, i64 1526699215303891257>, ptr %i.c, align 16, !tbaa !15
+  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
+  store <2 x i64> <i64 7436329637833083697, i64 -8163818279084223215>, ptr %i.d, align 16, !tbaa !15
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 48
+  store <2 x i64> <i64 -2662702644619276377, i64 5167115440072839076>, ptr %i.e, align 16, !tbaa !15
   %i.f = and i32 %2, 127                          ; 2 uses
   %i.g = zext i32 %2 to i64                       ; 2 uses
   %i.h = lshr i32 %2, 7                           ; 2 uses
@@ -1779,18 +1719,21 @@ bb.b:                                             ; preds = %_Py_LibHacl_Hacl_Ha
   br label %_Py_LibHacl_Hacl_Hash_SHA2_sha384_update_last.exit
 
 _Py_LibHacl_Hacl_Hash_SHA2_sha384_update_last.exit: ; preds = %_Py_LibHacl_Hacl_Hash_SHA2_sha384_update_nblocks.exit, %bb.b
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   %i.s = load i64, ptr %i.b, align 16, !tbaa !15
   %i.t = tail call noundef i64 @llvm.bswap.i64(i64 %i.s)
-  %i.u = load i64, ptr %3, align 8, !tbaa !15
+  %i.u = load i64, ptr %5, align 8, !tbaa !15
   %i.v = tail call noundef i64 @llvm.bswap.i64(i64 %i.u)
-  %i.w = load i64, ptr %4, align 16, !tbaa !15
+  %i.w = load i64, ptr %i.c, align 16, !tbaa !15
   %i.x = tail call noundef i64 @llvm.bswap.i64(i64 %i.w)
-  %i.y = load i64, ptr %5, align 8, !tbaa !15
+  %i.y = load i64, ptr %4, align 8, !tbaa !15
   %i.z = tail call noundef i64 @llvm.bswap.i64(i64 %i.y)
-  %i.aa = load i64, ptr %6, align 16, !tbaa !15
+  %i.aa = load i64, ptr %i.d, align 16, !tbaa !15
   %i.ab = tail call noundef i64 @llvm.bswap.i64(i64 %i.aa)
-  %i.ac = load i64, ptr %i.c, align 8, !tbaa !15
+  %i.ac = load i64, ptr %3, align 8, !tbaa !15
   %i.ad = tail call noundef i64 @llvm.bswap.i64(i64 %i.ac)
   store i64 %i.t, ptr %0, align 1
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8

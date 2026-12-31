@@ -206,9 +206,7 @@ bb.g:                                             ; preds = %bb.d
   br label %bb.k
 
 bb.h:                                             ; preds = %bb.d
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 1>, ptr %0, align 8
   invoke void @_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecmENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs8frGy5WneL6_4fish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a)
           to label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs8frGy5WneL6_4fish.exit unwind label %bb.i
 
@@ -611,7 +609,7 @@ bb.a:
   %i.i = alloca [48 x i8], align 8                ; 7 uses
   %i.j = alloca [80 x i8], align 8                ; 14 uses
   %i.k = alloca [48 x i8], align 8                ; 16 uses
-  %i.l = alloca [48 x i8], align 8                ; 5 uses
+  %i.l = alloca [48 x i8], align 16               ; 4 uses
   %i.m = alloca [56 x i8], align 8                ; 11 uses
   %i.n = alloca [24 x i8], align 8                ; 15 uses
   %i.o = alloca [48 x i8], align 8                ; 8 uses
@@ -628,10 +626,9 @@ bb.a:
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 136
-  %2 = getelementptr inbounds nuw i8, ptr %i.m, i64 48 ; 3 uses
-  %.sroa.42.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
-  %.sroa.53.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.l, i64 8
+  %.sroa.42.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.m, i64 48 ; 3 uses
+  %.sroa.53.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
+  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.j, i64 24 ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.j, i64 72
   %.sroa.3.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.j, i64 8
@@ -865,8 +862,8 @@ bb.u:                                             ; preds = %bb.af, %._crit_edge
   call void @llvm.experimental.noalias.scope.decl(metadata !3219)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !3220
   store i64 0, ptr %i.f, align 8, !noalias !3220
-  store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx.i.i.a, align 8, !noalias !3220
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i.i.a, align 8, !noalias !3220
+  store ptr inttoptr (i64 4 to ptr), ptr %.sroa.53.0..sroa_idx.i.i.a, align 8, !noalias !3220
+  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !3220
   %.val.i.i.i = load i32, ptr %i.u, align 8, !alias.scope !3221
   br label %bb.v
 
@@ -952,7 +949,7 @@ bb.ae:                                            ; preds = %_RNvNtCs1xwejQucwHj
 
 bb.af:                                            ; preds = %bb.ae
   store i64 -9223372036854775804, ptr %i.m, align 8, !noalias !3217
-  store i8 0, ptr %2, align 8, !noalias !3217
+  store i8 0, ptr %.sroa.42.0..sroa_idx.i.i.a, align 8, !noalias !3217
   br label %bb.u
 
 bb.ag:                                            ; preds = %bb.ae
@@ -977,15 +974,14 @@ bb.ai:                                            ; preds = %_RINvNtCs3oUPovFnLW
 bb.aj:                                            ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs8frGy5WneL6_4fish.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !3220
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !3217
-  store i64 -9223372036854775806, ptr %i.l, align 8, !noalias !3217
-  store i64 1, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !3217
+  store <2 x i64> <i64 -9223372036854775806, i64 1>, ptr %i.l, align 16, !noalias !3217
   invoke fastcc void @_RNvYNtNtNtCs8frGy5WneL6_4fish5input5input15InputEventQueueNtNtB6_6decode19InputEventQueuerExt13enqueue_eventB8_(ptr noalias nofree noundef nonnull align 8 dereferenceable(176) %1, ptr noalias nofree noundef align 8 captures(address) dereferenceable(48) %i.l)
           to label %bb.am unwind label %.thread87.i
 
 bb.ak:                                            ; preds = %bb.x
   %.sroa.6.8.copyload.i = load i64, ptr %i.f, align 8, !noalias !3227
-  %.sroa.9.8.copyload.i = load ptr, ptr %.sroa.42.0..sroa_idx.i.i.a, align 8, !noalias !3227
-  %.sroa.10.8.copyload.i = load i64, ptr %.sroa.53.0..sroa_idx.i.i.a, align 8, !noalias !3227
+  %.sroa.9.8.copyload.i = load ptr, ptr %.sroa.53.0..sroa_idx.i.i.a, align 8, !noalias !3227
+  %.sroa.10.8.copyload.i = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !3227
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !3220
   br label %bb.al
 
@@ -1313,13 +1309,13 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNCNvYNtNtNtCs8frGy5WneL6_4fish5input5inp
   %i.ek = and i64 %.sroa.5.0.i, 1099511627776
   %i.el = icmp ne i64 %i.ek, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !3217
-  %i.em = load i8, ptr %2, align 8, !noalias !3217, !noundef !12 ; 3 uses
+  %i.em = load i8, ptr %.sroa.42.0..sroa_idx.i.i.a, align 8, !noalias !3217, !noundef !12 ; 3 uses
   %i.en = icmp eq i8 %i.em, 0
   br i1 %i.en, label %_RNCNCNvYNtNtNtCs8frGy5WneL6_4fish5input5input15InputEventQueueNtNtBa_6decode19InputEventQueuerExt12on_byte_reads0_00Bc_.exit.i, label %bb.bu
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNCNvYNtNtNtCs8frGy5WneL6_4fish5input5input15InputEventQueueNtNtBK_6decode19InputEventQueuerExt12on_byte_reads_0EBM_.exit.thread.i: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs8frGy5WneL6_4fish.exit.i42.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !3217
-  %i.eo = load i8, ptr %2, align 8, !noalias !3217, !noundef !12
+  %i.eo = load i8, ptr %.sroa.42.0..sroa_idx.i.i.a, align 8, !noalias !3217, !noundef !12
   %i.ep = icmp eq i8 %i.eo, 0
   br i1 %i.ep, label %_RNCNCNvYNtNtNtCs8frGy5WneL6_4fish5input5input15InputEventQueueNtNtBa_6decode19InputEventQueuerExt12on_byte_reads0_00Bc_.exit.thread118.i, label %.thread.i
 
@@ -1722,15 +1718,11 @@ bb.ae:                                            ; preds = %bb.k
   br label %bb.an
 
 bb.af:                                            ; preds = %bb.k
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.4138.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 2, ptr %.sroa.4138.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 2>, ptr %0, align 8
   br label %bb.h
 
 bb.ag:                                            ; preds = %bb.k
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.4143.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 3, ptr %.sroa.4143.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 3>, ptr %0, align 8
   br label %bb.h
 
 bb.ah:                                            ; preds = %.thread
@@ -2010,9 +2002,7 @@ bb.bp:                                            ; preds = %bb.bn
   br label %bb.br
 
 bb.bq:                                            ; preds = %bb.bn
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.479.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 4, ptr %.sroa.479.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 4>, ptr %0, align 8
   %.sroa.479.sroa.4.0..sroa.479.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.fk, ptr %.sroa.479.sroa.4.0..sroa.479.0..sroa_idx.sroa_idx, align 8
   %.sroa.479.sroa.5.0..sroa.479.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -2415,9 +2405,7 @@ bb.gv:                                            ; preds = %bb.gu, %bb.gt
   br i1 %.not295, label %bb.gw, label %bb.gx
 
 bb.gw:                                            ; preds = %bb.hk, %bb.gv
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.4123.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 5, ptr %.sroa.4123.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 5>, ptr %0, align 8
   br label %bb.h
 
 bb.gx:                                            ; preds = %bb.gv

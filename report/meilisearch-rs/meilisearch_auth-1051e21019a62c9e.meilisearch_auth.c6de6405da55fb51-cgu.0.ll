@@ -205,15 +205,13 @@ bb.n:                                             ; preds = %bb.l
   unreachable
 
 bb.o:                                             ; preds = %bb.j
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 2, ptr %3, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.046.0.copyload47, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %.sroa.648.0.copyload50, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx, align 8
   %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i64 %.sroa.751.0.copyload53, ptr %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx, align 8
-  store i64 -9223372036854775808, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 2>, ptr %0, align 8
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.r, %bb.o
@@ -316,9 +314,7 @@ bb.aa:                                            ; preds = %bb.w
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.411.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.c, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1744
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1744
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %4, align 8
-  store i64 -9223372036854775808, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 1>, ptr %0, align 8
   call fastcc void @"_ZN4core3ptr49drop_in_place$LT$meilisearch_types..keys..Key$GT$17h126664944699b148E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(160) %i.j)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j)
@@ -721,13 +717,11 @@ common.resume:                                    ; preds = %.body, %bb.d
 
 "_ZN103_$LT$meilisearch_auth..error..AuthControllerError$u20$as$u20$core..convert..From$LT$heed..Error$GT$$GT$4from17h761d163c88c0125dE.exit": ; preds = %bb.b
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.q, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5, i64 24, i1 false)
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 3, ptr %3, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.q, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.510.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @7, ptr %.sroa.510.0..sroa_idx, align 8
-  store i64 -9223372036854775807, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775807, i64 3>, ptr %0, align 8
   br label %"_ZN4core3ptr66drop_in_place$LT$heed..txn..RoTxn$LT$heed..txn..WithoutTls$GT$$GT$17h01cd96e1f01e6c1dE.exit"
 
 bb.f:                                             ; preds = %bb.a
@@ -938,13 +932,11 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.p
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bh, ptr noundef nonnull align 8 dereferenceable(24) %i.bg, i64 24, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 3, ptr %4, align 8
   %.sroa.412.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.bh, ptr %.sroa.412.0..sroa_idx, align 8
   %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @7, ptr %.sroa.513.0..sroa_idx, align 8
-  store i64 -9223372036854775807, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775807, i64 3>, ptr %0, align 8
   br label %bb.u
 
 "_ZN4core3ptr66drop_in_place$LT$heed..txn..RoTxn$LT$heed..txn..WithoutTls$GT$$GT$17h01cd96e1f01e6c1dE.exit": ; preds = %bb.x, %bb.w, %"_ZN67_$LT$heed..txn..RoTxn$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hdf31e5437e1b982aE.exit.i", %"_ZN103_$LT$meilisearch_auth..error..AuthControllerError$u20$as$u20$core..convert..From$LT$heed..Error$GT$$GT$4from17h761d163c88c0125dE.exit"
@@ -1347,13 +1339,11 @@ bb.df:                                            ; preds = %bb.de
 
 bb.dg:                                            ; preds = %.split426.us
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.vc, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.aa, i64 24, i1 false), !noalias !4003
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 3, ptr %3, align 8
   %.sroa.4278.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.vc, ptr %.sroa.4278.0..sroa_idx, align 8
   %.sroa.5279.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @7, ptr %.sroa.5279.0..sroa_idx, align 8
-  store i64 -9223372036854775808, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 3>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa)
   br i1 %i.ud, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17hd3bd526bdd6cea8bE.exit151", label %bb.dh
 
@@ -1756,13 +1746,11 @@ bb.em:                                            ; preds = %.noexc216, %.noexc2
 
 bb.en:                                            ; preds = %bb.cg
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.rr, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.ad, i64 24, i1 false), !noalias !3986
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 3, ptr %4, align 8
   %.sroa.4250.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.rr, ptr %.sroa.4250.0..sroa_idx, align 8
   %.sroa.5251.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @7, ptr %.sroa.5251.0..sroa_idx, align 8
-  store i64 -9223372036854775808, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 3>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ad)
   br label %.critedge
 
@@ -1813,13 +1801,11 @@ bb.eq:                                            ; preds = %bb.ep
 
 bb.er:                                            ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6, i64 24, i1 false)
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 3, ptr %5, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.az, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.5247.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @7, ptr %.sroa.5247.0..sroa_idx, align 8
-  store i64 -9223372036854775808, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 3>, ptr %0, align 8
   br label %"_ZN4core3ptr37drop_in_place$LT$heed..txn..RwTxn$GT$17hb81a6ddc7f36687bE.exit"
 }
 
@@ -2222,13 +2208,11 @@ bb.c:                                             ; preds = %bb.a
   ]
 
 bb.d:                                             ; preds = %bb.c
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 2, ptr %3, align 8
   %.sroa.252.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.t, ptr %.sroa.252.0..sroa_idx, align 8
   %.sroa.353.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.w, ptr %.sroa.353.0..sroa_idx, align 8
-  store i64 -9223372036854775808, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 2>, ptr %0, align 8
   br label %bb.p
 
 bb.e:                                             ; preds = %bb.c

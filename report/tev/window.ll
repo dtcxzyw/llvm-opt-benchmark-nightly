@@ -204,7 +204,7 @@ _ZN7nanogui6Widget8set_sizeERKNS_5ArrayIiLm2EEE.exit: ; preds = %._crit_edge, %b
 
 .lr.ph:                                           ; preds = %bb.c, %_ZN7nanogui6Widget13set_font_sizeEi.exit
   %.sroa.019.024 = phi ptr [ %i.al, %_ZN7nanogui6Widget13set_font_sizeEi.exit ], [ %i.f, %bb.c ] ; 2 uses
-  %i.ad = load ptr, ptr %.sroa.019.024, align 8, !tbaa !57 ; 5 uses
+  %i.ad = load ptr, ptr %.sroa.019.024, align 8, !tbaa !57 ; 4 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 56 ; 2 uses
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !42
   %.not9 = icmp ne i32 %i.af, 22
@@ -215,9 +215,7 @@ _ZN7nanogui6Widget8set_sizeERKNS_5ArrayIiLm2EEE.exit: ; preds = %._crit_edge, %b
   br i1 %.not.lcssa.not, label %bb.e, label %_ZN7nanogui6Widget14set_fixed_sizeERKNS_5ArrayIiLm2EEE.exit
 
 bb.e:                                             ; preds = %.lr.ph
-  store i64 94489280534, ptr %i.ae, align 8, !tbaa !11
-  %2 = getelementptr inbounds nuw i8, ptr %i.ad, i64 64
-  store i64 -1, ptr %2, align 8, !tbaa !11
+  store <2 x i64> <i64 94489280534, i64 -1>, ptr %i.ae, align 8, !tbaa !11
   br label %_ZN7nanogui6Widget14set_fixed_sizeERKNS_5ArrayIiLm2EEE.exit
 
 _ZN7nanogui6Widget14set_fixed_sizeERKNS_5ArrayIiLm2EEE.exit: ; preds = %.lr.ph, %bb.e

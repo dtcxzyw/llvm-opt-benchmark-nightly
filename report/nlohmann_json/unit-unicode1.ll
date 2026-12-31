@@ -204,7 +204,7 @@ bb.a:
   %57 = alloca %"struct.doctest::detail::Subcase", align 8 ; 7 uses
   %58 = alloca %"class.doctest::String", align 8  ; 7 uses
   %59 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl", align 8 ; 11 uses
-  %60 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl", align 8 ; 18 uses
+  %60 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl", align 8 ; 17 uses
   %61 = alloca %"class.std::__cxx11::basic_string", align 8 ; 16 uses
   %62 = alloca %"struct.doctest::detail::ResultBuilder", align 8 ; 11 uses
   %63 = alloca %"class.doctest::String", align 8  ; 7 uses
@@ -607,13 +607,11 @@ _ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_str
   store ptr %i.qe, ptr %i.pz, align 8, !tbaa !93, !alias.scope !379
   call void @llvm.lifetime.start.p0(ptr nonnull %60) #28
   store ptr %51, ptr %60, align 8, !tbaa !90, !alias.scope !380
-  %98 = getelementptr inbounds nuw i8, ptr %60, i64 8
-  %i.qf = getelementptr inbounds nuw i8, ptr %60, i64 24
+  %i.qf = getelementptr inbounds nuw i8, ptr %60, i64 8
   %i.qg = getelementptr inbounds nuw i8, ptr %60, i64 16
-  store i64 0, ptr %i.qg, align 8
-  store i64 -9223372036854775808, ptr %i.qf, align 8, !tbaa !91, !alias.scope !380
+  store <2 x i64> <i64 0, i64 -9223372036854775808>, ptr %i.qg, align 8
   %i.qh = getelementptr inbounds nuw i8, ptr %i.qc, i64 8
-  store ptr %i.qh, ptr %98, align 8, !tbaa !93, !alias.scope !381
+  store ptr %i.qh, ptr %i.qf, align 8, !tbaa !93, !alias.scope !381
   br label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE3endEv.exit
 
 _ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE5beginEv.exit.thread481: ; preds = %bb.kv

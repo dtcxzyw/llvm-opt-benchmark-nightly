@@ -202,11 +202,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; pr
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit4: ; preds = %bb.a
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.d, ptr %0, align 8, !tbaa !11
-  store i64 3617339612184403794, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.e, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3617339612184403794>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.f, align 8, !tbaa !15
   br label %bb.c
@@ -372,11 +371,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit52: ; 
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit55: ; preds = %bb.a
-  %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.bc, ptr %0, align 8, !tbaa !11
-  store i64 3905007038382694226, ptr %i.bc, align 8
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.bd, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3905007038382694226>, ptr %i.bd, align 8
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.be, align 8, !tbaa !15
   br label %bb.c
@@ -779,31 +777,28 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit4: ; p
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit7: ; preds = %bb.a
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.g, ptr %0, align 8, !tbaa !11
-  store i64 3616776636477955922, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.h, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3616776636477955922>, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.i, align 8, !tbaa !15
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit10: ; preds = %bb.a
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.j, ptr %0, align 8, !tbaa !11
-  store i64 3905007012629667666, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.k, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3905007012629667666>, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.l, align 8, !tbaa !15
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit13: ; preds = %bb.a
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.m, ptr %0, align 8, !tbaa !11
-  store i64 3617339586431377234, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.n, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3617339586431377234>, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.o, align 8, !tbaa !15
   br label %bb.c
@@ -979,11 +974,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit64: ; 
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit67: ; preds = %bb.a
-  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.bo, ptr %0, align 8, !tbaa !11
-  store i64 3762299199437365074, ptr %i.bo, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.bp, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3762299199437365074>, ptr %i.bp, align 8
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.bq, align 8, !tbaa !15
   br label %bb.c
@@ -1350,11 +1344,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit169: ;
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit172: ; preds = %bb.a
-  %i.fw = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.fw = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.fw, ptr %0, align 8, !tbaa !11
-  store i64 3472942923378810706, ptr %i.fw, align 8
   %i.fx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.fx, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3472942923378810706>, ptr %i.fx, align 8
   %i.fy = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.fy, align 8, !tbaa !15
   br label %bb.c
@@ -1508,21 +1501,19 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; pr
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit4: ; preds = %bb.a
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.d, ptr %0, align 8, !tbaa !11
-  store i64 3617339702378913618, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.e, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3617339702378913618>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.f, align 8, !tbaa !15
   br label %bb.c
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit7: ; preds = %bb.a
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.g, ptr %0, align 8, !tbaa !11
-  store i64 3905007128577204050, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.h, align 8, !tbaa !14
+  store <2 x i64> <i64 8, i64 3905007128577204050>, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.i, align 8, !tbaa !15
   br label %bb.c

@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e, %bb.c, %.crit
 define i64 @ZL_LocalIntParams_hash(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #8 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
-  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 19 uses
+  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 15 uses
   %i.b = icmp eq ptr %0, null
   br i1 %i.b, label %bb.g, label %bb.b
 
@@ -215,21 +215,13 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 568
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.e, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %1, align 64, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 -7046029288634856825, ptr %2, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -4417276706812531889, ptr %3, align 16, !tbaa !28
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 1609587929392839161, ptr %4, align 8, !tbaa !28
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -8796714831421723037, ptr %5, align 32, !tbaa !28
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 2246822519, ptr %i.f, align 8, !tbaa !28
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
-  store i64 2870177450012600261, ptr %i.g, align 16, !tbaa !28
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 56
-  store i64 2654435761, ptr %i.h, align 8, !tbaa !28
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %1, align 64, !tbaa !28
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.f, align 16, !tbaa !28
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.g, align 32, !tbaa !28
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.h, align 16, !tbaa !28
   store i64 0, ptr %i.c, align 8, !tbaa !33
   store ptr @XXH3_kSecret, ptr %i.d, align 8, !tbaa !34
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 544
@@ -632,7 +624,7 @@ XXH_INLINE_XXH3_64bits_withSeed.exit:             ; preds = %bb.ad, %bb.ac, %bb.
 define i64 @ZL_LocalCopyParams_hash(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #8 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
-  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 20 uses
+  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 16 uses
   %i.b = icmp eq ptr %0, null
   br i1 %i.b, label %bb.g, label %bb.b
 
@@ -642,21 +634,13 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 568
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.e, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %1, align 64, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 -7046029288634856825, ptr %2, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -4417276706812531889, ptr %3, align 16, !tbaa !28
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 1609587929392839161, ptr %4, align 8, !tbaa !28
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -8796714831421723037, ptr %5, align 32, !tbaa !28
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 2246822519, ptr %i.f, align 8, !tbaa !28
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
-  store i64 2870177450012600261, ptr %i.g, align 16, !tbaa !28
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 56
-  store i64 2654435761, ptr %i.h, align 8, !tbaa !28
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %1, align 64, !tbaa !28
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.f, align 16, !tbaa !28
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.g, align 32, !tbaa !28
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.h, align 16, !tbaa !28
   store i64 0, ptr %i.c, align 8, !tbaa !33
   store ptr @XXH3_kSecret, ptr %i.d, align 8, !tbaa !34
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 544
@@ -794,7 +778,7 @@ bb.g:                                             ; preds = %bb.a, %ZL_LocalCopy
 define i64 @ZL_LocalRefParams_hash(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #8 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
-  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 19 uses
+  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 15 uses
   %i.b = icmp eq ptr %0, null
   br i1 %i.b, label %bb.g, label %bb.b
 
@@ -804,21 +788,13 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 568
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.e, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %1, align 64, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 -7046029288634856825, ptr %2, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -4417276706812531889, ptr %3, align 16, !tbaa !28
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 1609587929392839161, ptr %4, align 8, !tbaa !28
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -8796714831421723037, ptr %5, align 32, !tbaa !28
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 2246822519, ptr %i.f, align 8, !tbaa !28
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
-  store i64 2870177450012600261, ptr %i.g, align 16, !tbaa !28
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 56
-  store i64 2654435761, ptr %i.h, align 8, !tbaa !28
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %1, align 64, !tbaa !28
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.f, align 16, !tbaa !28
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.g, align 32, !tbaa !28
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.h, align 16, !tbaa !28
   store i64 0, ptr %i.c, align 8, !tbaa !33
   store ptr @XXH3_kSecret, ptr %i.d, align 8, !tbaa !34
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 544
@@ -954,7 +930,7 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 5 uses
   %i.c = alloca i64, align 8                      ; 5 uses
-  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 26 uses
+  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 22 uses
   %i.d = icmp eq ptr %0, null
   br i1 %i.d, label %bb.o, label %bb.b
 
@@ -964,21 +940,13 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 568
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %1, align 64, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 -7046029288634856825, ptr %2, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -4417276706812531889, ptr %3, align 16, !tbaa !28
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 1609587929392839161, ptr %4, align 8, !tbaa !28
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -8796714831421723037, ptr %5, align 32, !tbaa !28
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 2246822519, ptr %i.h, align 8, !tbaa !28
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 48
-  store i64 2870177450012600261, ptr %i.i, align 16, !tbaa !28
-  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 56
-  store i64 2654435761, ptr %i.j, align 8, !tbaa !28
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %1, align 64, !tbaa !28
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.h, align 16, !tbaa !28
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.i, align 32, !tbaa !28
+  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.j, align 16, !tbaa !28
   store i64 0, ptr %i.e, align 8, !tbaa !33
   store ptr @XXH3_kSecret, ptr %i.f, align 8, !tbaa !34
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 544

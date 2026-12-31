@@ -204,17 +204,11 @@ bb.a:
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.b, ptr %.sroa.48.0..sroa_idx, align 4
   %i.c = getelementptr i8, ptr %0, i64 16
-  store i64 -1067420811828642341, ptr %i.c, align 4
-  %.sroa.632.0..sroa_idx = getelementptr i8, ptr %0, i64 24
-  store i64 -2510557285622673120, ptr %.sroa.632.0..sroa_idx, align 4
+  store <2 x i64> <i64 -1067420811828642341, i64 -2510557285622673120>, ptr %i.c, align 4
   %i.d = getelementptr i8, ptr %0, i64 32
-  store i64 939006032783409408, ptr %i.d, align 4
-  %.sroa.637.0..sroa_idx = getelementptr i8, ptr %0, i64 40
-  store i64 7095959494080274965, ptr %.sroa.637.0..sroa_idx, align 4
+  store <2 x i64> <i64 939006032783409408, i64 7095959494080274965>, ptr %i.d, align 4
   %i.e = getelementptr i8, ptr %0, i64 48
-  store i64 -1067420811828642341, ptr %i.e, align 4
-  %.sroa.632.0..sroa_idx33 = getelementptr i8, ptr %0, i64 56
-  store i64 -2510557285622673120, ptr %.sroa.632.0..sroa_idx33, align 4
+  store <2 x i64> <i64 -1067420811828642341, i64 -2510557285622673120>, ptr %i.e, align 4
   %i.f = getelementptr i8, ptr %0, i64 64
   store i64 %i.a, ptr %i.f, align 4
   %.sroa.46.0..sroa_idx = getelementptr i8, ptr %0, i64 72

@@ -205,9 +205,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.gp = getelementptr inbounds nuw i8, ptr %0, i64 90
   store i16 19, ptr %i.gp, align 2, !tbaa !106
   %i.gq = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i64 4726527810020048896, ptr %i.gq, align 8, !tbaa !54
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 104
-  store i64 0, ptr %5, align 8, !tbaa !54
+  store <2 x i64> <i64 4726527810020048896, i64 0>, ptr %i.gq, align 8, !tbaa !54
   %i.gr = getelementptr inbounds nuw i8, ptr %0, i64 120
   store i16 %i.ge, ptr %i.gr, align 8, !tbaa !956
   %i.gs = getelementptr inbounds nuw i8, ptr %0, i64 122
@@ -222,9 +220,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.gx = getelementptr inbounds nuw i8, ptr %0, i64 130
   store i16 16, ptr %i.gx, align 2, !tbaa !106
   %i.gy = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store i64 4719772410572701696, ptr %i.gy, align 8, !tbaa !54
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 144
-  store i64 4683743613547446272, ptr %6, align 8, !tbaa !54
+  store <2 x i64> <i64 4719772410572701696, i64 4683743613547446272>, ptr %i.gy, align 8, !tbaa !54
   %i.gz = getelementptr inbounds nuw i8, ptr %0, i64 160
   store i16 %i.ge, ptr %i.gz, align 8, !tbaa !956
   %i.ha = getelementptr inbounds nuw i8, ptr %0, i64 162
@@ -239,9 +235,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.hf = getelementptr inbounds nuw i8, ptr %0, i64 170
   store i16 23, ptr %i.hf, align 2, !tbaa !106
   %i.hg = getelementptr inbounds nuw i8, ptr %0, i64 176
-  store i64 4735535009282654208, ptr %i.hg, align 8, !tbaa !54
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 184
-  store i64 4697254412441092096, ptr %7, align 8, !tbaa !54
+  store <2 x i64> <i64 4735535009282654208, i64 4697254412441092096>, ptr %i.hg, align 8, !tbaa !54
   %i.hh = getelementptr inbounds nuw i8, ptr %0, i64 200
   store i16 %i.ge, ptr %i.hh, align 8, !tbaa !956
   %i.hi = getelementptr inbounds nuw i8, ptr %0, i64 202
@@ -256,9 +250,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.hn = getelementptr inbounds nuw i8, ptr %0, i64 210
   store i16 23, ptr %i.hn, align 2, !tbaa !106
   %i.ho = getelementptr inbounds nuw i8, ptr %0, i64 216
-  store i64 4735535009271644160, ptr %i.ho, align 8, !tbaa !54
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 224
-  store i64 4697254412431654912, ptr %8, align 8, !tbaa !54
+  store <2 x i64> <i64 4735535009271644160, i64 4697254412431654912>, ptr %i.ho, align 8, !tbaa !54
   %i.hp = getelementptr inbounds nuw i8, ptr %0, i64 240
   store i16 %i.ge, ptr %i.hp, align 8, !tbaa !956
   %i.hq = getelementptr inbounds nuw i8, ptr %0, i64 242
@@ -274,9 +266,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.hw = getelementptr inbounds nuw i8, ptr %0, i64 250
   store i16 9, ptr %i.hw, align 2, !tbaa !106
   %i.hx = getelementptr inbounds nuw i8, ptr %0, i64 256
-  store i64 4688247213195264000, ptr %i.hx, align 8, !tbaa !54
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 264
-  store i64 4656722015794757632, ptr %9, align 8, !tbaa !54
+  store <2 x i64> <i64 4688247213195264000, i64 4656722015794757632>, ptr %i.hx, align 8, !tbaa !54
   %i.hy = getelementptr inbounds nuw i8, ptr %0, i64 280
   store i16 %i.ge, ptr %i.hy, align 8, !tbaa !956
   %i.hz = getelementptr inbounds nuw i8, ptr %0, i64 282
@@ -291,9 +281,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.ie = getelementptr inbounds nuw i8, ptr %0, i64 290
   store i16 17, ptr %i.ie, align 2, !tbaa !106
   %i.if = getelementptr inbounds nuw i8, ptr %0, i64 296
-  store i64 4722024210397396992, ptr %i.if, align 8, !tbaa !54
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 304
-  store i64 4688247213184253952, ptr %10, align 8, !tbaa !54
+  store <2 x i64> <i64 4722024210397396992, i64 4688247213184253952>, ptr %i.if, align 8, !tbaa !54
   %i.ig = getelementptr inbounds nuw i8, ptr %0, i64 320
   store i16 %i.ge, ptr %i.ig, align 8, !tbaa !956
   %i.ih = getelementptr inbounds nuw i8, ptr %0, i64 322
@@ -307,9 +295,7 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.il = getelementptr inbounds nuw i8, ptr %0, i64 330
   store i16 17, ptr %i.il, align 2, !tbaa !106
   %i.im = getelementptr inbounds nuw i8, ptr %0, i64 336
-  store i64 4722024210397396992, ptr %i.im, align 8, !tbaa !54
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 344
-  store i64 4688247213184253952, ptr %11, align 8, !tbaa !54
+  store <2 x i64> <i64 4722024210397396992, i64 4688247213184253952>, ptr %i.im, align 8, !tbaa !54
   %i.in = load ptr, ptr %i.h, align 8, !tbaa !347
   %i.io = load ptr, ptr %i.e, align 8
   tail call void %i.in(ptr %i.io, ptr noundef nonnull %i.bn) #49
@@ -712,20 +698,19 @@ bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 18460 ; 2 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !457
   %.not65 = icmp eq i32 %i.b, 0
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 9832 ; 3 uses
   br i1 %.not65, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 9824
-  store i64 0, ptr %i.c, align 8, !tbaa !77
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 9808
   %i.e = load i64, ptr %i.d, align 8, !tbaa !70
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 9848
   store i64 %i.e, ptr %i.f, align 8, !tbaa !71
-  store i64 0, ptr %1, align 8
+  store <2 x i64> zeroinitializer, ptr %i.c, align 8
   br label %.loopexit46.i.thread
 
 bb.d:                                             ; preds = %bb.b
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 9832 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 9736 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 9824 ; 2 uses
   %i.i = load i64, ptr %i.h, align 8, !tbaa !77

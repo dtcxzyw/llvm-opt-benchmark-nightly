@@ -204,16 +204,14 @@ bb.p:                                             ; preds = %bb.i
 
 bb.q:                                             ; preds = %bb.m, %bb.n, %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
-  %i.bk = call noalias ptr @_emalloc_40() #20     ; 7 uses
+  %i.bk = call noalias ptr @_emalloc_40() #20     ; 6 uses
   store i32 1, ptr %i.bk, align 4, !tbaa !27
-  %5 = getelementptr inbounds nuw i8, ptr %i.bk, i64 4
-  store i32 22, ptr %5, align 4, !tbaa !14
-  %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
-  store i64 0, ptr %i.bl, align 8, !tbaa !28
-  %i.bm = getelementptr inbounds nuw i8, ptr %i.bk, i64 16
-  store i64 8, ptr %i.bm, align 8, !tbaa !21
-  %i.bn = getelementptr inbounds nuw i8, ptr %i.bk, i64 24
-  store i64 6732144106328585051, ptr %i.bn, align 8
+  %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 4
+  store i32 22, ptr %i.bl, align 4, !tbaa !14
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
+  store i64 0, ptr %i.bm, align 8, !tbaa !28
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.bk, i64 16
+  store <2 x i64> <i64 8, i64 6732144106328585051>, ptr %i.bn, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bk, i64 32
   store i8 0, ptr %i.bo, align 8, !tbaa !14
   store ptr %i.bk, ptr %i.d, align 8, !tbaa !17

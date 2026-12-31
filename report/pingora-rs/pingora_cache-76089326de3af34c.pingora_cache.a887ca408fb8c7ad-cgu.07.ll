@@ -204,19 +204,15 @@ bb.a:
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
   %i.d = alloca [8 x i8], align 8                 ; 4 uses
-  %i.e = alloca [72 x i8], align 8                ; 17 uses
+  %i.e = alloca [72 x i8], align 16               ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
-  store i64 8317987319222330741, ptr %i.e, align 8
-  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 2 uses
-  store i64 7816392313619706465, ptr %.sroa.411.0..sroa_idx, align 8
-  %.sroa.512.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
-  store i64 7237128888997146477, ptr %.sroa.512.0..sroa_idx, align 8
-  %.sroa.613.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 24 ; 2 uses
-  store i64 8387220255154660723, ptr %.sroa.613.0..sroa_idx.a, align 8
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.e, align 16
+  %.sroa.613.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
+  store <2 x i64> <i64 7237128888997146477, i64 8387220255154660723>, ptr %.sroa.613.0..sroa_idx.a, align 16
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !480)
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.7.0..sroa_idx, i8 0, i64 40, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.7.0..sroa_idx, i8 0, i64 40, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !481
   store i64 16, ptr %i.d, align 8, !noalias !481
   call fastcc void @_RNvXs3_NtNtCskKLDkoKarTP_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCset5b41vfmiv_13pingora_cache(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.e, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 8) #31, !noalias !480
@@ -241,6 +237,8 @@ bb.b:                                             ; preds = %bb.a
   br label %_RINvXs7_NtCset5b41vfmiv_13pingora_cache3keyNtB6_15CompactCacheKeyNtNtCskKLDkoKarTP_4core4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherEB8_.exit
 
 _RINvXs7_NtCset5b41vfmiv_13pingora_cache3keyNtB6_15CompactCacheKeyNtNtCskKLDkoKarTP_4core4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherEB8_.exit: ; preds = %bb.a, %bb.b
+  %.sroa.613.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 24
+  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 56
   %.sroa.914.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 48
   %i.k = load ptr, ptr %0, align 8, !alias.scope !480, !nonnull !4, !noundef !4
@@ -251,11 +249,11 @@ _RINvXs7_NtCset5b41vfmiv_13pingora_cache3keyNtB6_15CompactCacheKeyNtNtCskKLDkoKa
   store i8 -1, ptr %i.a, align 1, !noalias !484
   call fastcc void @_RNvXs3_NtNtCskKLDkoKarTP_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCset5b41vfmiv_13pingora_cache(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.e, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef 1) #31, !noalias !485
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !484
-  %.sroa.0.0.copyload.i = load i64, ptr %i.e, align 8, !alias.scope !486
+  %.sroa.0.0.copyload.i = load i64, ptr %i.e, align 16, !alias.scope !486
   %.sroa.10.0.copyload.i = load i64, ptr %.sroa.411.0..sroa_idx, align 8, !alias.scope !486
-  %.sroa.17.0.copyload.i = load i64, ptr %.sroa.512.0..sroa_idx, align 8, !alias.scope !486 ; 3 uses
-  %.sroa.22.0.copyload.i = load i64, ptr %.sroa.613.0..sroa_idx.a, align 8, !alias.scope !486
-  %i.n = load i64, ptr %.sroa.914.0..sroa_idx, align 8, !alias.scope !486, !noundef !4
+  %.sroa.17.0.copyload.i = load i64, ptr %.sroa.613.0..sroa_idx.a, align 16, !alias.scope !486 ; 3 uses
+  %.sroa.22.0.copyload.i = load i64, ptr %.sroa.613.0..sroa_idx, align 8, !alias.scope !486
+  %i.n = load i64, ptr %.sroa.914.0..sroa_idx, align 16, !alias.scope !486, !noundef !4
   %i.o = shl i64 %i.n, 56
   %i.p = load i64, ptr %.sroa.10.0..sroa_idx, align 8, !alias.scope !486, !noundef !4
   %i.q = or i64 %i.o, %i.p                        ; 2 uses

@@ -204,16 +204,14 @@ zend_string_release.exit66:                       ; preds = %zend_string_release
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #21
   %i.aok = getelementptr inbounds nuw i8, ptr %20, i64 8
   store i32 0, ptr %i.aok, align 8, !tbaa !30
-  %i.aol = call noalias dereferenceable_or_null(40) ptr @__zend_malloc(i64 noundef 40) #22 ; 11 uses
+  %i.aol = call noalias dereferenceable_or_null(40) ptr @__zend_malloc(i64 noundef 40) #22 ; 10 uses
   store i32 1, ptr %i.aol, align 4, !tbaa !38
-  %89 = getelementptr inbounds nuw i8, ptr %i.aol, i64 4 ; 2 uses
-  store i32 150, ptr %89, align 4, !tbaa !30
-  %i.aom = getelementptr inbounds nuw i8, ptr %i.aol, i64 8
-  store i64 0, ptr %i.aom, align 8, !tbaa !40
-  %i.aon = getelementptr inbounds nuw i8, ptr %i.aol, i64 16
-  store i64 8, ptr %i.aon, align 8, !tbaa !41
-  %i.aoo = getelementptr inbounds nuw i8, ptr %i.aol, i64 24
-  store i64 7809653462537629289, ptr %i.aoo, align 8
+  %i.aom = getelementptr inbounds nuw i8, ptr %i.aol, i64 4 ; 2 uses
+  store i32 150, ptr %i.aom, align 4, !tbaa !30
+  %i.aon = getelementptr inbounds nuw i8, ptr %i.aol, i64 8
+  store i64 0, ptr %i.aon, align 8, !tbaa !40
+  %i.aoo = getelementptr inbounds nuw i8, ptr %i.aol, i64 16
+  store <2 x i64> <i64 8, i64 7809653462537629289>, ptr %i.aoo, align 8
   %i.aop = getelementptr inbounds nuw i8, ptr %i.aol, i64 32
   store i8 0, ptr %i.aop, align 8, !tbaa !30
   %i.aoq = call noalias dereferenceable_or_null(40) ptr @__zend_malloc(i64 noundef 40) #22 ; 7 uses
@@ -234,7 +232,7 @@ zend_string_release.exit66:                       ; preds = %zend_string_release
   %i.aox = getelementptr inbounds nuw i8, ptr %21, i64 12
   store i32 0, ptr %i.aox, align 4
   %i.aoy = call ptr @zend_declare_typed_property(ptr noundef %i.akq, ptr noundef nonnull %i.aol, ptr noundef nonnull %20, i32 noundef 513, ptr noundef null, ptr noundef nonnull byval(%struct.zend_type) align 8 %21) #21 ; 0 uses
-  %i.aoz = load i32, ptr %89, align 4, !tbaa !30  ; 2 uses
+  %i.aoz = load i32, ptr %i.aom, align 4, !tbaa !30 ; 2 uses
   %i.apa = and i32 %i.aoz, 64
   %.not.i61 = icmp eq i32 %i.apa, 0
   br i1 %.not.i61, label %bb.fn, label %zend_string_release.exit63

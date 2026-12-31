@@ -204,11 +204,10 @@ _ZNSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEE9_M_createERmm.exit.i: ;
   store i32 0, ptr %i.d, align 4, !tbaa !54
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
-  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 16
   store ptr %i.f, ptr %2, align 8, !tbaa !55
-  store i64 523986010227, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 2, ptr %i.g, align 8, !tbaa !52
+  store <2 x i64> <i64 2, i64 523986010227>, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i32 0, ptr %i.h, align 8, !tbaa !54
   %i.i = invoke noalias noundef nonnull dereferenceable(20) ptr @_Znwm(i64 noundef 20) #27
@@ -611,11 +610,10 @@ _ZNSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEE9_M_createERmm.exit.i179
   %i.axb = getelementptr inbounds nuw i8, ptr %i.awy, i64 16
   store i32 0, ptr %i.axb, align 4, !tbaa !54
   %i.axc = getelementptr inbounds nuw i8, ptr %32, i64 32
-  %i.axd = getelementptr inbounds nuw i8, ptr %32, i64 48 ; 2 uses
+  %i.axd = getelementptr inbounds nuw i8, ptr %32, i64 48
   store ptr %i.axd, ptr %i.axc, align 8, !tbaa !55
-  store i64 476741369972, ptr %i.axd, align 8
   %i.axe = getelementptr inbounds nuw i8, ptr %32, i64 40
-  store i64 2, ptr %i.axe, align 8, !tbaa !52
+  store <2 x i64> <i64 2, i64 476741369972>, ptr %i.axe, align 8
   %i.axf = getelementptr inbounds nuw i8, ptr %32, i64 56
   store i32 0, ptr %i.axf, align 8, !tbaa !54
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.awx, i8 0, i64 24, i1 false), !tbaa !57
@@ -756,11 +754,10 @@ _ZNSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEE9_M_createERmm.exit.i183
   %i.azi = getelementptr inbounds nuw i8, ptr %i.aze, i64 16
   store i32 0, ptr %i.azi, align 4, !tbaa !54
   %i.azj = getelementptr inbounds nuw i8, ptr %33, i64 64
-  %i.azk = getelementptr inbounds nuw i8, ptr %33, i64 80 ; 2 uses
+  %i.azk = getelementptr inbounds nuw i8, ptr %33, i64 80
   store ptr %i.azk, ptr %i.azj, align 8, !tbaa !55
-  store i64 476741369972, ptr %i.azk, align 8
   %i.azl = getelementptr inbounds nuw i8, ptr %33, i64 72
-  store i64 2, ptr %i.azl, align 8, !tbaa !52
+  store <2 x i64> <i64 2, i64 476741369972>, ptr %i.azl, align 8
   %i.azm = getelementptr inbounds nuw i8, ptr %33, i64 88
   store i32 0, ptr %i.azm, align 8, !tbaa !54
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aza, i8 0, i64 24, i1 false), !tbaa !57
@@ -1163,11 +1160,10 @@ define linkonce_odr dso_local noundef ptr @_ZN7jsonnet8internal9Desugarer22makeA
   %i.o = load ptr, ptr %0, align 8, !tbaa !65
   %i.p = tail call noundef ptr @_ZN7jsonnet8internal9Allocator4makeINS0_13LiteralNumberEJRKNS0_13LocationRangeERKSt6vectorINS0_13FodderElementESaIS8_EERA4_KcEEEPT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(120) %i.o, ptr noundef nonnull align 8 dereferenceable(64) @_ZN7jsonnet8internalL1EE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN7jsonnet8internalL2EFE, ptr noundef nonnull align 1 dereferenceable(4) @.str.101) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #28
-  %i.q = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 5 uses
   store ptr %i.q, ptr %7, align 8, !tbaa !55
-  store i64 489626271780, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 2, ptr %i.r, align 8, !tbaa !52
+  store <2 x i64> <i64 2, i64 489626271780>, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %7, i64 24
   store i32 0, ptr %i.s, align 8, !tbaa !54
   %i.t = load ptr, ptr %0, align 8, !tbaa !65
@@ -1189,11 +1185,10 @@ _ZNKSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEE11_M_is_localEv.exit.i.
 _ZNSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEED2Ev.exit: ; preds = %_ZN7jsonnet8internal9Desugarer2idERKNSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEEE.exit, %_ZNKSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #28
-  %i.aa = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 6 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 5 uses
   store ptr %i.aa, ptr %8, align 8, !tbaa !55
-  store i64 463856468004, ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 2, ptr %i.ab, align 8, !tbaa !52
+  store <2 x i64> <i64 2, i64 463856468004>, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i32 0, ptr %i.ac, align 8, !tbaa !54
   %i.ad = load ptr, ptr %0, align 8, !tbaa !65

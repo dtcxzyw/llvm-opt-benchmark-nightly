@@ -205,11 +205,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit:
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5Catch15ReporterFactoryINS_16AutomakeReporterEEE, i64 16), ptr %i.f, align 8, !tbaa !3602, !noalias !70819
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #49
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   store ptr %i.h, ptr %1, align 8, !tbaa !9321
-  store i64 7308041942987994433, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 8, ptr %i.i, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7308041942987994433>, ptr %i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 24
   store i8 0, ptr %i.j, align 8, !tbaa !9297
   %i.k = call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5Catch6Detail10unique_ptrINS6_16IReporterFactoryEEENS7_19CaseInsensitiveLessESaISt4pairIKS5_SA_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.g, ptr noundef nonnull align 8 dereferenceable(32) %1) ; 2 uses
@@ -433,11 +432,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit33: ; 
   %i.cx = load ptr, ptr %0, align 8, !tbaa !19335
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 24
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #49
-  %i.cz = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 4 uses
+  %i.cz = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
   store ptr %i.cz, ptr %7, align 8, !tbaa !9321
-  store i64 8751735714206541140, ptr %i.cz, align 8
   %i.da = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 8, ptr %i.da, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8751735714206541140>, ptr %i.da, align 8
   %i.db = getelementptr inbounds nuw i8, ptr %7, i64 24
   store i8 0, ptr %i.db, align 8, !tbaa !9297
   %i.dc = call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5Catch6Detail10unique_ptrINS6_16IReporterFactoryEEENS7_19CaseInsensitiveLessESaISt4pairIKS5_SA_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.cy, ptr noundef nonnull align 8 dereferenceable(32) %7) ; 2 uses
@@ -840,7 +838,7 @@ _ZN5Catch15AssertionResultC2ERKNS_13AssertionInfoEONS_19AssertionResultDataE.exi
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) @_ZN5Catch6DetailL19g_lastKnownLineInfoE, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false), !tbaa.struct !16157
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #49
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 6 uses
@@ -856,7 +854,6 @@ _ZN5Catch15AssertionResultC2ERKNS_13AssertionInfoEONS_19AssertionResultDataE.exi
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(63) %i.i, ptr noundef nonnull align 1 dereferenceable(63) @.str.236, i64 63, i1 false)
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 63
   store i8 0, ptr %i.j, align 1, !tbaa !9297
-  store i64 0, ptr %i.b, align 8, !tbaa !9297
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #49
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %3, ptr noundef nonnull readonly align 8 dereferenceable(56) %1, i64 56, i1 false), !tbaa.struct !9360
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
@@ -866,7 +863,7 @@ _ZN5Catch15AssertionResultC2ERKNS_13AssertionInfoEONS_19AssertionResultDataE.exi
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 64
   store i64 63, ptr %i.m, align 8, !tbaa !9324
   store ptr %i.b, ptr %2, align 8, !tbaa !9325
-  store i64 0, ptr %i.c, align 8, !tbaa !9324
+  store <2 x i64> zeroinitializer, ptr %i.c, align 8, !tbaa !9297
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 88 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 104 ; 4 uses
   store ptr %i.o, ptr %i.n, align 8, !tbaa !9321
@@ -1269,11 +1266,10 @@ bb.h:                                             ; preds = %._crit_edge
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit, %bb.h, %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #49
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store ptr %i.z, ptr %5, align 8, !tbaa !9321
-  store i64 4207879882340005989, ptr %i.z, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 8, ptr %i.aa, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 4207879882340005989>, ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 24
   store i8 0, ptr %i.ab, align 8, !tbaa !9297
   %i.ac = load i64, ptr %i.m, align 8, !tbaa !9324 ; 4 uses
@@ -1676,11 +1672,10 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define dso_local void @_ZNK5Catch8Matchers14IsEmptyMatcher8describeB5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr nofree nonnull readnone align 8 captures(none) %1) unnamed_addr #17 align 2 {
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.a, ptr %0, align 8, !tbaa !9321
-  store i64 8751743591038088041, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.b, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8751743591038088041>, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.c, align 8, !tbaa !9297
   ret void
@@ -2083,9 +2078,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i10
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit110: ; preds = %_ZN5Catch12_GLOBAL__N_113SummaryColumnD2Ev.exit104, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i105
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #49
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #49
-  %i.gt = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 4 uses
+  %i.gt = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 3 uses
   %i.gu = call noalias noundef nonnull dereferenceable(19) ptr @_Znwm(i64 noundef 19) #59 ; 3 uses
-  store i64 0, ptr %i.gt, align 8, !tbaa !9297
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(18) %i.gu, ptr noundef nonnull align 1 dereferenceable(18) @.str.341, i64 18, i1 false)
   %i.gv = getelementptr inbounds nuw i8, ptr %15, i64 8
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gu, i64 18
@@ -2096,7 +2090,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit110: ;
   %i.gy = getelementptr inbounds nuw i8, ptr %14, i64 8
   store i64 18, ptr %i.gy, align 8, !tbaa !9324
   store ptr %i.gt, ptr %15, align 8, !tbaa !9325
-  store i64 0, ptr %i.gv, align 8, !tbaa !9324
+  store <2 x i64> zeroinitializer, ptr %i.gv, align 8, !tbaa !9297
   %i.gz = getelementptr inbounds nuw i8, ptr %14, i64 32
   store i32 22, ptr %i.gz, align 8, !tbaa !23634
   %i.ha = getelementptr inbounds nuw i8, ptr %14, i64 40
@@ -2499,11 +2493,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i54
 _ZN5Catch9XmlWriter13ScopedElementD2Ev.exit:      ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit53, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i54
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #49
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #49
-  %i.bj = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 4 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
   store ptr %i.bj, ptr %7, align 8, !tbaa !9321
-  store i64 8751745755891331696, ptr %i.bj, align 8
   %i.bk = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 8, ptr %i.bk, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8751745755891331696>, ptr %i.bk, align 8
   %i.bl = getelementptr inbounds nuw i8, ptr %7, i64 24
   store i8 0, ptr %i.bl, align 8, !tbaa !9297
   %i.bm = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.f, ptr noundef nonnull align 8 dereferenceable(32) %7, i8 noundef zeroext 3), !noalias !71613 ; 0 uses
@@ -2543,11 +2536,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit62: ; preds = %_ZN
 
 _ZN5Catch9XmlWriter13ScopedElementD2Ev.exit67:    ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit62
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #49
-  %i.ch = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 4 uses
+  %i.ch = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
   store ptr %i.ch, ptr %8, align 8, !tbaa !9321
-  store i64 8751745755891331696, ptr %i.ch, align 8
   %i.ci = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 8, ptr %i.ci, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8751745755891331696>, ptr %i.ci, align 8
   %i.cj = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i8 0, ptr %i.cj, align 8, !tbaa !9297
   %i.ck = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.f, ptr noundef nonnull align 8 dereferenceable(32) %8, i8 noundef zeroext 3), !noalias !71614 ; 0 uses
@@ -2950,11 +2942,10 @@ bb.q:                                             ; preds = %bb.p
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %bb.o, %bb.p, %bb.q
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #49
-  %i.bu = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 4 uses
+  %i.bu = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 3 uses
   store ptr %i.bu, ptr %9, align 8, !tbaa !9321
-  store i64 7310293699935823220, ptr %i.bu, align 8
   %i.bv = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 8, ptr %i.bv, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7310293699935823220>, ptr %i.bv, align 8
   %i.bw = getelementptr inbounds nuw i8, ptr %9, i64 24
   store i8 0, ptr %i.bw, align 8, !tbaa !9297
   %i.bx = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.bt, ptr noundef nonnull align 8 dereferenceable(32) %9, i8 noundef zeroext 3), !noalias !71684 ; 0 uses
@@ -3357,11 +3348,10 @@ bb.q:                                             ; preds = %bb.p
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %bb.o, %bb.p, %bb.q
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #49
-  %i.bv = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 4 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
   store ptr %i.bv, ptr %8, align 8, !tbaa !9321
-  store i64 7310293562496869748, ptr %i.bv, align 8
   %i.bw = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 8, ptr %i.bw, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7310293562496869748>, ptr %i.bw, align 8
   %i.bx = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i8 0, ptr %i.bx, align 8, !tbaa !9297
   %i.by = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.bu, ptr noundef nonnull align 8 dereferenceable(32) %8, i8 noundef zeroext 3), !noalias !71747 ; 0 uses
@@ -3764,11 +3754,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit:
   store ptr %1, ptr %i.a, align 8, !tbaa !23620
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #49
-  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   store ptr %i.c, ptr %2, align 8, !tbaa !9321
-  store i64 7310293562496869716, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 8, ptr %i.d, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7310293562496869716>, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i8 0, ptr %i.e, align 8, !tbaa !9297
   %i.f = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.b, ptr noundef nonnull align 8 dereferenceable(32) %2, i8 noundef zeroext 3) ; 0 uses
@@ -4171,11 +4160,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit71: ; 
   %i.ca = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter14writeAttributeImvEERS0_NS_9StringRefERKT_(ptr noundef nonnull align 8 dereferenceable(72) %i.bh, ptr nonnull @.str.442, i64 4, ptr noundef nonnull align 8 dereferenceable(8) %i.bx) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #49
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #49
-  %i.cb = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
+  %i.cb = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
   store ptr %i.cb, ptr %6, align 8, !tbaa !9321
-  store i64 7809644627822735951, ptr %i.cb, align 8
   %i.cc = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 8, ptr %i.cc, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7809644627822735951>, ptr %i.cc, align 8
   %i.cd = getelementptr inbounds nuw i8, ptr %6, i64 24
   store i8 0, ptr %i.cd, align 8, !tbaa !9297
   %i.ce = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.bh, ptr noundef nonnull align 8 dereferenceable(32) %6, i8 noundef zeroext 3), !noalias !71839 ; 0 uses
@@ -4212,11 +4200,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i77
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit82: ; preds = %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit76, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i77
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #49
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #49
-  %i.ct = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 4 uses
+  %i.ct = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
   store ptr %i.ct, ptr %8, align 8, !tbaa !9321
-  store i64 7234298801684510789, ptr %i.ct, align 8
   %i.cu = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 8, ptr %i.cu, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7234298801684510789>, ptr %i.cu, align 8
   %i.cv = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i8 0, ptr %i.cv, align 8, !tbaa !9297
   %i.cw = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.bh, ptr noundef nonnull align 8 dereferenceable(32) %8, i8 noundef zeroext 3), !noalias !71840 ; 0 uses
@@ -4619,11 +4606,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i43
 _ZN5Catch9XmlWriter13ScopedElementD2Ev.exit50:    ; preds = %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit42, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i43
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #49
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #49
-  %i.aw = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   store ptr %i.aw, ptr %4, align 8, !tbaa !9321
-  store i64 8318822965172270447, ptr %i.aw, align 8
   %i.ax = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 8, ptr %i.ax, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8318822965172270447>, ptr %i.ax, align 8
   %i.ay = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i8 0, ptr %i.ay, align 8, !tbaa !9297
   %i.az = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.g, ptr noundef nonnull align 8 dereferenceable(32) %4, i8 noundef zeroext 3), !noalias !71879 ; 0 uses
@@ -4724,7 +4710,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   br i1 %i.n, label %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8.lr.ph
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8.lr.ph: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
@@ -4743,8 +4729,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8: ; p
   %.sroa.033.040 = phi ptr [ %i.k, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8.lr.ph ], [ %i.az, %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit25 ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #49
   store ptr %i.o, ptr %3, align 8, !tbaa !9321
-  store i64 8243122727816291666, ptr %i.o, align 8
-  store i64 8, ptr %i.p, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8243122727816291666>, ptr %i.p, align 8
   store i8 0, ptr %i.q, align 8, !tbaa !9297
   %i.y = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %3, i8 noundef zeroext 3), !noalias !71888 ; 0 uses
   %i.z = load ptr, ptr %3, align 8, !tbaa !9325   ; 2 uses
@@ -4850,7 +4835,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   br i1 %i.n, label %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8.lr.ph
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8.lr.ph: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
@@ -4869,8 +4854,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8: ; p
   %.sroa.031.038 = phi ptr [ %i.k, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit8.lr.ph ], [ %i.aw, %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit25 ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #49
   store ptr %i.o, ptr %3, align 8, !tbaa !9321
-  store i64 8243116074996033868, ptr %i.o, align 8
-  store i64 8, ptr %i.p, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 8243116074996033868>, ptr %i.p, align 8
   store i8 0, ptr %i.q, align 8, !tbaa !9297
   %i.y = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %3, i8 noundef zeroext 3), !noalias !71894 ; 0 uses
   %i.z = load ptr, ptr %3, align 8, !tbaa !9325   ; 2 uses
@@ -4980,7 +4964,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   br i1 %i.m, label %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit12.lr.ph
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit12.lr.ph: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
@@ -5015,8 +4999,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit12: ; 
   %.sroa.080.091 = phi ptr [ %i.j, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit12.lr.ph ], [ %i.ey, %_ZN5Catch9XmlWriter13ScopedElementD2Ev.exit61 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #49
   store ptr %i.n, ptr %3, align 8, !tbaa !9321
-  store i64 7310293562496869716, ptr %i.n, align 8
-  store i64 8, ptr %i.o, align 8, !tbaa !9324
+  store <2 x i64> <i64 8, i64 7310293562496869716>, ptr %i.o, align 8
   store i8 0, ptr %i.p, align 8, !tbaa !9297
   %i.an = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Catch9XmlWriter12startElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_13XmlFormattingE(ptr noundef nonnull align 8 dereferenceable(72) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %3, i8 noundef zeroext 3), !noalias !71904 ; 0 uses
   %i.ao = load ptr, ptr %3, align 8, !tbaa !9325  ; 2 uses
@@ -5419,11 +5402,10 @@ bb.a:
   call void @llvm.experimental.noalias.scope.decl(metadata !72773)
   call void @llvm.experimental.noalias.scope.decl(metadata !72774)
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #49, !noalias !72775
-  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   store ptr %i.i, ptr %4, align 8, !tbaa !9321, !noalias !72775
-  store i64 7234314139196417380, ptr %i.i, align 8, !noalias !72775
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 8, ptr %i.j, align 8, !tbaa !9324, !noalias !72775
+  store <2 x i64> <i64 8, i64 7234314139196417380>, ptr %i.j, align 8, !noalias !72775
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i8 0, ptr %i.k, align 8, !tbaa !9297, !noalias !72775
   %.not.i.i.i.i = icmp ugt i64 %.val3.i, 8

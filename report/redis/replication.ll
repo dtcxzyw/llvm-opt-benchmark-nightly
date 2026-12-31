@@ -204,17 +204,15 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 64
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !520
   tail call void @sdsclear(ptr noundef %i.m) #19
-  %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7456), align 8, !tbaa !422 ; 5 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.n, i64 72
-  store i64 0, ptr %1, align 8, !tbaa !761
-  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 424
-  store i64 0, ptr %i.o, align 8, !tbaa !762
+  %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7456), align 8, !tbaa !422 ; 4 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 72
+  store i64 0, ptr %i.o, align 8, !tbaa !761
   %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 408
   %i.q = load i64, ptr %i.p, align 8, !tbaa !427
   %i.r = getelementptr inbounds nuw i8, ptr %i.n, i64 392
   store i64 %i.q, ptr %i.r, align 8, !tbaa !523
   %i.s = getelementptr inbounds nuw i8, ptr %i.n, i64 416
-  store i64 0, ptr %i.s, align 8, !tbaa !763
+  store <2 x i64> zeroinitializer, ptr %i.s, align 8, !tbaa !453
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.u = load i64, ptr %i.t, align 8, !tbaa !389
   %i.v = and i64 %i.u, 8
@@ -227,37 +225,37 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 248
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !764
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !762
   tail call void @listEmpty(ptr noundef %i.x) #19
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 272
-  store i64 0, ptr %i.y, align 8, !tbaa !765
+  store i64 0, ptr %i.y, align 8, !tbaa !763
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 256
-  store i64 0, ptr %i.z, align 8, !tbaa !766
+  store i64 0, ptr %i.z, align 8, !tbaa !764
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 960
-  store i64 0, ptr %i.aa, align 8, !tbaa !767
+  store i64 0, ptr %i.aa, align 8, !tbaa !765
   tail call void @resetClient(ptr noundef nonnull %0, i32 noundef -1) #19
   tail call void @resetClientQbufState(ptr noundef nonnull %0) #19
   %i.ab = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7456), align 8, !tbaa !422
   store ptr %i.ab, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7464), align 8, !tbaa !489
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 704 ; 2 uses
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !768 ; 2 uses
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !766 ; 2 uses
   %.not17 = icmp eq ptr %i.ad, null
   br i1 %.not17, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   tail call void @sdsfree(ptr noundef nonnull %i.ad) #19
-  store ptr null, ptr %i.ac, align 8, !tbaa !768
+  store ptr null, ptr %i.ac, align 8, !tbaa !766
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 712 ; 2 uses
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !769 ; 2 uses
+  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !767 ; 2 uses
   %.not18 = icmp eq ptr %i.af, null
   br i1 %.not18, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   tail call void @sdsfree(ptr noundef nonnull %i.af) #19
-  store ptr null, ptr %i.ae, align 8, !tbaa !769
+  store ptr null, ptr %i.ae, align 8, !tbaa !767
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
@@ -282,7 +280,7 @@ declare void @linkClient(ptr noundef) local_unnamed_addr #1
 declare void @sendReplyToClient(ptr noundef) #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local range(i32 0, 2) i32 @checkGoodReplicasStatus() local_unnamed_addr #12 !guid !770 {
+define dso_local range(i32 0, 2) i32 @checkGoodReplicasStatus() local_unnamed_addr #12 !guid !768 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7440), align 8, !tbaa !420
   %i.b = icmp ne ptr %i.a, null
@@ -300,14 +298,14 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local void @replicationRequestAckFromSlaves() local_unnamed_addr #11 !guid !771 {
+define dso_local void @replicationRequestAckFromSlaves() local_unnamed_addr #11 !guid !769 {
 bb.a:
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7704), align 8, !tbaa !569
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @replicationCountAcksByOffset(i64 noundef %0) local_unnamed_addr #0 !guid !772 {
+define dso_local i32 @replicationCountAcksByOffset(i64 noundef %0) local_unnamed_addr #0 !guid !770 {
 bb.a:
   %1 = alloca %struct.listIter, align 8           ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #19
@@ -348,7 +346,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @replicationCountAOFAcksByOffset(i64 noundef %0) local_unnamed_addr #0 !guid !773 {
+define dso_local i32 @replicationCountAOFAcksByOffset(i64 noundef %0) local_unnamed_addr #0 !guid !771 {
 bb.a:
   %1 = alloca %struct.listIter, align 8           ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #19
@@ -389,7 +387,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @waitCommand(ptr noundef %0) local_unnamed_addr #0 !guid !774 {
+define dso_local void @waitCommand(ptr noundef %0) local_unnamed_addr #0 !guid !772 {
 bb.a:
   %1 = alloca %struct.listIter, align 8           ; 5 uses
   %i.a = alloca i64, align 8                      ; 4 uses
@@ -495,7 +493,7 @@ declare i32 @getTimeoutFromObjectOrReply(ptr noundef, ptr noundef, ptr noundef, 
 declare void @blockForReplication(ptr noundef, i64 noundef, i64 noundef, i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @waitaofCommand(ptr noundef %0) local_unnamed_addr #0 !guid !775 {
+define dso_local void @waitaofCommand(ptr noundef %0) local_unnamed_addr #0 !guid !773 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -596,7 +594,7 @@ declare i32 @getPositiveLongFromObjectOrReply(ptr noundef, ptr noundef, ptr noun
 declare void @blockForAofFsync(ptr noundef, i64 noundef, i64 noundef, i32 noundef, i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @unblockClientWaitingReplicas(ptr noundef %0) local_unnamed_addr #0 !guid !776 {
+define dso_local void @unblockClientWaitingReplicas(ptr noundef %0) local_unnamed_addr #0 !guid !774 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7696), align 8, !tbaa !571
   %i.b = tail call ptr @listSearchKey(ptr noundef %i.a, ptr noundef %0) #19 ; 2 uses
@@ -620,7 +618,7 @@ declare ptr @listSearchKey(ptr noundef, ptr noundef) local_unnamed_addr #1
 declare void @updateStatsOnUnblock(ptr noundef, i64 noundef, i64 noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @processClientsWaitingReplicas() local_unnamed_addr #0 !guid !778 {
+define dso_local void @processClientsWaitingReplicas() local_unnamed_addr #0 !guid !776 {
 bb.a:
   %0 = alloca %struct.listIter, align 8           ; 5 uses
   %1 = alloca %struct.listIter, align 8           ; 5 uses
@@ -641,13 +639,13 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !414  ; 14 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 592
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !779
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !777
   %i.h = icmp eq i32 %i.g, 3                      ; 2 uses
   br i1 %i.h, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %.lr.ph
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 628
-  %i.j = load i32, ptr %i.i, align 4, !tbaa !780  ; 2 uses
+  %i.j = load i32, ptr %i.i, align 4, !tbaa !778  ; 2 uses
   %i.k = icmp eq i32 %i.j, 0
   %i.l = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6664), align 8
   %i.m = icmp ne i32 %i.l, 0
@@ -656,33 +654,33 @@ bb.b:                                             ; preds = %.lr.ph
 
 bb.c:                                             ; preds = %bb.b
   call void @addReplyError(ptr noundef nonnull %i.e, ptr noundef nonnull @.str.257) #19
-  br label %.sink.split, !llvm.loop !777
+  br label %.sink.split, !llvm.loop !775
 
 bb.d:                                             ; preds = %.lr.ph
   %i.n = icmp eq i64 %.055103, 0
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.e, i64 632
-  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !781 ; 2 uses
+  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !779 ; 2 uses
   %.not62 = icmp slt i64 %.055103, %.pre
   %or.cond126 = select i1 %i.n, i1 true, i1 %.not62
   br i1 %or.cond126, label %._crit_edge111, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 624
-  %i.p = load i32, ptr %i.o, align 8, !tbaa !782
+  %i.p = load i32, ptr %i.o, align 8, !tbaa !780
   %.not63 = icmp slt i32 %.049107, %i.p
   br i1 %.not63, label %._crit_edge111, label %.critedge
 
 bb.f:                                             ; preds = %bb.b
   %.not101 = icmp eq i64 %.052106, 0
   %.phi.trans.insert113 = getelementptr inbounds nuw i8, ptr %i.e, i64 632
-  %.pre114 = load i64, ptr %.phi.trans.insert113, align 8, !tbaa !781 ; 3 uses
+  %.pre114 = load i64, ptr %.phi.trans.insert113, align 8, !tbaa !779 ; 3 uses
   %.not64 = icmp slt i64 %.052106, %.pre114
   %or.cond127 = select i1 %.not101, i1 true, i1 %.not64
   br i1 %or.cond127, label %._crit_edge112, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 624
-  %i.r = load i32, ptr %i.q, align 8, !tbaa !782
+  %i.r = load i32, ptr %i.q, align 8, !tbaa !780
   %.not65 = icmp slt i32 %.048110, %i.r
   br i1 %.not65, label %._crit_edge112, label %bb.o
 
@@ -763,18 +761,18 @@ replicationCountAcksByOffset.exit:                ; preds = %bb.k, %._crit_edge1
 bb.l:                                             ; preds = %replicationCountAcksByOffset.exit, %replicationCountAOFAcksByOffset.exit
   %i.ao = phi i32 [ %.0.lcssa.i, %replicationCountAOFAcksByOffset.exit ], [ %.0.lcssa.i72, %replicationCountAcksByOffset.exit ] ; 4 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.e, i64 624
-  %i.aq = load i32, ptr %i.ap, align 8, !tbaa !782
+  %i.aq = load i32, ptr %i.ap, align 8, !tbaa !780
   %i.ar = icmp slt i32 %i.ao, %i.aq
-  br i1 %i.ar, label %bb.q, label %bb.m, !llvm.loop !777
+  br i1 %i.ar, label %bb.q, label %bb.m, !llvm.loop !775
 
 bb.m:                                             ; preds = %bb.l
   %i.as = getelementptr inbounds nuw i8, ptr %i.e, i64 632
-  %i.at = load i64, ptr %i.as, align 8, !tbaa !781 ; 3 uses
+  %i.at = load i64, ptr %i.as, align 8, !tbaa !779 ; 3 uses
   br i1 %i.h, label %bb.n, label %.critedge
 
 bb.n:                                             ; preds = %bb.m
   %.phi.trans.insert115 = getelementptr inbounds nuw i8, ptr %i.e, i64 628
-  %.pre116 = load i32, ptr %.phi.trans.insert115, align 4, !tbaa !780
+  %.pre116 = load i32, ptr %.phi.trans.insert115, align 4, !tbaa !778
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.g, %bb.n
@@ -786,7 +784,7 @@ bb.o:                                             ; preds = %bb.g, %bb.n
   %i.ax = icmp sge i64 %i.aw, %i.av               ; 2 uses
   %i.ay = zext i1 %i.ax to i32
   %i.az = icmp sgt i32 %i.au, %i.ay
-  br i1 %i.az, label %bb.q, label %bb.p, !llvm.loop !777
+  br i1 %i.az, label %bb.q, label %bb.p, !llvm.loop !775
 
 bb.p:                                             ; preds = %bb.o
   call void @addReplyArrayLen(ptr noundef nonnull %i.e, i64 noundef 2) #19
@@ -829,7 +827,7 @@ bb.q:                                             ; preds = %.sink.split, %bb.o,
 declare void @unblockClient(ptr noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local range(i64 0, -9223372036854775808) i64 @replicationGetSlaveOffset() local_unnamed_addr #17 !guid !783 {
+define dso_local range(i64 0, -9223372036854775808) i64 @replicationGetSlaveOffset() local_unnamed_addr #17 !guid !781 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7440), align 8, !tbaa !420
   %.not = icmp eq ptr %i.a, null
@@ -858,7 +856,7 @@ bb.d:                                             ; preds = %.sink.split, %bb.c,
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @replicationCron() local_unnamed_addr #0 !guid !786 {
+define dso_local void @replicationCron() local_unnamed_addr #0 !guid !784 {
 bb.a:
   %0 = alloca %struct.listIter, align 8           ; 5 uses
   %i.a = alloca i32, align 4                      ; 5 uses
@@ -1115,7 +1113,7 @@ bb.ak:                                            ; preds = %replicationCronRunM
 bb.al:                                            ; preds = %bb.ak
   %i.cj = load atomic i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 8040) seq_cst, align 8, !tbaa !465
   %i.ck = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7416), align 8, !tbaa !466
-  %i.cl = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7268), align 4, !tbaa !787
+  %i.cl = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7268), align 4, !tbaa !785
   %i.cm = sext i32 %i.cl to i64
   %i.cn = add nsw i64 %i.ck, %i.cm
   %.not40 = icmp slt i64 %i.cj, %i.cn
@@ -1145,7 +1143,7 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an
   br i1 %.not62, label %.critedge, label %bb.aq
 
 .critedge:                                        ; preds = %bb.ao, %bb.an, %bb.ap
-  %i.cu = load ptr, ptr getelementptr inbounds nuw (i8, ptr @shared, i64 704), align 8, !tbaa !788
+  %i.cu = load ptr, ptr getelementptr inbounds nuw (i8, ptr @shared, i64 704), align 8, !tbaa !786
   store ptr %i.cu, ptr %i.c, align 8, !tbaa !467
   %i.cv = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1480), align 8, !tbaa !413
   call void @replicationFeedSlaves(ptr noundef %i.cv, i32 noundef -1, ptr noundef nonnull %i.c, i32 noundef 1)
@@ -1193,7 +1191,7 @@ bb.as:                                            ; preds = %.critedge50
 bb.at:                                            ; preds = %bb.as, %.critedge50, %bb.ar
   %i.dr = call ptr @listNext(ptr noundef nonnull %1) #19 ; 2 uses
   %.not42 = icmp eq ptr %i.dr, null
-  br i1 %.not42, label %._crit_edge, label %.lr.ph, !llvm.loop !784
+  br i1 %.not42, label %._crit_edge, label %.lr.ph, !llvm.loop !782
 
 ._crit_edge:                                      ; preds = %bb.at, %bb.aq
   %i.ds = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1480), align 8, !tbaa !413 ; 2 uses
@@ -1223,7 +1221,7 @@ bb.av:                                            ; preds = %.lr.ph70
   %i.ed = load i64, ptr %i.ec, align 8, !tbaa !389
   %i.ee = and i64 %i.ed, 65536
   %.not46 = icmp eq i64 %i.ee, 0
-  br i1 %.not46, label %bb.aw, label %bb.be, !llvm.loop !785
+  br i1 %.not46, label %bb.aw, label %bb.be, !llvm.loop !783
 
 bb.aw:                                            ; preds = %bb.av
   %i.ef = load atomic i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 8040) seq_cst, align 8, !tbaa !465
@@ -1242,10 +1240,10 @@ bb.aw:                                            ; preds = %bb.av
 bb.ax:                                            ; preds = %bb.aw
   %i.em = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6416), align 8, !tbaa !425
   %i.en = icmp sgt i32 %i.em, 3
-  br i1 %i.en, label %.sink.split, label %bb.ay, !llvm.loop !785
+  br i1 %i.en, label %.sink.split, label %bb.ay, !llvm.loop !783
 
 bb.ay:                                            ; preds = %bb.ax
-  br label %.sink.split.sink.split, !llvm.loop !785
+  br label %.sink.split.sink.split, !llvm.loop !783
 
 bb.az:                                            ; preds = %._crit_edge72, %.lr.ph70
   %i.eo = phi i32 [ %.pre, %._crit_edge72 ], [ %i.ea, %.lr.ph70 ]
@@ -1273,10 +1271,10 @@ bb.bb:                                            ; preds = %bb.ba
 bb.bc:                                            ; preds = %bb.bb
   %i.fa = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6416), align 8, !tbaa !425
   %i.fb = icmp sgt i32 %i.fa, 3
-  br i1 %i.fb, label %.sink.split, label %bb.bd, !llvm.loop !785
+  br i1 %i.fb, label %.sink.split, label %bb.bd, !llvm.loop !783
 
 bb.bd:                                            ; preds = %bb.bc
-  br label %.sink.split.sink.split, !llvm.loop !785
+  br label %.sink.split.sink.split, !llvm.loop !783
 
 .sink.split.sink.split:                           ; preds = %bb.ay, %bb.bd
   %.str.262.sink = phi ptr [ @.str.262, %bb.bd ], [ @.str.261, %bb.ay ]
@@ -1318,7 +1316,7 @@ bb.bg:                                            ; preds = %bb.bf
   %i.fm = load atomic i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 8040) seq_cst, align 8, !tbaa !465
   %i.fn = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7352), align 8, !tbaa !493
   %i.fo = sub nsw i64 %i.fm, %i.fn
-  %i.fp = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7344), align 8, !tbaa !789
+  %i.fp = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7344), align 8, !tbaa !787
   %i.fq = icmp sgt i64 %i.fo, %i.fp
   br i1 %i.fq, label %bb.bh, label %bb.bj
 
@@ -1334,7 +1332,7 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %i.fs, label %bb.bj, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.ft = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7344), align 8, !tbaa !789
+  %i.ft = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7344), align 8, !tbaa !787
   %i.fu = trunc i64 %i.ft to i32
   call void (i32, ptr, ...) @_serverLog(i32 noundef 2, ptr noundef nonnull @.str.263, i32 noundef %i.fu) #19
   br label %bb.bj
@@ -1443,7 +1441,7 @@ refreshGoodSlavesCount.exit:                      ; preds = %bb.bn, %._crit_edge
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @updateFailoverStatus() local_unnamed_addr #0 !guid !791 {
+define dso_local void @updateFailoverStatus() local_unnamed_addr #0 !guid !789 {
 bb.a:
   %0 = alloca %struct.listIter, align 8           ; 5 uses
   %i.a = alloca [46 x i8], align 16               ; 5 uses
@@ -1542,7 +1540,7 @@ bb.m:                                             ; preds = %bb.l
 connAddrPeerName.exit:                            ; preds = %bb.m
   %i.af = call i32 %i.ae(ptr noundef nonnull %i.ab, ptr noundef nonnull %i.a, i64 noundef 46, ptr noundef null, i32 noundef 1) #19, !inline_history !0
   %i.ag = icmp eq i32 %i.af, -1
-  br i1 %i.ag, label %connAddrPeerName.exit.thread, label %.thread, !llvm.loop !790
+  br i1 %i.ag, label %connAddrPeerName.exit.thread, label %.thread, !llvm.loop !788
 
 .thread:                                          ; preds = %bb.k, %connAddrPeerName.exit
   %.0 = phi ptr [ %i.z, %bb.k ], [ %i.a, %connAddrPeerName.exit ]
@@ -1604,7 +1602,7 @@ declare i32 @clusterManualFailoverTimeLimit() local_unnamed_addr #1
 declare i32 @isPausedActionsWithUpdate(i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @replicationStartPendingFork() local_unnamed_addr #0 !guid !792 {
+define dso_local void @replicationStartPendingFork() local_unnamed_addr #0 !guid !790 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 5 uses
@@ -1629,7 +1627,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @shouldStartChildReplication(ptr nofree noundef writeonly captures(address_is_null) %0, ptr nofree noundef writeonly captures(address_is_null) %1) local_unnamed_addr #0 !guid !794 {
+define dso_local range(i32 0, 2) i32 @shouldStartChildReplication(ptr nofree noundef writeonly captures(address_is_null) %0, ptr nofree noundef writeonly captures(address_is_null) %1) local_unnamed_addr #0 !guid !792 {
 bb.a:
   %2 = alloca %struct.listIter, align 8           ; 5 uses
   %i.a = tail call i32 @hasActiveChildProcess() #19
@@ -1666,7 +1664,7 @@ bb.c:                                             ; preds = %.lr.ph
 
 bb.d:                                             ; preds = %bb.c
   %.not55 = icmp eq i32 %.02764, %i.k
-  br i1 %.not55, label %bb.e, label %bb.f, !llvm.loop !793
+  br i1 %.not55, label %bb.e, label %bb.f, !llvm.loop !791
 
 bb.e:                                             ; preds = %bb.c, %bb.d
   %i.l = phi i32 [ %.03063, %bb.d ], [ -1, %bb.c ]
@@ -1709,7 +1707,7 @@ bb.g:                                             ; preds = %._crit_edge
   br i1 %.not49, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.aa = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7384), align 8, !tbaa !795 ; 2 uses
+  %i.aa = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7384), align 8, !tbaa !793 ; 2 uses
   %i.ab = icmp slt i32 %i.aa, 1
   %.not50 = icmp slt i32 %.235, %i.aa
   %or.cond = or i1 %i.ab, %.not50
@@ -1746,7 +1744,7 @@ bb.m:                                             ; preds = %.sink.split, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local noundef nonnull ptr @getFailoverStateString() local_unnamed_addr #12 !guid !796 {
+define dso_local noundef nonnull ptr @getFailoverStateString() local_unnamed_addr #12 !guid !794 {
 bb.a:
   %i.a = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 8692), align 4, !tbaa !486 ; 2 uses
   %i.b = icmp ult i32 %i.a, 3
@@ -1766,7 +1764,7 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
 declare void @unpauseActions(i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @failoverCommand(ptr noundef %0) local_unnamed_addr #0 !guid !798 {
+define dso_local void @failoverCommand(ptr noundef %0) local_unnamed_addr #0 !guid !796 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 10 uses
   %i.b = alloca i64, align 8                      ; 8 uses
@@ -1913,7 +1911,7 @@ bb.s:                                             ; preds = %bb.q, %bb.k, %bb.p
   %i.bb = add nsw i32 %.159, 1                    ; 2 uses
   %i.bc = load i32, ptr %i.d, align 8, !tbaa !484 ; 2 uses
   %.not74 = icmp slt i32 %i.bb, %i.bc
-  br i1 %.not74, label %bb.h, label %.critedge, !llvm.loop !797
+  br i1 %.not74, label %bb.h, label %.critedge, !llvm.loop !795
 
 .critedge:                                        ; preds = %bb.s, %bb.g
   %.062.lcssa = phi i32 [ 0, %bb.g ], [ %.163, %bb.s ] ; 2 uses
@@ -2041,7 +2039,7 @@ bb.am:                                            ; preds = %bb.a, %.critedge82,
 declare i32 @clusterAllowFailoverCmd(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @findReplica(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) unnamed_addr #0 !guid !800 {
+define internal fastcc ptr @findReplica(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) unnamed_addr #0 !guid !798 {
 bb.a:
   %2 = alloca %struct.listIter, align 8           ; 5 uses
   %i.a = alloca [46 x i8], align 16               ; 5 uses
@@ -2078,7 +2076,7 @@ bb.c:                                             ; preds = %bb.b
 connAddrPeerName.exit:                            ; preds = %bb.c
   %i.n = call i32 %i.m(ptr noundef nonnull %i.j, ptr noundef nonnull %i.a, i64 noundef 46, ptr noundef null, i32 noundef 1) #19, !inline_history !0
   %i.o = icmp eq i32 %i.n, -1
-  br i1 %i.o, label %connAddrPeerName.exit.thread, label %bb.d, !llvm.loop !799
+  br i1 %i.o, label %connAddrPeerName.exit.thread, label %bb.d, !llvm.loop !797
 
 bb.d:                                             ; preds = %connAddrPeerName.exit, %.lr.ph
   %.010 = phi ptr [ %i.h, %.lr.ph ], [ %i.a, %connAddrPeerName.exit ]
@@ -2123,7 +2121,7 @@ declare i32 @moduleAllModulesHandleReplAsyncLoad() local_unnamed_addr #1
 declare i32 @ull2string(ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal void @rdbChannelBufferReplData(ptr noundef %0) #0 !guid !801 {
+define internal void @rdbChannelBufferReplData(ptr noundef %0) #0 !guid !799 {
 bb.a:
   %i.a = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7484), align 4, !tbaa !546
   %i.b = and i32 %i.a, 4
@@ -2152,7 +2150,7 @@ bb.e:                                             ; preds = %bb.b, %bb.d
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @readReplBufferErrorHandler(ptr noundef %0) #0 !guid !802 {
+define internal void @readReplBufferErrorHandler(ptr noundef %0) #0 !guid !800 {
 bb.a:
   %i.a = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6416), align 8, !tbaa !425
   %i.b = icmp sgt i32 %i.a, 3
@@ -2217,7 +2215,7 @@ cancelReplicationHandshake.exit:                  ; preds = %bb.c, %bb.f, %bb.j
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal range(i32 0, 2) i32 @rdbChannelStreamShouldContinue(ptr nofree noundef readonly captures(none) %0) #17 !guid !803 {
+define internal range(i32 0, 2) i32 @rdbChannelStreamShouldContinue(ptr nofree noundef readonly captures(none) %0) #17 !guid !801 {
 bb.a:
   %i.a = load i64, ptr @ReplNumMasterDisconnection, align 8, !tbaa !451
   %i.b = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7488), align 8, !tbaa !545
@@ -2243,7 +2241,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @rdbChannelStreamYieldCallback(ptr nofree readnone captures(none) %0) #0 !guid !804 {
+define internal void @rdbChannelStreamYieldCallback(ptr nofree readnone captures(none) %0) #0 !guid !802 {
 bb.a:
   %i.a = tail call i64 @time(ptr noundef null) #19
   %i.b = load i64, ptr @replicationSendNewlineToMaster.newline_sent, align 8, !tbaa !451
@@ -2646,47 +2644,45 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i32
 !759 = !{!412, !32, i64 204}
 !760 = !{i64 7815131392614915953}
 !761 = !{!388, !364, i64 72}
-!762 = !{!388, !377, i64 424}
-!763 = !{!388, !377, i64 416}
-!764 = !{!388, !376, i64 248}
-!765 = !{!388, !364, i64 272}
-!766 = !{!388, !377, i64 256}
-!767 = !{!388, !364, i64 960}
-!768 = !{!388, !369, i64 704}
-!769 = !{!388, !369, i64 712}
-!770 = !{i64 -1387045923488595454}
-!771 = !{i64 3277407384291558977}
-!772 = !{i64 1612282728171051397}
-!773 = !{i64 -5144755928396497440}
-!774 = !{i64 9151367906107274732}
-!775 = !{i64 -7133900906859989849}
-!776 = !{i64 5968763488737725860}
-!777 = distinct !{!777, !415}
-!778 = !{i64 3502487073215575635}
-!779 = !{!388, !32, i64 592}
-!780 = !{!388, !32, i64 628}
-!781 = !{!388, !377, i64 632}
-!782 = !{!388, !32, i64 624}
-!783 = !{i64 -7147809735733743570}
-!784 = distinct !{!784, !415}
-!785 = distinct !{!785, !415}
-!786 = !{i64 -3402546784761880431}
-!787 = !{!412, !32, i64 7268}
-!788 = !{!495, !368, i64 704}
-!789 = !{!412, !364, i64 7344}
-!790 = distinct !{!790, !415}
-!791 = !{i64 -6272530514470029965}
-!792 = !{i64 -1540300359423140801}
-!793 = distinct !{!793, !415}
-!794 = !{i64 -147263963770600916}
-!795 = !{!412, !32, i64 7384}
-!796 = !{i64 -7519274467767626640}
+!762 = !{!388, !376, i64 248}
+!763 = !{!388, !364, i64 272}
+!764 = !{!388, !377, i64 256}
+!765 = !{!388, !364, i64 960}
+!766 = !{!388, !369, i64 704}
+!767 = !{!388, !369, i64 712}
+!768 = !{i64 -1387045923488595454}
+!769 = !{i64 3277407384291558977}
+!770 = !{i64 1612282728171051397}
+!771 = !{i64 -5144755928396497440}
+!772 = !{i64 9151367906107274732}
+!773 = !{i64 -7133900906859989849}
+!774 = !{i64 5968763488737725860}
+!775 = distinct !{!775, !415}
+!776 = !{i64 3502487073215575635}
+!777 = !{!388, !32, i64 592}
+!778 = !{!388, !32, i64 628}
+!779 = !{!388, !377, i64 632}
+!780 = !{!388, !32, i64 624}
+!781 = !{i64 -7147809735733743570}
+!782 = distinct !{!782, !415}
+!783 = distinct !{!783, !415}
+!784 = !{i64 -3402546784761880431}
+!785 = !{!412, !32, i64 7268}
+!786 = !{!495, !368, i64 704}
+!787 = !{!412, !364, i64 7344}
+!788 = distinct !{!788, !415}
+!789 = !{i64 -6272530514470029965}
+!790 = !{i64 -1540300359423140801}
+!791 = distinct !{!791, !415}
+!792 = !{i64 -147263963770600916}
+!793 = !{!412, !32, i64 7384}
+!794 = !{i64 -7519274467767626640}
+!795 = distinct !{!795, !415}
+!796 = !{i64 8404758039669220835}
 !797 = distinct !{!797, !415}
-!798 = !{i64 8404758039669220835}
-!799 = distinct !{!799, !415}
-!800 = !{i64 -7402212650156247742}
-!801 = !{i64 6153465919174280323}
-!802 = !{i64 -758109115909587719}
-!803 = !{i64 -4700731873834063518}
-!804 = !{i64 -8899700886698457506}
+!798 = !{i64 -7402212650156247742}
+!799 = !{i64 6153465919174280323}
+!800 = !{i64 -758109115909587719}
+!801 = !{i64 -4700731873834063518}
+!802 = !{i64 -8899700886698457506}
 end_hunk_1

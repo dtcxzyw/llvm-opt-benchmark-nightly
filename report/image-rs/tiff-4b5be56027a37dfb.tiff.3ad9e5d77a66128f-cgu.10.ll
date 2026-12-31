@@ -202,9 +202,7 @@ bb.o:                                             ; preds = %bb.m
   br label %bb.r
 
 .thread33:                                        ; preds = %bb.m, %_RNvMNtNtNtCsj6eKBz9Db1c_4core4iter8adapters7step_byINtB2_6StepByINtNtNtB8_3ops5range14RangeInclusivejEE3newCs53gkmrwjETj_4tiff.exit, %bb.l
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775789, ptr %2, align 8
-  store i64 -1, ptr %0, align 8
+  store <2 x i64> <i64 -1, i64 -9223372036854775789>, ptr %0, align 8
   invoke void @_RNvXsp_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecjENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropCs53gkmrwjETj_4tiff(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecjEECs53gkmrwjETj_4tiff.exit unwind label %bb.p
 
@@ -483,9 +481,7 @@ _RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.ac
   store i16 %i.x, ptr %i.bb, align 2
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bb, i64 2
   store i16 %i.z, ptr %i.bd, align 2
-  store i64 -9223372036854775800, ptr %0, align 8
-  %.sroa.424.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %.sroa.424.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775800, i64 1>, ptr %0, align 8
   %.sroa.424.sroa.4.0..sroa.424.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.bb, ptr %.sroa.424.sroa.4.0..sroa.424.0..sroa_idx.sroa_idx, align 8
   %.sroa.424.sroa.5.0..sroa.424.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -569,8 +565,8 @@ bb.j:                                             ; preds = %bb.i
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs_NtNtCs53gkmrwjETj_4tiff7decoder5imageNtB4_5Image16chunk_file_range(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) initializes((0, 16)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(200) %1, i32 noundef %2) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 5 uses
-  %i.b = alloca [32 x i8], align 8                ; 5 uses
+  %i.a = alloca [32 x i8], align 16               ; 4 uses
+  %i.b = alloca [32 x i8], align 16               ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 120
   %i.d = load i64, ptr %i.c, align 8, !noundef !4
   %i.e = zext i32 %2 to i64                       ; 4 uses
@@ -587,9 +583,7 @@ bb.c:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 112
   %i.h = load ptr, ptr %i.g, align 8, !nonnull !4, !noundef !4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 -9223372036854775805, ptr %3, align 8
-  store i64 -9223372036854775792, ptr %i.b, align 8
+  store <2 x i64> <i64 -9223372036854775792, i64 -9223372036854775805>, ptr %i.b, align 16
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs53gkmrwjETj_4tiff5error9TiffErrorEBF_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 144
@@ -612,9 +606,7 @@ bb.f:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %i.e
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %i.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 -9223372036854775805, ptr %4, align 8
-  store i64 -9223372036854775792, ptr %i.a, align 8
+  store <2 x i64> <i64 -9223372036854775792, i64 -9223372036854775805>, ptr %i.a, align 16
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs53gkmrwjETj_4tiff5error9TiffErrorEBF_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.p = load i64, ptr %i.n, align 8, !noundef !4

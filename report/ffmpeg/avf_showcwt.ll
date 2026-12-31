@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t
 bb.v:                                             ; preds = %bb.u, %bb.t
   %.5 = phi i32 [ %i.bw, %bb.u ], [ %.4, %bb.t ]
   %i.bx = getelementptr inbounds nuw i8, ptr %i.l, i64 112
-  %i.by = load i64, ptr %i.bx, align 8, !tbaa !59
+  %i.by = load i64, ptr %i.bx, align 8, !tbaa !113
   call void @ff_avfilter_link_set_in_status(ptr noundef %i.j, i32 noundef -541478725, i64 noundef %i.by) #13
   br label %bb.af
 
@@ -220,14 +220,14 @@ bb.w:                                             ; preds = %bb.s
 bb.x:                                             ; preds = %bb.w
   store i32 1, ptr %i.br, align 8, !tbaa !44
   call void @ff_filter_set_ready(ptr noundef %0, i32 noundef 10) #13
-  %i.cd = load i64, ptr %i.b, align 8, !tbaa !113
+  %i.cd = load i64, ptr %i.b, align 8, !tbaa !59
   %i.ce = getelementptr inbounds nuw i8, ptr %i.g, i64 96
   %i.cf = getelementptr inbounds nuw i8, ptr %i.j, i64 96
   %i.cg = load i64, ptr %i.ce, align 8
   %i.ch = load i64, ptr %i.cf, align 8
   %i.ci = call i64 @av_rescale_q(i64 noundef %i.cd, i64 %i.cg, i64 %i.ch) #14
   %i.cj = getelementptr inbounds nuw i8, ptr %i.l, i64 112
-  store i64 %i.ci, ptr %i.cj, align 8, !tbaa !59
+  store i64 %i.ci, ptr %i.cj, align 8, !tbaa !113
   br label %bb.af
 
 bb.y:                                             ; preds = %bb.w
@@ -283,7 +283,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !36
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !38   ; 8 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !19   ; 55 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !19   ; 54 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 64 ; 4 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !65
   %i.j = sitofp nsz i32 %i.i to float
@@ -589,9 +589,7 @@ frequency_band.exit:                              ; preds = %bb.q, %._crit_edge
   %i.fk = getelementptr inbounds nuw i8, ptr %i.g, i64 252
   store i32 %i.fj, ptr %i.fk, align 4, !tbaa !45
   %i.fl = getelementptr inbounds nuw i8, ptr %i.g, i64 104
-  store i64 -9223372036854775808, ptr %i.fl, align 8, !tbaa !54
-  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 112
-  store i64 -9223372036854775808, ptr %1, align 8, !tbaa !59
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.fl, align 8, !tbaa !59
   %i.fm = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.fe, i1 false)
   %i.fn = sub nuw nsw i32 32, %i.fm
   %i.fo = shl nuw i32 1, %i.fn                    ; 4 uses
@@ -994,7 +992,7 @@ attributes #16 = { nounwind willreturn memory(read) }
 !56 = !{!29, !6, i64 292}
 !57 = !{!6, !6, i64 0}
 !58 = !{!29, !6, i64 268}
-!59 = !{!29, !22, i64 112}
+!59 = !{!22, !22, i64 0}
 !60 = !{!"p1 _ZTS15AVFilterContext", !9, i64 0}
 !61 = !{!"p1 _ZTS15AVFilterFormats", !9, i64 0}
 !62 = !{!"p1 _ZTS22AVFilterChannelLayouts", !9, i64 0}
@@ -1048,7 +1046,7 @@ attributes #16 = { nounwind willreturn memory(read) }
 !110 = !{!"p1 _ZTS21AVFilterFormatsConfig", !9, i64 0}
 !111 = !{!110, !110, i64 0}
 !112 = distinct !{!112, !32}
-!113 = !{!22, !22, i64 0}
+!113 = !{!29, !22, i64 112}
 !114 = distinct !{!114, !32}
 !115 = distinct !{!115, !32}
 !116 = distinct !{!116, !32}

@@ -204,11 +204,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i32
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i325: ; preds = %bb.r, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i324
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #39
-  %i.gd = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 6 uses
+  %i.gd = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 5 uses
   store ptr %i.gd, ptr %23, align 8, !tbaa !66
-  store i64 7811886505506665587, ptr %i.gd, align 8
   %i.ge = getelementptr inbounds nuw i8, ptr %23, i64 8
-  store i64 8, ptr %i.ge, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 7811886505506665587>, ptr %i.ge, align 8
   %i.gf = getelementptr inbounds nuw i8, ptr %23, i64 24
   store i8 0, ptr %i.gf, align 8, !tbaa !70
   %i.gg = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %23)
@@ -231,11 +230,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i33
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i332: ; preds = %bb.s, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i331
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #39
-  %i.gl = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 6 uses
+  %i.gl = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 5 uses
   store ptr %i.gl, ptr %24, align 8, !tbaa !66
-  store i64 8390893795459495027, ptr %i.gl, align 8
   %i.gm = getelementptr inbounds nuw i8, ptr %24, i64 8
-  store i64 8, ptr %i.gm, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 8390893795459495027>, ptr %i.gm, align 8
   %i.gn = getelementptr inbounds nuw i8, ptr %24, i64 24
   store i8 0, ptr %i.gn, align 8, !tbaa !70
   %i.go = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %24)
@@ -339,11 +337,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i35
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i360: ; preds = %bb.w, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i359
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #39
-  %i.hr = getelementptr inbounds nuw i8, ptr %28, i64 16 ; 6 uses
+  %i.hr = getelementptr inbounds nuw i8, ptr %28, i64 16 ; 5 uses
   store ptr %i.hr, ptr %28, align 8, !tbaa !66
-  store i64 7956017078155375731, ptr %i.hr, align 8
   %i.hs = getelementptr inbounds nuw i8, ptr %28, i64 8
-  store i64 8, ptr %i.hs, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 7956017078155375731>, ptr %i.hs, align 8
   %i.ht = getelementptr inbounds nuw i8, ptr %28, i64 24
   store i8 0, ptr %i.ht, align 8, !tbaa !70
   %i.hu = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %28)
@@ -366,11 +363,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i36
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i367: ; preds = %bb.x, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i366
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #39
-  %i.hz = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 6 uses
+  %i.hz = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 5 uses
   store ptr %i.hz, ptr %29, align 8, !tbaa !66
-  store i64 8317976306019234931, ptr %i.hz, align 8
   %i.ia = getelementptr inbounds nuw i8, ptr %29, i64 8
-  store i64 8, ptr %i.ia, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 8317976306019234931>, ptr %i.ia, align 8
   %i.ib = getelementptr inbounds nuw i8, ptr %29, i64 24
   store i8 0, ptr %i.ib, align 8, !tbaa !70
   %i.ic = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %29)
@@ -393,11 +389,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i37
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i374: ; preds = %bb.y, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i373
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #39
-  %i.ih = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 6 uses
+  %i.ih = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 5 uses
   store ptr %i.ih, ptr %30, align 8, !tbaa !66
-  store i64 7953766377853318259, ptr %i.ih, align 8
   %i.ii = getelementptr inbounds nuw i8, ptr %30, i64 8
-  store i64 8, ptr %i.ii, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 7953766377853318259>, ptr %i.ii, align 8
   %i.ij = getelementptr inbounds nuw i8, ptr %30, i64 24
   store i8 0, ptr %i.ij, align 8, !tbaa !70
   %i.ik = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %30)
@@ -420,11 +415,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i38
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i381: ; preds = %bb.z, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i380
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #39
-  %i.ip = getelementptr inbounds nuw i8, ptr %31, i64 16 ; 6 uses
+  %i.ip = getelementptr inbounds nuw i8, ptr %31, i64 16 ; 5 uses
   store ptr %i.ip, ptr %31, align 8, !tbaa !66
-  store i64 7309475735325144179, ptr %i.ip, align 8
   %i.iq = getelementptr inbounds nuw i8, ptr %31, i64 8
-  store i64 8, ptr %i.iq, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 7309475735325144179>, ptr %i.iq, align 8
   %i.ir = getelementptr inbounds nuw i8, ptr %31, i64 24
   store i8 0, ptr %i.ir, align 8, !tbaa !70
   %i.is = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %31)
@@ -631,11 +625,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i42
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i430: ; preds = %bb.ai, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i429
   call void @llvm.lifetime.end.p0(ptr nonnull %37) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %38) #39
-  %i.kz = getelementptr inbounds nuw i8, ptr %38, i64 16 ; 6 uses
+  %i.kz = getelementptr inbounds nuw i8, ptr %38, i64 16 ; 5 uses
   store ptr %i.kz, ptr %38, align 8, !tbaa !66
-  store i64 8241983568455431283, ptr %i.kz, align 8
   %i.la = getelementptr inbounds nuw i8, ptr %38, i64 8
-  store i64 8, ptr %i.la, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 8241983568455431283>, ptr %i.la, align 8
   %i.lb = getelementptr inbounds nuw i8, ptr %38, i64 24
   store i8 0, ptr %i.lb, align 8, !tbaa !70
   %i.lc = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %38)
@@ -1038,11 +1031,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i54
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i549: ; preds = %bb.ba, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i548
   call void @llvm.lifetime.end.p0(ptr nonnull %54) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %55) #39
-  %i.qi = getelementptr inbounds nuw i8, ptr %55, i64 16 ; 6 uses
+  %i.qi = getelementptr inbounds nuw i8, ptr %55, i64 16 ; 5 uses
   store ptr %i.qi, ptr %55, align 8, !tbaa !66
-  store i64 7956012718763570291, ptr %i.qi, align 8
   %i.qj = getelementptr inbounds nuw i8, ptr %55, i64 8
-  store i64 8, ptr %i.qj, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 7956012718763570291>, ptr %i.qj, align 8
   %i.qk = getelementptr inbounds nuw i8, ptr %55, i64 24
   store i8 0, ptr %i.qk, align 8, !tbaa !70
   %i.ql = invoke fastcc noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEMN7jsonnet8internal12_GLOBAL__N_111InterpreterEFPKNS7_3ASTERKNS7_13LocationRangeERKSt6vectorINS8_5ValueESaISH_EEESt4lessIS5_ESaISt4pairIKS5_SN_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.er, ptr noundef nonnull align 8 dereferenceable(32) %55)
@@ -1445,11 +1437,10 @@ bb.a:
   %4 = alloca %"class.std::vector.170", align 8   ; 4 uses
   %i.a = alloca i32, align 4                      ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #39
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.b, ptr %3, align 8, !tbaa !66
-  store i64 7022083140762886509, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 8, ptr %i.c, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 7022083140762886509>, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i8 0, ptr %i.d, align 8, !tbaa !70
   %i.e = call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #41 ; 5 uses
@@ -1516,11 +1507,10 @@ bb.a:
   %4 = alloca %"class.std::vector.170", align 8   ; 4 uses
   %i.a = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #39
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.b, ptr %3, align 8, !tbaa !66
-  store i64 8389754680828262501, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 8, ptr %i.c, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 8389754680828262501>, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i8 0, ptr %i.d, align 8, !tbaa !70
   %i.e = call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #41 ; 5 uses
@@ -1923,11 +1913,10 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %bb.d
   %i.n = tail call ptr @__cxa_allocate_exception(i64 56) #39 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #39
-  %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   store ptr %i.o, ptr %4, align 8, !tbaa !66
-  store i64 8606216600190023279, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 8, ptr %i.p, align 8, !tbaa !71
+  store <2 x i64> <i64 8, i64 8606216600190023279>, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i8 0, ptr %i.q, align 8, !tbaa !70
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 80
@@ -2330,10 +2319,9 @@ _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_trai
   call void @llvm.experimental.noalias.scope.decl(metadata !1049)
   store ptr %i.ap, ptr %2, align 8, !tbaa !533, !alias.scope !1049
   %i.as = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
-  %i.at = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
+  %i.at = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 0, ptr %i.au, align 8
-  store i64 -9223372036854775808, ptr %i.at, align 8, !tbaa !460, !alias.scope !1049
+  store <2 x i64> <i64 0, i64 -9223372036854775808>, ptr %i.au, align 8
   %i.av = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !70, !noalias !1049
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 24

@@ -205,7 +205,7 @@ define internal fastcc void @_RINvMs0_NtNtCs53gkmrwjETj_4tiff7decoder3ifdNtB6_5E
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 6 uses
   %i.b = alloca [4 x i8], align 4                 ; 6 uses
-  %i.c = alloca [32 x i8], align 8                ; 6 uses
+  %i.c = alloca [32 x i8], align 16               ; 5 uses
   %i.d = alloca [40 x i8], align 8                ; 13 uses
   %i.e = alloca [40 x i8], align 8                ; 13 uses
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 24
@@ -376,9 +376,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6strea
   br label %bb.k
 
 bb.t:                                             ; preds = %bb.k
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 -9223372036854775805, ptr %5, align 8
-  store i64 -9223372036854775792, ptr %i.c, align 8
+  store <2 x i64> <i64 -9223372036854775792, i64 -9223372036854775805>, ptr %i.c, align 16
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs53gkmrwjETj_4tiff5error9TiffErrorECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(32) %i.c)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.ag = call { i64, ptr } @_RNvXs4_NtNtCsj6eKBz9Db1c_4core2io6cursorINtB5_6CursorRShENtNtB7_4seek4Seek4seekCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %3, i64 noundef 0, i64 noundef %i.u) ; 2 uses
@@ -391,9 +389,7 @@ bb.t:                                             ; preds = %bb.k
 
 bb.u:                                             ; preds = %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  store i64 -9223372036854775792, ptr %0, align 8
-  %.sroa.447.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775805, ptr %.sroa.447.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775792, i64 -9223372036854775805>, ptr %0, align 8
   br label %bb.x
 
 bb.v:                                             ; preds = %bb.t
@@ -573,9 +569,7 @@ bb.c:                                             ; preds = %bb.dp, %bb.dq, %bb.
   ret void
 
 _RNvMs0_NtCs53gkmrwjETj_4tiff4tagsNtB5_4Type11value_bytes.exit: ; preds = %switch.lookup
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775789, ptr %5, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775789>, ptr %0, align 8
   br label %bb.c
 
 bb.d:                                             ; preds = %switch.lookup
@@ -854,11 +848,9 @@ bb.aa:                                            ; preds = %bb.k
   br i1 %i.el, label %bb.ac, label %bb.ad, !prof !9
 
 bb.ab:                                            ; preds = %bb.k
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775792, ptr %6, align 8
   %.sroa.489.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 -9223372036854775803, ptr %.sroa.489.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775792>, ptr %0, align 8
   br label %bb.c
 
 bb.ac:                                            ; preds = %bb.aa
@@ -893,11 +885,9 @@ bb.af:                                            ; preds = %.noexc545
 
 bb.ag:                                            ; preds = %.noexc545
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !198
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %7, align 8
   %.sroa.4822.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.dt, ptr %.sroa.4822.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cq)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cq)
   br label %bb.c
@@ -932,11 +922,9 @@ bb.aj:                                            ; preds = %.noexc616
 
 bb.ak:                                            ; preds = %.noexc616
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !201
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %8, align 8
   %.sroa.4828.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.du, ptr %.sroa.4828.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.co)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.co)
   br label %bb.c
@@ -979,11 +967,9 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.ao
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !234
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %9, align 8
   %.sroa.4870.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.fm, ptr %.sroa.4870.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.aq:                                            ; preds = %bb.ao
@@ -999,11 +985,9 @@ bb.aq:                                            ; preds = %bb.ao
 
 bb.ar:                                            ; preds = %bb.aq
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !237
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %10, align 8
   %.sroa.4873.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.fo, ptr %.sroa.4873.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.as:                                            ; preds = %bb.aq
@@ -1020,11 +1004,9 @@ bb.as:                                            ; preds = %bb.aq
 
 bb.at:                                            ; preds = %bb.an, %bb.au
   %.sink1170 = phi ptr [ %i.dv, %bb.au ], [ %i.fl, %bb.an ]
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %11, align 8
   %.sroa.4864.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sink1170, ptr %.sroa.4864.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.ci)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ci)
   br label %bb.c
@@ -1053,11 +1035,9 @@ bb.aw:                                            ; preds = %.noexc508
 
 bb.ax:                                            ; preds = %.noexc508
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ad), !noalias !207
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %12, align 8
   %.sroa.4825.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.ea, ptr %.sroa.4825.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cp)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cp)
   br label %bb.c
@@ -1082,11 +1062,9 @@ bb.az:                                            ; preds = %.noexc531
 
 bb.ba:                                            ; preds = %.noexc531
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !210
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %13, align 8
   %.sroa.4831.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.eb, ptr %.sroa.4831.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cn)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cn)
   br label %bb.c
@@ -1129,11 +1107,9 @@ bb.be:                                            ; preds = %bb.bd
 
 bb.bf:                                            ; preds = %bb.be
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !240
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %14, align 8
   %.sroa.4882.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.go, ptr %.sroa.4882.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.bg:                                            ; preds = %bb.be
@@ -1149,11 +1125,9 @@ bb.bg:                                            ; preds = %bb.be
 
 bb.bh:                                            ; preds = %bb.bg
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !243
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %15, align 8
   %.sroa.4885.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.gq, ptr %.sroa.4885.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.bi:                                            ; preds = %bb.bg
@@ -1170,11 +1144,9 @@ bb.bi:                                            ; preds = %bb.bg
 
 bb.bj:                                            ; preds = %bb.bd, %bb.bk
   %.sink1172 = phi ptr [ %i.ec, %bb.bk ], [ %i.gn, %bb.bd ]
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %16, align 8
   %.sroa.4876.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sink1172, ptr %.sroa.4876.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.ch)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ch)
   br label %bb.c
@@ -1203,11 +1175,9 @@ bb.bm:                                            ; preds = %.noexc492
 
 bb.bn:                                            ; preds = %.noexc492
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !216
-  %17 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %17, align 8
   %.sroa.4834.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.ed, ptr %.sroa.4834.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cm)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cm)
   br label %bb.c
@@ -1250,11 +1220,9 @@ bb.br:                                            ; preds = %bb.bq
 
 bb.bs:                                            ; preds = %bb.br
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !246
-  %18 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %18, align 8
   %.sroa.4861.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.hl, ptr %.sroa.4861.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.bt:                                            ; preds = %bb.br
@@ -1270,11 +1238,9 @@ bb.bt:                                            ; preds = %bb.br
 
 bb.bu:                                            ; preds = %bb.bq, %bb.bv
   %.sink1174 = phi ptr [ %i.ee, %bb.bv ], [ %i.hk, %bb.bq ]
-  %19 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %19, align 8
   %.sroa.4855.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sink1174, ptr %.sroa.4855.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cj)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cj)
   br label %bb.c
@@ -1303,11 +1269,9 @@ bb.bx:                                            ; preds = %.noexc592
 
 bb.by:                                            ; preds = %.noexc592
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !222
-  %20 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %20, align 8
   %.sroa.4888.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.ef, ptr %.sroa.4888.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cg)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cg)
   br label %bb.c
@@ -1350,11 +1314,9 @@ bb.cc:                                            ; preds = %bb.cb
 
 bb.cd:                                            ; preds = %bb.cc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !248
-  %21 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %21, align 8
   %.sroa.4843.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.ie, ptr %.sroa.4843.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.ce:                                            ; preds = %bb.cc
@@ -1370,11 +1332,9 @@ bb.ce:                                            ; preds = %bb.cc
 
 bb.cf:                                            ; preds = %bb.cb, %bb.cg
   %.sink1176 = phi ptr [ %i.eg, %bb.cg ], [ %i.id, %bb.cb ]
-  %22 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %22, align 8
   %.sroa.4837.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sink1176, ptr %.sroa.4837.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cl)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cl)
   br label %bb.c
@@ -1421,11 +1381,9 @@ bb.ck:                                            ; preds = %bb.cj
 
 bb.cl:                                            ; preds = %bb.ck
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !249
-  %23 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %23, align 8
   %.sroa.4852.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.is, ptr %.sroa.4852.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.cm:                                            ; preds = %bb.ck
@@ -1441,11 +1399,9 @@ bb.cm:                                            ; preds = %bb.ck
 
 bb.cn:                                            ; preds = %bb.cj, %bb.co
   %.sink1178 = phi ptr [ %i.eh, %bb.co ], [ %i.ir, %bb.cj ]
-  %24 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %24, align 8
   %.sroa.4846.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sink1178, ptr %.sroa.4846.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.ck)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ck)
   br label %bb.c
@@ -1492,11 +1448,9 @@ bb.cs:                                            ; preds = %bb.cr
 
 bb.ct:                                            ; preds = %bb.cs
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !250
-  %25 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %25, align 8
   %.sroa.4897.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jg, ptr %.sroa.4897.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   br label %bb.c
 
 bb.cu:                                            ; preds = %bb.cs
@@ -1512,11 +1466,9 @@ bb.cu:                                            ; preds = %bb.cs
 
 bb.cv:                                            ; preds = %bb.cr, %bb.cw
   %.sink1180 = phi ptr [ %i.ei, %bb.cw ], [ %i.jf, %bb.cr ]
-  %26 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %26, align 8
   %.sroa.4891.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sink1180, ptr %.sroa.4891.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cf)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cf)
   br label %bb.c
@@ -1666,22 +1618,18 @@ bb.di:                                            ; preds = %bb.eb, %bb.dy, %bb.
 
 bb.dj:                                            ; preds = %.noexc562
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t), !noalias !264
-  %27 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %27, align 8
   %.sroa.4810.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jv, ptr %.sroa.4810.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.ct)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ct)
   br label %bb.c
 
 bb.dk:                                            ; preds = %.noexc568
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !252
-  %28 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %28, align 8
   %.sroa.4807.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jk, ptr %.sroa.4807.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.ct)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ct)
   br label %bb.c
@@ -1729,22 +1677,18 @@ bb.do:                                            ; preds = %.noexc519
 
 bb.dp:                                            ; preds = %.noexc519
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab), !noalias !267
-  %29 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %29, align 8
   %.sroa.4816.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.kg, ptr %.sroa.4816.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cs)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cs)
   br label %bb.c
 
 bb.dq:                                            ; preds = %.noexc525
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa), !noalias !255
-  %30 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %30, align 8
   %.sroa.4813.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jl, ptr %.sroa.4813.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cs)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cs)
   br label %bb.c
@@ -1771,11 +1715,9 @@ bb.ds:                                            ; preds = %.noexc498
 
 bb.dt:                                            ; preds = %.noexc498
   call void @llvm.lifetime.end.p0(ptr nonnull %i.af), !noalias !258
-  %31 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %31, align 8
   %.sroa.4804.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jm, ptr %.sroa.4804.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cu)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cu)
   br label %bb.c
@@ -1802,11 +1744,9 @@ bb.dv:                                            ; preds = %.noexc631
 
 bb.dw:                                            ; preds = %.noexc631
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !260
-  %32 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %32, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jn, ptr %.sroa.4.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cw)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cw)
   br label %bb.c
@@ -1833,11 +1773,9 @@ bb.dy:                                            ; preds = %.noexc535
 
 bb.dz:                                            ; preds = %.noexc535
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y), !noalias !261
-  %33 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %33, align 8
   %.sroa.4801.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jo, ptr %.sroa.4801.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cv)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cv)
   br label %bb.c
@@ -1864,11 +1802,9 @@ bb.eb:                                            ; preds = %.noexc624
 
 bb.ec:                                            ; preds = %.noexc624
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !262
-  %34 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %34, align 8
   %.sroa.4819.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.jp, ptr %.sroa.4819.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtCs53gkmrwjETj_4tiff7decoder6stream12EndianReaderINtNtNtB4_2io6cursor6CursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %i.cr)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cr)
   br label %bb.c
@@ -2195,11 +2131,9 @@ bb.ff:                                            ; preds = %bb.fg, %bb.fe
   br label %bb.fk
 
 bb.fg:                                            ; preds = %bb.ey
-  %35 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %35, align 8
   %.sroa.4922.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.mp, ptr %.sroa.4922.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ao)
   br label %bb.ff
 
@@ -2602,11 +2536,9 @@ bb.hx:                                            ; preds = %bb.hu, %bb.ht
 
 bb.hy:                                            ; preds = %.noexc540
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !noalias !272
-  %36 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %36, align 8
   %.sroa.4904.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.qe, ptr %.sroa.4904.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bz)
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCs53gkmrwjETj_4tiff7decoder3ifd5ValueEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ca)
           to label %bb.hr unwind label %bb.ia
@@ -2705,11 +2637,9 @@ bb.ii:                                            ; preds = %bb.if, %bb.ie
 
 bb.ij:                                            ; preds = %.noexc556
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !277
-  %37 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %37, align 8
   %.sroa.4910.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.qu, ptr %.sroa.4910.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bt)
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCs53gkmrwjETj_4tiff7decoder3ifd5ValueEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.bu)
           to label %bb.ic unwind label %bb.il
@@ -2827,11 +2757,9 @@ bb.iv:                                            ; preds = %bb.is, %bb.ir
 
 bb.iw:                                            ; preds = %.noexc503
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !282
-  %38 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %38, align 8
   %.sroa.4907.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.rn, ptr %.sroa.4907.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bw)
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCs53gkmrwjETj_4tiff7decoder3ifd5ValueEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.bx)
           to label %bb.ip unwind label %bb.iy
@@ -2930,11 +2858,9 @@ bb.jg:                                            ; preds = %bb.jd, %bb.jc
 
 bb.jh:                                            ; preds = %.noexc514
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac), !noalias !287
-  %39 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %39, align 8
   %.sroa.4913.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.sd, ptr %.sroa.4913.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bq)
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCs53gkmrwjETj_4tiff7decoder3ifd5ValueEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.br)
           to label %bb.ja unwind label %bb.jj
@@ -3033,11 +2959,9 @@ bb.jr:                                            ; preds = %bb.jo, %bb.jn
 
 bb.js:                                            ; preds = %.noexc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ah), !noalias !292
-  %40 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %40, align 8
   %.sroa.4916.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.st, ptr %.sroa.4916.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bn)
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCs53gkmrwjETj_4tiff7decoder3ifd5ValueEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.bo)
           to label %bb.jl unwind label %bb.ju
@@ -3136,11 +3060,9 @@ bb.kc:                                            ; preds = %bb.jz, %bb.jy
 
 bb.kd:                                            ; preds = %.noexc551
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !297
-  %41 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %41, align 8
   %.sroa.4919.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.tj, ptr %.sroa.4919.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bk)
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCs53gkmrwjETj_4tiff7decoder3ifd5ValueEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.bl)
           to label %bb.jw unwind label %bb.kf
@@ -3543,9 +3465,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.g, label %bb.e, label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775788, ptr %5, align 8
-  store i64 -1, ptr %0, align 8
+  store <2 x i64> <i64 -1, i64 -9223372036854775788>, ptr %0, align 8
   br label %bb.l
 
 bb.d:                                             ; preds = %bb.b
@@ -3576,18 +3496,14 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.m, label %bb.f, label %bb.g
 
 bb.e:                                             ; preds = %bb.b
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775788, ptr %6, align 8
-  store i64 -1, ptr %0, align 8
+  store <2 x i64> <i64 -1, i64 -9223372036854775788>, ptr %0, align 8
   br label %bb.l
 
 bb.f:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775790, ptr %7, align 8
   %.sroa.434.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.o, ptr %.sroa.434.0..sroa_idx, align 8
-  store i64 -1, ptr %0, align 8
+  store <2 x i64> <i64 -1, i64 -9223372036854775790>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   br label %bb.l
 

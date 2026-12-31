@@ -205,10 +205,8 @@ bb.a:
   store <8 x i8> <i8 0, i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7>, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, align 16
   store <4 x i16> <i16 2056, i16 2313, i16 2570, i16 2827>, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 8), align 8
   store <4 x i32> <i32 202116108, i32 218959117, i32 235802126, i32 252645135>, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 16), align 16
-  store i64 1157442765409226768, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 32), align 16
-  store i64 1229782938247303441, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 40), align 8
-  store i64 1302123111085380114, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 48), align 16
-  store i64 1374463283923456787, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 56), align 8
+  store <2 x i64> <i64 1157442765409226768, i64 1229782938247303441>, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 32), align 16
+  store <2 x i64> <i64 1302123111085380114, i64 1374463283923456787>, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 48), align 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 64), i8 20, i64 16, i1 false), !tbaa !93
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 80), i8 21, i64 16, i1 false), !tbaa !93
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL10g_LenSlotsE, i64 96), i8 22, i64 16, i1 false), !tbaa !93
@@ -223,8 +221,7 @@ bb.a:
   store i16 1285, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 6), align 2
   store i32 101058054, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 8), align 8
   store i32 117901063, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 12), align 4
-  store i64 578721382704613384, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 16), align 16
-  store i64 651061555542690057, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 24), align 8
+  store <2 x i64> <i64 578721382704613384, i64 651061555542690057>, ptr getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 16), align 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 32), i8 10, i64 16, i1 false), !tbaa !93
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 48), i8 11, i64 16, i1 false), !tbaa !93
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @_ZN9NCompress8NDeflate8NEncoderL9g_FastPosE, i64 64), i8 12, i64 32, i1 false), !tbaa !93

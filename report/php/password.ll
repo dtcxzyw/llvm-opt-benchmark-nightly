@@ -204,16 +204,14 @@ bb.m:                                             ; preds = %bb.k
   br label %php_password_algo_find.exit
 
 bb.n:                                             ; preds = %bb.f
-  %i.v = tail call noalias ptr @_emalloc_40() #11 ; 11 uses
+  %i.v = tail call noalias ptr @_emalloc_40() #11 ; 10 uses
   store i32 1, ptr %i.v, align 4, !tbaa !20
-  %3 = getelementptr inbounds nuw i8, ptr %i.v, i64 4 ; 2 uses
-  store i32 22, ptr %3, align 4, !tbaa !14
-  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 8
-  store i64 0, ptr %i.w, align 8, !tbaa !21
-  %i.x = getelementptr inbounds nuw i8, ptr %i.v, i64 16
-  store i64 8, ptr %i.x, align 8, !tbaa !18
-  %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 24
-  store i64 7235369726244254305, ptr %i.y, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 4 ; 2 uses
+  store i32 22, ptr %i.w, align 4, !tbaa !14
+  %i.x = getelementptr inbounds nuw i8, ptr %i.v, i64 8
+  store i64 0, ptr %i.x, align 8, !tbaa !21
+  %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 16
+  store <2 x i64> <i64 8, i64 7235369726244254305>, ptr %i.y, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.v, i64 32
   store i8 0, ptr %i.z, align 8, !tbaa !14
   %i.aa = tail call ptr @zend_hash_find(ptr noundef nonnull @php_password_algos, ptr noundef nonnull %i.v) #11 ; 3 uses
@@ -232,7 +230,7 @@ bb.p:                                             ; preds = %bb.o
 
 php_password_algo_find.exit24:                    ; preds = %bb.n, %bb.o, %bb.p
   %.0.i23 = phi ptr [ null, %bb.n ], [ %i.ad, %bb.p ], [ null, %bb.o ] ; 4 uses
-  %i.ae = load i32, ptr %3, align 4, !tbaa !14    ; 2 uses
+  %i.ae = load i32, ptr %i.w, align 4, !tbaa !14  ; 2 uses
   %i.af = and i32 %i.ae, 64
   %.not.i = icmp eq i32 %i.af, 0
   br i1 %.not.i, label %bb.q, label %php_password_algo_find.exit

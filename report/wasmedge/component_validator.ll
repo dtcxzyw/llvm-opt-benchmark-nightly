@@ -205,7 +205,7 @@ _ZNKSt6vectorISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaI
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ah, ptr noundef nonnull align 8 dereferenceable(16) %i.ai, i64 16, i1 false), !tbaa.struct !509, !alias.scope !1957
   %i.aj = getelementptr inbounds nuw i8, ptr %.012.i, i64 48 ; 4 uses
   store ptr null, ptr %i.aj, align 8, !tbaa !510, !alias.scope !1955
-  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i, i64 48 ; 4 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i, i64 48 ; 3 uses
   %i.al = icmp eq ptr %i.x, %i.ak
   br i1 %i.al, label %bb.c, label %bb.d
 
@@ -230,10 +230,9 @@ bb.e:                                             ; preds = %bb.d
 
 _ZSt19__relocate_object_aISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN8WasmEdge12ExternalTypeESt4hashIS6_ESt8equal_toIS6_ESaISt4pairIKS6_S8_EEESH_SaISH_EEvPT_PT0_RT1_.exit.i: ; preds = %bb.e, %bb.d
   %i.as = getelementptr inbounds nuw i8, ptr %.0911.i, i64 40
-  store i64 0, ptr %i.as, align 8, !tbaa !462, !alias.scope !1956
   store i64 1, ptr %i.z, align 8, !tbaa !277, !alias.scope !1956
   store ptr %i.ak, ptr %.0911.i, align 8, !tbaa !276, !alias.scope !1956
-  store i64 0, ptr %i.ak, align 8, !alias.scope !1956
+  store <2 x i64> zeroinitializer, ptr %i.as, align 8, !alias.scope !1956
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, i8 0, i64 16, i1 false), !tbaa !47, !alias.scope !1956
   %i.at = getelementptr inbounds nuw i8, ptr %.0911.i, i64 56 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %.012.i, i64 56 ; 2 uses
@@ -270,7 +269,7 @@ _ZNSt6vectorISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIc
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bg, ptr noundef nonnull align 8 dereferenceable(16) %i.bh, i64 16, i1 false), !tbaa.struct !509, !alias.scope !1960
   %i.bi = getelementptr inbounds nuw i8, ptr %.012, i64 48 ; 4 uses
   store ptr null, ptr %i.bi, align 8, !tbaa !510, !alias.scope !1958
-  %i.bj = getelementptr inbounds nuw i8, ptr %.0911, i64 48 ; 4 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %.0911, i64 48 ; 3 uses
   %i.bk = icmp eq ptr %i.aw, %i.bj
   br i1 %i.bk, label %bb.f, label %bb.g
 
@@ -295,10 +294,9 @@ bb.h:                                             ; preds = %bb.g
 
 _ZSt19__relocate_object_aISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN8WasmEdge12ExternalTypeESt4hashIS6_ESt8equal_toIS6_ESaISt4pairIKS6_S8_EEESH_SaISH_EEvPT_PT0_RT1_.exit: ; preds = %bb.g, %bb.h
   %i.br = getelementptr inbounds nuw i8, ptr %.0911, i64 40
-  store i64 0, ptr %i.br, align 8, !tbaa !462, !alias.scope !1959
   store i64 1, ptr %i.ay, align 8, !tbaa !277, !alias.scope !1959
   store ptr %i.bj, ptr %.0911, align 8, !tbaa !276, !alias.scope !1959
-  store i64 0, ptr %i.bj, align 8, !alias.scope !1959
+  store <2 x i64> zeroinitializer, ptr %i.br, align 8, !alias.scope !1959
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bb, i8 0, i64 16, i1 false), !tbaa !47, !alias.scope !1959
   %i.bs = getelementptr inbounds nuw i8, ptr %.0911, i64 56 ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.012, i64 56 ; 2 uses
@@ -701,7 +699,7 @@ _ZNKSt6vectorISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaI
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ah, ptr noundef nonnull align 8 dereferenceable(16) %i.ai, i64 16, i1 false), !tbaa.struct !509, !alias.scope !1972
   %i.aj = getelementptr inbounds nuw i8, ptr %.012.i, i64 48 ; 4 uses
   store ptr null, ptr %i.aj, align 8, !tbaa !464, !alias.scope !1970
-  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i, i64 48 ; 4 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i, i64 48 ; 3 uses
   %i.al = icmp eq ptr %i.x, %i.ak
   br i1 %i.al, label %bb.c, label %bb.d
 
@@ -726,10 +724,9 @@ bb.e:                                             ; preds = %bb.d
 
 _ZSt19__relocate_object_aISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN8WasmEdge9Validator16ComponentContext7Context14InstanceExportESt4hashIS6_ESt8equal_toIS6_ESaISt4pairIKS6_SB_EEESK_SaISK_EEvPT_PT0_RT1_.exit.i: ; preds = %bb.e, %bb.d
   %i.as = getelementptr inbounds nuw i8, ptr %.0911.i, i64 40
-  store i64 0, ptr %i.as, align 8, !tbaa !462, !alias.scope !1971
   store i64 1, ptr %i.z, align 8, !tbaa !334, !alias.scope !1971
   store ptr %i.ak, ptr %.0911.i, align 8, !tbaa !333, !alias.scope !1971
-  store i64 0, ptr %i.ak, align 8, !alias.scope !1971
+  store <2 x i64> zeroinitializer, ptr %i.as, align 8, !alias.scope !1971
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, i8 0, i64 16, i1 false), !tbaa !47, !alias.scope !1971
   %i.at = getelementptr inbounds nuw i8, ptr %.0911.i, i64 56 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %.012.i, i64 56 ; 2 uses
@@ -766,7 +763,7 @@ _ZNSt6vectorISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIc
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bg, ptr noundef nonnull align 8 dereferenceable(16) %i.bh, i64 16, i1 false), !tbaa.struct !509, !alias.scope !1975
   %i.bi = getelementptr inbounds nuw i8, ptr %.012, i64 48 ; 4 uses
   store ptr null, ptr %i.bi, align 8, !tbaa !464, !alias.scope !1973
-  %i.bj = getelementptr inbounds nuw i8, ptr %.0911, i64 48 ; 4 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %.0911, i64 48 ; 3 uses
   %i.bk = icmp eq ptr %i.aw, %i.bj
   br i1 %i.bk, label %bb.f, label %bb.g
 
@@ -791,10 +788,9 @@ bb.h:                                             ; preds = %bb.g
 
 _ZSt19__relocate_object_aISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN8WasmEdge9Validator16ComponentContext7Context14InstanceExportESt4hashIS6_ESt8equal_toIS6_ESaISt4pairIKS6_SB_EEESK_SaISK_EEvPT_PT0_RT1_.exit: ; preds = %bb.g, %bb.h
   %i.br = getelementptr inbounds nuw i8, ptr %.0911, i64 40
-  store i64 0, ptr %i.br, align 8, !tbaa !462, !alias.scope !1974
   store i64 1, ptr %i.ay, align 8, !tbaa !334, !alias.scope !1974
   store ptr %i.bj, ptr %.0911, align 8, !tbaa !333, !alias.scope !1974
-  store i64 0, ptr %i.bj, align 8, !alias.scope !1974
+  store <2 x i64> zeroinitializer, ptr %i.br, align 8, !alias.scope !1974
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bb, i8 0, i64 16, i1 false), !tbaa !47, !alias.scope !1974
   %i.bs = getelementptr inbounds nuw i8, ptr %.0911, i64 56 ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.012, i64 56 ; 2 uses

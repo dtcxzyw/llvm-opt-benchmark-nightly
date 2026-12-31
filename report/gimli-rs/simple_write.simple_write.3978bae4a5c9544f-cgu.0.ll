@@ -204,9 +204,9 @@ bb.a:
   %i.bs = alloca [64 x i8], align 8               ; 22 uses
   %i.bt = alloca [776 x i8], align 8              ; 31 uses
   %i.bu = alloca [32 x i8], align 16              ; 5 uses
-  %i.bv = alloca [32 x i8], align 16              ; 5 uses
-  %i.bw = alloca [32 x i8], align 16              ; 5 uses
-  %i.bx = alloca [32 x i8], align 16              ; 6 uses
+  %i.bv = alloca [32 x i8], align 16              ; 4 uses
+  %i.bw = alloca [32 x i8], align 16              ; 4 uses
+  %i.bx = alloca [32 x i8], align 16              ; 5 uses
   %i.by = alloca [24 x i8], align 8               ; 4 uses
   %i.bz = alloca [32 x i8], align 16              ; 4 uses
   %i.ca = alloca [32 x i8], align 16              ; 5 uses
@@ -219,7 +219,7 @@ bb.a:
   %i.ch = alloca [24 x i8], align 8               ; 5 uses
   %i.ci = alloca [280 x i8], align 8              ; 12 uses
   %i.cj = alloca [32 x i8], align 16              ; 5 uses
-  %i.ck = alloca [32 x i8], align 16              ; 5 uses
+  %i.ck = alloca [32 x i8], align 16              ; 4 uses
   %i.cl = alloca [24 x i8], align 8               ; 4 uses
   %i.cm = alloca [32 x i8], align 16              ; 4 uses
   %i.cn = alloca [24 x i8], align 8               ; 4 uses
@@ -622,11 +622,9 @@ bb.bc:                                            ; preds = %bb.bb
 
 bb.bd:                                            ; preds = %bb.bc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cm)
-  %0 = getelementptr inbounds nuw i8, ptr %i.ck, i64 8
-  store i64 1, ptr %0, align 8
   %.sroa.7.0..sroa_idx10 = getelementptr inbounds nuw i8, ptr %i.ck, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.7.0..sroa_idx10, i8 0, i64 16, i1 false)
-  store i64 -9223372036854775808, ptr %i.ck, align 16
+  store <2 x i64> <i64 -9223372036854775808, i64 1>, ptr %i.ck, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bn)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.bn, ptr noundef nonnull align 16 dereferenceable(32) %i.ck, i64 32, i1 false)
   invoke void @_RNvMs0_NtNtCsi68uqYEhoRA_5gimli5write4unitNtB5_25DebuggingInformationEntry3set(ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %i.gz, i16 noundef 17, ptr noalias nofree noundef nonnull align 16 captures(address) dereferenceable(32) %i.bn)
@@ -755,29 +753,23 @@ bb.bt:                                            ; preds = %bb.bs
 bb.bu:                                            ; preds = %bb.bt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bz)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bx)
-  %1 = getelementptr inbounds nuw i8, ptr %i.bx, i64 8
-  store i64 1, ptr %1, align 8
   %i.hr = getelementptr inbounds nuw i8, ptr %i.bx, i64 16
   store i64 %i.hf, ptr %i.hr, align 16
-  store i64 -9223372036854775770, ptr %i.bx, align 16
+  store <2 x i64> <i64 -9223372036854775770, i64 1>, ptr %i.bx, align 16
   invoke void @_RNvMs0_NtNtCsi68uqYEhoRA_5gimli5write4unitNtB5_25DebuggingInformationEntry3set(ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %i.hp, i16 noundef 58, ptr noalias nofree noundef nonnull align 16 captures(address) dereferenceable(32) %i.bx)
           to label %bb.bv unwind label %.thread263
 
 bb.bv:                                            ; preds = %bb.bu
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bx)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bw)
-  %2 = getelementptr inbounds nuw i8, ptr %i.bw, i64 8
-  store i64 2, ptr %2, align 8
-  store i64 -9223372036854775800, ptr %i.bw, align 16
+  store <2 x i64> <i64 -9223372036854775800, i64 2>, ptr %i.bw, align 16
   invoke void @_RNvMs0_NtNtCsi68uqYEhoRA_5gimli5write4unitNtB5_25DebuggingInformationEntry3set(ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %i.hp, i16 noundef 59, ptr noalias nofree noundef nonnull align 16 captures(address) dereferenceable(32) %i.bw)
           to label %bb.bw unwind label %.thread263
 
 bb.bw:                                            ; preds = %bb.bv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bw)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bv)
-  %3 = getelementptr inbounds nuw i8, ptr %i.bv, i64 8
-  store i64 5, ptr %3, align 8
-  store i64 -9223372036854775800, ptr %i.bv, align 16
+  store <2 x i64> <i64 -9223372036854775800, i64 5>, ptr %i.bv, align 16
   invoke void @_RNvMs0_NtNtCsi68uqYEhoRA_5gimli5write4unitNtB5_25DebuggingInformationEntry3set(ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %i.hp, i16 noundef 57, ptr noalias nofree noundef nonnull align 16 captures(address) dereferenceable(32) %i.bv)
           to label %bb.bx unwind label %.thread263
 

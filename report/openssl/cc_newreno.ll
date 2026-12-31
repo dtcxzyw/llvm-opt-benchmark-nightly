@@ -18,7 +18,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define internal noalias ptr @newreno_new(ptr noundef %0, ptr noundef %1) #0 {
 bb.a:
-  %i.a = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 160, ptr noundef nonnull @.str, i32 noundef 52) #7 ; 29 uses
+  %i.a = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 160, ptr noundef nonnull @.str, i32 noundef 52) #7 ; 28 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.o, label %bb.b
 
@@ -123,13 +123,11 @@ newreno_set_max_dgram_size.exit:                  ; preds = %.sink.split, %bb.l
   %i.ai = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   store i64 0, ptr %i.ai, align 8, !tbaa !25
   %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 80
-  store i64 0, ptr %i.aj, align 8, !tbaa !33
   %i.ak = getelementptr inbounds nuw i8, ptr %i.a, i64 72
   store i64 -1, ptr %i.ak, align 8, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 88
-  store i64 0, ptr %2, align 8, !tbaa !21
+  store <2 x i64> zeroinitializer, ptr %i.aj, align 8, !tbaa !21
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  store i32 0, ptr %i.al, align 8, !tbaa !34
+  store i32 0, ptr %i.al, align 8, !tbaa !33
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   store i64 0, ptr %i.am, align 8, !tbaa !21
   %i.an = getelementptr inbounds nuw i8, ptr %i.a, i64 112
@@ -163,13 +161,11 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 0, ptr %i.g, align 8, !tbaa !25
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i64 0, ptr %i.h, align 8, !tbaa !33
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 -1, ptr %i.i, align 8, !tbaa !28
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 88
-  store i64 0, ptr %1, align 8, !tbaa !21
+  store <2 x i64> zeroinitializer, ptr %i.h, align 8, !tbaa !21
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i32 0, ptr %i.j, align 8, !tbaa !34
+  store i32 0, ptr %i.j, align 8, !tbaa !33
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 104
   store i64 0, ptr %i.k, align 8, !tbaa !21
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 112
@@ -572,15 +568,15 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 3 uses
-  %i.w = load i64, ptr %i.v, align 8, !tbaa !33
+  %i.w = load i64, ptr %i.v, align 8, !tbaa !34
   %i.x = add i64 %i.w, %i.b                       ; 3 uses
-  store i64 %i.x, ptr %i.v, align 8, !tbaa !33
+  store i64 %i.x, ptr %i.v, align 8, !tbaa !34
   %.not24 = icmp ult i64 %i.x, %i.g
   br i1 %.not24, label %.sink.split, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.y = sub nuw i64 %i.x, %i.g
-  store i64 %i.y, ptr %i.v, align 8, !tbaa !33
+  store i64 %i.y, ptr %i.v, align 8, !tbaa !34
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !16
   %i.ab = add i64 %i.aa, %i.g
@@ -685,7 +681,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = sub nuw i64 %i.d, %i.b
   store i64 %i.f, ptr %i.c, align 8, !tbaa !25
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %i.h = load i32, ptr %i.g, align 8, !tbaa !34
+  %i.h = load i32, ptr %i.g, align 8, !tbaa !33
   %.not = icmp eq i32 %i.h, 0
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   br i1 %.not, label %bb.c, label %._crit_edge
@@ -701,9 +697,9 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not17, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
-  store i32 1, ptr %i.g, align 8, !tbaa !34
+  store i32 1, ptr %i.g, align 8, !tbaa !33
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i64 0, ptr %i.l, align 8, !tbaa !33
+  store i64 0, ptr %i.l, align 8, !tbaa !34
   br label %bb.e
 
 bb.e:                                             ; preds = %._crit_edge, %bb.d
@@ -886,9 +882,9 @@ newreno_update_diag.exit:                         ; preds = %bb.i, %.sink.split.
 define internal noundef i32 @newreno_on_ecn(ptr nofree noundef captures(none) initializes((80, 88), (96, 100), (104, 112)) %0, ptr nofree noundef readonly captures(none) %1) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i32 1, ptr %i.a, align 8, !tbaa !34
+  store i32 1, ptr %i.a, align 8, !tbaa !33
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i64 0, ptr %i.b, align 8, !tbaa !33
+  store i64 0, ptr %i.b, align 8, !tbaa !34
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.d = load i64, ptr %1, align 8, !tbaa !21
   store i64 %i.d, ptr %i.c, align 8, !tbaa !21
@@ -914,7 +910,7 @@ declare i32 @OSSL_PARAM_get_size_t(ptr noundef, ptr noundef) local_unnamed_addr 
 define internal fastcc void @newreno_flush(ptr nofree noundef captures(none) %0, i32 noundef %1) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !34
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !33
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %newreno_update_diag.exit, label %bb.b
 
@@ -995,7 +991,7 @@ bb.e:                                             ; preds = %newreno_cong.exit
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %newreno_cong.exit
-  store i32 0, ptr %i.a, align 8, !tbaa !34
+  store i32 0, ptr %i.a, align 8, !tbaa !33
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !20 ; 2 uses
   %.not.i = icmp eq ptr %i.an, null
@@ -1134,8 +1130,8 @@ attributes #7 = { nounwind }
 !30 = !{!13, !5, i64 32}
 !31 = !{!13, !5, i64 36}
 !32 = !{!13, !5, i64 40}
-!33 = !{!13, !9, i64 80}
-!34 = !{!13, !5, i64 96}
+!33 = !{!13, !5, i64 96}
+!34 = !{!13, !9, i64 80}
 !35 = !{!"p1 omnipotent char", !8, i64 0}
 !36 = !{!"ossl_param_st", !35, i64 0, !5, i64 8, !8, i64 16, !9, i64 24, !9, i64 32}
 !37 = !{!36, !5, i64 8}

@@ -205,19 +205,17 @@ bb.a:
 define noundef i64 @_RNvMCs2TJrahNLnPN_22pingora_load_balancingNtB2_7Backend8hash_key(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
-  %i.b = alloca [72 x i8], align 8                ; 12 uses
+  %i.b = alloca [72 x i8], align 16               ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i64 8317987319222330741, ptr %i.b, align 8
-  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  store i64 7816392313619706465, ptr %.sroa.411.0..sroa_idx, align 8
+  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.b, align 16
   %.sroa.512.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  store i64 7237128888997146477, ptr %.sroa.512.0..sroa_idx, align 8
-  %.sroa.613.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
-  store i64 8387220255154660723, ptr %.sroa.613.0..sroa_idx, align 8
+  %.sroa.613.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  store <2 x i64> <i64 7237128888997146477, i64 8387220255154660723>, ptr %.sroa.512.0..sroa_idx, align 16
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %.sroa.914.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.7.0..sroa_idx, i8 0, i64 40, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.7.0..sroa_idx, i8 0, i64 40, i1 false)
   call void @_RINvXs0_NtNtNtCskeugdADtBsi_12pingora_core9protocols2l46socketNtB6_10SocketAddrNtNtCskKLDkoKarTP_4core4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherECs2TJrahNLnPN_22pingora_load_balancing(ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(120) %0, ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.b)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.d = load i64, ptr %i.c, align 8, !noundef !4
@@ -225,11 +223,11 @@ bb.a:
   store i64 %i.d, ptr %i.a, align 8
   call fastcc void @_RNvXs3_NtNtCskKLDkoKarTP_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs2TJrahNLnPN_22pingora_load_balancing(ptr noalias nofree noundef align 8 dereferenceable(72) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef 8) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %.sroa.0.0.copyload.i = load i64, ptr %i.b, align 8, !alias.scope !489
+  %.sroa.0.0.copyload.i = load i64, ptr %i.b, align 16, !alias.scope !489
   %.sroa.10.0.copyload.i = load i64, ptr %.sroa.411.0..sroa_idx, align 8, !alias.scope !489
-  %.sroa.17.0.copyload.i = load i64, ptr %.sroa.512.0..sroa_idx, align 8, !alias.scope !489 ; 3 uses
+  %.sroa.17.0.copyload.i = load i64, ptr %.sroa.512.0..sroa_idx, align 16, !alias.scope !489 ; 3 uses
   %.sroa.22.0.copyload.i = load i64, ptr %.sroa.613.0..sroa_idx, align 8, !alias.scope !489
-  %i.e = load i64, ptr %.sroa.914.0..sroa_idx, align 8, !alias.scope !489, !noundef !4
+  %i.e = load i64, ptr %.sroa.914.0..sroa_idx, align 16, !alias.scope !489, !noundef !4
   %i.f = shl i64 %i.e, 56
   %i.g = load i64, ptr %.sroa.10.0..sroa_idx, align 8, !alias.scope !489, !noundef !4
   %i.h = or i64 %i.f, %i.g                        ; 2 uses

@@ -205,7 +205,7 @@ declare ptr @ALLOC_Arena_malloc(ptr noundef, i64 noundef) local_unnamed_addr #2
 ; Function Attrs: inlinehint nofree nounwind memory(readwrite, target_mem: none) uwtable
 define internal fastcc ptr @CodecCache_Map_find(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(address) %1) unnamed_addr #8 {
 bb.a:
-  %2 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 23 uses
+  %2 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 19 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !48
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %GenericTable_find.exit, label %bb.b
@@ -216,21 +216,13 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 568
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.e, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %2, align 64, !tbaa !33
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 -7046029288634856825, ptr %3, align 8, !tbaa !33
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 -4417276706812531889, ptr %4, align 16, !tbaa !33
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 1609587929392839161, ptr %5, align 8, !tbaa !33
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i64 -8796714831421723037, ptr %6, align 32, !tbaa !33
-  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store i64 2246822519, ptr %i.f, align 8, !tbaa !33
-  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store i64 2870177450012600261, ptr %i.g, align 16, !tbaa !33
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 56
-  store i64 2654435761, ptr %i.h, align 8, !tbaa !33
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %2, align 64, !tbaa !33
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.f, align 16, !tbaa !33
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.g, align 32, !tbaa !33
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.h, align 16, !tbaa !33
   store i64 0, ptr %i.c, align 8, !tbaa !50
   store ptr @XXH3_kSecret, ptr %i.d, align 8, !tbaa !51
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 544
@@ -633,7 +625,7 @@ bb.l:                                             ; preds = %bb.i, %bb.k
 ; Function Attrs: inlinehint nounwind uwtable
 define internal fastcc i64 @CodecCache_Map_insert(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull captures(address) %1) unnamed_addr #9 {
 bb.a:
-  %2 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 23 uses
+  %2 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 19 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 3 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !119  ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -652,21 +644,13 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 568
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.j, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %2, align 64, !tbaa !33
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 -7046029288634856825, ptr %3, align 8, !tbaa !33
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 -4417276706812531889, ptr %4, align 16, !tbaa !33
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 1609587929392839161, ptr %5, align 8, !tbaa !33
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i64 -8796714831421723037, ptr %6, align 32, !tbaa !33
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store i64 2246822519, ptr %i.k, align 8, !tbaa !33
-  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store i64 2870177450012600261, ptr %i.l, align 16, !tbaa !33
-  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 56
-  store i64 2654435761, ptr %i.m, align 8, !tbaa !33
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %2, align 64, !tbaa !33
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.k, align 16, !tbaa !33
+  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.l, align 32, !tbaa !33
+  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.m, align 16, !tbaa !33
   store i64 0, ptr %i.h, align 8, !tbaa !50
   store ptr @XXH3_kSecret, ptr %i.i, align 8, !tbaa !51
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 544
@@ -1069,27 +1053,19 @@ declare zeroext i1 @STREAM_getCodecCacheKeyHash(ptr noundef, ptr noundef) local_
 ; Function Attrs: nofree nounwind memory(readwrite, target_mem: none) uwtable
 define internal fastcc i64 @CodecCache_hashInput(ptr nofree noundef nonnull captures(address) %0) unnamed_addr #10 {
 bb.a:
-  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 23 uses
+  %1 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #22
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 552
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 568
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 512
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.c, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %1, align 64, !tbaa !33
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 -7046029288634856825, ptr %2, align 8, !tbaa !33
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -4417276706812531889, ptr %3, align 16, !tbaa !33
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 1609587929392839161, ptr %4, align 8, !tbaa !33
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -8796714831421723037, ptr %5, align 32, !tbaa !33
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 2246822519, ptr %i.d, align 8, !tbaa !33
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 48
-  store i64 2870177450012600261, ptr %i.e, align 16, !tbaa !33
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 56
-  store i64 2654435761, ptr %i.f, align 8, !tbaa !33
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %1, align 64, !tbaa !33
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.d, align 16, !tbaa !33
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.e, align 32, !tbaa !33
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 48
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.f, align 16, !tbaa !33
   store i64 0, ptr %i.a, align 8, !tbaa !50
   store ptr @XXH3_kSecret, ptr %i.b, align 8, !tbaa !51
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 544
@@ -1492,7 +1468,7 @@ declare void @ALLOC_Arena_free(ptr noundef, ptr noundef) local_unnamed_addr #2
 ; Function Attrs: noinline nounwind uwtable
 define internal fastcc noundef zeroext i1 @Detail_CodecCache_Map_reserve(ptr nofree noundef captures(none) %0, i32 noundef %1) unnamed_addr #18 {
 bb.a:
-  %2 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 23 uses
+  %2 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 19 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !78   ; 3 uses
   %.not.i = icmp ugt i32 %1, %i.b
@@ -1620,16 +1596,12 @@ bb.i:                                             ; preds = %GenericTable_reallo
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.ay = zext i32 %i.aj to i64
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 552
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 568
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 512
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.az = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.ba = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %i.bb = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 40
-  %i.bd = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.be = getelementptr inbounds nuw i8, ptr %2, i64 56
+  %i.az = getelementptr inbounds nuw i8, ptr %2, i64 552
+  %i.ba = getelementptr inbounds nuw i8, ptr %2, i64 568
+  %i.bb = getelementptr inbounds nuw i8, ptr %2, i64 512
+  %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.bd = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %i.be = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.bf = getelementptr inbounds nuw i8, ptr %2, i64 544
   %i.bg = getelementptr inbounds nuw i8, ptr %2, i64 536
   br label %bb.j
@@ -1731,17 +1703,13 @@ bb.p:                                             ; preds = %bb.u, %GenericTable
   %.045.i = phi i32 [ %.1.i.i, %GenericTable_reserveChainIndex.exit.i ], [ %.047.i, %bb.u ] ; 2 uses
   %.0.i = phi ptr [ %i.da, %GenericTable_reserveChainIndex.exit.i ], [ %i.dx, %bb.u ] ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #22
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %5, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %2, align 64, !tbaa !33
-  store i64 -7046029288634856825, ptr %6, align 8, !tbaa !33
-  store i64 -4417276706812531889, ptr %i.az, align 16, !tbaa !33
-  store i64 1609587929392839161, ptr %i.ba, align 8, !tbaa !33
-  store i64 -8796714831421723037, ptr %i.bb, align 32, !tbaa !33
-  store i64 2246822519, ptr %i.bc, align 8, !tbaa !33
-  store i64 2870177450012600261, ptr %i.bd, align 16, !tbaa !33
-  store i64 2654435761, ptr %i.be, align 8, !tbaa !33
-  store i64 0, ptr %3, align 8, !tbaa !50
-  store ptr @XXH3_kSecret, ptr %4, align 8, !tbaa !51
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.bb, i8 0, i64 24, i1 false)
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %2, align 64, !tbaa !33
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.bc, align 16, !tbaa !33
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.bd, align 32, !tbaa !33
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.be, align 16, !tbaa !33
+  store i64 0, ptr %i.az, align 8, !tbaa !50
+  store ptr @XXH3_kSecret, ptr %i.ba, align 8, !tbaa !51
   store i64 128, ptr %i.bf, align 32, !tbaa !52
   store i64 16, ptr %i.bg, align 8, !tbaa !53
   call fastcc void @XXH3_update_regular(ptr noundef nonnull captures(address) %2, ptr noundef nonnull captures(address) %.0.i, i64 noundef 8)

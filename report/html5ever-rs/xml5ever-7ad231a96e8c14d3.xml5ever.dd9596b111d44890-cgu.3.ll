@@ -26,31 +26,30 @@ target triple = "x86_64-unknown-linux-gnu"
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal fastcc void @_RINvCsf0tt01pzWYu_10phf_shared4hasheECsj1ugBVjDER0_8xml5ever(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 4 captures(none) dereferenceable(12) initializes((0, 12)) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, i64 %.0.val) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [72 x i8], align 8                ; 13 uses
+  %i.a = alloca [72 x i8], align 16               ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.b = xor i64 %.0.val, 7237128888997146499
   %i.c = xor i64 %.0.val, 8387220255154660723
-  store i64 8317987319222330741, ptr %i.a, align 8
-  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  store i64 7816392313619706465, ptr %.sroa.411.0..sroa_idx, align 8
+  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.a, align 16
   %.sroa.512.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
-  store i64 %i.b, ptr %.sroa.512.0..sroa_idx, align 8
+  store i64 %i.b, ptr %.sroa.512.0..sroa_idx, align 16
   %.sroa.613.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
   store i64 %i.c, ptr %.sroa.613.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store i64 0, ptr %.sroa.7.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.7.0..sroa_idx, align 16
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store i64 %.0.val, ptr %.sroa.8.0..sroa_idx, align 8
   %.sroa.914.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 2 uses
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.914.0..sroa_idx, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %.sroa.914.0..sroa_idx, i8 0, i64 24, i1 false)
   call void @_RNvXs_NtCsf0tt01pzWYu_10phf_shared6hasherINtB4_17PortableSipHasherNtNtCs2v27nWyKdpW_9siphasher6sip12811SipHasher13ENtNtCskKLDkoKarTP_4core4hash6Hasher9write_u64Csj1ugBVjDER0_8xml5ever(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.a, i64 noundef %2), !noalias !13
   call void @_RNvXs_NtCsf0tt01pzWYu_10phf_shared6hasherINtB4_17PortableSipHasherNtNtCs2v27nWyKdpW_9siphasher6sip12811SipHasher13ENtNtCskKLDkoKarTP_4core4hash6Hasher5writeCsj1ugBVjDER0_8xml5ever(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2)
-  %.sroa.0.0.copyload = load i64, ptr %i.a, align 8
+  %.sroa.0.0.copyload = load i64, ptr %i.a, align 16
   %.sroa.4.0.copyload = load i64, ptr %.sroa.411.0..sroa_idx, align 8
-  %.sroa.5.0.copyload = load i64, ptr %.sroa.512.0..sroa_idx, align 8 ; 3 uses
+  %.sroa.5.0.copyload = load i64, ptr %.sroa.512.0..sroa_idx, align 16 ; 3 uses
   %.sroa.6.0.copyload = load i64, ptr %.sroa.613.0..sroa_idx, align 8
-  %i.d = load i64, ptr %.sroa.914.0..sroa_idx, align 8, !noundef !4
+  %i.d = load i64, ptr %.sroa.914.0..sroa_idx, align 16, !noundef !4
   %i.e = load i64, ptr %.sroa.10.0..sroa_idx, align 8, !noundef !4
   %i.f = shl i64 %i.d, 56
   %i.g = or i64 %i.f, %i.e                        ; 2 uses

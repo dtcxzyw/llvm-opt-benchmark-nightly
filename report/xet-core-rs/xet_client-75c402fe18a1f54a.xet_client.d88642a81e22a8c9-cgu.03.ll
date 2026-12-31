@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %bb.j
   store ptr %i.aa, ptr %i.o, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %i.o, i64 8 ; 2 uses
   store ptr %i.ac, ptr %i.ad, align 8
-  %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 160 ; 2 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 160
   %i.af = load i8, ptr %i.ae, align 8, !range !32, !noundef !26
   %cond.i = icmp eq i8 %i.af, 3
   br i1 %cond.i, label %bb.m, label %bb.u
@@ -427,12 +427,11 @@ bb.ai:                                            ; preds = %bb.ah
   store ptr null, ptr %i.cr, align 8, !alias.scope !2510
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 128
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 152
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !alias.scope !2510
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx.i, i8 0, i64 16, i1 false), !alias.scope !2510
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.x, ptr noundef nonnull align 8 dereferenceable(32) @94, i64 32, i1 false)
   %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 104
   store i64 0, ptr %.sroa.49.0..sroa_idx.i, align 8, !alias.scope !2510
-  store i64 0, ptr %i.ae, align 8, !alias.scope !2510
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !alias.scope !2510
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 64
   store i8 1, ptr %i.cs, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
@@ -835,7 +834,7 @@ bb.a:
   %i.g = alloca [8 x i8], align 8                 ; 4 uses
   %i.h = alloca [40 x i8], align 8                ; 5 uses
   %i.i = alloca [88 x i8], align 8                ; 5 uses
-  %i.j = alloca [96 x i8], align 8                ; 9 uses
+  %i.j = alloca [96 x i8], align 8                ; 8 uses
   %i.k = alloca [144 x i8], align 8               ; 5 uses
   %i.l = alloca [40 x i8], align 8                ; 5 uses
   %i.m = alloca [88 x i8], align 8                ; 5 uses
@@ -863,13 +862,11 @@ bb.c:                                             ; preds = %bb.a
   store ptr null, ptr %i.o, align 8
   %.sroa.517.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 56
   %.sroa.520.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 80
-  store i64 0, ptr %.sroa.520.0..sroa_idx, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.517.0..sroa_idx, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) @94, i64 32, i1 false)
   %.sroa.426.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 32
   store i64 0, ptr %.sroa.426.0..sroa_idx, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.j, i64 88
-  store i64 0, ptr %1, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.520.0..sroa_idx, align 8
   invoke void @_RNvMsc_NtNtCsUrhh0HcRih_5tokio4sync6rwlockINtB5_6RwLockNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard15shard_in_memory16MDBInMemoryShardE3newCsiAynQAjgDuT_10xet_client(ptr noalias nofree noundef nonnull sret([144 x i8]) align 8 captures(none) dereferenceable(144) %i.k, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(96) %i.j, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @96)
           to label %bb.f unwind label %bb.e
 

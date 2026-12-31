@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.b
   br i1 %.not29, label %.thread, label %bb.b
 
 ._crit_edge:                                      ; preds = %bb.b, %.preheader
-  %i.k = call noalias ptr @av_mallocz(i64 noundef 8944) #15 ; 11 uses
+  %i.k = call noalias ptr @av_mallocz(i64 noundef 8944) #15 ; 10 uses
   %.not31 = icmp eq ptr %i.k, null
   br i1 %.not31, label %.thread, label %bb.d
 
@@ -222,9 +222,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d
   %i.n = call i64 @av_strlcpy(ptr noundef nonnull %i.k, ptr noundef nonnull %i.a, i64 noundef 4096) #15 ; 0 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.k, i64 8864
-  store i64 -9223372036854775808, ptr %i.o, align 8, !tbaa !147
-  %3 = getelementptr inbounds nuw i8, ptr %i.k, i64 8872
-  store i64 -9223372036854775808, ptr %3, align 8, !tbaa !148
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.o, align 8, !tbaa !177
   %i.p = getelementptr inbounds nuw i8, ptr %i.k, i64 8716
   store i32 -1, ptr %i.p, align 4, !tbaa !104
   %i.q = getelementptr inbounds nuw i8, ptr %i.k, i64 8720

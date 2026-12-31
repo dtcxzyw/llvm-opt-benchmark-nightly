@@ -205,7 +205,7 @@ read_str_opt.exit:                                ; preds = %bb.rc, %.loopexit51
   %.18787.i.ph = phi i64 [ %.16785.i, %bb.ug ], [ %.17786.i, %bb.ul ], [ %.15784.i, %read_str_opt.exit ] ; 46 uses
   %.30756.i.ph = phi ptr [ %.27753.i, %bb.ug ], [ %.29755.i, %bb.ul ], [ %.25751.i, %read_str_opt.exit ] ; 88 uses
   %.30723.i.ph = phi ptr [ %.27720.i, %bb.ug ], [ %.29722.i, %bb.ul ], [ %.25718.i, %read_str_opt.exit ] ; 46 uses
-  %.30690.i.ph = phi ptr [ %.27687.i, %bb.ug ], [ %.29689.i, %bb.ul ], [ %.25685.i, %read_str_opt.exit ] ; 60 uses
+  %.30690.i.ph = phi ptr [ %.27687.i, %bb.ug ], [ %.29689.i, %bb.ul ], [ %.25685.i, %read_str_opt.exit ] ; 58 uses
   %.30.i.ph = phi ptr [ %.27.i, %bb.ug ], [ %.29.i, %bb.ul ], [ %.25.i, %read_str_opt.exit ] ; 46 uses
   %.6766.i.ph = add i64 %.5765.i.ph, 1            ; 2 uses
   %i.die = load ptr, ptr %i.i, align 8, !tbaa !107 ; 3 uses
@@ -608,9 +608,7 @@ bb.ahu:                                           ; preds = %bb.aht
   br label %.preheader5105
 
 bb.ahv:                                           ; preds = %bb.aht
-  store i64 20, ptr %i.gij, align 8, !tbaa !99
-  %15 = getelementptr inbounds nuw i8, ptr %.30690.i.ph, i64 24
-  store i64 9218868437227405312, ptr %15, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9218868437227405312>, ptr %i.gij, align 8, !tbaa !100
   br label %.preheader5105
 
 bb.ahw:                                           ; preds = %bb.ahl, %bb.ahm, %bb.ahp, %bb.ahq, %bb.ahr, %bb.ahk, %bb.aho
@@ -650,9 +648,7 @@ bb.aia:                                           ; preds = %bb.ahz
   br label %.preheader5105
 
 bb.aib:                                           ; preds = %bb.ahz
-  store i64 20, ptr %i.gij, align 8, !tbaa !99
-  %16 = getelementptr inbounds nuw i8, ptr %.30690.i.ph, i64 24
-  store i64 9221120237041090560, ptr %16, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9221120237041090560>, ptr %i.gij, align 8, !tbaa !100
   br label %.preheader5105
 
 bb.aic:                                           ; preds = %bb.ahj, %bb.ahi
@@ -1055,7 +1051,7 @@ read_str_opt.exit912:                             ; preds = %bb.ayy, %.loopexit5
   %.18787.i222.ph = phi i64 [ %.16785.i259, %bb.bcc ], [ %.17786.i247, %bb.bch ], [ %.15784.i215, %read_str_opt.exit912 ] ; 46 uses
   %.30756.i224.ph = phi ptr [ %.27753.i260, %bb.bcc ], [ %.29755.i248, %bb.bch ], [ %.25751.i216, %read_str_opt.exit912 ] ; 88 uses
   %.30723.i225.ph = phi ptr [ %.27720.i261, %bb.bcc ], [ %.29722.i249, %bb.bch ], [ %.25718.i217, %read_str_opt.exit912 ] ; 46 uses
-  %.30690.i226.ph = phi ptr [ %.27687.i262, %bb.bcc ], [ %.29689.i250, %bb.bch ], [ %.25685.i218, %read_str_opt.exit912 ] ; 60 uses
+  %.30690.i226.ph = phi ptr [ %.27687.i262, %bb.bcc ], [ %.29689.i250, %bb.bch ], [ %.25685.i218, %read_str_opt.exit912 ] ; 58 uses
   %.30.i227.ph = phi ptr [ %.27.i263, %bb.bcc ], [ %.29.i251, %bb.bch ], [ %.25.i219, %read_str_opt.exit912 ] ; 46 uses
   %.6766.i223.ph = add i64 %.5765.i167.ph, 1      ; 2 uses
   %i.ksk = load ptr, ptr %i.e, align 8, !tbaa !107 ; 3 uses
@@ -1458,9 +1454,7 @@ bb.bpo:                                           ; preds = %bb.bpn
   br label %.preheader5015
 
 bb.bpp:                                           ; preds = %bb.bpn
-  store i64 20, ptr %i.nsn, align 8, !tbaa !99
-  %17 = getelementptr inbounds nuw i8, ptr %.30690.i226.ph, i64 24
-  store i64 9218868437227405312, ptr %17, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9218868437227405312>, ptr %i.nsn, align 8, !tbaa !100
   br label %.preheader5015
 
 bb.bpq:                                           ; preds = %bb.bpf, %bb.bpg, %bb.bpj, %bb.bpk, %bb.bpl, %bb.bpe, %bb.bpi
@@ -1500,9 +1494,7 @@ bb.bpu:                                           ; preds = %bb.bpt
   br label %.preheader5015
 
 bb.bpv:                                           ; preds = %bb.bpt
-  store i64 20, ptr %i.nsn, align 8, !tbaa !99
-  %18 = getelementptr inbounds nuw i8, ptr %.30690.i226.ph, i64 24
-  store i64 9221120237041090560, ptr %18, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9221120237041090560>, ptr %i.nsn, align 8, !tbaa !100
   br label %.preheader5015
 
 bb.bpw:                                           ; preds = %bb.bpd, %bb.bpc

@@ -205,13 +205,12 @@ bb.d:                                             ; preds = %bb.c
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit: ; preds = %bb.c, %bb.d
   %i.o = tail call ptr @__cxa_allocate_exception(i64 40) #20 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
-  %i.p = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   store ptr %i.p, ptr %1, align 8, !tbaa !854
   %i.q = invoke noalias noundef nonnull dereferenceable(43) ptr @_Znwm(i64 noundef 43) #24
           to label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit unwind label %bb.f ; 3 uses
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit
-  store i64 0, ptr %i.p, align 8, !tbaa !216
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(42) %i.q, ptr noundef nonnull align 1 dereferenceable(42) @.str.49, i64 42, i1 false)
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 42
@@ -219,12 +218,12 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit: ; pr
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTV17default_exception, i64 16), ptr %i.o, align 8, !tbaa !104
   %i.t = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   %i.u = getelementptr inbounds nuw i8, ptr %i.o, i64 24
-  store ptr %i.q, ptr %i.t, align 8, !tbaa !268
   store i64 42, ptr %i.u, align 8, !tbaa !216
   %2 = getelementptr inbounds nuw i8, ptr %i.o, i64 16
-  store i64 42, ptr %2, align 8, !tbaa !855
   store ptr %i.p, ptr %1, align 8, !tbaa !268
-  store i64 0, ptr %i.r, align 8, !tbaa !855
+  store <2 x i64> zeroinitializer, ptr %i.r, align 8, !tbaa !216
+  store ptr %i.q, ptr %i.t, align 8, !tbaa !268
+  store i64 42, ptr %2, align 8, !tbaa !855
   invoke void @__cxa_throw(ptr nonnull %i.o, ptr nonnull @_ZTI17default_exception, ptr nonnull @_ZN17default_exceptionD2Ev) #21
           to label %bb.j unwind label %bb.e
 

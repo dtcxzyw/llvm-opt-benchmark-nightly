@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %_ZZN3fmt3v12
 define linkonce_odr dso_local ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEfTnNSt9enable_ifIXsr13is_fast_floatIT1_EE5valueEiE4typeELi0EEET0_S9_S6_(ptr %0, float noundef %1) local_unnamed_addr #7 comdat {
 bb.a:
   %i.a = alloca [11 x i8], align 1                ; 8 uses
-  %2 = alloca %"struct.fmt::v12::format_specs", align 8 ; 5 uses
+  %2 = alloca %"struct.fmt::v12::format_specs", align 16 ; 4 uses
   %3 = alloca %class.anon.57, align 8             ; 5 uses
   %4 = alloca %"struct.fmt::v12::detail::dragonbox::decimal_fp", align 8 ; 4 uses
   %5 = alloca %"struct.fmt::v12::format_specs", align 4 ; 7 uses
@@ -219,9 +219,7 @@ bb.a:
 _ZN3fmt3v126detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4signE.exit: ; preds = %bb.a
   %i.f = fcmp uno float %1, 0.000000e+00
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i64 137438986240, ptr %2, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 -4294967296, ptr %6, align 8
+  store <2 x i64> <i64 137438986240, i64 -4294967296>, ptr %2, align 16
   %i.g = select i1 %i.f, ptr @.str.39, ptr @.str.41
   %.not.not.i = icmp sgt i32 %i.b, -1
   %i.h = select i1 %.not.not.i, i64 3, i64 4      ; 2 uses
@@ -624,7 +622,7 @@ bb.j:                                             ; preds = %_ZN3fmt3v1214basic_
 define linkonce_odr dso_local ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEdTnNSt9enable_ifIXsr13is_fast_floatIT1_EE5valueEiE4typeELi0EEET0_S9_S6_(ptr %0, double noundef %1) local_unnamed_addr #7 comdat {
 bb.a:
   %i.a = alloca [21 x i8], align 16               ; 8 uses
-  %2 = alloca %"struct.fmt::v12::format_specs", align 8 ; 5 uses
+  %2 = alloca %"struct.fmt::v12::format_specs", align 16 ; 4 uses
   %3 = alloca %class.anon.57, align 8             ; 5 uses
   %4 = alloca %"struct.fmt::v12::detail::dragonbox::decimal_fp.12", align 8 ; 5 uses
   %5 = alloca %"struct.fmt::v12::format_specs", align 4 ; 7 uses
@@ -639,9 +637,7 @@ bb.a:
 _ZN3fmt3v126detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4signE.exit: ; preds = %bb.a
   %i.g = fcmp uno double %1, 0.000000e+00
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i64 137438986240, ptr %2, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 -4294967296, ptr %6, align 8
+  store <2 x i64> <i64 137438986240, i64 -4294967296>, ptr %2, align 16
   %i.h = select i1 %i.g, ptr @.str.39, ptr @.str.41
   %.not.not.i = icmp sgt i64 %i.b, -1
   %i.i = select i1 %.not.not.i, i64 3, i64 4      ; 2 uses

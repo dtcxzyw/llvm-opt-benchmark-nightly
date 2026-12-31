@@ -204,9 +204,7 @@ _RNCINvNvNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator3all5checkTRNt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !dbg !158600
   %.sroa.459.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !158600
   call void @_RNvXs_CsgjwxzEoLG5s_12polars_errorNtB4_9ErrStringINtNtCscgRAwXFJnXP_4core7convert4FromNtNtCsgZ49sUHp3tW_5alloc6string6StringE4fromCsfcROwRM8ZtH_11polars_plan(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %.sroa.459.0..sroa_idx, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(24) %i.m, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @411), !dbg !158601
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !158600
-  store i64 9, ptr %3, align 8, !dbg !158600
-  store i64 -9223372036854775808, ptr %0, align 8, !dbg !158600
+  store <2 x i64> <i64 -9223372036854775808, i64 9>, ptr %0, align 8, !dbg !158600
   br label %bb.i, !dbg !158602
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.c, %bb.b

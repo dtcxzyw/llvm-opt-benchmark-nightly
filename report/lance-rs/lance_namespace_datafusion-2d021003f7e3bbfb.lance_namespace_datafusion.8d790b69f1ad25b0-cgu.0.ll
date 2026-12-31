@@ -205,7 +205,6 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aq)
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 208 ; 2 uses
-  store i64 0, ptr %i.ar, align 8, !alias.scope !21256
   store i64 0, ptr %i.aq, align 8, !alias.scope !21256
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aq, i64 8 ; 2 uses
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !21256
@@ -217,8 +216,8 @@ bb.b:                                             ; preds = %bb.a
   store i64 0, ptr %.sroa.511.0..sroa_idx.i, align 8, !alias.scope !21256
   %i.as = getelementptr inbounds nuw i8, ptr %i.aq, i64 168 ; 5 uses
   store i32 -1, ptr %i.as, align 8, !alias.scope !21256
-  %i.at = getelementptr inbounds nuw i8, ptr %i.aq, i64 216 ; 2 uses
-  store i64 0, ptr %i.at, align 8, !alias.scope !21256
+  %i.at = getelementptr inbounds nuw i8, ptr %i.aq, i64 216
+  store <2 x i64> zeroinitializer, ptr %i.ar, align 8, !alias.scope !21256
   %i.au = getelementptr inbounds nuw i8, ptr %i.aq, i64 48 ; 6 uses
   store i64 -2, ptr %i.au, align 8, !alias.scope !21256
   %i.av = getelementptr inbounds nuw i8, ptr %i.aq, i64 88 ; 6 uses
@@ -621,7 +620,6 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.519.0..sroa_idx.i, i8 0, i64 16, i1 false), !alias.scope !21463
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.44.0..sroa_idx.i, align 8, !alias.scope !21463
   %.sroa.55.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.w, i64 80
-  store i64 0, ptr %.sroa.55.0..sroa_idx.i, align 8, !alias.scope !21463
   %i.aa = getelementptr inbounds nuw i8, ptr %i.w, i64 160 ; 4 uses
   store i64 -1, ptr %i.aa, align 8, !alias.scope !21463
   %i.ab = getelementptr inbounds nuw i8, ptr %i.w, i64 208 ; 3 uses
@@ -629,8 +627,8 @@ bb.b:                                             ; preds = %bb.a
   store i64 0, ptr %i.w, align 8, !alias.scope !21463
   %i.ac = getelementptr inbounds nuw i8, ptr %i.w, i64 216 ; 3 uses
   store i32 0, ptr %i.ac, align 8, !alias.scope !21463
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.w, i64 88 ; 2 uses
-  store i64 0, ptr %i.ad, align 8, !alias.scope !21463
+  %i.ad = getelementptr inbounds nuw i8, ptr %i.w, i64 88
+  store <2 x i64> zeroinitializer, ptr %.sroa.55.0..sroa_idx.i, align 8, !alias.scope !21463
   %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.w, i64 96
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.49.0..sroa_idx.i, align 8, !alias.scope !21463
   %.sroa.510.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.w, i64 104
@@ -1033,7 +1031,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.ac = sub nuw i64 %.val.i.i, %i.y             ; 2 uses
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.l, i64 24 ; 2 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %i.l, i64 24
   %.sroa.4.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
   %.sroa.5.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 16 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
@@ -1128,10 +1126,9 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !22364
-  store i64 0, ptr %i.ad, align 8, !alias.scope !22365, !noalias !22364
   store i64 0, ptr %i.l, align 8, !alias.scope !22365, !noalias !22364
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i.i.i.i.i, align 8, !alias.scope !22365, !noalias !22364
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i, align 8, !alias.scope !22365, !noalias !22364
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i, align 8, !alias.scope !22365, !noalias !22364
   call void @llvm.experimental.noalias.scope.decl(metadata !22366)
   call void @llvm.experimental.noalias.scope.decl(metadata !22367)
   call void @llvm.experimental.noalias.scope.decl(metadata !22368)
@@ -1534,7 +1531,7 @@ bb.a:
   %i.y = alloca [24 x i8], align 8                ; 5 uses
   %i.z = alloca [16 x i8], align 16               ; 7 uses
   %.sroa.7.i.i = alloca [24 x i8], align 8        ; 6 uses
-  %i.aa = alloca [1024 x i8], align 16            ; 38 uses
+  %i.aa = alloca [1024 x i8], align 16            ; 37 uses
   %.sroa.6258.i.i = alloca [7 x i8], align 1      ; 8 uses
   %.sroa.10268.i.i = alloca [288 x i8], align 8   ; 9 uses
   %i.ab = alloca [328 x i8], align 8              ; 12 uses
@@ -1937,9 +1934,7 @@ bb.bh:                                            ; preds = %.noexc16.i.i.i, %._
   %i.gj = add i64 %.pre-phi.i.i.i, 1
   store i64 %i.gj, ptr %i.fz, align 8, !noalias !27994
   %i.gk = getelementptr inbounds nuw i8, ptr %i.aa, i64 704
-  store i64 6442450944, ptr %i.gk, align 16, !alias.scope !27986, !noalias !27974
-  %3 = getelementptr inbounds nuw i8, ptr %i.aa, i64 712
-  store i64 1073741824, ptr %3, align 8, !alias.scope !27986, !noalias !27974
+  store <2 x i64> <i64 6442450944, i64 1073741824>, ptr %i.gk, align 16, !alias.scope !27986, !noalias !27974
   %i.gl = getelementptr inbounds nuw i8, ptr %i.aa, i64 576 ; 3 uses
   store ptr null, ptr %i.gl, align 16, !alias.scope !27986, !noalias !27974
   store i64 -1, ptr %i.aa, align 16, !noalias !27997

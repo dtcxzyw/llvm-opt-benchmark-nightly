@@ -202,8 +202,7 @@ begin_hunk_0_@__cxx_global_var_init:.noexc.i1985
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9864), align 8, !tbaa !43
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9872), align 16, !tbaa !46
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9904), ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9888), align 16, !tbaa !47
-  store i64 7310575247842766433, ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9904), align 16
-  store i64 8, ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9896), align 8, !tbaa !43
+  store <2 x i64> <i64 8, i64 7310575247842766433>, ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9896), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9912), align 8, !tbaa !46
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9936), ptr getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9920), align 16, !tbaa !47
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN11flatbuffersL13flatc_optionsE, i64 9936), ptr noundef nonnull align 1 dereferenceable(6) @.str.166, i64 6, i1 false)
@@ -606,11 +605,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i: ; preds = %bb.p, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
-  %i.ez = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  %i.ez = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.ez, ptr %3, align 8, !tbaa !47
-  store i64 7234314173708068210, ptr %i.ez, align 8
   %i.fa = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 8, ptr %i.fa, align 8, !tbaa !43
+  store <2 x i64> <i64 8, i64 7234314173708068210>, ptr %i.fa, align 8
   %i.fb = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i8 0, ptr %i.fb, align 8, !tbaa !46
   %i.fc = invoke noundef nonnull align 1 dereferenceable(1) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbSt4lessIS5_ESaISt4pairIKS5_bEEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.ct, ptr noundef nonnull align 8 dereferenceable(32) %3)
@@ -917,11 +915,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i18
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i181: ; preds = %bb.ac, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i180
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #26
-  %i.iu = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 6 uses
+  %i.iu = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 5 uses
   store ptr %i.iu, ptr %15, align 8, !tbaa !47
-  store i64 7309475735946686563, ptr %i.iu, align 8
   %i.iv = getelementptr inbounds nuw i8, ptr %15, i64 8
-  store i64 8, ptr %i.iv, align 8, !tbaa !43
+  store <2 x i64> <i64 8, i64 7309475735946686563>, ptr %i.iv, align 8
   %i.iw = getelementptr inbounds nuw i8, ptr %15, i64 24
   store i8 0, ptr %i.iw, align 8, !tbaa !46
   %i.ix = invoke noundef nonnull align 1 dereferenceable(1) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbSt4lessIS5_ESaISt4pairIKS5_bEEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.ct, ptr noundef nonnull align 8 dereferenceable(32) %15)
@@ -1261,11 +1258,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i26
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i265: ; preds = %bb.as, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i264
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %27) #26
-  %i.my = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 6 uses
+  %i.my = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 5 uses
   store ptr %i.my, ptr %27, align 8, !tbaa !47
-  store i64 3762322517791237743, ptr %i.my, align 8
   %i.mz = getelementptr inbounds nuw i8, ptr %27, i64 8
-  store i64 8, ptr %i.mz, align 8, !tbaa !43
+  store <2 x i64> <i64 8, i64 3762322517791237743>, ptr %i.mz, align 8
   %i.na = getelementptr inbounds nuw i8, ptr %27, i64 24
   store i8 0, ptr %i.na, align 8, !tbaa !46
   %i.nb = invoke noundef nonnull align 1 dereferenceable(1) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbSt4lessIS5_ESaISt4pairIKS5_bEEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.ct, ptr noundef nonnull align 8 dereferenceable(32) %27)
@@ -1286,11 +1282,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i27
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i272: ; preds = %bb.at, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i271
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #26
-  %i.ng = getelementptr inbounds nuw i8, ptr %28, i64 16 ; 6 uses
+  %i.ng = getelementptr inbounds nuw i8, ptr %28, i64 16 ; 5 uses
   store ptr %i.ng, ptr %28, align 8, !tbaa !47
-  store i64 3762320361734235510, ptr %i.ng, align 8
   %i.nh = getelementptr inbounds nuw i8, ptr %28, i64 8
-  store i64 8, ptr %i.nh, align 8, !tbaa !43
+  store <2 x i64> <i64 8, i64 3762320361734235510>, ptr %i.nh, align 8
   %i.ni = getelementptr inbounds nuw i8, ptr %28, i64 24
   store i8 0, ptr %i.ni, align 8, !tbaa !46
   %i.nj = invoke noundef nonnull align 1 dereferenceable(1) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbSt4lessIS5_ESaISt4pairIKS5_bEEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.ct, ptr noundef nonnull align 8 dereferenceable(32) %28)

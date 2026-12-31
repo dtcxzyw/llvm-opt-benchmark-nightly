@@ -202,9 +202,7 @@ bb.ah:                                            ; preds = %bb.ag
   %i.bl = getelementptr inbounds nuw i8, ptr %4, i64 144
   store i64 -1, ptr %i.bl, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 160
-  store i64 -1, ptr %.sroa.5.0..sroa_idx, align 8
-  %.sroa.575.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 168
-  store i64 9223372036854775807, ptr %.sroa.575.0..sroa_idx, align 8
+  store <2 x i64> <i64 -1, i64 9223372036854775807>, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 176
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6.0..sroa_idx, i8 -1, i64 24, i1 false)
   %i.bm = getelementptr inbounds nuw i8, ptr %4, i64 200
@@ -607,7 +605,7 @@ bb.a:
   %i.a = alloca [7 x i32], align 16               ; 10 uses
   %i.b = alloca [7 x i64], align 16               ; 10 uses
   %i.c = alloca [7 x ptr], align 16               ; 10 uses
-  %i.d = alloca [7 x i64], align 16               ; 9 uses
+  %i.d = alloca [7 x i64], align 16               ; 7 uses
   %i.e = zext i1 %4 to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #14
@@ -872,13 +870,9 @@ bb.v:                                             ; preds = %bb.t, %bb.u
 .preheader.preheader:                             ; preds = %.loopexit82
   %i.dm = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !21
-  store i64 3074457345618258602, ptr %i.dm, align 16, !tbaa !21
-  %6 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 6148914691236517204, ptr %6, align 8, !tbaa !21
+  store <2 x i64> <i64 3074457345618258602, i64 6148914691236517204>, ptr %i.dm, align 16, !tbaa !21
   %i.dn = getelementptr inbounds nuw i8, ptr %i.d, i64 32
-  store i64 9223372036854775806, ptr %i.dn, align 16, !tbaa !21
-  %7 = getelementptr inbounds nuw i8, ptr %i.d, i64 40
-  store i64 -6148914691236517208, ptr %7, align 8, !tbaa !21
+  store <2 x i64> <i64 9223372036854775806, i64 -6148914691236517208>, ptr %i.dn, align 16, !tbaa !21
   %i.do = getelementptr inbounds nuw i8, ptr %i.d, i64 48
   store i64 -3074457345618258606, ptr %i.do, align 16, !tbaa !21
   br label %.loopexit80
