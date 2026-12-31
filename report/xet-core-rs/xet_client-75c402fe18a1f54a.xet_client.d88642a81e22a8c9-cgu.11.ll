@@ -204,13 +204,7 @@ bb.e:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %3, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i64 1, ptr %i.h, align 16
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 104
-  store i64 32, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i64 1, ptr %5, align 16
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i64 32, ptr %6, align 8
+  store <4 x i64> <i64 1, i64 32, i64 1, i64 32>, ptr %i.h, align 16
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 1, ptr %i.i, align 16
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -249,13 +243,7 @@ bb.j:                                             ; preds = %bb.b
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %3, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i64 1, ptr %i.q, align 16
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 104
-  store i64 32, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i64 1, ptr %8, align 16
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i64 32, ptr %9, align 8
+  store <4 x i64> <i64 1, i64 32, i64 1, i64 32>, ptr %i.q, align 16
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 1, ptr %i.r, align 16
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 24

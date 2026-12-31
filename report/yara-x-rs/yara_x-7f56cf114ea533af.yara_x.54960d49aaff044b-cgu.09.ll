@@ -205,28 +205,16 @@ bb.a:
   %i.am = alloca [24 x i8], align 8               ; 4 uses
   %i.an = alloca [24 x i8], align 8               ; 6 uses
   %i.ao = alloca [24 x i8], align 8               ; 6 uses
-  %i.ap = alloca [1336 x i8], align 8             ; 101 uses
+  %i.ap = alloca [1336 x i8], align 8             ; 95 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ap)
   call void @_RNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos11test_proto2NtB4_10TestProto23new(ptr noalias nofree noundef nonnull sret([1336 x i8]) align 8 captures(address) dereferenceable(1336) %i.ap)
-  %4 = getelementptr inbounds nuw i8, ptr %i.ap, i64 672
-  store i64 1, ptr %i.ap, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
-  store i64 0, ptr %5, align 8
-  store <4 x i32> <i32 1, i32 0, i32 1, i32 0>, ptr %4, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %i.ap, i64 16
-  store i64 1, ptr %6, align 8
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 24
-  store i64 0, ptr %i.aq, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.ap, i64 688
-  %8 = getelementptr inbounds nuw i8, ptr %i.ap, i64 32
-  store i64 1, ptr %8, align 8
-  %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 40
-  store i64 0, ptr %i.ar, align 8
-  store <4 x i32> <i32 1, i32 0, i32 1, i32 0>, ptr %7, align 8
-  %i.as = getelementptr inbounds nuw i8, ptr %i.ap, i64 48
-  store i64 1, ptr %i.as, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %i.ap, i64 56
-  store i64 0, ptr %9, align 8
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 672
+  store <4 x i32> <i32 1, i32 0, i32 1, i32 0>, ptr %i.aq, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.ap, align 8
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 688
+  %i.as = getelementptr inbounds nuw i8, ptr %i.ap, i64 32
+  store <4 x i32> <i32 1, i32 0, i32 1, i32 0>, ptr %i.ar, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.as, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %i.ap, i64 704
   store i32 1, ptr %i.at, align 8
   %i.au = getelementptr inbounds nuw i8, ptr %i.ap, i64 708

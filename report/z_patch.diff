@@ -1,0 +1,595 @@
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+index 9ffca5a8a05a8..4400ea2c5f87c 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+@@ -1603,6 +1603,10 @@ class TargetTransformInfoImplCRTPBase : public TargetTransformInfoImplBase {
+     case Instruction::Store: {
+       auto *SI = cast<StoreInst>(U);
+       Type *ValTy = Operands[0]->getType();
++      // SLP can query a vector store using a scalar store as the template.
++      // Only use the original instruction as context for a matching type.
++      if (ValTy != SI->getValueOperand()->getType())
++        I = nullptr;
+       TTI::OperandValueInfo OpInfo = TTI::getOperandInfo(Operands[0]);
+       return TargetTTI->getMemoryOpCost(Opcode, ValTy, SI->getAlign(),
+                                         SI->getPointerAddressSpace(), CostKind,
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+index 2f9c7d3083d2a..cc0adb087816d 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+@@ -50,11 +50,13 @@
+ 
+ #include "X86TargetTransformInfo.h"
+ #include "llvm/ADT/SmallBitVector.h"
++#include "llvm/ADT/StringRef.h"
+ #include "llvm/Analysis/TargetTransformInfo.h"
+ #include "llvm/CodeGen/Analysis.h"
+ #include "llvm/CodeGen/BasicTTIImpl.h"
+ #include "llvm/CodeGen/CostTable.h"
+ #include "llvm/CodeGen/TargetLowering.h"
++#include "llvm/IR/Constants.h"
+ #include "llvm/IR/InstIterator.h"
+ #include "llvm/IR/IntrinsicInst.h"
+ #include <optional>
+@@ -6124,12 +6126,61 @@ X86TTIImpl::getReplicationShuffleCost(Type *EltTy, int ReplicationFactor,
+   return NumDstVectorsDemanded * SingleShuffleCost;
+ }
+ 
++InstructionCost
++X86TTIImpl::getInstructionCost(const User *U, ArrayRef<const Value *> Operands,
++                               TTI::TargetCostKind CostKind) const {
++  auto *SI = dyn_cast<StoreInst>(U);
++  if (!SI || CostKind != TTI::TCK_RecipThroughput ||
++      Operands[0] == SI->getValueOperand())
++    return BaseT::getInstructionCost(U, Operands, CostKind);
++
++  // SLP can substitute a constant vector for the scalar value in SI.
++  // Pass the replacement through to the memory cost model.
++  const Value *Val = Operands[0];
++  Type *Ty = Val->getType();
++  return getMemoryOpCost(
++      Instruction::Store, Ty, SI->getAlign(), SI->getPointerAddressSpace(),
++      CostKind, TTI::getOperandInfo(Val),
++      Ty == SI->getValueOperand()->getType() ? SI : nullptr, Val);
++}
++
+ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+                                             Align Alignment,
+                                             unsigned AddressSpace,
+                                             TTI::TargetCostKind CostKind,
+                                             TTI::OperandValueInfo OpInfo,
+                                             const Instruction *I) const {
++  auto *SI = dyn_cast_or_null<StoreInst>(I);
++  return getMemoryOpCost(Opcode, Src, Alignment, AddressSpace, CostKind, OpInfo,
++                         I, SI ? SI->getValueOperand() : nullptr);
++}
++
++// A constant store can reuse its first load when every legal part is
++// identical. A smaller tail or a promoted element changes the layout.
++static Type *getConstantStoreLoadType(Type *Src, MVT VT,
++                                      const Value *StoredValue) {
++  auto *C = dyn_cast_or_null<ConstantDataVector>(StoredValue);
++  if (!C || C->getType() != Src || !VT.isFixedLengthVector() ||
++      VT.getFixedSizeInBits() < 128)
++    return Src;
++
++  // Compare adjacent parts bit-for-bit. ConstantDataVector excludes
++  // undef and poison elements and preserves the sign of floating-point zero.
++  StringRef Data = C->getRawDataValues();
++  unsigned PartBytes = VT.getStoreSize();
++  if (Data.size() <= PartBytes || Data.size() % PartBytes != 0 ||
++      Data.drop_front(PartBytes) != Data.drop_back(PartBytes))
++    return Src;
++
++  Type *PartTy = EVT(VT).getTypeForEVT(Src->getContext());
++  return PartTy->getScalarType() == C->getElementType() ? PartTy : Src;
++}
++
++InstructionCost
++X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src, Align Alignment,
++                            unsigned AddressSpace, TTI::TargetCostKind CostKind,
++                            TTI::OperandValueInfo OpInfo, const Instruction *I,
++                            const Value *StoredValue) const {
+   // FIXME: Load latency isn't handled here
+   if (Opcode == Instruction::Load && CostKind == TTI::TCK_Latency)
+     return BaseT::getMemoryOpCost(Opcode, Src, Alignment, AddressSpace,
+@@ -6162,10 +6213,15 @@ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+ 
+   InstructionCost Cost = 0;
+ 
+-  // Add a cost for constant load to vector.
+-  if (Opcode == Instruction::Store && OpInfo.isConstant())
+-    Cost += getMemoryOpCost(Instruction::Load, Src, DL.getABITypeAlign(Src),
+-                            /*AddressSpace=*/0, CostKind, OpInfo);
++  // Uniform constants are already handled by the load cost below.
++  if (Opcode == Instruction::Store && OpInfo.isConstant()) {
++    Type *LoadTy = Src;
++    if (!OpInfo.isUniform())
++      LoadTy = getConstantStoreLoadType(Src, LT.second, StoredValue);
++    Cost +=
++        getMemoryOpCost(Instruction::Load, LoadTy, DL.getABITypeAlign(LoadTy),
++                        /*AddressSpace=*/0, CostKind, OpInfo);
++  }
+ 
+   // Handle the simple case of non-vectors.
+   // NOTE: this assumes that legalization never creates vector from scalars!
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.h b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+index 502d7a9bc4536..eb5b0dae05a68 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.h
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+@@ -107,6 +107,9 @@ class X86TTIImpl final : public BasicTTIImplBase<X86TTIImpl> {
+   getReplicationShuffleCost(Type *EltTy, int ReplicationFactor, int VF,
+                             const APInt &DemandedDstElts,
+                             TTI::TargetCostKind CostKind) const override;
++  InstructionCost
++  getInstructionCost(const User *U, ArrayRef<const Value *> Operands,
++                     TTI::TargetCostKind CostKind) const override;
+   InstructionCost getMemoryOpCost(
+       unsigned Opcode, Type *Src, Align Alignment, unsigned AddressSpace,
+       TTI::TargetCostKind CostKind,
+@@ -269,6 +272,12 @@ class X86TTIImpl final : public BasicTTIImplBase<X86TTIImpl> {
+   bool useFastCCForInternalCall(Function &F) const override;
+ 
+ private:
++  InstructionCost getMemoryOpCost(unsigned Opcode, Type *Src, Align Alignment,
++                                  unsigned AddressSpace,
++                                  TTI::TargetCostKind CostKind,
++                                  TTI::OperandValueInfo OpInfo,
++                                  const Instruction *I,
++                                  const Value *StoredValue) const;
+   bool supportsGather() const;
+   InstructionCost getGSVectorCost(unsigned Opcode, TTI::TargetCostKind CostKind,
+                                   Type *DataTy, const Value *Ptr,
+diff --git a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+index b3d57edfcd41b..72551bc80421c 100644
+--- a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
++++ b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+@@ -19447,10 +19447,23 @@ BoUpSLP::getEntryCost(const TreeEntry *E, ArrayRef<Value *> VectorizedVals,
+               Instruction::Store, VecTy, Factor, {}, BaseSI->getAlign(),
+               BaseSI->getPointerAddressSpace(), CostKind);
+         } else {
+-          TTI::OperandValueInfo OpInfo = TTI::getOperandInfo(E->getOperand(0));
+-          VecStCost = TTI->getMemoryOpCost(
+-              Instruction::Store, VecTy, BaseSI->getAlign(),
+-              BaseSI->getPointerAddressSpace(), CostKind, OpInfo);
++          ArrayRef<Value *> Values = E->getOperand(0);
++          TTI::OperandValueInfo OpInfo = TTI::getOperandInfo(Values);
++          // A target may be able to reuse parts of a split constant store.
++          // Supply the vector only when the lanes are already in memory order.
++          if (CostKind == TTI::TCK_RecipThroughput && E->isInOrder() &&
++              ScalarTy == OrigScalarTy && OpInfo.isConstant() &&
++              !OpInfo.isUniform() &&
++              ConstantDataVector::isElementTypeCompatible(ScalarTy)) {
++            Constant *C = ConstantVector::get(
++                to_vector(map_range(Values, CastTo<Constant>)));
++            VecStCost = TTI->getInstructionCost(
++                BaseSI, {C, BaseSI->getPointerOperand()}, CostKind);
++          } else {
++            VecStCost = TTI->getMemoryOpCost(
++                Instruction::Store, VecTy, BaseSI->getAlign(),
++                BaseSI->getPointerAddressSpace(), CostKind, OpInfo);
++          }
+         }
+       }
+       return VecStCost + CommonCost;
+diff --git a/llvm/test/Analysis/CostModel/X86/store-repeated-constant.ll b/llvm/test/Analysis/CostModel/X86/store-repeated-constant.ll
+new file mode 100644
+index 0000000000000..b15a58128cf77
+--- /dev/null
++++ b/llvm/test/Analysis/CostModel/X86/store-repeated-constant.ll
+@@ -0,0 +1,190 @@
++; NOTE: Assertions have been autogenerated by utils/update_analyze_test_checks.py UTC_ARGS: --version 4
++; RUN: opt < %s -passes='print<cost-model>' -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=x86-64-v2 2>&1 | FileCheck %s --check-prefixes=SSE
++; RUN: opt < %s -passes='print<cost-model>' -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=x86-64-v3 2>&1 | FileCheck %s --check-prefixes=AVX2
++; RUN: opt < %s -passes='print<cost-model>' -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=x86-64-v4 2>&1 | FileCheck %s --check-prefixes=AVX512
++; RUN: opt < %s -passes='print<cost-model>' -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=sandybridge 2>&1 | FileCheck %s --check-prefixes=AVX1
++
++; An SSE store of two identical pairs needs one load and two stores.
++define void @store_pairs(ptr %p) {
++; SSE-LABEL: 'store_pairs'
++; SSE-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i64> <i64 13, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 0, i64 13>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> splat (i64 13), ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX2-LABEL: 'store_pairs'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i64> <i64 13, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 0, i64 13>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> splat (i64 13), ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_pairs'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i64> <i64 13, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 0, i64 13>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> splat (i64 13), ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX1-LABEL: 'store_pairs'
++; AVX1-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i64> <i64 13, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 0, i64 13>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> splat (i64 13), ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store <2 x i64> <i64 13, i64 0>, ptr %p, align 8
++  store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++  store <4 x i64> <i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++  store <4 x i64> <i64 13, i64 0, i64 0, i64 13>, ptr %p, align 8
++  store <4 x i64> <i64 13, i64 13, i64 13, i64 13>, ptr %p, align 8
++  ret void
++}
++
++; Reuse is possible only if every part matches at the legalized width.
++define void @store_wide(ptr %p) {
++; SSE-LABEL: 'store_wide'
++; SSE-NEXT:  Cost Model: Found costs of RThru:5 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 19, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:16 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i64> <i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0, i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX2-LABEL: 'store_wide'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 19, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i64> <i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0, i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_wide'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 19, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i64> <i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0, i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX1-LABEL: 'store_wide'
++; AVX1-NEXT:  Cost Model: Found costs of RThru:6 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:6 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 19, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:16 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i64> <i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0, i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store <8 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++  store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++  store <8 x i64> <i64 13, i64 0, i64 17, i64 0, i64 13, i64 0, i64 19, i64 0>, ptr %p, align 8
++  store <16 x i64> <i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0, i64 13, i64 0, i64 17, i64 0, i64 19, i64 0, i64 23, i64 0>, ptr %p, align 8
++  ret void
++}
++
++; SSE uses three complete parts. AVX2 has a four-lane part and a tail.
++define void @store_six_lanes(ptr %p) {
++; SSE-LABEL: 'store_six_lanes'
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:6 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:6 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 17, i64 13, i64 0, i64 17>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX2-LABEL: 'store_six_lanes'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 17, i64 13, i64 0, i64 17>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_six_lanes'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 17, i64 13, i64 0, i64 17>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX1-LABEL: 'store_six_lanes'
++; AVX1-NEXT:  Cost Model: Found costs of RThru:7 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:7 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:7 CodeSize:1 Lat:1 SizeLat:1 for: store <6 x i64> <i64 13, i64 0, i64 17, i64 13, i64 0, i64 17>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++  store <6 x i64> <i64 13, i64 0, i64 13, i64 0, i64 17, i64 0>, ptr %p, align 8
++  store <6 x i64> <i64 13, i64 0, i64 17, i64 13, i64 0, i64 17>, ptr %p, align 8
++  ret void
++}
++
++; Compare the bit patterns, including the sign of zero.
++define void @store_fp(ptr %p) {
++; SSE-LABEL: 'store_fp'
++; SSE-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double 0.000000e+00>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double -0.000000e+00>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX2-LABEL: 'store_fp'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double 0.000000e+00>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double -0.000000e+00>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_fp'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double 0.000000e+00>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double -0.000000e+00>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX1-LABEL: 'store_fp'
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double 0.000000e+00>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double -0.000000e+00>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double 0.000000e+00>, ptr %p, align 8
++  store <4 x double> <double 1.300000e+01, double 0.000000e+00, double 1.300000e+01, double -0.000000e+00>, ptr %p, align 8
++  ret void
++}
++
++; Only fully defined constants with unchanged element types qualify.
++define void @store_other_types(ptr %p) {
++; SSE-LABEL: 'store_other_types'
++; SSE-NEXT:  Cost Model: Found costs of RThru:3 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i32> <i32 13, i32 0, i32 17, i32 0, i32 13, i32 0, i32 17, i32 0>, ptr %p, align 4
++; SSE-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 poison, i64 0, i64 13, i64 0, i64 poison, i64 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 undef>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i24> <i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0, i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0>, ptr %p, align 1
++; SSE-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i1> <i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true>, ptr %p, align 1
++; SSE-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i128> <i128 13, i128 0, i128 13, i128 0>, ptr %p, align 8
++; SSE-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX2-LABEL: 'store_other_types'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i32> <i32 13, i32 0, i32 17, i32 0, i32 13, i32 0, i32 17, i32 0>, ptr %p, align 4
++; AVX2-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 poison, i64 0, i64 13, i64 0, i64 poison, i64 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 undef>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i24> <i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0, i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0>, ptr %p, align 1
++; AVX2-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i1> <i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true>, ptr %p, align 1
++; AVX2-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i128> <i128 13, i128 0, i128 13, i128 0>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_other_types'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i32> <i32 13, i32 0, i32 17, i32 0, i32 13, i32 0, i32 17, i32 0>, ptr %p, align 4
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 poison, i64 0, i64 13, i64 0, i64 poison, i64 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 undef>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:20 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i24> <i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0, i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0>, ptr %p, align 1
++; AVX512-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i1> <i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true>, ptr %p, align 1
++; AVX512-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i128> <i128 13, i128 0, i128 13, i128 0>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX1-LABEL: 'store_other_types'
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i32> <i32 13, i32 0, i32 17, i32 0, i32 13, i32 0, i32 17, i32 0>, ptr %p, align 4
++; AVX1-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 13, i64 0, i64 poison, i64 0, i64 13, i64 0, i64 poison, i64 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i64> <i64 13, i64 0, i64 13, i64 undef>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i24> <i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0, i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0>, ptr %p, align 1
++; AVX1-NEXT:  Cost Model: Found costs of RThru:4 CodeSize:1 Lat:1 SizeLat:1 for: store <16 x i1> <i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true, i1 false, i1 true>, ptr %p, align 1
++; AVX1-NEXT:  Cost Model: Found costs of RThru:8 CodeSize:1 Lat:1 SizeLat:1 for: store <4 x i128> <i128 13, i128 0, i128 13, i128 0>, ptr %p, align 8
++; AVX1-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store <8 x i32> <i32 13, i32 0, i32 17, i32 0, i32 13, i32 0, i32 17, i32 0>, ptr %p, align 4
++  store <8 x i64> <i64 13, i64 0, i64 poison, i64 0, i64 13, i64 0, i64 poison, i64 0>, ptr %p, align 8
++  store <4 x i64> <i64 13, i64 0, i64 13, i64 undef>, ptr %p, align 8
++  store <16 x i24> <i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0, i24 13, i24 0, i24 17, i24 0, i24 19, i24 0, i24 23, i24 0>, ptr %p, align 1
++  store <16 x i1> <i1 0, i1 1, i1 0, i1 1, i1 0, i1 1, i1 0, i1 1, i1 0, i1 1, i1 0, i1 1, i1 0, i1 1, i1 0, i1 1>, ptr %p, align 1
++  store <4 x i128> <i128 13, i128 0, i128 13, i128 0>, ptr %p, align 8
++  ret void
++}
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/revec-store-repeated-constant.ll b/llvm/test/Transforms/SLPVectorizer/X86/revec-store-repeated-constant.ll
+new file mode 100644
+index 0000000000000..fa4c86304ce51
+--- /dev/null
++++ b/llvm/test/Transforms/SLPVectorizer/X86/revec-store-repeated-constant.ll
+@@ -0,0 +1,12 @@
++; RUN: opt -mtriple=x86_64-- -mcpu=x86-64-v2 -passes=slp-vectorizer -slp-revec \
++; RUN:     -slp-max-reg-size=512 -verify-each -pass-remarks=slp-vectorizer -disable-output < %s 2>&1 | FileCheck %s
++
++; Each original vector costs one load and two stores. The combined vector
++; costs one load and four stores, so the saving is 6 - 5 = 1.
++; CHECK: Stores SLP vectorized with cost -1
++define void @revec_repeated_pairs(ptr %p) {
++  store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p, align 8
++  %p1 = getelementptr <4 x i64>, ptr %p, i64 1
++  store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr %p1, align 8
++  ret void
++}
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/store-repeated-constant.ll b/llvm/test/Transforms/SLPVectorizer/X86/store-repeated-constant.ll
+new file mode 100644
+index 0000000000000..4356a3e56f923
+--- /dev/null
++++ b/llvm/test/Transforms/SLPVectorizer/X86/store-repeated-constant.ll
+@@ -0,0 +1,133 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --scrub-attributes --check-globals none --version 6
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -verify-each -mcpu=x86-64-v2 | FileCheck %s --check-prefix=SSE
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -verify-each -mcpu=x86-64-v3 | FileCheck %s --check-prefix=AVX
++
++; A repeated pair breaks the tie with four scalar stores on SSE.
++define void @repeated_pair(ptr %p) {
++; SSE-LABEL: define void @repeated_pair(
++; SSE-SAME: ptr [[P:%.*]]) #[[ATTR0:[0-9]+]] {
++; SSE-NEXT:    store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr [[P]], align 8
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: define void @repeated_pair(
++; AVX-SAME: ptr [[P:%.*]]) #[[ATTR0:[0-9]+]] {
++; AVX-NEXT:    store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr [[P]], align 8
++; AVX-NEXT:    ret void
++;
++  store i64 13, ptr %p, align 8
++  %p1 = getelementptr i64, ptr %p, i64 1
++  store i64 0, ptr %p1, align 8
++  %p2 = getelementptr i64, ptr %p, i64 2
++  store i64 13, ptr %p2, align 8
++  %p3 = getelementptr i64, ptr %p, i64 3
++  store i64 0, ptr %p3, align 8
++  ret void
++}
++
++define void @different_pairs(ptr %p) {
++; SSE-LABEL: define void @different_pairs(
++; SSE-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; SSE-NEXT:    store i64 13, ptr [[P]], align 8
++; SSE-NEXT:    [[P1:%.*]] = getelementptr i64, ptr [[P]], i64 1
++; SSE-NEXT:    store i64 0, ptr [[P1]], align 8
++; SSE-NEXT:    [[P2:%.*]] = getelementptr i64, ptr [[P]], i64 2
++; SSE-NEXT:    store i64 17, ptr [[P2]], align 8
++; SSE-NEXT:    [[P3:%.*]] = getelementptr i64, ptr [[P]], i64 3
++; SSE-NEXT:    store i64 0, ptr [[P3]], align 8
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: define void @different_pairs(
++; AVX-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; AVX-NEXT:    store <4 x i64> <i64 13, i64 0, i64 17, i64 0>, ptr [[P]], align 8
++; AVX-NEXT:    ret void
++;
++  store i64 13, ptr %p, align 8
++  %p1 = getelementptr i64, ptr %p, i64 1
++  store i64 0, ptr %p1, align 8
++  %p2 = getelementptr i64, ptr %p, i64 2
++  store i64 17, ptr %p2, align 8
++  %p3 = getelementptr i64, ptr %p, i64 3
++  store i64 0, ptr %p3, align 8
++  ret void
++}
++
++; The stores repeat in address order.
++define void @scrambled_repeated_pair(ptr %p) {
++; SSE-LABEL: define void @scrambled_repeated_pair(
++; SSE-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; SSE-NEXT:    store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr [[P]], align 8
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: define void @scrambled_repeated_pair(
++; AVX-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; AVX-NEXT:    store <4 x i64> <i64 13, i64 0, i64 13, i64 0>, ptr [[P]], align 8
++; AVX-NEXT:    ret void
++;
++  %p2 = getelementptr i64, ptr %p, i64 2
++  store i64 13, ptr %p2, align 8
++  store i64 13, ptr %p, align 8
++  %p3 = getelementptr i64, ptr %p, i64 3
++  store i64 0, ptr %p3, align 8
++  %p1 = getelementptr i64, ptr %p, i64 1
++  store i64 0, ptr %p1, align 8
++  ret void
++}
++
++; The stores repeat only in instruction order.
++define void @scrambled_different_pairs(ptr %p) {
++; SSE-LABEL: define void @scrambled_different_pairs(
++; SSE-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; SSE-NEXT:    store i64 13, ptr [[P]], align 8
++; SSE-NEXT:    [[P2:%.*]] = getelementptr i64, ptr [[P]], i64 2
++; SSE-NEXT:    store i64 0, ptr [[P2]], align 8
++; SSE-NEXT:    [[P1:%.*]] = getelementptr i64, ptr [[P]], i64 1
++; SSE-NEXT:    store i64 13, ptr [[P1]], align 8
++; SSE-NEXT:    [[P3:%.*]] = getelementptr i64, ptr [[P]], i64 3
++; SSE-NEXT:    store i64 0, ptr [[P3]], align 8
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: define void @scrambled_different_pairs(
++; AVX-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; AVX-NEXT:    store <4 x i64> <i64 13, i64 13, i64 0, i64 0>, ptr [[P]], align 8
++; AVX-NEXT:    ret void
++;
++  store i64 13, ptr %p, align 8
++  %p2 = getelementptr i64, ptr %p, i64 2
++  store i64 0, ptr %p2, align 8
++  %p1 = getelementptr i64, ptr %p, i64 1
++  store i64 13, ptr %p1, align 8
++  %p3 = getelementptr i64, ptr %p, i64 3
++  store i64 0, ptr %p3, align 8
++  ret void
++}
++
++; Separate stores still pay for their own constants.
++define void @separate_pairs(ptr noalias %p, ptr noalias %q) {
++; SSE-LABEL: define void @separate_pairs(
++; SSE-SAME: ptr noalias [[P:%.*]], ptr noalias [[Q:%.*]]) #[[ATTR0]] {
++; SSE-NEXT:    store i64 13, ptr [[P]], align 8
++; SSE-NEXT:    [[P1:%.*]] = getelementptr i64, ptr [[P]], i64 1
++; SSE-NEXT:    store i64 0, ptr [[P1]], align 8
++; SSE-NEXT:    store i64 13, ptr [[Q]], align 8
++; SSE-NEXT:    [[Q1:%.*]] = getelementptr i64, ptr [[Q]], i64 1
++; SSE-NEXT:    store i64 0, ptr [[Q1]], align 8
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: define void @separate_pairs(
++; AVX-SAME: ptr noalias [[P:%.*]], ptr noalias [[Q:%.*]]) #[[ATTR0]] {
++; AVX-NEXT:    store i64 13, ptr [[P]], align 8
++; AVX-NEXT:    [[P1:%.*]] = getelementptr i64, ptr [[P]], i64 1
++; AVX-NEXT:    store i64 0, ptr [[P1]], align 8
++; AVX-NEXT:    store i64 13, ptr [[Q]], align 8
++; AVX-NEXT:    [[Q1:%.*]] = getelementptr i64, ptr [[Q]], i64 1
++; AVX-NEXT:    store i64 0, ptr [[Q1]], align 8
++; AVX-NEXT:    ret void
++;
++  store i64 13, ptr %p, align 8
++  %p1 = getelementptr i64, ptr %p, i64 1
++  store i64 0, ptr %p1, align 8
++  store i64 13, ptr %q, align 8
++  %q1 = getelementptr i64, ptr %q, i64 1
++  store i64 0, ptr %q1, align 8
++  ret void
++}
+diff --git a/llvm/unittests/Analysis/CMakeLists.txt b/llvm/unittests/Analysis/CMakeLists.txt
+index 43ad72b7bfa6d..a75056e0e7a68 100644
+--- a/llvm/unittests/Analysis/CMakeLists.txt
++++ b/llvm/unittests/Analysis/CMakeLists.txt
+@@ -54,6 +54,7 @@ set(ANALYSIS_TEST_SOURCES
+   ScalarEvolutionTest.cpp
+   SparsePropagation.cpp
+   TargetLibraryInfoTest.cpp
++  TargetTransformInfoTest.cpp
+   TensorSpecTest.cpp
+   TBAATest.cpp
+   UnrollAnalyzerTest.cpp
+diff --git a/llvm/unittests/Analysis/TargetTransformInfoTest.cpp b/llvm/unittests/Analysis/TargetTransformInfoTest.cpp
+new file mode 100644
+index 0000000000000..a125c05e5ad69
+--- /dev/null
++++ b/llvm/unittests/Analysis/TargetTransformInfoTest.cpp
+@@ -0,0 +1,50 @@
++//===- TargetTransformInfoTest.cpp ----------------------------------------===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++
++#include "llvm/Analysis/TargetTransformInfoImpl.h"
++#include "llvm/IR/IRBuilder.h"
++#include "llvm/IR/Module.h"
++#include "gtest/gtest.h"
++
++using namespace llvm;
++
++namespace {
++struct StoreCostTTI : TargetTransformInfoImplCRTPBase<StoreCostTTI> {
++  explicit StoreCostTTI(const DataLayout &DL)
++      : TargetTransformInfoImplCRTPBase(DL) {}
++
++  mutable const Instruction *Context = nullptr;
++
++  InstructionCost getMemoryOpCost(unsigned Opcode, Type *Ty, Align Alignment,
++                                  unsigned AddressSpace, TTI::TargetCostKind,
++                                  TTI::OperandValueInfo,
++                                  const Instruction *I) const override {
++    Context = I;
++    return TTI::TCC_Basic;
++  }
++};
++} // namespace
++
++TEST(TargetTransformInfoTest, StoreWithReplacementOperand) {
++  LLVMContext Ctx;
++  Module M("test", Ctx);
++  IRBuilder<> B(M);
++  StoreCostTTI T(M.getDataLayout());
++  auto *Ptr = ConstantPointerNull::get(B.getPtrTy());
++  std::unique_ptr<Instruction, ValueDeleter> SI(
++      B.CreateAlignedStore(B.getInt32(1), Ptr, Align(4)));
++
++  constexpr auto Kind = TargetTransformInfo::TCK_RecipThroughput;
++  T.getInstructionCost(SI.get(), {B.getInt32(2), Ptr}, Kind);
++  EXPECT_EQ(SI.get(), T.Context);
++
++  // A scalar store is not a valid context for the proposed vector store.
++  auto *Vec = Constant::getNullValue(FixedVectorType::get(B.getInt32Ty(), 4));
++  T.getInstructionCost(SI.get(), {Vec, Ptr}, Kind);
++  EXPECT_EQ(nullptr, T.Context);
++}

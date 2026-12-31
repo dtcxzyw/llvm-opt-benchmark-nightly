@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.g, %.thread720
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(480) %3, i8 0, i64 480, i1 false)
   %i.bd = load ptr, ptr %0, align 8, !tbaa !20    ; 2 uses
-  %i.be = getelementptr [480 x i8], ptr %i.bd, i64 %indvars.iv1561 ; 247 uses
+  %i.be = getelementptr [480 x i8], ptr %i.bd, i64 %indvars.iv1561 ; 242 uses
   %.not523 = icmp eq i64 %indvars.iv1561, 0       ; 63 uses
   %i.bf = getelementptr i8, ptr %i.be, i64 -480
   %i.bg = select i1 %.not523, ptr %3, ptr %i.bf   ; 2 uses
@@ -608,7 +608,7 @@ bb.fg:                                            ; preds = %bb.ff
 bb.fh:                                            ; preds = %bb.fg, %bb.ff
   %i.acb = phi i1 [ true, %bb.ff ], [ %i.aca, %bb.fg ]
   %i.acc = select i1 %i.abv, i1 %i.acb, i1 false
-  %i.acd = getelementptr inbounds nuw i8, ptr %i.be, i64 184 ; 2 uses
+  %i.acd = getelementptr inbounds nuw i8, ptr %i.be, i64 184
   %i.ace = load i64, ptr %i.acd, align 8, !tbaa !50
   %i.acf = icmp eq i64 %i.ace, 0
   br i1 %i.acf, label %bb.fj, label %bb.fi
@@ -664,12 +664,7 @@ bb.fn:                                            ; preds = %bb.fm, %bb.fl
 bb.fo:                                            ; preds = %bb.fn
   %i.adc = getelementptr inbounds nuw i8, ptr %i.be, i64 232 ; 2 uses
   %.sroa.7.sroa.0.0.copyload = load <2 x i64>, ptr %i.adc, align 8, !tbaa !30
-  store i64 0, ptr %i.abs, align 8, !tbaa !30
-  %.sroa.2.0..sroa_idx.242 = getelementptr inbounds nuw i8, ptr %i.be, i64 176
-  store i64 1, ptr %.sroa.2.0..sroa_idx.242, align 8, !tbaa !30
-  store i64 0, ptr %i.acd, align 8, !tbaa !30
-  %.sroa.2.0..sroa_idx.1.2 = getelementptr inbounds nuw i8, ptr %i.be, i64 192
-  store i64 1, ptr %.sroa.2.0..sroa_idx.1.2, align 8, !tbaa !30
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.abs, align 8, !tbaa !30
   store i64 1, ptr %i.acl, align 8, !tbaa !30
   %.sroa.2.0..sroa_idx.2.2 = getelementptr inbounds nuw i8, ptr %i.be, i64 208
   store i64 1, ptr %.sroa.2.0..sroa_idx.2.2, align 8, !tbaa !30
@@ -762,16 +757,10 @@ bb.fx:                                            ; preds = %bb.fw, %bb.fv
 .thread:                                          ; preds = %bb.fx
   %i.aer = getelementptr inbounds nuw i8, ptr %i.be, i64 248
   %i.aes = getelementptr inbounds nuw i8, ptr %i.be, i64 320
-  %13 = getelementptr inbounds nuw i8, ptr %i.be, i64 264
   %i.aet = getelementptr inbounds nuw i8, ptr %i.be, i64 280
   %i.aeu = getelementptr inbounds nuw i8, ptr %i.be, i64 312 ; 2 uses
   %.sroa.8.sroa.0.0.copyload = load <2 x i64>, ptr %i.aeu, align 8, !tbaa !30
-  store i64 0, ptr %i.aer, align 8, !tbaa !30
-  %.sroa.2.0..sroa_idx.343 = getelementptr inbounds nuw i8, ptr %i.be, i64 256
-  store i64 1, ptr %.sroa.2.0..sroa_idx.343, align 8, !tbaa !30
-  store i64 0, ptr %13, align 8, !tbaa !30
-  %.sroa.2.0..sroa_idx.1.3 = getelementptr inbounds nuw i8, ptr %i.be, i64 272
-  store i64 1, ptr %.sroa.2.0..sroa_idx.1.3, align 8, !tbaa !30
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.aer, align 8, !tbaa !30
   store i64 0, ptr %i.aet, align 8, !tbaa !30
   %.sroa.2.0..sroa_idx.2.3 = getelementptr inbounds nuw i8, ptr %i.be, i64 288
   store i64 1, ptr %.sroa.2.0..sroa_idx.2.3, align 8, !tbaa !30

@@ -205,9 +205,9 @@ _RINvMs0_NtNtCsgNwXemyrBWj_12clap_builder7builder7commandNtB6_7Command13help_tem
   %i.k = alloca [24 x i8], align 8                ; 6 uses
   %i.l = alloca [640 x i8], align 8               ; 53 uses
   %i.m = alloca [24 x i8], align 8                ; 6 uses
-  %i.n = alloca [640 x i8], align 8               ; 61 uses
+  %i.n = alloca [640 x i8], align 8               ; 58 uses
   %i.o = alloca [24 x i8], align 8                ; 6 uses
-  %i.p = alloca [640 x i8], align 8               ; 61 uses
+  %i.p = alloca [640 x i8], align 8               ; 58 uses
   %i.q = alloca [24 x i8], align 8                ; 6 uses
   %i.r = alloca [640 x i8], align 8               ; 57 uses
   %i.s = alloca [640 x i8], align 8               ; 53 uses
@@ -610,13 +610,7 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCsgNwXemyrBW
   store i64 1, ptr %i.fa, align 8, !noalias !3487
   store i64 0, ptr %i.p, align 8, !alias.scope !3488
   %.sroa.22218.0..sroa_idx2219 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
-  store i64 1, ptr %.sroa.22218.0..sroa_idx2219, align 8, !alias.scope !3488
-  %.sroa.32221.0..sroa_idx2222 = getelementptr inbounds nuw i8, ptr %i.p, i64 24
-  store i64 0, ptr %.sroa.32221.0..sroa_idx2222, align 8, !alias.scope !3488
-  %.sroa.42224.0..sroa_idx2225 = getelementptr inbounds nuw i8, ptr %i.p, i64 32
-  store i64 1, ptr %.sroa.42224.0..sroa_idx2225, align 8, !alias.scope !3488
-  %.sroa.52227.0..sroa_idx2228 = getelementptr inbounds nuw i8, ptr %i.p, i64 40
-  store i64 0, ptr %.sroa.52227.0..sroa_idx2228, align 8, !alias.scope !3488
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %.sroa.22218.0..sroa_idx2219, align 8, !alias.scope !3488
   %.sroa.52227.sroa.0.sroa.3.0..sroa.52227.0..sroa_idx2228.sroa_idx = getelementptr inbounds nuw i8, ptr %i.p, i64 56
   store i64 0, ptr %.sroa.52227.sroa.0.sroa.3.0..sroa.52227.0..sroa_idx2228.sroa_idx, align 8, !alias.scope !3488
   %.sroa.52227.sroa.0.sroa.5.0..sroa.52227.0..sroa_idx2228.sroa_idx = getelementptr inbounds nuw i8, ptr %i.p, i64 80
@@ -766,13 +760,7 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCsgNwXemyrBW
   store i64 1, ptr %i.fg, align 8, !noalias !3498
   store i64 0, ptr %i.n, align 8, !alias.scope !3499
   %.sroa.22333.0..sroa_idx2334 = getelementptr inbounds nuw i8, ptr %i.n, i64 16
-  store i64 1, ptr %.sroa.22333.0..sroa_idx2334, align 8, !alias.scope !3499
-  %.sroa.32336.0..sroa_idx2337 = getelementptr inbounds nuw i8, ptr %i.n, i64 24
-  store i64 0, ptr %.sroa.32336.0..sroa_idx2337, align 8, !alias.scope !3499
-  %.sroa.42339.0..sroa_idx2340 = getelementptr inbounds nuw i8, ptr %i.n, i64 32
-  store i64 1, ptr %.sroa.42339.0..sroa_idx2340, align 8, !alias.scope !3499
-  %.sroa.52342.0..sroa_idx2343 = getelementptr inbounds nuw i8, ptr %i.n, i64 40
-  store i64 0, ptr %.sroa.52342.0..sroa_idx2343, align 8, !alias.scope !3499
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %.sroa.22333.0..sroa_idx2334, align 8, !alias.scope !3499
   %.sroa.52342.sroa.0.sroa.3.0..sroa.52342.0..sroa_idx2343.sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 56
   store i64 0, ptr %.sroa.52342.sroa.0.sroa.3.0..sroa.52342.0..sroa_idx2343.sroa_idx, align 8, !alias.scope !3499
   %.sroa.52342.sroa.0.sroa.5.0..sroa.52342.0..sroa_idx2343.sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 80

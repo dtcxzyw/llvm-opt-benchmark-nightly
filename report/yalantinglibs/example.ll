@@ -205,8 +205,8 @@ bb.a:
   %5 = alloca %"class.std::allocator.179", align 1 ; 3 uses
   %6 = alloca %"class.std::shared_ptr.3982", align 16 ; 8 uses
   %7 = alloca %"class.coro_io::load_balancer", align 8 ; 7 uses
-  %8 = alloca %"struct.coro_io::load_balancer<cinatra::coro_http_client>::load_balancer_config", align 16 ; 36 uses
-  %9 = alloca %"struct.coro_io::client_pool<cinatra::coro_http_client>::pool_config", align 16 ; 35 uses
+  %8 = alloca %"struct.coro_io::load_balancer<cinatra::coro_http_client>::load_balancer_config", align 16 ; 33 uses
+  %9 = alloca %"struct.coro_io::client_pool<cinatra::coro_http_client>::pool_config", align 16 ; 32 uses
   %10 = alloca %class.anon.4040, align 16         ; 9 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %12 = alloca %class.anon.4040, align 16         ; 5 uses
@@ -236,14 +236,8 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #45
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #45
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %8, align 16, !tbaa !486
-  %13 = getelementptr inbounds nuw i8, ptr %8, i64 16
-  store i64 1000, ptr %13, align 16, !tbaa !861
-  %14 = getelementptr inbounds nuw i8, ptr %8, i64 24
-  store i64 30000, ptr %14, align 8, !tbaa !861
-  %15 = getelementptr inbounds nuw i8, ptr %8, i64 32
-  store i64 1000, ptr %15, align 16, !tbaa !861
-  %i.g = getelementptr inbounds nuw i8, ptr %8, i64 40
-  store i64 30000, ptr %i.g, align 8, !tbaa !861
+  %i.g = getelementptr inbounds nuw i8, ptr %8, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.g, align 16, !tbaa !861
   %i.h = getelementptr inbounds nuw i8, ptr %8, i64 48
   %i.i = getelementptr inbounds nuw i8, ptr %8, i64 56
   store i8 0, ptr %i.i, align 8, !tbaa !863
@@ -299,14 +293,8 @@ bb.e:                                             ; preds = %bb.a
   store i32 %3, ptr %i.ah, align 16, !tbaa !876
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #45
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %9, align 16, !tbaa !486
-  %16 = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store i64 1000, ptr %16, align 16, !tbaa !861
-  %17 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  store i64 30000, ptr %17, align 8, !tbaa !861
-  %18 = getelementptr inbounds nuw i8, ptr %9, i64 32
-  store i64 1000, ptr %18, align 16, !tbaa !861
-  %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 40
-  store i64 30000, ptr %i.ai, align 8, !tbaa !861
+  %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.ai, align 16, !tbaa !861
   %i.aj = getelementptr inbounds nuw i8, ptr %9, i64 48 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %9, i64 56
   store i8 0, ptr %i.ak, align 8, !tbaa !863
@@ -709,8 +697,8 @@ bb.a:
   %5 = alloca %"class.std::allocator.179", align 1 ; 3 uses
   %6 = alloca %"class.std::shared_ptr.3982", align 16 ; 8 uses
   %7 = alloca %"class.coro_io::load_balancer", align 8 ; 7 uses
-  %8 = alloca %"struct.coro_io::load_balancer<cinatra::coro_http_client>::load_balancer_config", align 16 ; 36 uses
-  %9 = alloca %"struct.coro_io::client_pool<cinatra::coro_http_client>::pool_config", align 16 ; 35 uses
+  %8 = alloca %"struct.coro_io::load_balancer<cinatra::coro_http_client>::load_balancer_config", align 16 ; 33 uses
+  %9 = alloca %"struct.coro_io::client_pool<cinatra::coro_http_client>::pool_config", align 16 ; 32 uses
   %10 = alloca %class.anon.4380, align 16         ; 9 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %12 = alloca %class.anon.4380, align 16         ; 5 uses
@@ -740,14 +728,8 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #45
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #45
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %8, align 16, !tbaa !486
-  %13 = getelementptr inbounds nuw i8, ptr %8, i64 16
-  store i64 1000, ptr %13, align 16, !tbaa !861
-  %14 = getelementptr inbounds nuw i8, ptr %8, i64 24
-  store i64 30000, ptr %14, align 8, !tbaa !861
-  %15 = getelementptr inbounds nuw i8, ptr %8, i64 32
-  store i64 1000, ptr %15, align 16, !tbaa !861
-  %i.g = getelementptr inbounds nuw i8, ptr %8, i64 40
-  store i64 30000, ptr %i.g, align 8, !tbaa !861
+  %i.g = getelementptr inbounds nuw i8, ptr %8, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.g, align 16, !tbaa !861
   %i.h = getelementptr inbounds nuw i8, ptr %8, i64 48
   %i.i = getelementptr inbounds nuw i8, ptr %8, i64 56
   store i8 0, ptr %i.i, align 8, !tbaa !863
@@ -803,14 +785,8 @@ bb.e:                                             ; preds = %bb.a
   store i32 %3, ptr %i.ah, align 16, !tbaa !876
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #45
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %9, align 16, !tbaa !486
-  %16 = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store i64 1000, ptr %16, align 16, !tbaa !861
-  %17 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  store i64 30000, ptr %17, align 8, !tbaa !861
-  %18 = getelementptr inbounds nuw i8, ptr %9, i64 32
-  store i64 1000, ptr %18, align 16, !tbaa !861
-  %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 40
-  store i64 30000, ptr %i.ai, align 8, !tbaa !861
+  %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.ai, align 16, !tbaa !861
   %i.aj = getelementptr inbounds nuw i8, ptr %9, i64 48 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %9, i64 56
   store i8 0, ptr %i.ak, align 8, !tbaa !863
@@ -1213,13 +1189,7 @@ define linkonce_odr dso_local void @_ZN7coro_io13load_balancerIN7cinatra16coro_h
 bb.a:
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %0, align 8, !tbaa !486
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 1000, ptr %i.a, align 8, !tbaa !861
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 30000, ptr %5, align 8, !tbaa !861
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 1000, ptr %6, align 8, !tbaa !861
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 30000, ptr %7, align 8, !tbaa !861
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.a, align 8, !tbaa !861
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i8 0, ptr %i.b, align 8, !tbaa !863
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 72

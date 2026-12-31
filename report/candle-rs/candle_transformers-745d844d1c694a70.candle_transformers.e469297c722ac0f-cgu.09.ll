@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca [48 x i8], align 8                ; 17 uses
   %i.d = alloca [80 x i8], align 8                ; 15 uses
   %i.e = alloca [80 x i8], align 8                ; 15 uses
-  %i.f = alloca [48 x i8], align 8                ; 18 uses
+  %i.f = alloca [48 x i8], align 8                ; 15 uses
   %i.g = alloca [32 x i8], align 8                ; 7 uses
   %i.h = alloca [80 x i8], align 8                ; 7 uses
   %i.i = alloca [80 x i8], align 16               ; 10 uses
@@ -324,9 +324,6 @@ bb.m:                                             ; preds = %bb.l
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit142: ; preds = %bb.k, %bb.l
   store ptr %i.aa, ptr %i.j, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 3 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 24 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.f, i64 32 ; 3 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.f, i64 40 ; 3 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 4 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 3 uses
@@ -338,10 +335,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   %i.ao = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   store i64 %.sroa.066.0.copyload, ptr %i.f, align 8
-  store i64 28, ptr %i.af, align 8
-  store i64 2, ptr %3, align 8
-  store i64 28, ptr %4, align 8
-  store i64 2, ptr %5, align 8
+  store <4 x i64> <i64 28, i64 2, i64 28, i64 2>, ptr %i.af, align 8
   store i64 %.sroa.568.0.copyload, ptr %i.ag, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @_RINvMs1_NtCsltEA4u8Pgfu_11candle_core6tensorNtB6_6Tensor7reshapeRAjj6_ECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.j, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.f)
@@ -532,10 +526,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   store i64 %i.bp, ptr %i.f, align 8
-  store i64 14, ptr %i.af, align 8
-  store i64 2, ptr %3, align 8
-  store i64 14, ptr %4, align 8
-  store i64 2, ptr %5, align 8
+  store <4 x i64> <i64 14, i64 2, i64 14, i64 2>, ptr %i.af, align 8
   store i64 %.sroa.568.0.copyload, ptr %i.ag, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @_RINvMs1_NtCsltEA4u8Pgfu_11candle_core6tensorNtB6_6Tensor7reshapeRAjj6_ECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.j, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.f)
@@ -630,10 +621,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6T
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   store i64 %i.cf, ptr %i.f, align 8
-  store i64 7, ptr %i.af, align 8
-  store i64 2, ptr %3, align 8
-  store i64 7, ptr %4, align 8
-  store i64 2, ptr %5, align 8
+  store <4 x i64> <i64 7, i64 2, i64 7, i64 2>, ptr %i.af, align 8
   store i64 %.sroa.568.0.copyload, ptr %i.ag, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @_RINvMs1_NtCsltEA4u8Pgfu_11candle_core6tensorNtB6_6Tensor7reshapeRAjj6_ECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.j, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.f)

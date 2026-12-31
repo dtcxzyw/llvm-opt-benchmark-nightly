@@ -204,13 +204,10 @@ bb.an:                                            ; preds = %bb.al, %bb.am, %bb.
   %i.ej = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   store i64 %i.ei, ptr %i.ej, align 8
   %i.ek = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
-  store i64 -1, ptr %i.ek, align 8
-  %i.el = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 4 uses
-  store i64 0, ptr %i.el, align 8
-  %i.em = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 4 uses
-  store i64 -1, ptr %i.em, align 8
-  %i.en = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 5 uses
-  store i64 0, ptr %i.en, align 8
+  %i.el = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 3 uses
+  %i.em = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 3 uses
+  %i.en = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 4 uses
+  store <4 x i64> <i64 -1, i64 0, i64 -1, i64 0>, ptr %i.ek, align 8
   %i.eo = load i64, ptr %i.cx, align 8
   %i.ep = add i64 %i.dz, 4095
   %i.eq = add i64 %i.ep, %i.eo

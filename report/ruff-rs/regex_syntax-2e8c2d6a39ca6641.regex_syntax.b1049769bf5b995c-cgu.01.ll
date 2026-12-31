@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.m = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.i unwind label %bb.k       ; 10 uses
+          to label %bb.i unwind label %bb.k       ; 7 uses
 
 bb.e:                                             ; preds = %.noexc5, %.noexc, %bb.c
   %i.n = landingpad { ptr, i32 }
@@ -249,13 +249,7 @@ bb.h:                                             ; preds = %bb.k, %bb.e
   unreachable
 
 bb.i:                                             ; preds = %bb.d
-  store i64 1, ptr %i.m, align 8
-  %.sroa.2.0..sroa_idx1.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i, align 8
-  %.sroa.3.0..sroa_idx2.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i, align 8
-  %.sroa.4.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.m, align 8
   %.sroa.5.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i, align 8
   %.sroa.6.0..sroa_idx5.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 40
@@ -658,7 +652,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.d = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.f unwind label %bb.e       ; 10 uses
+          to label %bb.f unwind label %bb.e       ; 7 uses
 
 bb.e:                                             ; preds = %bb.d, %bb.f
   %i.e = landingpad { ptr, i32 }
@@ -667,13 +661,7 @@ bb.e:                                             ; preds = %bb.d, %bb.f
           to label %bb.b unwind label %bb.h
 
 bb.f:                                             ; preds = %bb.d
-  store i64 1, ptr %i.d, align 8
-  %.sroa.2.0..sroa_idx1.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i, align 8
-  %.sroa.3.0..sroa_idx2.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i, align 8
-  %.sroa.4.0..sroa_idx3.i = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.d, align 8
   %.sroa.5.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i, align 8
   %.sroa.6.0..sroa_idx5.i = getelementptr inbounds nuw i8, ptr %i.d, i64 40
@@ -821,7 +809,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   %i.aa = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %.critedge unwind label %bb.b  ; 10 uses
+          to label %.critedge unwind label %bb.b  ; 7 uses
 
 bb.m:                                             ; preds = %bb.o, %bb.i
   %i.ab = invoke align 8 ptr @_RNvMso_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_10Properties10repetition(ptr nonnull align 8 %1)
@@ -856,13 +844,7 @@ bb.s:                                             ; preds = %bb.p, %.critedge
   br label %bb.r
 
 .critedge:                                        ; preds = %bb.l
-  store i64 1, ptr %i.aa, align 8
-  %.sroa.2.0..sroa_idx1.i.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i, align 8
-  %.sroa.3.0..sroa_idx2.i.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i, align 8
-  %.sroa.4.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.aa, align 8
   %.sroa.5.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i, align 8
   %.sroa.6.0..sroa_idx5.i.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 40
@@ -1265,14 +1247,8 @@ bb.o:                                             ; preds = %bb.h
 ; Function Attrs: inlinehint nonlazybind uwtable
 define hidden void @_RNvMs3_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_3Hir4lookB7_(ptr nofree writeonly sret([48 x i8]) align 8 captures(none) initializes((0, 12), (40, 48)) %0, i32 %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !94 {
 bb.a:
-  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 12 uses
-  store i64 1, ptr %i.a, align 8
-  %.sroa.2.0..sroa_idx1.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i, align 8
-  %.sroa.3.0..sroa_idx2.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i, align 8
-  %.sroa.4.0..sroa_idx3.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i, align 8
+  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 9 uses
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.a, align 8
   %.sroa.5.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i, align 8
   %.sroa.6.0..sroa_idx5.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40
@@ -1420,14 +1396,8 @@ bb.q:                                             ; preds = %.body
 ; Function Attrs: inlinehint nonlazybind uwtable
 define hidden void @_RNvMs3_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_3Hir5emptyB7_(ptr nofree writeonly sret([48 x i8]) align 8 captures(none) initializes((0, 8), (40, 48)) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !99 {
 bb.a:
-  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 10 uses
-  store i64 1, ptr %i.a, align 8
-  %.sroa.2.0..sroa_idx1.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i, align 8
-  %.sroa.3.0..sroa_idx2.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i, align 8
-  %.sroa.4.0..sroa_idx3.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i, align 8
+  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 7 uses
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.a, align 8
   %.sroa.5.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i, align 8
   %.sroa.6.0..sroa_idx5.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40
@@ -1589,16 +1559,10 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.n
   %i.bo = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %_RNvMs3_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_3Hir5emptyB7_.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 10 uses
+          to label %_RNvMs3_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_3Hir5emptyB7_.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 7 uses
 
 _RNvMs3_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_3Hir5emptyB7_.exit: ; preds = %bb.p
-  store i64 1, ptr %i.bo, align 8
-  %.sroa.2.0..sroa_idx1.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i, align 8
-  %.sroa.3.0..sroa_idx2.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i, align 8
-  %.sroa.4.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.bo, align 8
   %.sroa.5.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i, align 8
   %.sroa.6.0..sroa_idx5.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 40
@@ -1635,13 +1599,10 @@ bb.t:                                             ; preds = %bb.r
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
-  store i64 1, ptr %i.l, align 8
-  %i.bu = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 3 uses
-  store i64 0, ptr %i.bu, align 8
-  %i.bv = getelementptr inbounds nuw i8, ptr %i.l, i64 16 ; 4 uses
-  store i64 1, ptr %i.bv, align 8
-  %i.bw = getelementptr inbounds nuw i8, ptr %i.l, i64 24 ; 3 uses
-  store i64 0, ptr %i.bw, align 8
+  %i.bu = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %i.l, i64 16 ; 3 uses
+  %i.bw = getelementptr inbounds nuw i8, ptr %i.l, i64 24 ; 2 uses
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.l, align 8
   %i.bx = getelementptr inbounds nuw i8, ptr %i.l, i64 56 ; 3 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.l, i64 60 ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.l, i64 64 ; 2 uses
@@ -2044,7 +2005,7 @@ bb.bl:                                            ; preds = %bb.bj
 
 bb.bm:                                            ; preds = %bb.bj
   %i.ga = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.bo unwind label %bb.bn, !noalias !103 ; 10 uses
+          to label %bb.bo unwind label %bb.bn, !noalias !103 ; 7 uses
 
 bb.bn:                                            ; preds = %bb.bo, %bb.bm
   %i.gb = landingpad { ptr, i32 }
@@ -2053,13 +2014,7 @@ bb.bn:                                            ; preds = %bb.bo, %bb.bm
           to label %bb.bk unwind label %bb.bq, !noalias !103
 
 bb.bo:                                            ; preds = %bb.bm
-  store i64 1, ptr %i.ga, align 8, !noalias !103
-  %.sroa.2.0..sroa_idx1.i.i71 = getelementptr inbounds nuw i8, ptr %i.ga, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i71, align 8, !noalias !103
-  %.sroa.3.0..sroa_idx2.i.i72 = getelementptr inbounds nuw i8, ptr %i.ga, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i72, align 8, !noalias !103
-  %.sroa.4.0..sroa_idx3.i.i73 = getelementptr inbounds nuw i8, ptr %i.ga, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i73, align 8, !noalias !103
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.ga, align 8, !noalias !103
   %.sroa.5.0..sroa_idx4.i.i74 = getelementptr inbounds nuw i8, ptr %i.ga, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i74, align 8, !noalias !103
   %.sroa.6.0..sroa_idx5.i.i75 = getelementptr inbounds nuw i8, ptr %i.ga, i64 40
@@ -2204,7 +2159,7 @@ bb.ch:                                            ; preds = %bb.cg
 
 bb.ci:                                            ; preds = %bb.cg
   %i.gt = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.cm unwind label %bb.cn     ; 10 uses
+          to label %bb.cm unwind label %bb.cn     ; 7 uses
 
 bb.cj:                                            ; preds = %.noexc5.i, %.noexc.i, %bb.ch
   %i.gu = landingpad { ptr, i32 }
@@ -2245,13 +2200,7 @@ bb.cl:                                            ; preds = %bb.cn, %bb.cj
   unreachable
 
 bb.cm:                                            ; preds = %bb.ci
-  store i64 1, ptr %i.gt, align 8
-  %.sroa.2.0..sroa_idx1.i.i.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i.i, align 8
-  %.sroa.3.0..sroa_idx2.i.i.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i.i, align 8
-  %.sroa.4.0..sroa_idx3.i.i.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i.i, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.gt, align 8
   %.sroa.5.0..sroa_idx4.i.i.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i.i, align 8
   %.sroa.6.0..sroa_idx5.i.i.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 40
@@ -2654,14 +2603,8 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define align 8 ptr @_RNvMso_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_10Properties4look(i32 %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !156 {
 bb.a:
-  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 12 uses
-  store i64 1, ptr %i.a, align 8
-  %.sroa.2.0..sroa_idx1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1, align 8
-  %.sroa.3.0..sroa_idx2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2, align 8
-  %.sroa.4.0..sroa_idx3 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3, align 8
+  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 9 uses
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.a, align 8
   %.sroa.5.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4, align 8
   %.sroa.6.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
@@ -2809,14 +2752,8 @@ _RNvMs8_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_5Class7is_utf8.exit: ; preds = %_
 ; Function Attrs: nonlazybind uwtable
 define align 8 ptr @_RNvMso_NtCsfcggljOhZkm_12regex_syntax3hirNtB5_10Properties5empty() unnamed_addr #1 personality ptr @rust_eh_personality !guid !158 {
 bb.a:
-  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 10 uses
-  store i64 1, ptr %i.a, align 8
-  %.sroa.2.0..sroa_idx1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1, align 8
-  %.sroa.3.0..sroa_idx2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2, align 8
-  %.sroa.4.0..sroa_idx3 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3, align 8
+  %i.a = tail call ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80) ; 7 uses
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.a, align 8
   %.sroa.5.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4, align 8
   %.sroa.6.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
@@ -3219,7 +3156,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n, %_RNvM
   %i.az = tail call align 8 ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 48) ; 3 uses
   store ptr %i.az, ptr %i.k, align 8
   %i.ba = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.r unwind label %bb.q       ; 10 uses
+          to label %bb.r unwind label %bb.q       ; 7 uses
 
 bb.q:                                             ; preds = %bb.p, %bb.r
   %i.bb = landingpad { ptr, i32 }
@@ -3228,13 +3165,7 @@ bb.q:                                             ; preds = %bb.p, %bb.r
           to label %bb.ai unwind label %bb.ah
 
 bb.r:                                             ; preds = %bb.p
-  store i64 1, ptr %i.ba, align 8
-  %.sroa.2.0..sroa_idx1.i.i = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i, align 8
-  %.sroa.3.0..sroa_idx2.i.i = getelementptr inbounds nuw i8, ptr %i.ba, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i, align 8
-  %.sroa.4.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.ba, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.ba, align 8
   %.sroa.5.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.ba, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i, align 8
   %.sroa.6.0..sroa_idx5.i.i = getelementptr inbounds nuw i8, ptr %i.ba, i64 40
@@ -3311,12 +3242,12 @@ bb.z:                                             ; preds = %.invoke36, %.invoke
 bb.aa:                                            ; preds = %bb.x
   %i.bo = load ptr, ptr %i.bh, align 8
   %i.bp = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.af unwind label %bb.ae     ; 10 uses
+          to label %bb.af unwind label %bb.ae     ; 7 uses
 
 bb.ab:                                            ; preds = %bb.x
   %i.bq = load ptr, ptr %i.bf, align 8
   %i.br = invoke ptr @_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninitCsfcggljOhZkm_12regex_syntax(i64 8, i64 80)
-          to label %bb.ag unwind label %bb.ae     ; 10 uses
+          to label %bb.ag unwind label %bb.ae     ; 7 uses
 
 bb.ac:                                            ; preds = %bb.x
   invoke void @_RINvMs_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsfcggljOhZkm_12regex_syntax3hir3HirE5drainNtNtNtCs4NRVxsYgnAr_4core3ops5range9RangeFullEBI_(ptr nonnull sret([40 x i8]) align 8 %i.b, ptr nonnull align 8 %i.bf)
@@ -3333,13 +3264,7 @@ bb.ae:                                            ; preds = %.invoke36, %.invoke
           to label %bb.u unwind label %bb.ah
 
 bb.af:                                            ; preds = %bb.aa
-  store i64 1, ptr %i.bp, align 8
-  %.sroa.2.0..sroa_idx1.i.i12 = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i12, align 8
-  %.sroa.3.0..sroa_idx2.i.i13 = getelementptr inbounds nuw i8, ptr %i.bp, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i13, align 8
-  %.sroa.4.0..sroa_idx3.i.i14 = getelementptr inbounds nuw i8, ptr %i.bp, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i14, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.bp, align 8
   %.sroa.5.0..sroa_idx4.i.i15 = getelementptr inbounds nuw i8, ptr %i.bp, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i15, align 8
   %.sroa.6.0..sroa_idx5.i.i16 = getelementptr inbounds nuw i8, ptr %i.bp, i64 40
@@ -3356,13 +3281,7 @@ bb.af:                                            ; preds = %bb.aa
           to label %.invoke36 unwind label %bb.ae
 
 bb.ag:                                            ; preds = %bb.ab
-  store i64 1, ptr %i.br, align 8
-  %.sroa.2.0..sroa_idx1.i.i21 = getelementptr inbounds nuw i8, ptr %i.br, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx1.i.i21, align 8
-  %.sroa.3.0..sroa_idx2.i.i22 = getelementptr inbounds nuw i8, ptr %i.br, i64 16
-  store i64 1, ptr %.sroa.3.0..sroa_idx2.i.i22, align 8
-  %.sroa.4.0..sroa_idx3.i.i23 = getelementptr inbounds nuw i8, ptr %i.br, i64 24
-  store i64 0, ptr %.sroa.4.0..sroa_idx3.i.i23, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.br, align 8
   %.sroa.5.0..sroa_idx4.i.i24 = getelementptr inbounds nuw i8, ptr %i.br, i64 32
   store i64 1, ptr %.sroa.5.0..sroa_idx4.i.i24, align 8
   %.sroa.6.0..sroa_idx5.i.i25 = getelementptr inbounds nuw i8, ptr %i.br, i64 40

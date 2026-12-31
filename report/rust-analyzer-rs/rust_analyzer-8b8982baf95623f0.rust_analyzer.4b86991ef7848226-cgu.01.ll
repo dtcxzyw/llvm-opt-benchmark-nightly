@@ -205,13 +205,7 @@ bb.i:                                             ; preds = %bb.g
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 439
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 503
   store i8 2, ptr %i.ak, align 1
-  store i64 1, ptr %0, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 5, ptr %1, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 5, ptr %3, align 8
+  store <4 x i64> <i64 1, i64 5, i64 1, i64 5>, ptr %0, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i64 0, ptr %i.al, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 408

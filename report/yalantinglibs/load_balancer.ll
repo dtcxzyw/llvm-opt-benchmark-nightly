@@ -205,9 +205,9 @@ bb.a:
   %0 = alloca %"class.std::allocator.414", align 1 ; 3 uses
   %1 = alloca %"class.std::vector.185", align 8   ; 9 uses
   %2 = alloca %"class.coro_io::load_balancer", align 8 ; 7 uses
-  %3 = alloca %"struct.coro_io::load_balancer<coro_rpc::coro_rpc_client>::load_balancer_config", align 8 ; 29 uses
+  %3 = alloca %"struct.coro_io::load_balancer<coro_rpc::coro_rpc_client>::load_balancer_config", align 8 ; 26 uses
   %4 = alloca %"class.std::vector.76", align 8    ; 9 uses
-  %5 = alloca %"struct.coro_io::client_pool<coro_rpc::coro_rpc_client>::pool_config", align 16 ; 25 uses
+  %5 = alloca %"struct.coro_io::client_pool<coro_rpc::coro_rpc_client>::pool_config", align 16 ; 22 uses
   %6 = alloca %"class.std::shared_ptr.17", align 16 ; 8 uses
   %7 = alloca %"class.std::shared_ptr.17", align 16 ; 5 uses
   %8 = alloca %"class.async_simple::coro::Lazy.119", align 8 ; 8 uses
@@ -225,20 +225,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #40
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #40
   store i32 %i.f, ptr %3, align 8, !tbaa !448
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 3, ptr %9, align 4, !tbaa !3207
-  %10 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 1000, ptr %10, align 8, !tbaa !3208
-  %11 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 -1, ptr %11, align 4, !tbaa !3209
-  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 1000, ptr %i.g, align 8, !tbaa !377
-  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 30000, ptr %i.h, align 8, !tbaa !377
-  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i64 1000, ptr %i.i, align 8, !tbaa !377
-  %i.j = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i64 30000, ptr %i.j, align 8, !tbaa !377
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 4
+  store i32 3, ptr %i.g, align 4, !tbaa !3207
+  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 1000, ptr %i.h, align 8, !tbaa !3208
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 -1, ptr %i.i, align 4, !tbaa !3209
+  %i.j = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.j, align 8, !tbaa !377
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 3 uses
   %i.l = atomicrmw add ptr @_ZZN8coro_rpc15coro_rpc_client6config20get_global_client_idEvE3cid, i64 1 monotonic, align 8
   store i64 %i.l, ptr %i.k, align 8, !tbaa !376
@@ -278,14 +272,8 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #40
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %5, align 16, !tbaa !355
-  %12 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i64 1000, ptr %12, align 16, !tbaa !377
-  %13 = getelementptr inbounds nuw i8, ptr %5, i64 24
-  store i64 30000, ptr %13, align 8, !tbaa !377
-  %14 = getelementptr inbounds nuw i8, ptr %5, i64 32
-  store i64 1000, ptr %14, align 16, !tbaa !377
-  %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 40
-  store i64 30000, ptr %i.ac, align 8, !tbaa !377
+  %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.ac, align 16, !tbaa !377
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 4 uses
   %i.ae = atomicrmw add ptr @_ZZN8coro_rpc15coro_rpc_client6config20get_global_client_idEvE3cid, i64 1 monotonic, align 8
   store i64 %i.ae, ptr %i.ad, align 16, !tbaa !376
@@ -688,13 +676,7 @@ define linkonce_odr dso_local void @_ZN7coro_io13load_balancerIN8coro_rpc15coro_
 bb.a:
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %0, align 8, !tbaa !355
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 1000, ptr %i.a, align 8, !tbaa !377
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 30000, ptr %5, align 8, !tbaa !377
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 1000, ptr %6, align 8, !tbaa !377
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 30000, ptr %7, align 8, !tbaa !377
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.a, align 8, !tbaa !377
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.c = atomicrmw add ptr @_ZZN8coro_rpc15coro_rpc_client6config20get_global_client_idEvE3cid, i64 1 monotonic, align 8
   store i64 %i.c, ptr %i.b, align 8, !tbaa !376
@@ -1097,7 +1079,7 @@ unreachable:                                      ; preds = %resume.entry
 ; Function Attrs: coro_only_destroy_when_complete mustprogress uwtable
 define internal void @_Z11qps_watcherv.resume(ptr noundef nonnull align 8 dereferenceable(208) %0) #36 personality ptr @__gxx_personality_v0 {
 resume.entry:
-  %1 = alloca %"struct.coro_io::client_pool<coro_rpc::coro_rpc_client>::pool_config", align 16 ; 25 uses
+  %1 = alloca %"struct.coro_io::client_pool<coro_rpc::coro_rpc_client>::pool_config", align 16 ; 22 uses
   %.reload.addr166 = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 10 uses
   %.reload.addr171 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %index.addr = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 4 uses
@@ -1108,14 +1090,8 @@ resume.entry:
 AfterCoroSuspend:                                 ; preds = %resume.entry
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #40
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %1, align 16, !tbaa !355
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 1000, ptr %2, align 16, !tbaa !377
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 30000, ptr %3, align 8, !tbaa !377
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 1000, ptr %4, align 16, !tbaa !377
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 30000, ptr %i.b, align 8, !tbaa !377
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.b, align 16, !tbaa !377
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 4 uses
   %i.d = atomicrmw add ptr @_ZZN8coro_rpc15coro_rpc_client6config20get_global_client_idEvE3cid, i64 1 monotonic, align 8
   store i64 %i.d, ptr %i.c, align 16, !tbaa !376

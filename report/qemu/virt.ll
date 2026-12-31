@@ -205,7 +205,7 @@ bb.a:
   %i.b = alloca [5 x i32], align 16               ; 5 uses
   %i.c = alloca [8 x i32], align 16               ; 11 uses
   %i.d = alloca [30 x i8], align 16               ; 4 uses
-  %i.e = alloca [10 x i64], align 16              ; 13 uses
+  %i.e = alloca [10 x i64], align 16              ; 7 uses
   %i.f = alloca [8 x i32], align 16               ; 11 uses
   %i.g = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.8, i32 noundef 36, ptr noundef nonnull @__func__.RISCV_VIRT_MACHINE) #13 ; 8 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 424 ; 2 uses
@@ -266,21 +266,9 @@ bb.e:                                             ; preds = %bb.d
   %i.ar = zext nneg i32 %i.aq to i64
   store i64 %i.ar, ptr %i.ap, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 1, ptr %i.as, align 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store i64 0, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 32
-  store i64 1, ptr %4, align 16
-  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 40
-  store i64 0, ptr %5, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.as, align 16
   %i.at = getelementptr inbounds nuw i8, ptr %i.e, i64 48
-  store i64 1, ptr %i.at, align 16
-  %6 = getelementptr inbounds nuw i8, ptr %i.e, i64 56
-  store i64 0, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.e, i64 64
-  store i64 1, ptr %7, align 16
-  %8 = getelementptr inbounds nuw i8, ptr %i.e, i64 72
-  store i64 0, ptr %8, align 8
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.at, align 16
   %i.au = call i32 @qemu_fdt_setprop_sized_cells_from_array(ptr noundef %i.ab, ptr noundef %i.al, ptr noundef nonnull @.str.100, i32 noundef 5, ptr noundef nonnull %i.e) #13 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   %i.av = call i32 @qemu_fdt_setprop_cell(ptr noundef %i.ab, ptr noundef %i.al, ptr noundef nonnull @.str.139, i32 noundef 1) #13 ; 0 uses

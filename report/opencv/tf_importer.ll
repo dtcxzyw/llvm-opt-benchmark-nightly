@@ -205,19 +205,13 @@ bb.a:
   %2 = alloca %"struct.std::pair.173", align 8    ; 4 uses
   %3 = alloca %"struct.std::pair", align 8        ; 4 uses
   %4 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::const_iterator", align 8 ; 13 uses
-  store i64 0, ptr %0, align 8, !tbaa !382
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %5, align 8, !tbaa !95
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 0, ptr %6, align 8, !tbaa !94
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 1, ptr %7, align 8, !tbaa !383
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %0, align 8, !tbaa !63
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr @_ZN6google8protobuf8internal17kGlobalEmptyTableE, ptr %i.a, align 8, !tbaa !96
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr null, ptr %i.b, align 8, !tbaa !362
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !383, !noalias !1154 ; 2 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !382, !noalias !1154 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.f = load i64, ptr %i.e, align 8, !tbaa !95, !noalias !1154 ; 2 uses
   %i.g = icmp ult i64 %i.d, %i.f
@@ -382,7 +376,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.d = load i64, ptr %i.c, align 16, !tbaa !384
+  %i.d = load i64, ptr %i.c, align 16, !tbaa !383
   %i.e = load <2 x ptr>, ptr %4, align 16, !tbaa !62
   store <2 x ptr> %i.e, ptr %0, align 8, !tbaa !62
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -392,7 +386,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.s
 
 bb.c:                                             ; preds = %bb.a
-  %i.g = load i64, ptr %1, align 8, !tbaa !382    ; 2 uses
+  %i.g = load i64, ptr %1, align 8, !tbaa !384    ; 2 uses
   %i.h = add i64 %i.g, 1                          ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = load i64, ptr %i.i, align 8, !tbaa !95   ; 6 uses
@@ -588,16 +582,16 @@ bb.r:                                             ; preds = %bb.o, %bb.n
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.br = load i64, ptr %i.bq, align 8, !tbaa !63, !noalias !1170
   %.sroa.speculated.i = call i64 @llvm.umin.i64(i64 %.sroa.7.0.i, i64 %i.br)
-  store i64 %.sroa.speculated.i, ptr %i.bq, align 8, !tbaa !383, !noalias !1170
+  store i64 %.sroa.speculated.i, ptr %i.bq, align 8, !tbaa !382, !noalias !1170
   store <2 x ptr> %i.bp, ptr %6, align 16, !tbaa !62, !alias.scope !1170
   %.sroa.7.0..sroa_idx16.i = getelementptr inbounds nuw i8, ptr %6, i64 16
   store i64 %.sroa.7.0.i, ptr %.sroa.7.0..sroa_idx16.i, align 16, !tbaa !63, !alias.scope !1170
   br label %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap12InsertUniqueEmPNSB_4NodeE.exit
 
 _ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap12InsertUniqueEmPNSB_4NodeE.exit: ; preds = %bb.p, %bb.q, %bb.r
-  %i.bs = load i64, ptr %1, align 8, !tbaa !382
+  %i.bs = load i64, ptr %1, align 8, !tbaa !384
   %i.bt = add i64 %i.bs, 1
-  store i64 %i.bt, ptr %1, align 8, !tbaa !382
+  store i64 %i.bt, ptr %1, align 8, !tbaa !384
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %0, ptr noundef nonnull align 16 dereferenceable(24) %6, i64 24, i1 false), !tbaa.struct !1169
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 1, ptr %i.bu, align 8, !tbaa !345, !alias.scope !1174
@@ -813,7 +807,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 8, ptr %i.e, align 8, !tbaa !383
+  store i64 8, ptr %i.e, align 8, !tbaa !382
   store i64 8, ptr %i.a, align 8, !tbaa !95
   %i.f = load i64, ptr %i.d, align 8, !tbaa !363  ; 2 uses
   %i.g = icmp eq i64 %i.f, 0
@@ -870,9 +864,9 @@ _ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17o
   tail call void @llvm.memset.p0.i64(ptr align 8 %.016, i8 0, i64 %i.aa, i1 false)
   store ptr %.016, ptr %i.w, align 8, !tbaa !96
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.af = load i64, ptr %i.ae, align 8, !tbaa !383 ; 2 uses
+  %i.af = load i64, ptr %i.ae, align 8, !tbaa !382 ; 2 uses
   %i.ag = load i64, ptr %i.a, align 8, !tbaa !95
-  store i64 %i.ag, ptr %i.ae, align 8, !tbaa !383
+  store i64 %i.ag, ptr %i.ae, align 8, !tbaa !382
   %i.ah = icmp ult i64 %i.af, %i.b
   br i1 %i.ah, label %.lr.ph, label %._crit_edge
 
@@ -1011,7 +1005,7 @@ bb.h:                                             ; preds = %bb.e, %bb.d
   %.sroa.7.0.i = phi i64 [ %i.u, %bb.d ], [ %.sroa.7.0.copyload.i, %bb.e ]
   %i.ag = load i64, ptr %i.f, align 8, !tbaa !63, !noalias !1186
   %.sroa.speculated.i = call i64 @llvm.umin.i64(i64 %.sroa.7.0.i, i64 %i.ag)
-  store i64 %.sroa.speculated.i, ptr %i.f, align 8, !tbaa !383, !noalias !1186
+  store i64 %.sroa.speculated.i, ptr %i.f, align 8, !tbaa !382, !noalias !1186
   br label %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap12InsertUniqueEmPNSB_4NodeE.exit
 
 _ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap12InsertUniqueEmPNSB_4NodeE.exit: ; preds = %bb.f, %bb.g, %bb.h
@@ -1122,7 +1116,7 @@ bb.h:                                             ; preds = %bb.e, %bb.d
   %.sroa.7.0.i = phi i64 [ %i.w, %bb.d ], [ %.sroa.7.0.copyload.i, %bb.e ]
   %i.am = load i64, ptr %i.h, align 8, !tbaa !63, !noalias !1196
   %.sroa.speculated.i = call i64 @llvm.umin.i64(i64 %.sroa.7.0.i, i64 %i.am)
-  store i64 %.sroa.speculated.i, ptr %i.h, align 8, !tbaa !383, !noalias !1196
+  store i64 %.sroa.speculated.i, ptr %i.h, align 8, !tbaa !382, !noalias !1196
   br label %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap12InsertUniqueEmPNSB_4NodeE.exit
 
 _ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap12InsertUniqueEmPNSB_4NodeE.exit: ; preds = %bb.f, %bb.g, %bb.h
@@ -1525,9 +1519,9 @@ bb.b:                                             ; preds = %bb.a
   %i.h = load i64, ptr %i.g, align 8, !tbaa !95
   %i.i = add i64 %i.h, -1
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 7 uses
-  %i.k = load i64, ptr %i.j, align 8, !tbaa !384
+  %i.k = load i64, ptr %i.j, align 8, !tbaa !383
   %i.l = and i64 %i.k, %i.i                       ; 5 uses
-  store i64 %i.l, ptr %i.j, align 8, !tbaa !384
+  store i64 %i.l, ptr %i.j, align 8, !tbaa !383
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !96   ; 4 uses
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %i.n, i64 %i.l
@@ -1563,7 +1557,7 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.3.0.copyload = load i64, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !63 ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #26, !noalias !1208
-  store i64 %.sroa.3.0.copyload, ptr %i.j, align 8, !tbaa !384
+  store i64 %.sroa.3.0.copyload, ptr %i.j, align 8, !tbaa !383
   %i.x = load ptr, ptr %i.e, align 8, !tbaa !1207 ; 4 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 32
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !96   ; 6 uses
@@ -1602,7 +1596,7 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
   %i.aq = getelementptr inbounds nuw [8 x i8], ptr %i.ag, i64 %i.ap
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !62
   %.not.i = icmp eq ptr %i.ao, %i.ar
-  store i64 %storemerge6.i, ptr %i.j, align 8, !tbaa !384
+  store i64 %storemerge6.i, ptr %i.j, align 8, !tbaa !383
   br i1 %.not.i, label %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap16TableEntryIsTreeEm.exit.i, label %bb.e
 
 bb.e:                                             ; preds = %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap24TableEntryIsNonEmptyListEm.exit.i
@@ -1624,7 +1618,7 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
 
 .loopexit.i:                                      ; preds = %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap16TableEntryIsTreeEm.exit.thread.i, %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap13iterator_baseIKNS0_7MapPairIS7_S9_EEE23revalidate_if_necessaryEPSt17_Rb_tree_iteratorISt4pairIKSt17reference_wrapperIKS7_EPvEE.exit.thread
   %storemerge.lcssa.i = phi i64 [ %i.aj, %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap13iterator_baseIKNS0_7MapPairIS7_S9_EEE23revalidate_if_necessaryEPSt17_Rb_tree_iteratorISt4pairIKSt17reference_wrapperIKS7_EPvEE.exit.thread ], [ %i.al, %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap16TableEntryIsTreeEm.exit.thread.i ]
-  store i64 %storemerge.lcssa.i, ptr %i.j, align 8, !tbaa !384
+  store i64 %storemerge.lcssa.i, ptr %i.j, align 8, !tbaa !383
   br label %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap13iterator_baseIKNS0_7MapPairIS7_S9_EEE10SearchFromEm.exit
 
 bb.f:                                             ; preds = %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap13iterator_baseIKNS0_7MapPairIS7_S9_EEE23revalidate_if_necessaryEPSt17_Rb_tree_iteratorISt4pairIKSt17reference_wrapperIKS7_EPvEE.exit
@@ -1655,7 +1649,7 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
   %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %i.bh
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !62
   %.not = icmp eq ptr %i.bg, %i.bj
-  store i64 %storemerge6, ptr %i.j, align 8, !tbaa !384
+  store i64 %storemerge6, ptr %i.j, align 8, !tbaa !383
   br i1 %.not, label %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap16TableEntryIsTreeEm.exit, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap24TableEntryIsNonEmptyListEm.exit3
@@ -1677,7 +1671,7 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
 
 .loopexit:                                        ; preds = %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap16TableEntryIsTreeEm.exit.thread, %bb.g
   %storemerge.lcssa = phi i64 [ %i.bb, %bb.g ], [ %i.bd, %_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap16TableEntryIsTreeEm.exit.thread ]
-  store i64 %storemerge.lcssa, ptr %i.j, align 8, !tbaa !384
+  store i64 %storemerge.lcssa, ptr %i.j, align 8, !tbaa !383
   br label %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap13iterator_baseIKNS0_7MapPairIS7_S9_EEE10SearchFromEm.exit
 
 bb.i:                                             ; preds = %bb.f
@@ -1713,9 +1707,9 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap11DestroyTreeEPSt3mapISt17reference_wrapperIKS7_EPvNS0_8internal18TransparentSupportIS7_E4lessENSH_12MapAllocatorISt4pairIKSF_SG_EEEE.exit, %bb.a
   %.lcssa31 = phi i64 [ 0, %bb.a ], [ %i.bb, %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap11DestroyTreeEPSt3mapISt17reference_wrapperIKS7_EPvNS0_8internal18TransparentSupportIS7_E4lessENSH_12MapAllocatorISt4pairIKSF_SG_EEEE.exit ]
-  store i64 0, ptr %0, align 8, !tbaa !382
+  store i64 0, ptr %0, align 8, !tbaa !384
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 %.lcssa31, ptr %i.e, align 8, !tbaa !383
+  store i64 %.lcssa31, ptr %i.e, align 8, !tbaa !382
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap11DestroyTreeEPSt3mapISt17reference_wrapperIKS7_EPvNS0_8internal18TransparentSupportIS7_E4lessENSH_12MapAllocatorISt4pairIKSF_SG_EEEE.exit
@@ -2118,7 +2112,7 @@ _ZN2cv3dnn14dnn5_v2026060512_GLOBAL__N_114TFLayerHandler13handleMissingERKN17ope
 .noexc107:                                        ; preds = %.noexc106
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
   %i.gf = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %i.gg = load i64, ptr %i.gf, align 8, !tbaa !383, !noalias !1284 ; 2 uses
+  %i.gg = load i64, ptr %i.gf, align 8, !tbaa !382, !noalias !1284 ; 2 uses
   %i.gh = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.gi = load i64, ptr %i.gh, align 8, !tbaa !95, !noalias !1284 ; 2 uses
   %i.gj = icmp ult i64 %i.gg, %i.gi
@@ -2521,9 +2515,9 @@ begin_hunk_3_@llvm.smax.i32
 !379 = !{!"_ZTSNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N2cv8MatShapeEESaISA_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSC_18_Mod_range_hashingENSC_20_Default_ranged_hashENSC_20_Prime_rehash_policyENSC_17_Hashtable_traitsILb1ELb0ELb1EEEE12_Scoped_nodeE", !377, i64 0, !378, i64 8}
 !380 = !{!379, !377, i64 0}
 !381 = !{!379, !378, i64 8}
-!382 = !{!93, !44, i64 0}
-!383 = !{!93, !44, i64 24}
-!384 = !{!89, !44, i64 16}
+!382 = !{!93, !44, i64 24}
+!383 = !{!89, !44, i64 16}
+!384 = !{!93, !44, i64 0}
 !385 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 !386 = !{!343, !88, i64 8}
 !387 = !{!343, !44, i64 16}
