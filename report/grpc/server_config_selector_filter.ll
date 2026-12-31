@@ -204,20 +204,14 @@ bb.l:                                             ; preds = %.noexc
   store i64 1, ptr %3, align 8, !tbaa !41, !noalias !414
   tail call void @llvm.experimental.noalias.scope.decl(metadata !415)
   %i.ac = invoke noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #39
-          to label %bb.m unwind label %bb.ak, !noalias !416 ; 8 uses
+          to label %bb.m unwind label %bb.ak, !noalias !416 ; 5 uses
 
 bb.m:                                             ; preds = %.noexc.i
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 64
   store ptr null, ptr %i.ad, align 8, !tbaa !83, !noalias !416
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
-  store i64 1, ptr %i.ae, align 8, !tbaa !60, !noalias !416
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN9grpc_core10ObservableIN4absl12lts_202505128StatusOrINS_13RefCountedPtrINS_20ServerConfigSelectorEEEEEE5StateE, i64 16), ptr %i.ac, align 8, !tbaa !26, !noalias !416
-  %12 = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
-  store i64 0, ptr %12, align 8, !tbaa !60, !noalias !416
-  %13 = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
-  store i64 1, ptr %13, align 8, !noalias !416
-  %14 = getelementptr inbounds nuw i8, ptr %i.ac, i64 32
-  store i64 0, ptr %14, align 8, !noalias !416
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.ae, align 8, !noalias !416
   %i.af = getelementptr inbounds nuw i8, ptr %i.ac, i64 56
   store i64 1, ptr %i.af, align 8, !tbaa !41, !noalias !416
   store ptr %i.ac, ptr %i.aa, align 8, !tbaa !162, !alias.scope !415, !noalias !414

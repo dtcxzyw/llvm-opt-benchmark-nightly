@@ -205,20 +205,14 @@ bb.am:                                            ; preds = %bb.al
   store i64 1, ptr %14, align 8, !tbaa !253
   call void @llvm.experimental.noalias.scope.decl(metadata !807)
   %i.eq = invoke noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #46
-          to label %_ZN4absl12lts_2025051217internal_statusor12StatusOrDataIN9grpc_core13RefCountedPtrINS3_14ConfigSelectorEEEED2Ev.exit unwind label %bb.ba, !noalias !807 ; 8 uses
+          to label %_ZN4absl12lts_2025051217internal_statusor12StatusOrDataIN9grpc_core13RefCountedPtrINS3_14ConfigSelectorEEEED2Ev.exit unwind label %bb.ba, !noalias !807 ; 5 uses
 
 _ZN4absl12lts_2025051217internal_statusor12StatusOrDataIN9grpc_core13RefCountedPtrINS3_14ConfigSelectorEEEED2Ev.exit: ; preds = %bb.am
   %i.er = getelementptr inbounds nuw i8, ptr %i.eq, i64 64
   store ptr null, ptr %i.er, align 8, !tbaa !274, !noalias !807
   %i.es = getelementptr inbounds nuw i8, ptr %i.eq, i64 8
-  store i64 1, ptr %i.es, align 8, !tbaa !245, !noalias !807
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN9grpc_core10ObservableIN4absl12lts_202505128StatusOrINS_13RefCountedPtrINS_14ConfigSelectorEEEEEE5StateE, i64 16), ptr %i.eq, align 8, !tbaa !80, !noalias !807
-  %19 = getelementptr inbounds nuw i8, ptr %i.eq, i64 16
-  store i64 0, ptr %19, align 8, !tbaa !245, !noalias !807
-  %20 = getelementptr inbounds nuw i8, ptr %i.eq, i64 24
-  store i64 1, ptr %20, align 8, !noalias !807
-  %21 = getelementptr inbounds nuw i8, ptr %i.eq, i64 32
-  store i64 0, ptr %21, align 8, !noalias !807
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.es, align 8, !noalias !807
   %i.et = getelementptr inbounds nuw i8, ptr %i.eq, i64 56
   store i64 1, ptr %i.et, align 8, !tbaa !253, !noalias !807
   store ptr %i.eq, ptr %i.eo, align 8, !tbaa !275, !alias.scope !807
@@ -228,18 +222,12 @@ _ZN4absl12lts_2025051217internal_statusor12StatusOrDataIN9grpc_core13RefCountedP
   store ptr null, ptr %15, align 8, !tbaa !278
   call void @llvm.experimental.noalias.scope.decl(metadata !808)
   %i.ev = invoke noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #46
-          to label %_ZN9grpc_core13RefCountedPtrINS_19LoadBalancingPolicy16SubchannelPickerEED2Ev.exit unwind label %bb.bb, !noalias !808 ; 8 uses
+          to label %_ZN9grpc_core13RefCountedPtrINS_19LoadBalancingPolicy16SubchannelPickerEED2Ev.exit unwind label %bb.bb, !noalias !808 ; 5 uses
 
 _ZN9grpc_core13RefCountedPtrINS_19LoadBalancingPolicy16SubchannelPickerEED2Ev.exit: ; preds = %_ZN4absl12lts_2025051217internal_statusor12StatusOrDataIN9grpc_core13RefCountedPtrINS3_14ConfigSelectorEEEED2Ev.exit
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 8 ; 2 uses
-  store i64 1, ptr %i.ew, align 8, !tbaa !245, !noalias !808
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN9grpc_core10ObservableINS_13RefCountedPtrINS_19LoadBalancingPolicy16SubchannelPickerEEEE5StateE, i64 16), ptr %i.ev, align 8, !tbaa !80, !noalias !808
-  %22 = getelementptr inbounds nuw i8, ptr %i.ev, i64 16
-  store i64 0, ptr %22, align 8, !tbaa !245, !noalias !808
-  %23 = getelementptr inbounds nuw i8, ptr %i.ev, i64 24
-  store i64 1, ptr %23, align 8, !noalias !808
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ev, i64 32
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !808
+  store <4 x i64> <i64 1, i64 0, i64 1, i64 0>, ptr %i.ew, align 8, !noalias !808
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ev, i64 56
   store ptr null, ptr %i.ex, align 8, !tbaa !278, !noalias !808
   store ptr %i.ev, ptr %i.eu, align 8, !tbaa !279, !alias.scope !808

@@ -205,7 +205,7 @@ define i32 @ff_sws_decode_colors(ptr nofree readnone captures(none) %0, i32 noun
 bb.a:
   %5 = alloca %struct.SwsOp, align 8              ; 5 uses
   %6 = alloca %struct.SwsOp, align 8              ; 21 uses
-  %7 = alloca %struct.SwsOp, align 8              ; 37 uses
+  %7 = alloca %struct.SwsOp, align 8              ; 28 uses
   %8 = alloca %struct.SwsOp, align 8              ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 28 ; 2 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !39
@@ -425,16 +425,10 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.i,
   %i.db = ashr exact i64 %i.da, 32
   %i.dc = ashr i64 %i.cp, 32
   store i64 %i.db, ptr %i.cz, align 8, !alias.scope !149
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 48
-  store i64 %i.dc, ptr %9, align 8, !alias.scope !149
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 56
-  store i64 0, ptr %10, align 8, !tbaa !86, !alias.scope !149
-  %11 = getelementptr inbounds nuw i8, ptr %7, i64 64
-  store i64 1, ptr %11, align 8, !tbaa !87, !alias.scope !149
-  %i.dd = getelementptr inbounds nuw i8, ptr %7, i64 72
-  store i64 0, ptr %i.dd, align 8, !tbaa !86, !alias.scope !149
-  %i.de = getelementptr inbounds nuw i8, ptr %7, i64 80
-  store i64 1, ptr %i.de, align 8, !tbaa !87, !alias.scope !149
+  %i.dd = getelementptr inbounds nuw i8, ptr %7, i64 48
+  store i64 %i.dc, ptr %i.dd, align 8, !alias.scope !149
+  %i.de = getelementptr inbounds nuw i8, ptr %7, i64 56
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.de, align 8, !tbaa !61, !alias.scope !149
   %i.df = getelementptr inbounds nuw i8, ptr %7, i64 88
   store i64 1, ptr %i.df, align 8, !alias.scope !149
   %i.dg = getelementptr inbounds nuw i8, ptr %7, i64 96
@@ -451,16 +445,10 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.i,
   %i.do = ashr exact i64 %i.dn, 32
   %i.dp = ashr i64 %i.ct, 32
   store i64 %i.do, ptr %i.dm, align 8, !alias.scope !149
-  %12 = getelementptr inbounds nuw i8, ptr %7, i64 128
-  store i64 %i.dp, ptr %12, align 8, !alias.scope !149
-  %13 = getelementptr inbounds nuw i8, ptr %7, i64 136
-  store i64 0, ptr %13, align 8, !tbaa !86, !alias.scope !149
-  %14 = getelementptr inbounds nuw i8, ptr %7, i64 144
-  store i64 1, ptr %14, align 8, !tbaa !87, !alias.scope !149
-  %i.dq = getelementptr inbounds nuw i8, ptr %7, i64 152
-  store i64 0, ptr %i.dq, align 8, !tbaa !86, !alias.scope !149
-  %i.dr = getelementptr inbounds nuw i8, ptr %7, i64 160
-  store i64 1, ptr %i.dr, align 8, !tbaa !87, !alias.scope !149
+  %i.dq = getelementptr inbounds nuw i8, ptr %7, i64 128
+  store i64 %i.dp, ptr %i.dq, align 8, !alias.scope !149
+  %i.dr = getelementptr inbounds nuw i8, ptr %7, i64 136
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.dr, align 8, !tbaa !61, !alias.scope !149
   %i.ds = getelementptr inbounds nuw i8, ptr %7, i64 168
   store i64 1, ptr %i.ds, align 8, !alias.scope !149
   %i.dt = getelementptr inbounds nuw i8, ptr %7, i64 176
@@ -470,16 +458,10 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.i,
   %i.dw = ashr exact i64 %i.dv, 32
   %i.dx = ashr i64 %i.cr, 32
   store i64 %i.dw, ptr %i.du, align 8, !alias.scope !149
-  %15 = getelementptr inbounds nuw i8, ptr %7, i64 192
-  store i64 %i.dx, ptr %15, align 8, !alias.scope !149
-  %16 = getelementptr inbounds nuw i8, ptr %7, i64 200
-  store i64 0, ptr %16, align 8, !alias.scope !149
-  %17 = getelementptr inbounds nuw i8, ptr %7, i64 208
-  store i64 1, ptr %17, align 8, !alias.scope !149
-  %i.dy = getelementptr inbounds nuw i8, ptr %7, i64 216
-  store i64 0, ptr %i.dy, align 8, !tbaa !86, !alias.scope !149
-  %i.dz = getelementptr inbounds nuw i8, ptr %7, i64 224
-  store i64 1, ptr %i.dz, align 8, !tbaa !87, !alias.scope !149
+  %i.dy = getelementptr inbounds nuw i8, ptr %7, i64 192
+  store i64 %i.dx, ptr %i.dy, align 8, !alias.scope !149
+  %i.dz = getelementptr inbounds nuw i8, ptr %7, i64 200
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.dz, align 8, !alias.scope !149
   %i.ea = getelementptr inbounds nuw i8, ptr %7, i64 232
   store i64 0, ptr %i.ea, align 8, !tbaa !86, !alias.scope !149
   %i.eb = getelementptr inbounds nuw i8, ptr %7, i64 240
@@ -550,13 +532,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 %i.m, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 0, ptr %i.o, align 8, !tbaa !86
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 1, ptr %10, align 8, !tbaa !87
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store i64 0, ptr %11, align 8, !tbaa !86
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i64 1, ptr %12, align 8, !tbaa !87
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.o, align 8, !tbaa !61
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.q = shl i64 %4, 32
   %i.r = ashr exact i64 %i.q, 32
@@ -579,13 +555,7 @@ bb.a:
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 120
   store i64 %i.ac, ptr %i.ad, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store i64 0, ptr %i.ae, align 8, !tbaa !86
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store i64 1, ptr %13, align 8, !tbaa !87
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 144
-  store i64 0, ptr %14, align 8, !tbaa !86
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 152
-  store i64 1, ptr %15, align 8, !tbaa !87
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.ae, align 8, !tbaa !61
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.ag = shl i64 %7, 32
   %i.ah = ashr exact i64 %i.ag, 32
@@ -607,13 +577,7 @@ bb.a:
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 200
   store i64 %i.ar, ptr %i.as, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 208
-  store i64 0, ptr %i.at, align 8, !tbaa !86
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 216
-  store i64 1, ptr %16, align 8, !tbaa !87
-  %17 = getelementptr inbounds nuw i8, ptr %0, i64 224
-  store i64 0, ptr %17, align 8, !tbaa !86
-  %18 = getelementptr inbounds nuw i8, ptr %0, i64 232
-  store i64 1, ptr %18, align 8, !tbaa !87
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.at, align 8, !tbaa !61
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 240
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.au, ptr noundef nonnull align 8 dereferenceable(80) @constinit.9, i64 80, i1 false), !tbaa.struct !88
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 2 uses
@@ -630,7 +594,7 @@ define i32 @ff_sws_encode_colors(ptr nofree noundef readonly captures(none) %0, 
 bb.a:
   %6 = alloca %struct.SwsOp, align 8              ; 11 uses
   %7 = alloca %struct.SwsOp, align 8              ; 18 uses
-  %8 = alloca %struct.SwsOp, align 8              ; 37 uses
+  %8 = alloca %struct.SwsOp, align 8              ; 31 uses
   %9 = alloca %struct.SwsOp, align 8              ; 37 uses
   %10 = alloca %struct.SwsOp, align 8             ; 5 uses
   %11 = alloca %struct.SwsClampOp, align 8        ; 8 uses
@@ -757,16 +721,10 @@ bb.h:                                             ; preds = %bb.g, %fmt_pixel_ty
   %i.aw = ashr exact i64 %i.av, 32
   %i.ax = ashr i64 %i.u, 32
   store i64 %i.aw, ptr %i.au, align 8, !alias.scope !158
-  %15 = getelementptr inbounds nuw i8, ptr %8, i64 48
-  store i64 %i.ax, ptr %15, align 8, !alias.scope !158
-  %16 = getelementptr inbounds nuw i8, ptr %8, i64 56
-  store i64 0, ptr %16, align 8, !tbaa !86, !alias.scope !158
-  %17 = getelementptr inbounds nuw i8, ptr %8, i64 64
-  store i64 1, ptr %17, align 8, !tbaa !87, !alias.scope !158
-  %i.ay = getelementptr inbounds nuw i8, ptr %8, i64 72
-  store i64 0, ptr %i.ay, align 8, !tbaa !86, !alias.scope !158
-  %i.az = getelementptr inbounds nuw i8, ptr %8, i64 80
-  store i64 1, ptr %i.az, align 8, !tbaa !87, !alias.scope !158
+  %i.ay = getelementptr inbounds nuw i8, ptr %8, i64 48
+  store i64 %i.ax, ptr %i.ay, align 8, !alias.scope !158
+  %i.az = getelementptr inbounds nuw i8, ptr %8, i64 56
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.az, align 8, !tbaa !61, !alias.scope !158
   %i.ba = getelementptr inbounds nuw i8, ptr %8, i64 88
   %i.bb = shl i64 %i.z, 32
   %i.bc = ashr exact i64 %i.bb, 32
@@ -809,16 +767,10 @@ bb.h:                                             ; preds = %bb.g, %fmt_pixel_ty
   %i.bz = ashr exact i64 %i.by, 32
   %i.ca = ashr i64 %i.ah, 32
   store i64 %i.bz, ptr %i.bx, align 8, !alias.scope !158
-  %18 = getelementptr inbounds nuw i8, ptr %8, i64 208
-  store i64 %i.ca, ptr %18, align 8, !alias.scope !158
-  %19 = getelementptr inbounds nuw i8, ptr %8, i64 216
-  store i64 0, ptr %19, align 8, !tbaa !86, !alias.scope !158
-  %20 = getelementptr inbounds nuw i8, ptr %8, i64 224
-  store i64 1, ptr %20, align 8, !tbaa !87, !alias.scope !158
-  %i.cb = getelementptr inbounds nuw i8, ptr %8, i64 232
-  store i64 0, ptr %i.cb, align 8, !tbaa !86, !alias.scope !158
-  %i.cc = getelementptr inbounds nuw i8, ptr %8, i64 240
-  store i64 1, ptr %i.cc, align 8, !tbaa !87, !alias.scope !158
+  %i.cb = getelementptr inbounds nuw i8, ptr %8, i64 208
+  store i64 %i.ca, ptr %i.cb, align 8, !alias.scope !158
+  %i.cc = getelementptr inbounds nuw i8, ptr %8, i64 216
+  store <4 x i64> <i64 0, i64 1, i64 0, i64 1>, ptr %i.cc, align 8, !tbaa !61, !alias.scope !158
   %i.cd = getelementptr inbounds nuw i8, ptr %8, i64 248
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.cd, ptr noundef nonnull align 8 dereferenceable(80) @constinit.9, i64 80, i1 false), !tbaa.struct !88
   %i.ce = getelementptr inbounds nuw i8, ptr %8, i64 328 ; 2 uses

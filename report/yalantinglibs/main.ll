@@ -205,7 +205,7 @@ bb.a:
   %51 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %52 = alloca %"class.async_simple::Future", align 8 ; 4 uses
   %53 = alloca %"class.std::shared_ptr.203", align 8 ; 7 uses
-  %54 = alloca %"struct.coro_io::client_pool<cinatra::coro_http_client>::pool_config", align 16 ; 35 uses
+  %54 = alloca %"struct.coro_io::client_pool<cinatra::coro_http_client>::pool_config", align 16 ; 32 uses
   %i.a = alloca i8, align 1                       ; 5 uses
   %55 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %56 = alloca %"class.std::basic_string_view", align 8 ; 6 uses
@@ -608,14 +608,8 @@ bb.ii:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.ajp = load i64, ptr %i.ajo, align 8, !tbaa !414
   call void @llvm.lifetime.start.p0(ptr nonnull %54) #53
   store <4 x i32> <i32 100, i32 3, i32 1000, i32 -1>, ptr %54, align 16, !tbaa !408
-  %69 = getelementptr inbounds nuw i8, ptr %54, i64 16
-  store i64 1000, ptr %69, align 16, !tbaa !516
-  %70 = getelementptr inbounds nuw i8, ptr %54, i64 24
-  store i64 30000, ptr %70, align 8, !tbaa !516
-  %71 = getelementptr inbounds nuw i8, ptr %54, i64 32
-  store i64 1000, ptr %71, align 16, !tbaa !516
-  %i.ajq = getelementptr inbounds nuw i8, ptr %54, i64 40
-  store i64 30000, ptr %i.ajq, align 8, !tbaa !516
+  %i.ajq = getelementptr inbounds nuw i8, ptr %54, i64 16
+  store <4 x i64> <i64 1000, i64 30000, i64 1000, i64 30000>, ptr %i.ajq, align 16, !tbaa !516
   %i.ajr = getelementptr inbounds nuw i8, ptr %54, i64 48
   %i.ajs = getelementptr inbounds nuw i8, ptr %54, i64 56
   store i8 0, ptr %i.ajs, align 8, !tbaa !519

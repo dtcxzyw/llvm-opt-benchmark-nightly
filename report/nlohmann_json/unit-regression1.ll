@@ -205,7 +205,7 @@ bb.fyu:                                           ; preds = %bb.fyt
 .noexc37145:                                      ; preds = %bb.fyu
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.kka, i8 0, i64 24, i1 false), !tbaa !125
   %i.kkb = invoke noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #35
-          to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit7151 unwind label %_ZNSt10unique_ptrISt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS0_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS2_14adl_serializerES0_IhSaIhEEvEESaISE_EEZNSE_6createISG_JPKiSJ_EEEPT_DpOT0_EUlPSG_E_ED2Ev.exit9 ; 10 uses
+          to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit7151 unwind label %_ZNSt10unique_ptrISt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS0_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS2_14adl_serializerES0_IhSaIhEEvEESaISE_EEZNSE_6createISG_JPKiSJ_EEEPT_DpOT0_EUlPSG_E_ED2Ev.exit9 ; 4 uses
 
 _ZNSt10unique_ptrISt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS0_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS2_14adl_serializerES0_IhSaIhEEvEESaISE_EEZNSE_6createISG_JPKiSJ_EEEPT_DpOT0_EUlPSG_E_ED2Ev.exit9: ; preds = %.noexc37145
   %i.kkc = landingpad { ptr, i32 }
@@ -229,21 +229,9 @@ _ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_str
   %i.kkf = getelementptr inbounds nuw i8, ptr %i.kkb, i64 64 ; 2 uses
   %i.kkg = getelementptr inbounds nuw i8, ptr %i.kka, i64 16
   store ptr %i.kkf, ptr %i.kkg, align 8, !tbaa !244
-  %1430 = getelementptr inbounds nuw i8, ptr %i.kkb, i64 8
-  store i64 5, ptr %i.kkb, align 8
-  store i64 1, ptr %1430, align 8, !tbaa !113
-  %1431 = getelementptr inbounds nuw i8, ptr %i.kkb, i64 16
-  %1432 = getelementptr inbounds nuw i8, ptr %i.kkb, i64 24
-  store i64 5, ptr %1431, align 8
-  store i64 1, ptr %1432, align 8, !tbaa !113
+  store <4 x i64> <i64 5, i64 1, i64 5, i64 1>, ptr %i.kkb, align 8
   %i.kkh = getelementptr inbounds nuw i8, ptr %i.kkb, i64 32
-  %1433 = getelementptr inbounds nuw i8, ptr %i.kkb, i64 40
-  store i64 5, ptr %i.kkh, align 8
-  store i64 1, ptr %1433, align 8, !tbaa !113
-  %1434 = getelementptr inbounds nuw i8, ptr %i.kkb, i64 48
-  %1435 = getelementptr inbounds nuw i8, ptr %i.kkb, i64 56
-  store i64 5, ptr %1434, align 8
-  store i64 1, ptr %1435, align 8, !tbaa !113
+  store <4 x i64> <i64 5, i64 1, i64 5, i64 1>, ptr %i.kkh, align 8
   %i.kki = getelementptr inbounds nuw i8, ptr %i.kka, i64 8
   store ptr %i.kkf, ptr %i.kki, align 8, !tbaa !245
   store i8 2, ptr %1369, align 8, !tbaa !129

@@ -39,7 +39,7 @@ target triple = "x86_64-pc-linux-gnu"
 @__PRETTY_FUNCTION__.test_critical_sections_gc = private unnamed_addr constant [60 x i8] c"PyObject *test_critical_sections_gc(PyObject *, PyObject *)\00", align 1, !guid !31
 
 ; Function Attrs: nounwind uwtable
-define hidden range(i32 -1, 1) i32 @_PyTestInternalCapi_Init_CriticalSection(ptr noundef %0) local_unnamed_addr #0 !guid !41 {
+define hidden range(i32 -1, 1) i32 @_PyTestInternalCapi_Init_CriticalSection(ptr noundef %0) local_unnamed_addr #0 !guid !40 {
 bb.a:
   %i.a = tail call i32 @PyModule_AddFunctions(ptr noundef %0, ptr noundef nonnull @test_methods) #5
   %.lobit = ashr i32 %i.a, 31
@@ -49,7 +49,7 @@ bb.a:
 declare i32 @PyModule_AddFunctions(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal noundef nonnull ptr @test_critical_sections(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !42 {
+define internal noundef nonnull ptr @test_critical_sections(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !41 {
 bb.a:
   %i.a = tail call ptr @PyDict_New() #5           ; 4 uses
   %.not = icmp eq ptr %i.a, null
@@ -71,7 +71,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.c = tail call ptr @PyThreadState_Get() #5
   %i.d = getelementptr i8, ptr %i.c, i64 192
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !55
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !54
   %i.f = icmp eq i64 %i.e, 0
   br i1 %i.f, label %bb.g, label %bb.f
 
@@ -114,7 +114,7 @@ Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit7, %b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef nonnull ptr @test_critical_sections_nest(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !56 {
+define internal noundef nonnull ptr @test_critical_sections_nest(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !55 {
 bb.a:
   %i.a = tail call ptr @PyDict_New() #5           ; 4 uses
   %.not = icmp eq ptr %i.a, null
@@ -168,7 +168,7 @@ Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit10, %
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef nonnull ptr @test_critical_sections_suspend(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !57 {
+define internal noundef nonnull ptr @test_critical_sections_suspend(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !56 {
 bb.a:
   %i.a = tail call ptr @PyDict_New() #5           ; 4 uses
   %.not = icmp eq ptr %i.a, null
@@ -200,20 +200,20 @@ Py_DECREF.exit:                                   ; preds = %bb.c, %bb.d, %bb.e
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef nonnull ptr @test_critical_sections_threads(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !58 {
+define internal noundef nonnull ptr @test_critical_sections_threads(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !57 {
 bb.a:
   %2 = alloca %struct.test_data, align 8          ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   %i.a = tail call ptr @PyDict_New() #5           ; 2 uses
-  store ptr %i.a, ptr %2, align 8, !tbaa !60
+  store ptr %i.a, ptr %2, align 8, !tbaa !59
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = tail call ptr @PyDict_New() #5           ; 2 uses
-  store ptr %i.c, ptr %i.b, align 8, !tbaa !61
+  store ptr %i.c, ptr %i.b, align 8, !tbaa !60
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.e = tail call ptr @PyDict_New() #5           ; 2 uses
-  store ptr %i.e, ptr %i.d, align 8, !tbaa !62
+  store ptr %i.e, ptr %i.d, align 8, !tbaa !61
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 4, ptr %i.f, align 8, !tbaa !63
+  store i64 4, ptr %i.f, align 8, !tbaa !62
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
   %.not = icmp eq ptr %i.a, null
   store i64 0, ptr %i.g, align 8
@@ -241,7 +241,7 @@ bb.e:                                             ; preds = %bb.c
   %i.j = call i64 @PyThread_start_new_thread(ptr noundef nonnull @thread_critical_sections, ptr noundef nonnull %2) #5 ; 0 uses
   %i.k = call i64 @PyThread_start_new_thread(ptr noundef nonnull @thread_critical_sections, ptr noundef nonnull %2) #5 ; 0 uses
   call void @PyEvent_Wait(ptr noundef nonnull %i.g) #5
-  %i.l = load ptr, ptr %i.d, align 8, !tbaa !62   ; 3 uses
+  %i.l = load ptr, ptr %i.d, align 8, !tbaa !61   ; 3 uses
   %i.m = load i32, ptr %i.l, align 8, !tbaa !35   ; 2 uses
   %.not.i6 = icmp sgt i32 %i.m, -1
   br i1 %.not.i6, label %bb.g, label %Py_DECREF.exit7
@@ -261,7 +261,7 @@ bb.h:                                             ; preds = %bb.g
   br label %Py_DECREF.exit7
 
 Py_DECREF.exit7:                                  ; preds = %.preheader.preheader, %bb.g, %bb.h
-  %i.p = load ptr, ptr %i.b, align 8, !tbaa !61   ; 3 uses
+  %i.p = load ptr, ptr %i.b, align 8, !tbaa !60   ; 3 uses
   %i.q = load i32, ptr %i.p, align 8, !tbaa !35   ; 2 uses
   %.not.i4 = icmp sgt i32 %i.q, -1
   br i1 %.not.i4, label %bb.i, label %Py_DECREF.exit5
@@ -277,7 +277,7 @@ bb.j:                                             ; preds = %bb.i
   br label %Py_DECREF.exit5
 
 Py_DECREF.exit5:                                  ; preds = %Py_DECREF.exit7, %bb.i, %bb.j
-  %i.t = load ptr, ptr %2, align 8, !tbaa !60     ; 3 uses
+  %i.t = load ptr, ptr %2, align 8, !tbaa !59     ; 3 uses
   %i.u = load i32, ptr %i.t, align 8, !tbaa !35   ; 2 uses
   %.not.i = icmp sgt i32 %i.u, -1
   br i1 %.not.i, label %bb.k, label %Py_DECREF.exit
@@ -298,29 +298,24 @@ Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit5, %b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef nonnull ptr @test_critical_sections_gc(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !64 {
+define internal noundef nonnull ptr @test_critical_sections_gc(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !63 {
 bb.a:
-  %2 = alloca %struct.test_data_gc, align 8       ; 11 uses
+  %2 = alloca %struct.test_data_gc, align 8       ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   %i.a = tail call ptr @PyDict_New() #5           ; 2 uses
-  store ptr %i.a, ptr %2, align 8, !tbaa !65
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 3, ptr %3, align 8, !tbaa !38
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 0, ptr %4, align 8, !tbaa !66
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 3, ptr %5, align 8, !tbaa !67
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
+  store ptr %i.a, ptr %2, align 8, !tbaa !64
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.not = icmp eq ptr %i.a, null
-  store i64 0, ptr %i.b, align 8
+  store <4 x i64> <i64 3, i64 0, i64 3, i64 0>, ptr %i.b, align 8
   br i1 %.not, label %bb.b, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.c = call i64 @PyThread_start_new_thread(ptr noundef nonnull @thread_gc, ptr noundef nonnull %2) #5 ; 0 uses
   %i.d = call i64 @PyThread_start_new_thread(ptr noundef nonnull @thread_gc, ptr noundef nonnull %2) #5 ; 0 uses
   %i.e = call i64 @PyThread_start_new_thread(ptr noundef nonnull @thread_gc, ptr noundef nonnull %2) #5 ; 0 uses
-  call void @PyEvent_Wait(ptr noundef nonnull %i.b) #5
-  %i.f = load ptr, ptr %2, align 8, !tbaa !65     ; 3 uses
+  call void @PyEvent_Wait(ptr noundef nonnull %3) #5
+  %i.f = load ptr, ptr %2, align 8, !tbaa !64     ; 3 uses
   %i.g = load i32, ptr %i.f, align 8, !tbaa !35   ; 2 uses
   %.not.i = icmp sgt i32 %i.g, -1
   br i1 %.not.i, label %bb.c, label %Py_DECREF.exit
@@ -345,16 +340,16 @@ Py_DECREF.exit:                                   ; preds = %.preheader.preheade
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @test_critical_sections_stw(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !68 {
+define internal noundef ptr @test_critical_sections_stw(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !65 {
 bb.a:
   %2 = alloca %struct.test_data_stw, align 8      ; 9 uses
   %i.a = alloca [2 x i64], align 16               ; 5 uses
   %i.b = alloca [2 x i64], align 16               ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   %i.c = tail call ptr @PyDict_New() #5           ; 2 uses
-  store ptr %i.c, ptr %2, align 8, !tbaa !69
+  store ptr %i.c, ptr %2, align 8, !tbaa !66
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 2, ptr %i.d, align 8, !tbaa !40
+  store i64 2, ptr %i.d, align 8, !tbaa !39
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.f = icmp eq ptr %i.c, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false)
@@ -373,11 +368,11 @@ bb.b:                                             ; preds = %bb.a
   %i.m = call ptr @PyInterpreterState_Get() #5    ; 2 uses
   call void @_PyEval_StopTheWorld(ptr noundef %i.m) #5
   call void @_PyEval_StartTheWorld(ptr noundef %i.m) #5
-  %i.n = load i64, ptr %i.a, align 16, !tbaa !70
+  %i.n = load i64, ptr %i.a, align 16, !tbaa !67
   %i.o = call i32 @PyThread_join_thread(i64 noundef %i.n) #5 ; 0 uses
-  %i.p = load i64, ptr %i.j, align 8, !tbaa !70
+  %i.p = load i64, ptr %i.j, align 8, !tbaa !67
   %i.q = call i32 @PyThread_join_thread(i64 noundef %i.p) #5 ; 0 uses
-  %i.r = load ptr, ptr %2, align 8, !tbaa !69     ; 3 uses
+  %i.r = load ptr, ptr %2, align 8, !tbaa !66     ; 3 uses
   %i.s = load i32, ptr %i.r, align 8, !tbaa !35   ; 2 uses
   %.not.i = icmp sgt i32 %i.s, -1
   br i1 %.not.i, label %bb.c, label %Py_DECREF.exit
@@ -428,7 +423,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 declare i64 @PyThread_start_new_thread(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal void @thread_critical_sections(ptr noundef %0) #0 !guid !72 {
+define internal void @thread_critical_sections(ptr noundef %0) #0 !guid !69 {
 bb.a:
   %i.a = tail call i32 @PyGILState_Ensure() #5
   br label %bb.c
@@ -446,7 +441,7 @@ bb.c:                                             ; preds = %bb.a, %bb.c
   tail call void @PyEval_RestoreThread(ptr noundef %i.e) #5
   %i.f = add nuw nsw i64 %.08, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.f, 200
-  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !71
+  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !68
 
 bb.d:                                             ; preds = %bb.b
   %i.g = getelementptr i8, ptr %0, i64 32
@@ -466,13 +461,13 @@ declare void @PyGILState_Release(i32 noundef) local_unnamed_addr #1
 declare void @_PyEvent_Notify(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal void @thread_gc(ptr noundef %0) #0 !guid !74 {
+define internal void @thread_gc(ptr noundef %0) #0 !guid !71 {
 bb.a:
   %i.a = tail call i32 @PyGILState_Ensure() #5
   %i.b = getelementptr i8, ptr %0, i64 16
   %i.c = atomicrmw add ptr %i.b, i64 1 seq_cst, align 8 ; 2 uses
   %i.d = getelementptr i8, ptr %0, i64 8
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !38
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !72
   %i.f = add i64 %i.e, -1
   %i.g = icmp eq i64 %i.c, %i.f
   %i.h = getelementptr i8, ptr %0, i64 33         ; 2 uses
@@ -531,13 +526,13 @@ declare i32 @usleep(i32 noundef) local_unnamed_addr #1
 declare i32 @PyThread_start_joinable_thread(ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal void @thread_stw(ptr noundef %0) #0 !guid !75 {
+define internal void @thread_stw(ptr noundef %0) #0 !guid !73 {
 bb.a:
   %i.a = tail call i32 @PyGILState_Ensure() #5
   %i.b = getelementptr i8, ptr %0, i64 16
   %i.c = atomicrmw add ptr %i.b, i64 1 seq_cst, align 8
   %i.d = getelementptr i8, ptr %0, i64 8
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !40
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !39
   %i.f = add i64 %i.e, -1
   %i.g = icmp eq i64 %i.c, %i.f
   br i1 %i.g, label %bb.b, label %bb.c
@@ -611,42 +606,40 @@ attributes #6 = { noreturn nounwind }
 !35 = !{!7, !7, i64 0}
 !36 = !{!"", !7, i64 0}
 !37 = !{!"test_data_gc", !34, i64 0, !33, i64 8, !33, i64 16, !33, i64 24, !36, i64 32, !36, i64 33}
-!38 = !{!37, !33, i64 8}
-!39 = !{!"test_data_stw", !34, i64 0, !33, i64 8, !33, i64 16, !36, i64 24}
-!40 = !{!39, !33, i64 8}
-!41 = !{i64 -3995672716975961892}
-!42 = !{i64 4948242511564367083}
-!43 = !{!"p1 _ZTS3_ts", !32, i64 0}
-!44 = !{!"p1 _ZTS3_is", !32, i64 0}
-!45 = !{!"", !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0}
-!46 = !{!"p1 _ZTS19_PyInterpreterFrame", !32, i64 0}
-!47 = !{!"p1 _ZTS14_err_stackitem", !32, i64 0}
-!48 = !{!"p1 _ZTS12_stack_chunk", !32, i64 0}
-!49 = !{!"any p2 pointer", !32, i64 0}
-!50 = !{!"p2 _ZTS7_object", !49, i64 0}
-!51 = !{!"_err_stackitem", !34, i64 0, !47, i64 8}
-!52 = !{!"p1 _ZTS11_PyExitData", !32, i64 0}
-!53 = !{!"", !8, i64 0, !7, i64 4}
-!54 = !{!"_ts", !43, i64 0, !43, i64 8, !44, i64 16, !33, i64 24, !45, i64 32, !8, i64 36, !8, i64 40, !8, i64 44, !8, i64 48, !8, i64 52, !8, i64 56, !8, i64 60, !8, i64 64, !8, i64 68, !46, i64 72, !46, i64 80, !46, i64 88, !32, i64 96, !32, i64 104, !34, i64 112, !34, i64 120, !34, i64 128, !47, i64 136, !34, i64 144, !8, i64 152, !34, i64 160, !33, i64 168, !33, i64 176, !34, i64 184, !33, i64 192, !8, i64 200, !34, i64 208, !34, i64 216, !34, i64 224, !33, i64 232, !33, i64 240, !48, i64 248, !50, i64 256, !50, i64 264, !51, i64 272, !34, i64 288, !52, i64 296, !33, i64 304, !34, i64 312, !34, i64 320, !53, i64 328}
-!55 = !{!54, !33, i64 192}
-!56 = !{i64 -7817687102644892004}
-!57 = !{i64 4834962112740318591}
-!58 = !{i64 4524449893507193611}
-!59 = !{!"test_data", !34, i64 0, !34, i64 8, !34, i64 16, !33, i64 24, !36, i64 32}
-!60 = !{!59, !34, i64 0}
-!61 = !{!59, !34, i64 8}
-!62 = !{!59, !34, i64 16}
-!63 = !{!59, !33, i64 24}
-!64 = !{i64 -5501336997803812529}
-!65 = !{!37, !34, i64 0}
-!66 = !{!37, !33, i64 16}
-!67 = !{!37, !33, i64 24}
-!68 = !{i64 -6919085161838866204}
-!69 = !{!39, !34, i64 0}
-!70 = !{!33, !33, i64 0}
-!71 = distinct !{!71, !73}
-!72 = !{i64 -6727822177622463429}
-!73 = !{!"llvm.loop.mustprogress"}
-!74 = !{i64 3248875653367437622}
-!75 = !{i64 -391100498480007697}
+!38 = !{!"test_data_stw", !34, i64 0, !33, i64 8, !33, i64 16, !36, i64 24}
+!39 = !{!38, !33, i64 8}
+!40 = !{i64 -3995672716975961892}
+!41 = !{i64 4948242511564367083}
+!42 = !{!"p1 _ZTS3_ts", !32, i64 0}
+!43 = !{!"p1 _ZTS3_is", !32, i64 0}
+!44 = !{!"", !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0, !8, i64 0}
+!45 = !{!"p1 _ZTS19_PyInterpreterFrame", !32, i64 0}
+!46 = !{!"p1 _ZTS14_err_stackitem", !32, i64 0}
+!47 = !{!"p1 _ZTS12_stack_chunk", !32, i64 0}
+!48 = !{!"any p2 pointer", !32, i64 0}
+!49 = !{!"p2 _ZTS7_object", !48, i64 0}
+!50 = !{!"_err_stackitem", !34, i64 0, !46, i64 8}
+!51 = !{!"p1 _ZTS11_PyExitData", !32, i64 0}
+!52 = !{!"", !8, i64 0, !7, i64 4}
+!53 = !{!"_ts", !42, i64 0, !42, i64 8, !43, i64 16, !33, i64 24, !44, i64 32, !8, i64 36, !8, i64 40, !8, i64 44, !8, i64 48, !8, i64 52, !8, i64 56, !8, i64 60, !8, i64 64, !8, i64 68, !45, i64 72, !45, i64 80, !45, i64 88, !32, i64 96, !32, i64 104, !34, i64 112, !34, i64 120, !34, i64 128, !46, i64 136, !34, i64 144, !8, i64 152, !34, i64 160, !33, i64 168, !33, i64 176, !34, i64 184, !33, i64 192, !8, i64 200, !34, i64 208, !34, i64 216, !34, i64 224, !33, i64 232, !33, i64 240, !47, i64 248, !49, i64 256, !49, i64 264, !50, i64 272, !34, i64 288, !51, i64 296, !33, i64 304, !34, i64 312, !34, i64 320, !52, i64 328}
+!54 = !{!53, !33, i64 192}
+!55 = !{i64 -7817687102644892004}
+!56 = !{i64 4834962112740318591}
+!57 = !{i64 4524449893507193611}
+!58 = !{!"test_data", !34, i64 0, !34, i64 8, !34, i64 16, !33, i64 24, !36, i64 32}
+!59 = !{!58, !34, i64 0}
+!60 = !{!58, !34, i64 8}
+!61 = !{!58, !34, i64 16}
+!62 = !{!58, !33, i64 24}
+!63 = !{i64 -5501336997803812529}
+!64 = !{!37, !34, i64 0}
+!65 = !{i64 -6919085161838866204}
+!66 = !{!38, !34, i64 0}
+!67 = !{!33, !33, i64 0}
+!68 = distinct !{!68, !70}
+!69 = !{i64 -6727822177622463429}
+!70 = !{!"llvm.loop.mustprogress"}
+!71 = !{i64 3248875653367437622}
+!72 = !{!37, !33, i64 8}
+!73 = !{i64 -391100498480007697}
 end_hunk_0

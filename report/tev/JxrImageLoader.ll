@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %_ZNSt3__119__alloca
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.d, %bb.e
-  %.sroa.6.012 = phi ptr [ %i.z, %bb.e ], [ %i.f, %bb.d ] ; 23 uses
+  %.sroa.6.012 = phi ptr [ %i.z, %bb.e ], [ %i.f, %bb.d ] ; 20 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 48
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(280) %.sroa.6.012, i8 0, i64 280, i1 false)
   store float 1.000000e+00, ptr %i.i, align 8, !tbaa !76
@@ -247,13 +247,7 @@ bb.e:                                             ; preds = %.lr.ph
   %i.w = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 220
   store i32 1, ptr %i.w, align 4, !tbaa !265
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 224
-  store i64 9223372034707292159, ptr %i.x, align 8, !tbaa !107
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 232
-  store i64 -9223372034707292160, ptr %3, align 8, !tbaa !107
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 240
-  store i64 9223372034707292159, ptr %4, align 8, !tbaa !107
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 248
-  store i64 -9223372034707292160, ptr %5, align 8, !tbaa !107
+  store <4 x i64> <i64 9223372034707292159, i64 -9223372034707292160, i64 9223372034707292159, i64 -9223372034707292160>, ptr %i.x, align 8, !tbaa !107
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 256
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.y, i8 0, i64 24, i1 false)
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.6.012, i64 280 ; 2 uses
