@@ -205,7 +205,8 @@ bb.a:
   %crc.le.shift = lshr i32 %.01420, 8
   %crc.indexer.cast = trunc i32 %.01420 to i8
   %crc.data.indexer = xor i8 %i.c, %crc.indexer.cast
-  %indexer.ext = zext i8 %crc.data.indexer to i64
+  %indexer.fr = freeze i8 %crc.data.indexer
+  %indexer.ext = zext i8 %indexer.fr to i64
   %tbl.ptradd = getelementptr inbounds nuw [4 x i8], ptr @.crctable, i64 %indexer.ext
   %tbl.ld = load i32, ptr %tbl.ptradd, align 4
   %crc.next = xor i32 %crc.le.shift, %tbl.ld      ; 2 uses
@@ -214,7 +215,8 @@ bb.a:
   %crc.le.shift.1 = lshr i32 %crc.next, 8
   %crc.indexer.cast.1 = trunc i32 %crc.next to i8
   %crc.data.indexer.1 = xor i8 %i.e, %crc.indexer.cast.1
-  %indexer.ext.1 = zext i8 %crc.data.indexer.1 to i64
+  %indexer.fr.1 = freeze i8 %crc.data.indexer.1
+  %indexer.ext.1 = zext i8 %indexer.fr.1 to i64
   %tbl.ptradd.1 = getelementptr inbounds nuw [4 x i8], ptr @.crctable, i64 %indexer.ext.1
   %tbl.ld.1 = load i32, ptr %tbl.ptradd.1, align 4
   %crc.next.1 = xor i32 %crc.le.shift.1, %tbl.ld.1 ; 3 uses
@@ -236,7 +238,8 @@ bb.a:
   %crc.le.shift.epil = lshr i32 %.01420.epil.init, 8
   %crc.indexer.cast.epil = trunc i32 %.01420.epil.init to i8
   %crc.data.indexer.epil = xor i8 %i.g, %crc.indexer.cast.epil
-  %indexer.ext.epil = zext i8 %crc.data.indexer.epil to i64
+  %indexer.fr.epil = freeze i8 %crc.data.indexer.epil
+  %indexer.ext.epil = zext i8 %indexer.fr.epil to i64
   %tbl.ptradd.epil = getelementptr inbounds nuw [4 x i8], ptr @.crctable, i64 %indexer.ext.epil
   %tbl.ld.epil = load i32, ptr %tbl.ptradd.epil, align 4
   %crc.next.epil = xor i32 %crc.le.shift.epil, %tbl.ld.epil
