@@ -205,39 +205,27 @@ bb.aa:                                            ; preds = %.lr.ph100
 
 bb.ab:                                            ; preds = %bb.aa
   %i.du = getelementptr inbounds nuw i8, ptr %i.dq, i64 120 ; 2 uses
-  %i.dv = load ptr, ptr %i.du, align 8, !noalias !2823 ; 2 uses
+  %i.dv = load ptr, ptr %i.du, align 8, !noalias !2823 ; 3 uses
   %.not.i63 = icmp eq ptr %i.dv, null
-  br i1 %.not.i63, label %_ZN4crow8BaseRule7upgradeEv.exit, label %7
+  br i1 %.not.i63, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZN4crow8BaseRule7upgradeEv.exit
 
-7:                                                ; preds = %bb.ab
-  %8 = ptrtoint ptr %i.dv to i64
-  %9 = bitcast i64 %8 to b64
+_ZN4crow8BaseRule7upgradeEv.exit:                 ; preds = %bb.ab
   store ptr null, ptr %i.du, align 8, !tbaa !306, !noalias !2823
-  %.pre108.pre = load ptr, ptr %.sroa.078.099, align 8, !tbaa !306
-  br label %_ZN4crow8BaseRule7upgradeEv.exit
+  %.pre108.pre = load ptr, ptr %.sroa.078.099, align 8, !tbaa !306 ; 3 uses
+  store ptr %i.dv, ptr %.sroa.078.099, align 8, !tbaa !306
+  %.not88 = icmp eq ptr %.pre108.pre, null
+  br i1 %.not88, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i
 
-_ZN4crow8BaseRule7upgradeEv.exit:                 ; preds = %bb.ab, %7
-  %.pre108 = phi ptr [ %.pre108.pre, %7 ], [ %i.dq, %bb.ab ] ; 4 uses
-  %.sink.i = phi b64 [ %9, %7 ], [ 0, %bb.ab ]    ; 2 uses
-  %10 = bitcast b64 %.sink.i to ptr               ; 2 uses
-  %.not88 = icmp eq ptr %10, null
-  br i1 %.not88, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %11
-
-11:                                               ; preds = %_ZN4crow8BaseRule7upgradeEv.exit
-  store b64 %.sink.i, ptr %.sroa.078.099, align 8, !tbaa !306
-  %.not.i64 = icmp eq ptr %.pre108, null
-  br i1 %.not.i64, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i
-
-_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i: ; preds = %11
-  %i.dw = load ptr, ptr %.pre108, align 8, !tbaa !289
+_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i: ; preds = %_ZN4crow8BaseRule7upgradeEv.exit
+  %i.dw = load ptr, ptr %.pre108.pre, align 8, !tbaa !289
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dw, i64 8
   %i.dy = load ptr, ptr %i.dx, align 8
-  call void %i.dy(ptr noundef nonnull align 8 dereferenceable(152) %.pre108) #40, !inline_history !134
+  call void %i.dy(ptr noundef nonnull align 8 dereferenceable(152) %.pre108.pre) #40, !inline_history !134
   %.pre107 = load ptr, ptr %.sroa.078.099, align 8, !tbaa !306
   br label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit
 
-_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit: ; preds = %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i, %11, %_ZN4crow8BaseRule7upgradeEv.exit
-  %i.dz = phi ptr [ %.pre107, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i ], [ %10, %11 ], [ %.pre108, %_ZN4crow8BaseRule7upgradeEv.exit ] ; 2 uses
+_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit: ; preds = %bb.ab, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i, %_ZN4crow8BaseRule7upgradeEv.exit
+  %i.dz = phi ptr [ %.pre107, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit.i ], [ %i.dv, %_ZN4crow8BaseRule7upgradeEv.exit ], [ %i.dq, %bb.ab ] ; 2 uses
   %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !289
   %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 16
   %i.ec = load ptr, ptr %i.eb, align 8
@@ -640,39 +628,27 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.ar = getelementptr inbounds nuw i8, ptr %i.an, i64 120 ; 2 uses
-  %i.as = load ptr, ptr %i.ar, align 8, !noalias !2886 ; 2 uses
+  %i.as = load ptr, ptr %i.ar, align 8, !noalias !2886 ; 3 uses
   %.not.i = icmp eq ptr %i.as, null
-  br i1 %.not.i, label %_ZN4crow8BaseRule7upgradeEv.exit, label %1
+  br i1 %.not.i, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZN4crow8BaseRule7upgradeEv.exit
 
-1:                                                ; preds = %bb.d
-  %2 = ptrtoint ptr %i.as to i64
-  %3 = bitcast i64 %2 to b64
+_ZN4crow8BaseRule7upgradeEv.exit:                 ; preds = %bb.d
   store ptr null, ptr %i.ar, align 8, !tbaa !306, !noalias !2886
-  %.pre37.pre = load ptr, ptr %.sroa.027.035, align 8, !tbaa !306
-  br label %_ZN4crow8BaseRule7upgradeEv.exit
+  %.pre37.pre = load ptr, ptr %.sroa.027.035, align 8, !tbaa !306 ; 3 uses
+  store ptr %i.as, ptr %.sroa.027.035, align 8, !tbaa !306
+  %.not33 = icmp eq ptr %.pre37.pre, null
+  br i1 %.not33, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit
 
-_ZN4crow8BaseRule7upgradeEv.exit:                 ; preds = %bb.d, %1
-  %.pre37 = phi ptr [ %.pre37.pre, %1 ], [ %i.an, %bb.d ] ; 4 uses
-  %.sink.i = phi b64 [ %3, %1 ], [ 0, %bb.d ]     ; 2 uses
-  %4 = bitcast b64 %.sink.i to ptr                ; 2 uses
-  %.not33 = icmp eq ptr %4, null
-  br i1 %.not33, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %5
-
-5:                                                ; preds = %_ZN4crow8BaseRule7upgradeEv.exit
-  store b64 %.sink.i, ptr %.sroa.027.035, align 8, !tbaa !306
-  %.not18 = icmp eq ptr %.pre37, null
-  br i1 %.not18, label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit
-
-_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit: ; preds = %5
-  %i.at = load ptr, ptr %.pre37, align 8, !tbaa !289
+_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit: ; preds = %_ZN4crow8BaseRule7upgradeEv.exit
+  %i.at = load ptr, ptr %.pre37.pre, align 8, !tbaa !289
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 8
   %i.av = load ptr, ptr %i.au, align 8
-  tail call void %i.av(ptr noundef nonnull align 8 dereferenceable(152) %.pre37) #40, !inline_history !134
+  tail call void %i.av(ptr noundef nonnull align 8 dereferenceable(152) %.pre37.pre) #40, !inline_history !134
   %.pre = load ptr, ptr %.sroa.027.035, align 8, !tbaa !306
   br label %_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit
 
-_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit: ; preds = %5, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit, %_ZN4crow8BaseRule7upgradeEv.exit
-  %i.aw = phi ptr [ %4, %5 ], [ %.pre, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit ], [ %.pre37, %_ZN4crow8BaseRule7upgradeEv.exit ] ; 2 uses
+_ZNSt10unique_ptrIN4crow8BaseRuleESt14default_deleteIS1_EEaSEOS4_.exit: ; preds = %bb.d, %_ZN4crow8BaseRule7upgradeEv.exit, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit
+  %i.aw = phi ptr [ %i.as, %_ZN4crow8BaseRule7upgradeEv.exit ], [ %.pre, %_ZNKSt14default_deleteIN4crow8BaseRuleEEclEPS1_.exit ], [ %i.an, %bb.d ] ; 2 uses
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !289
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
   %i.az = load ptr, ptr %i.ay, align 8

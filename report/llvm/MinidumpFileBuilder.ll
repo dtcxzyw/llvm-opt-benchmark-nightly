@@ -204,16 +204,15 @@ _Z19getFileStreamHelperRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.ex
   br label %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit.jt0
 
 _Z19getFileStreamHelperRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit
-  %31 = load i64, ptr %2, align 8, !tbaa !237, !noalias !554 ; 2 uses
+  %31 = load ptr, ptr %2, align 8, !tbaa !237, !noalias !554 ; 7 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #17, !noalias !554
-  %32 = inttoptr i64 %31 to ptr                   ; 6 uses
-  %.not208 = icmp eq i64 %31, 0
+  %.not208 = icmp eq ptr %31, null
   br i1 %.not208, label %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit.jt0, label %bb.bz
 
 bb.bz:                                            ; preds = %_Z19getFileStreamHelperRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
-  %i.wf = getelementptr inbounds nuw i8, ptr %32, i64 16
+  %i.wf = getelementptr inbounds nuw i8, ptr %31, i64 16
   %i.wg = load ptr, ptr %i.wf, align 8, !tbaa !556 ; 2 uses
-  %i.wh = getelementptr inbounds nuw i8, ptr %32, i64 8 ; 2 uses
+  %i.wh = getelementptr inbounds nuw i8, ptr %31, i64 8 ; 2 uses
   %i.wi = load ptr, ptr %i.wh, align 8, !tbaa !557 ; 2 uses
   %i.wj = ptrtoint ptr %i.wg to i64
   %i.wk = ptrtoint ptr %i.wi to i64
@@ -236,17 +235,17 @@ bb.cb:                                            ; preds = %bb.ca
   br label %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.jt0
 
 _ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.jt0: ; preds = %bb.bz, %bb.cb
-  %i.wq = load ptr, ptr %32, align 8, !tbaa !93
+  %i.wq = load ptr, ptr %31, align 8, !tbaa !93
   %i.wr = getelementptr inbounds nuw i8, ptr %i.wq, i64 8
   %i.ws = load ptr, ptr %i.wr, align 8
-  call void %i.ws(ptr noundef nonnull align 8 dereferenceable(24) %32) #17, !inline_history !528
+  call void %i.ws(ptr noundef nonnull align 8 dereferenceable(24) %31) #17, !inline_history !528
   br label %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit.jt0
 
 _ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit.jt1: ; preds = %bb.ca
-  %i.wt = load ptr, ptr %32, align 8, !tbaa !93
+  %i.wt = load ptr, ptr %31, align 8, !tbaa !93
   %i.wu = getelementptr inbounds nuw i8, ptr %i.wt, i64 8
   %i.wv = load ptr, ptr %i.wu, align 8
-  call void %i.wv(ptr noundef nonnull align 8 dereferenceable(24) %32) #17, !inline_history !528
+  call void %i.wv(ptr noundef nonnull align 8 dereferenceable(24) %31) #17, !inline_history !528
   %i.ww = load ptr, ptr %29, align 8, !tbaa !122  ; 2 uses
   %i.wx = icmp eq ptr %i.ww, %i.vk
   br i1 %i.wx, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit170.jt1, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i168.jt1

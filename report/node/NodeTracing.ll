@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/NodeTracing?download=true
-inline.NumInlined: 637
-inline.NumDeleted: 444
+inline.NumInlined: 638
+inline.NumDeleted: 445
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -89,8 +89,6 @@ $_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_M_r
 $_ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_ = comdat any
 
 $_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv = comdat any
-
-$_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_ = comdat any
 
 $_ZTVN4node9inspector8protocol11NodeTracing11TraceConfigE = comdat any
 
@@ -494,72 +492,48 @@ declare void @_ZN5crdtp16DomainDispatcher7WeakPtrD1Ev(ptr noundef nonnull align 
 declare noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20), ptr noundef, ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol11NodeTracing12_GLOBAL__N_111startParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !101 {
-bb.a:
-  %2 = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1)
-  ret i1 %2
-}
-
-; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr dso_local noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #2 comdat align 2 !guid !106 {
-  %3 = tail call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #16, !noalias !107 ; 7 uses
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol11NodeTracing11TraceConfigE, i64 16), ptr %3, align 8, !noalias !107
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol11NodeTracing12_GLOBAL__N_111startParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef captures(none) %1) #0 align 2 !guid !104 {
+  %3 = tail call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #16, !noalias !105 ; 6 uses
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol11NodeTracing11TraceConfigE, i64 16), ptr %3, align 8, !noalias !105
   %4 = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i8 0, ptr %4, align 8, !noalias !107
+  store i8 0, ptr %4, align 8, !noalias !105
   %5 = getelementptr inbounds nuw i8, ptr %3, i64 48
-  store ptr null, ptr %5, align 8, !noalias !107
-  %6 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !107
+  store ptr null, ptr %5, align 8, !noalias !105
+  %6 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !105
   %7 = icmp eq i8 %6, 0
   br i1 %7, label %8, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i, !prof !46
 
 8:                                                ; preds = %2
-  %9 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc) #15, !noalias !107
+  %9 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc) #15, !noalias !105
   %.not.i.i = icmp eq i32 %9, 0
   br i1 %.not.i.i, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i, label %10
 
 10:                                               ; preds = %8
-  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6fields, i64 noundef 2) #15, !noalias !107
-  %11 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc), !noalias !107 ; 0 uses
-  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc) #15, !noalias !107
+  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6fields, i64 noundef 2) #15, !noalias !105
+  %11 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc), !noalias !105 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc) #15, !noalias !105
   br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
 
 _ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i: ; preds = %10, %8, %2
-  %12 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #15, !noalias !107
-  br i1 %12, label %.thread.i, label %_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit.i.i
+  %12 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol11NodeTracing11TraceConfig23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #15, !noalias !105 ; 2 uses
+  br i1 %12, label %13, label %bb.a
 
-.thread.i:                                        ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
-  %13 = ptrtoint ptr %3 to i64
-  %14 = bitcast i64 %13 to b64
-  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE.exit
+13:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
+  %14 = load ptr, ptr %1, align 8                 ; 2 uses
+  store ptr %3, ptr %1, align 8
+  %.not = icmp eq ptr %14, null
+  br i1 %.not, label %"_ZZN4node9inspector8protocol11NodeTracing12_GLOBAL__N_111startParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit", label %bb.a
 
-_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit.i.i: ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
-  %15 = load ptr, ptr %3, align 8, !noalias !107
+bb.a:                                             ; preds = %13, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
+  %.sink10 = phi ptr [ %3, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i ], [ %14, %13 ] ; 2 uses
+  %15 = load ptr, ptr %.sink10, align 8
   %16 = getelementptr inbounds nuw i8, ptr %15, i64 16
-  %17 = load ptr, ptr %16, align 8, !noalias !107
-  tail call void %17(ptr noundef nonnull align 8 dereferenceable(56) %3) #15, !noalias !107, !inline_history !104
-  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE.exit
+  %17 = load ptr, ptr %16, align 8
+  tail call void %17(ptr noundef nonnull align 8 dereferenceable(56) %.sink10) #15, !inline_history !103
+  br label %"_ZZN4node9inspector8protocol11NodeTracing12_GLOBAL__N_111startParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit"
 
-_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE.exit: ; preds = %.thread.i, %_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit.i.i
-  %.sink.i = phi b64 [ %14, %.thread.i ], [ 0, %_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit.i.i ] ; 2 uses
-  %18 = bitcast b64 %.sink.i to ptr
-  %19 = icmp ne ptr %18, null                     ; 2 uses
-  br i1 %19, label %20, label %_ZNSt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS4_EED2Ev.exit
-
-20:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE.exit
-  %21 = load ptr, ptr %1, align 8                 ; 3 uses
-  store b64 %.sink.i, ptr %1, align 8
-  %.not = icmp eq ptr %21, null
-  br i1 %.not, label %_ZNSt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS4_EED2Ev.exit, label %_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit
-
-_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit: ; preds = %20
-  %22 = load ptr, ptr %21, align 8
-  %23 = getelementptr inbounds nuw i8, ptr %22, i64 16
-  %24 = load ptr, ptr %23, align 8
-  tail call void %24(ptr noundef nonnull align 8 dereferenceable(56) %21) #15, !inline_history !105
-  br label %_ZNSt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS4_EED2Ev.exit
-
-_ZNSt10unique_ptrIN4node9inspector8protocol11NodeTracing11TraceConfigESt14default_deleteIS4_EED2Ev.exit: ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE.exit, %_ZNKSt14default_deleteIN4node9inspector8protocol11NodeTracing11TraceConfigEEclEPS4_.exit, %20
-  ret i1 %19
+"_ZZN4node9inspector8protocol11NodeTracing12_GLOBAL__N_111startParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit": ; preds = %bb.a, %13
+  ret i1 %12
 }
 
 declare void @_ZN5crdtp16DomainDispatcherC2EPNS_15FrontendChannelE(ptr noundef nonnull align 8 dereferenceable(72), ptr noundef) unnamed_addr #4
@@ -699,11 +673,9 @@ attributes #17 = { noreturn nounwind }
 !98 = distinct !{null, null, null}
 !99 = !{i64 5453277416888862163}
 !100 = !{i64 -8762394201918197655}
-!101 = !{i64 -1604989533987175844}
-!102 = distinct !{!102, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE"}
-!103 = distinct !{!103, !102, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
-!104 = distinct !{null, null, null}
-!105 = distinct !{null, null, null, null, null}
-!106 = !{i64 -8018866826326863259}
-!107 = !{!103}
+!101 = distinct !{!101, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE"}
+!102 = distinct !{!102, !101, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol11NodeTracing11TraceConfigEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
+!103 = distinct !{null, null}
+!104 = !{i64 -1604989533987175844}
+!105 = !{!102}
 end_hunk_1

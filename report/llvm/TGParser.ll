@@ -204,8 +204,7 @@ define dso_local noundef zeroext i1 @_ZN4llvm8TGParser8ParseDefEPNS_10MultiClass
 bb.a:
   %2 = alloca %"struct.llvm::RecordsEntry", align 8 ; 6 uses
   %3 = alloca %"class.std::unique_ptr", align 8   ; 3 uses
-  %i.a = tail call ptr @_ZNK4llvm7TGLexer6getLocEv(ptr noundef nonnull align 8 dereferenceable(248) %0) #19
-  %4 = ptrtoint ptr %i.a to i64                   ; 2 uses
+  %i.a = tail call ptr @_ZNK4llvm7TGLexer6getLocEv(ptr noundef nonnull align 8 dereferenceable(248) %0) #19 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !287
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -219,11 +218,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.j = tail call ptr @_ZNK4llvm7TGLexer6getLocEv(ptr noundef nonnull align 8 dereferenceable(248) %0) #19
-  %5 = ptrtoint ptr %i.j to i64
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi i64 [ %5, %bb.b ], [ %4, %bb.a ]
+  %storemerge.in = phi ptr [ %i.j, %bb.b ], [ %i.a, %bb.a ]
   %i.k = tail call noundef ptr @_ZN4llvm8TGParser15ParseObjectNameEPNS_10MultiClassE(ptr noundef nonnull align 8 dereferenceable(450) %0, ptr noundef %1) ; 3 uses
   %.not = icmp eq ptr %i.k, null
   br i1 %.not, label %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit16, label %bb.d
@@ -243,7 +241,7 @@ _ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb
 
 _ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit10: ; preds = %bb.d, %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit
   %.sink107 = phi ptr [ %i.q, %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit ], [ %i.k, %bb.d ] ; 2 uses
-  %storemerge.sink = phi i64 [ %4, %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit ], [ %storemerge, %bb.d ]
+  %storemerge.in.sink = phi ptr [ %i.a, %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit ], [ %storemerge.in, %bb.d ]
   %.sink46 = phi ptr [ %i.r, %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit ], [ %i.p, %bb.d ]
   %.sink36 = phi i32 [ 1, %_ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit ], [ 0, %bb.d ]
   %i.s = tail call noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #22, !noalias !140 ; 35 uses
@@ -254,7 +252,8 @@ _ZNSt10unique_ptrIN4llvm6RecordESt14default_deleteIS1_EED2Ev.exit10: ; preds = %
   %i.v = getelementptr inbounds nuw i8, ptr %i.s, i64 16
   %i.w = getelementptr inbounds nuw i8, ptr %i.s, i64 20
   store i32 4, ptr %i.w, align 4, !tbaa !90, !noalias !140
-  store i64 %storemerge.sink, ptr %i.u, align 8, !noalias !140
+  %4 = ptrtoint ptr %storemerge.in.sink to i64
+  store i64 %4, ptr %i.u, align 8, !noalias !140
   store i32 1, ptr %i.v, align 8, !tbaa !80, !noalias !140
   %i.x = getelementptr inbounds nuw i8, ptr %i.s, i64 56
   %i.y = getelementptr inbounds nuw i8, ptr %i.s, i64 72 ; 2 uses

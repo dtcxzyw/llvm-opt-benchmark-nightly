@@ -205,7 +205,7 @@ _ZSt4findIN9__gnu_cxx17__normal_iteratorIPKcSt6vectorIcSaIcEEEEcET_S8_S8_RKT0_.e
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZN4node4js2c19JoinMultilineStringERKSt6vectorIcSaIcEE(ptr dead_on_unwind noalias writable sret(%"class.std::vector.20") align 8 initializes((0, 24)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1) local_unnamed_addr #4 !guid !162 {
 bb.a:
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8              ; 3 uses
@@ -245,10 +245,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; pr
   store i16 2599, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i64 2, ptr %i.o, align 8
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 18
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 18 ; 2 uses
   store i8 0, ptr %i.p, align 2
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 18
-  %i.q = call ptr @_ZSt8__searchIN9__gnu_cxx17__normal_iteratorIPKcSt6vectorIcSaIcEEEENS1_IPcNSt7__cxx1112basic_stringIcSt11char_traitsIcES5_EEEENS0_5__ops19_Iter_equal_to_iterEET_SH_SH_T0_SI_T1_(ptr %i.m, ptr %i.l, ptr nonnull %i.n, ptr nonnull %3) ; 2 uses
+  %i.q = call ptr @_ZSt8__searchIN9__gnu_cxx17__normal_iteratorIPKcSt6vectorIcSaIcEEEENS1_IPcNSt7__cxx1112basic_stringIcSt11char_traitsIcES5_EEEENS0_5__ops19_Iter_equal_to_iterEET_SH_SH_T0_SI_T1_(ptr %i.m, ptr %i.l, ptr nonnull %i.n, ptr nonnull %i.p) ; 2 uses
   %i.r = icmp eq ptr %i.q, %i.l
   br i1 %i.r, label %.loopexit, label %.lr.ph52
 
@@ -257,25 +256,25 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; pr
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph52, %bb.j
-  %.sroa.037.0 = phi ptr [ %i.m, %.lr.ph52 ], [ %.sroa.037.0..sroa.037.0..sroa.015.0.copyload.cast, %bb.j ] ; 3 uses
-  %i.t = phi ptr [ %i.q, %.lr.ph52 ], [ %i.au, %bb.j ] ; 3 uses
-  %i.u = icmp eq ptr %i.t, %.sroa.037.0
+  %.sroa.037.0 = phi ptr [ %i.q, %.lr.ph52 ], [ %i.au, %bb.j ] ; 3 uses
+  %i.t = phi ptr [ %i.m, %.lr.ph52 ], [ %.sroa.037.0..sroa.037.0..sroa.015.0.copyload.cast, %bb.j ] ; 3 uses
+  %i.u = icmp eq ptr %.sroa.037.0, %i.t
   br i1 %i.u, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.v = load ptr, ptr %i.s, align 8
-  %i.w = getelementptr inbounds i8, ptr %i.t, i64 -1 ; 2 uses
+  %i.w = getelementptr inbounds i8, ptr %.sroa.037.0, i64 -1 ; 2 uses
   %i.x = load ptr, ptr %0, align 8                ; 2 uses
   %i.y = ptrtoint ptr %i.v to i64
   %i.z = ptrtoint ptr %i.x to i64
   %i.aa = sub i64 %i.y, %i.z
   %i.ab = getelementptr inbounds i8, ptr %i.x, i64 %i.aa
-  call void @_ZNSt6vectorIcSaIcEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPKcS1_EEEEvNS4_IPcS1_EET_SA_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.ab, ptr %.sroa.037.0, ptr nonnull %i.w)
+  call void @_ZNSt6vectorIcSaIcEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPKcS1_EEEEvNS4_IPcS1_EET_SA_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.ab, ptr %i.t, ptr nonnull %i.w)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %.sroa.037.1 = phi ptr [ %.sroa.037.0, %bb.d ], [ %i.w, %bb.e ] ; 3 uses
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.t, i64 2 ; 2 uses
+  %.sroa.037.1 = phi ptr [ %i.t, %bb.d ], [ %i.w, %bb.e ] ; 3 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %.sroa.037.0, i64 2 ; 2 uses
   %i.ad = icmp eq ptr %i.ac, %i.l
   br i1 %i.ad, label %.loopexit, label %.lr.ph
 

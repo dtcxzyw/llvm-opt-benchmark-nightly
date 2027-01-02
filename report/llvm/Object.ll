@@ -202,15 +202,14 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @_ZNK4llvm6object20MachOUniversalBinary21getMachOObjectForArchENS_9StringRefE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.30") align 8 %4, ptr noundef nonnull align 8 dereferenceable(56) %0, ptr %1, i64 %2) #15
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.b = load i8, ptr %i.a, align 8
-  %.sink13 = load i64, ptr %4, align 8, !tbaa !24 ; 2 uses
+  %.sink13 = load ptr, ptr %4, align 8, !tbaa !24 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #15
   %i.c = trunc i8 %i.b to i1
-  br i1 %i.c, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %.thread
+  br i1 %i.c, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
-  %7 = inttoptr i64 %.sink13 to ptr
-  store ptr %7, ptr %6, align 8, !tbaa !14, !alias.scope !75
+  store ptr %.sink13, ptr %6, align 8, !tbaa !14, !alias.scope !75
   call void @_ZN4llvm8toStringB5cxx11ENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %5, ptr nofree noundef nonnull align 8 dereferenceable(8) %6) #15
   %i.d = load ptr, ptr %5, align 8, !tbaa !19     ; 3 uses
   %i.e = call noalias ptr @strdup(ptr noundef %i.d) #15
@@ -237,16 +236,12 @@ bb.a:                                             ; preds = %_ZNSt7__cxx1112basi
   call void %i.n(ptr noundef nonnull align 8 dereferenceable(8) %i.j) #15, !inline_history !0
   br label %bb.b
 
-.thread:                                          ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
-  %8 = inttoptr i64 %.sink13 to ptr
-  br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit
-
 bb.b:                                             ; preds = %bb.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #15
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit: ; preds = %bb.b, %.thread
-  %.012 = phi ptr [ %8, %.thread ], [ null, %bb.b ]
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit: ; preds = %bb.b, %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
+  %.012 = phi ptr [ %.sink13, %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit ], [ null, %bb.b ]
   ret ptr %.012
 }
 

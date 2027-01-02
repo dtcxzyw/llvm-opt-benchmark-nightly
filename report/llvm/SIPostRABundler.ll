@@ -204,7 +204,6 @@ _ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.th
   %i.kc = icmp ugt i32 %.033.lcssa.ph, 1
   %i.kd = getelementptr inbounds nuw i8, ptr %.sroa.0125.0.lcssa.ph, i64 8
   %i.ke = load ptr, ptr %i.kd, align 8, !tbaa !241 ; 8 uses
-  %8 = ptrtoint ptr %i.ke to i64                  ; 4 uses
   br i1 %i.kc, label %bb.av, label %bb.bk
 
 bb.av:                                            ; preds = %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge
@@ -273,6 +272,9 @@ middle.block334:                                  ; preds = %vector.body329
   %.not9 = icmp eq i32 %i.kx, 0
   br i1 %.not9, label %.lr.ph222.preheader, label %bb.ax
 
+.lr.ph222.preheader:                              ; preds = %bb.ax, %._crit_edge
+  br label %.lr.ph222
+
 bb.ax:                                            ; preds = %._crit_edge
   %i.ky = zext nneg i32 %i.kx to i64
   %i.kz = shl nsw i64 -1, %i.ky
@@ -291,12 +293,6 @@ bb.ax:                                            ; preds = %._crit_edge
   %i.lg = getelementptr inbounds nuw i8, ptr %.011, i64 8 ; 2 uses
   %.not71 = icmp eq ptr %i.lg, %i.kl
   br i1 %.not71, label %._crit_edge, label %.lr.ph72, !llvm.loop !186
-
-.lr.ph222.preheader:                              ; preds = %bb.ax, %._crit_edge
-  %9 = getelementptr inbounds nuw i8, ptr %i.ke, i64 52
-  %10 = load i32, ptr %9, align 4, !tbaa !254
-  %11 = icmp eq i32 %10, 7
-  br i1 %11, label %.lr.ph317, label %.critedge
 
 .lr.ph210:                                        ; preds = %.preheader188, %_ZNK12_GLOBAL__N_115SIPostRABundler19collectUsedRegUnitsERKN4llvm12MachineInstrERNS1_9BitVectorE.exit
   %.val43 = phi ptr [ %.val43256, %_ZNK12_GLOBAL__N_115SIPostRABundler19collectUsedRegUnitsERKN4llvm12MachineInstrERNS1_9BitVectorE.exit ], [ %.pre258, %.preheader188 ] ; 3 uses
@@ -388,19 +384,18 @@ _ZNK12_GLOBAL__N_115SIPostRABundler19collectUsedRegUnitsERKN4llvm12MachineInstrE
   %.not178 = icmp eq ptr %i.mu, %i.ke
   br i1 %.not178, label %._crit_edge211, label %.lr.ph210
 
-.lr.ph222:                                        ; preds = %_ZN4llvm9BitVector5resetEv.exit
-  %i.mv = getelementptr inbounds nuw i8, ptr %i.rc, i64 52
+.lr.ph222:                                        ; preds = %.lr.ph222.preheader, %_ZN4llvm9BitVector5resetEv.exit
+  %.sroa.0142.1221 = phi ptr [ %i.rc, %_ZN4llvm9BitVector5resetEv.exit ], [ %i.ke, %.lr.ph222.preheader ] ; 7 uses
+  %i.mv = getelementptr inbounds nuw i8, ptr %.sroa.0142.1221, i64 52
   %i.mw = load i32, ptr %i.mv, align 4, !tbaa !254
   %i.mx = icmp eq i32 %i.mw, 7
   br i1 %i.mx, label %.lr.ph317, label %.critedge
 
-.lr.ph317:                                        ; preds = %.lr.ph222.preheader, %.lr.ph222
-  %.sroa.0142.1221316 = phi i64 [ %13, %.lr.ph222 ], [ %8, %.lr.ph222.preheader ]
-  %12 = phi ptr [ %i.rc, %.lr.ph222 ], [ %i.ke, %.lr.ph222.preheader ] ; 4 uses
+.lr.ph317:                                        ; preds = %.lr.ph222
   %.val41 = load ptr, ptr %3, align 8             ; 14 uses
-  %i.my = getelementptr inbounds nuw i8, ptr %12, i64 32
+  %i.my = getelementptr inbounds nuw i8, ptr %.sroa.0142.1221, i64 32
   %i.mz = load ptr, ptr %i.my, align 8, !tbaa !259 ; 2 uses
-  %i.na = getelementptr inbounds nuw i8, ptr %12, i64 40
+  %i.na = getelementptr inbounds nuw i8, ptr %.sroa.0142.1221, i64 40
   %i.nb = load i24, ptr %i.na, align 8            ; 2 uses
   %i.nc = zext i24 %i.nb to i64
   %.idx76 = shl nuw nsw i64 %i.nc, 5
@@ -690,10 +685,9 @@ _ZNK4llvm9BitVector4noneEv.exit:                  ; preds = %.lr.ph86, %_ZNK4llv
   br i1 %.not192, label %_ZNK4llvm9BitVector4noneEv.exit.thread, label %.critedge
 
 _ZNK4llvm9BitVector4noneEv.exit.thread:           ; preds = %bb.bj, %._crit_edge88, %_ZNK4llvm9BitVector4noneEv.exit
-  %i.rb = getelementptr inbounds nuw i8, ptr %12, i64 8
-  %i.rc = load ptr, ptr %i.rb, align 8, !tbaa !241 ; 4 uses
-  %13 = ptrtoint ptr %i.rc to i64                 ; 3 uses
-  %i.rd = call ptr @_ZN4llvm12MachineInstr15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %12) #15 ; 0 uses
+  %i.rb = getelementptr inbounds nuw i8, ptr %.sroa.0142.1221, i64 8
+  %i.rc = load ptr, ptr %i.rb, align 8, !tbaa !241 ; 3 uses
+  %i.rd = call ptr @_ZN4llvm12MachineInstr15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.0142.1221) #15 ; 0 uses
   %i.re = load i32, ptr %i.v, align 8, !tbaa !153 ; 2 uses
   %.not5.i = icmp eq i32 %i.re, 0
   br i1 %.not5.i, label %_ZN4llvm9BitVector5resetEv.exit, label %.lr.ph.preheader.i
@@ -706,11 +700,11 @@ _ZNK4llvm9BitVector4noneEv.exit.thread:           ; preds = %bb.bj, %._crit_edge
   br label %_ZN4llvm9BitVector5resetEv.exit
 
 _ZN4llvm9BitVector5resetEv.exit:                  ; preds = %.lr.ph.preheader.i, %_ZNK4llvm9BitVector4noneEv.exit.thread
-  %.not179 = icmp eq ptr %i.ar, %i.rc
+  %.not179 = icmp eq ptr %i.rc, %i.ar
   br i1 %.not179, label %.critedge, label %.lr.ph222
 
-.critedge:                                        ; preds = %_ZNK4llvm9BitVector4noneEv.exit, %_ZN4llvm9BitVector5resetEv.exit, %.lr.ph222, %.lr.ph222.preheader
-  %.sroa.0142.1.lcssa.ph = phi i64 [ %8, %.lr.ph222.preheader ], [ %.sroa.0142.1221316, %_ZNK4llvm9BitVector4noneEv.exit ], [ %13, %_ZN4llvm9BitVector5resetEv.exit ], [ %13, %.lr.ph222 ] ; 2 uses
+.critedge:                                        ; preds = %.lr.ph222, %_ZN4llvm9BitVector5resetEv.exit, %_ZNK4llvm9BitVector4noneEv.exit
+  %.sroa.0142.1.lcssa.ph = phi ptr [ %.sroa.0142.1221, %.lr.ph222 ], [ %i.rc, %_ZN4llvm9BitVector5resetEv.exit ], [ %.sroa.0142.1221, %_ZNK4llvm9BitVector4noneEv.exit ] ; 2 uses
   %.pre259 = load i32, ptr %i.j, align 8, !tbaa !153 ; 2 uses
   %.not5 = icmp eq i32 %.pre259, 0
   br i1 %.not5, label %_ZN4llvm9BitVector5resetEv.exit96, label %.lr.ph.preheader95
@@ -723,13 +717,12 @@ _ZN4llvm9BitVector5resetEv.exit:                  ; preds = %.lr.ph.preheader.i,
   br label %_ZN4llvm9BitVector5resetEv.exit96
 
 _ZN4llvm9BitVector5resetEv.exit96:                ; preds = %.lr.ph.preheader95, %.critedge, %bb.aw, %bb.av
-  %.sroa.0142.4 = phi i64 [ %8, %bb.av ], [ %8, %bb.aw ], [ %.sroa.0142.1.lcssa.ph, %.critedge ], [ %.sroa.0142.1.lcssa.ph, %.lr.ph.preheader95 ]
-  %14 = inttoptr i64 %.sroa.0142.4 to ptr         ; 2 uses
-  call void @_ZN4llvm14finalizeBundleERNS_17MachineBasicBlockENS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EEES7_(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.0152.0234, ptr nonnull %storemerge.ptr228, ptr %14) #15
+  %.sroa.0142.4 = phi ptr [ %i.ke, %bb.av ], [ %i.ke, %bb.aw ], [ %.sroa.0142.1.lcssa.ph, %.critedge ], [ %.sroa.0142.1.lcssa.ph, %.lr.ph.preheader95 ] ; 2 uses
+  call void @_ZN4llvm14finalizeBundleERNS_17MachineBasicBlockENS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EEES7_(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.0152.0234, ptr nonnull %storemerge.ptr228, ptr %.sroa.0142.4) #15
   br label %bb.bk
 
 bb.bk:                                            ; preds = %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge.thread, %_ZN4llvm9BitVector5resetEv.exit96, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge
-  %.sroa.0142.5 = phi ptr [ %14, %_ZN4llvm9BitVector5resetEv.exit96 ], [ %i.ke, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge ], [ %i.ct, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge.thread ]
+  %.sroa.0142.5 = phi ptr [ %.sroa.0142.4, %_ZN4llvm9BitVector5resetEv.exit96 ], [ %i.ke, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge ], [ %i.ct, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge.thread ]
   %.2 = phi i1 [ true, %_ZN4llvm9BitVector5resetEv.exit96 ], [ %.1229, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge ], [ %.1229, %_ZNK12_GLOBAL__N_115SIPostRABundler9canBundleERKN4llvm12MachineInstrES4_.exit.thread._crit_edge.thread ]
   store i32 0, ptr %i.ae, align 8, !tbaa !153
   %i.rj = load ptr, ptr %i.ah, align 8, !tbaa !33

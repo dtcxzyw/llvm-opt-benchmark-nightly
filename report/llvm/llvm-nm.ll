@@ -204,7 +204,7 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @llvm.lifetime.start.p0(ptr nonnull %100) #30
   call void @_ZNK4llvm6object20MachOUniversalBinary13ObjectForArch15getAsObjectFileEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.210") align 8 %100, ptr noundef nonnull align 8 dereferenceable(64) %97) #30
   %i.dj = load i8, ptr %i.x, align 8
-  %.sink.i330 = load i64, ptr %100, align 8, !tbaa !95 ; 2 uses
+  %.sink.i330 = load ptr, ptr %100, align 8, !tbaa !95 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %100) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %101) #30
   store ptr %i.y, ptr %101, align 8, !tbaa !74
@@ -218,7 +218,6 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   br i1 %i.dk, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %bb.l
 
 bb.l:                                             ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
-  %127 = inttoptr i64 %.sink.i330 to ptr          ; 2 uses
   %i.dl = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZL9ArchFlags, i64 8), align 8, !tbaa !71
   %i.dm = load ptr, ptr @_ZL9ArchFlags, align 8, !tbaa !23
   %i.dn = ptrtoint ptr %i.dl to i64
@@ -413,13 +412,12 @@ bb.x:                                             ; preds = %_ZNSt7__cxx1112basi
   store ptr %i.fc, ptr %104, align 8, !tbaa !134
   store i64 %i.fb, ptr %i.af, align 8, !tbaa !88
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %105, i8 0, i64 16, i1 false)
-  call fastcc void @_ZL25dumpSymbolNamesFromObjectRN4llvm6object12SymbolicFileERSt6vectorIN12_GLOBAL__N_18NMSymbolESaIS5_EEbbNS_9StringRefES9_S9_b(ptr noundef nonnull align 8 dereferenceable(48) %127, ptr noundef nonnull align 8 dereferenceable(24) %1, i1 noundef zeroext false, i1 noundef zeroext %i.fi, ptr %i.fe, i64 %i.fd, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %104, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %105, i1 noundef zeroext true)
+  call fastcc void @_ZL25dumpSymbolNamesFromObjectRN4llvm6object12SymbolicFileERSt6vectorIN12_GLOBAL__N_18NMSymbolESaIS5_EEbbNS_9StringRefES9_S9_b(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i330, ptr noundef nonnull align 8 dereferenceable(24) %1, i1 noundef zeroext false, i1 noundef zeroext %i.fi, ptr %i.fe, i64 %i.fd, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %104, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %105, i1 noundef zeroext true)
   br label %bb.cd
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %106) #30
-  %128 = inttoptr i64 %.sink.i330 to ptr
-  store ptr %128, ptr %107, align 8, !tbaa !100, !alias.scope !546
+  store ptr %.sink.i330, ptr %107, align 8, !tbaa !100, !alias.scope !546
   call void @_ZN4llvm6object31isNotObjectErrorInvalidFileTypeENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %106, ptr nofree noundef nonnull align 8 dereferenceable(8) %107) #30
   %i.fj = load ptr, ptr %107, align 8, !tbaa !100 ; 3 uses
   %i.fk = icmp eq ptr %i.fj, null
@@ -822,7 +820,7 @@ _ZN4llvm5ErrorD2Ev.exit174:                       ; preds = %_ZN4llvm5ErrorD2Ev.
 bb.cd:                                            ; preds = %_ZN4llvm5ErrorD2Ev.exit174, %bb.x
   %.sroa.4241.4 = phi i64 [ %.sroa.4241.1358, %bb.x ], [ %.sroa.4241.3, %_ZN4llvm5ErrorD2Ev.exit174 ] ; 2 uses
   %.sroa.0238.4 = phi ptr [ %.sroa.0238.1359, %bb.x ], [ %.sroa.0238.3, %_ZN4llvm5ErrorD2Ev.exit174 ] ; 2 uses
-  %.sroa.0299.0 = phi ptr [ %127, %bb.x ], [ null, %_ZN4llvm5ErrorD2Ev.exit174 ] ; 3 uses
+  %.sroa.0299.0 = phi ptr [ %.sink.i330, %bb.x ], [ null, %_ZN4llvm5ErrorD2Ev.exit174 ] ; 3 uses
   %i.pz = load ptr, ptr %102, align 8, !tbaa !49  ; 2 uses
   %i.qa = icmp eq ptr %i.pz, %i.aa
   br i1 %i.qa, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit177, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i175
@@ -1096,7 +1094,7 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @_ZNK4llvm6object20MachOUniversalBinary13ObjectForArch15getAsObjectFileEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.210") align 8 %59, ptr noundef nonnull align 8 dereferenceable(64) %56) #30
   %i.te = getelementptr inbounds nuw i8, ptr %59, i64 8
   %i.tf = load i8, ptr %i.te, align 8
-  %.sink.i153 = load i64, ptr %59, align 8, !tbaa !95 ; 2 uses
+  %.sink.i153 = load ptr, ptr %59, align 8, !tbaa !95 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %59) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %60) #30
   %i.tg = getelementptr inbounds nuw i8, ptr %60, i64 16 ; 6 uses
@@ -1108,16 +1106,14 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   br i1 %i.ti, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i26, label %bb.cl
 
 bb.cl:                                            ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit25
-  %129 = inttoptr i64 %.sink.i153 to ptr          ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %61, i8 0, i64 16, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %62, i8 0, i64 16, i1 false)
-  call fastcc void @_ZL25dumpSymbolNamesFromObjectRN4llvm6object12SymbolicFileERSt6vectorIN12_GLOBAL__N_18NMSymbolESaIS5_EEbbNS_9StringRefES9_S9_b(ptr noundef nonnull align 8 dereferenceable(48) %129, ptr noundef nonnull align 8 dereferenceable(24) %1, i1 noundef zeroext false, i1 noundef zeroext false, ptr null, i64 0, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %61, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %62, i1 noundef zeroext true)
+  call fastcc void @_ZL25dumpSymbolNamesFromObjectRN4llvm6object12SymbolicFileERSt6vectorIN12_GLOBAL__N_18NMSymbolESaIS5_EEbbNS_9StringRefES9_S9_b(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i153, ptr noundef nonnull align 8 dereferenceable(24) %1, i1 noundef zeroext false, i1 noundef zeroext false, ptr null, i64 0, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %61, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %62, i1 noundef zeroext true)
   br label %bb.dv
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i26: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit25
   call void @llvm.lifetime.start.p0(ptr nonnull %63) #30
-  %130 = inttoptr i64 %.sink.i153 to ptr
-  store ptr %130, ptr %64, align 8, !tbaa !100, !alias.scope !567
+  store ptr %.sink.i153, ptr %64, align 8, !tbaa !100, !alias.scope !567
   call void @_ZN4llvm6object31isNotObjectErrorInvalidFileTypeENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %63, ptr nofree noundef nonnull align 8 dereferenceable(8) %64) #30
   %i.tj = load ptr, ptr %64, align 8, !tbaa !100  ; 3 uses
   %i.tk = icmp eq ptr %i.tj, null
@@ -1520,7 +1516,7 @@ _ZN4llvm5ErrorD2Ev.exit82:                        ; preds = %_ZN4llvm5ErrorD2Ev.
   br label %bb.dv
 
 bb.dv:                                            ; preds = %_ZN4llvm5ErrorD2Ev.exit82, %bb.cl
-  %.sroa.0142.0 = phi ptr [ %129, %bb.cl ], [ null, %_ZN4llvm5ErrorD2Ev.exit82 ] ; 3 uses
+  %.sroa.0142.0 = phi ptr [ %.sink.i153, %bb.cl ], [ null, %_ZN4llvm5ErrorD2Ev.exit82 ] ; 3 uses
   %i.abr = load ptr, ptr %60, align 8, !tbaa !49  ; 2 uses
   %i.abs = icmp eq ptr %i.abr, %i.tg
   br i1 %i.abs, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit85, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i83
@@ -1679,7 +1675,7 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #30
   call void @_ZNK4llvm6object20MachOUniversalBinary13ObjectForArch15getAsObjectFileEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.210") align 8 %19, ptr noundef nonnull align 8 dereferenceable(64) %18) #30
   %i.aek = load i8, ptr %i.acv, align 8
-  %.sink198 = load i64, ptr %19, align 8, !tbaa !95 ; 2 uses
+  %.sink198 = load ptr, ptr %19, align 8, !tbaa !95 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #30
   store ptr %i.acw, ptr %20, align 8, !tbaa !74
@@ -1693,8 +1689,7 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   br i1 %i.ael, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i106, label %bb.dx
 
 bb.dx:                                            ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit94
-  %131 = inttoptr i64 %.sink198 to ptr            ; 3 uses
-  %i.aem = getelementptr inbounds nuw i8, ptr %131, i64 8
+  %i.aem = getelementptr inbounds nuw i8, ptr %.sink198, i64 8
   %i.aen = load i32, ptr %i.aem, align 8, !tbaa !105
   %i.aeo = add i32 %i.aen, -17
   %spec.select.i = icmp ult i32 %i.aeo, 4
@@ -1799,13 +1794,12 @@ bb.ee:                                            ; preds = %_ZNSt7__cxx1112basi
   store ptr %i.afi, ptr %23, align 8, !tbaa !134
   store i64 %i.afh, ptr %i.adc, align 8, !tbaa !88
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %24, i8 0, i64 16, i1 false)
-  call fastcc void @_ZL25dumpSymbolNamesFromObjectRN4llvm6object12SymbolicFileERSt6vectorIN12_GLOBAL__N_18NMSymbolESaIS5_EEbbNS_9StringRefES9_S9_b(ptr noundef nonnull align 8 dereferenceable(48) %131, ptr noundef nonnull align 8 dereferenceable(24) %1, i1 noundef zeroext false, i1 noundef zeroext %i.afn, ptr %i.afk, i64 %i.afj, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %23, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %24, i1 noundef zeroext true)
+  call fastcc void @_ZL25dumpSymbolNamesFromObjectRN4llvm6object12SymbolicFileERSt6vectorIN12_GLOBAL__N_18NMSymbolESaIS5_EEbbNS_9StringRefES9_S9_b(ptr noundef nonnull align 8 dereferenceable(48) %.sink198, ptr noundef nonnull align 8 dereferenceable(24) %1, i1 noundef zeroext false, i1 noundef zeroext %i.afn, ptr %i.afk, i64 %i.afj, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %23, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %24, i1 noundef zeroext true)
   br label %bb.fx
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i106: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit94
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #30
-  %132 = inttoptr i64 %.sink198 to ptr
-  store ptr %132, ptr %26, align 8, !tbaa !100, !alias.scope !580
+  store ptr %.sink198, ptr %26, align 8, !tbaa !100, !alias.scope !580
   call void @_ZN4llvm6object31isNotObjectErrorInvalidFileTypeENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %25, ptr nofree noundef nonnull align 8 dereferenceable(8) %26) #30
   %i.afo = load ptr, ptr %26, align 8, !tbaa !100 ; 3 uses
   %i.afp = icmp eq ptr %i.afo, null
@@ -2208,7 +2202,7 @@ _ZN4llvm5ErrorD2Ev.exit115:                       ; preds = %_ZN4llvm5ErrorD2Ev.
 bb.fx:                                            ; preds = %_ZN4llvm5ErrorD2Ev.exit115, %bb.ee
   %.sroa.4129.3 = phi i64 [ %.sroa.4129.0207, %bb.ee ], [ %.sroa.4129.2, %_ZN4llvm5ErrorD2Ev.exit115 ]
   %.sroa.0126.3 = phi ptr [ %.sroa.0126.0208, %bb.ee ], [ %.sroa.0126.2, %_ZN4llvm5ErrorD2Ev.exit115 ]
-  %.sroa.0183.0 = phi ptr [ %131, %bb.ee ], [ null, %_ZN4llvm5ErrorD2Ev.exit115 ] ; 3 uses
+  %.sroa.0183.0 = phi ptr [ %.sink198, %bb.ee ], [ null, %_ZN4llvm5ErrorD2Ev.exit115 ] ; 3 uses
   %i.aob = load ptr, ptr %21, align 8, !tbaa !49  ; 2 uses
   %i.aoc = icmp eq ptr %i.aob, %i.acy
   br i1 %i.aoc, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116

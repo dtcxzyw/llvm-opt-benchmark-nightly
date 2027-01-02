@@ -204,9 +204,7 @@ define internal void @"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedIN13ll
 bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %3 = alloca %"class.llvm::Expected.154", align 8 ; 13 uses
-  %.sroa.0 = alloca ptr, align 8                  ; 5 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !48    ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.b = load i8, ptr %i.a, align 8               ; 2 uses
   %i.c = and i8 %i.b, 1                           ; 2 uses
@@ -218,24 +216,21 @@ bb.a:
   %i.f = inttoptr i64 %i.e to ptr
   store ptr null, ptr %1, align 8, !tbaa !148
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  %4 = bitcast ptr %i.f to b64
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   store i8 %i.c, ptr %i.g, align 8
   br label %_ZN4llvm8ExpectedIN13lldb_protocol3mcp18ReadResourceResultEEC2EOS4_.exit4
 
 bb.b:                                             ; preds = %bb.a
-  %i.h = load ptr, ptr %1, align 8, !tbaa !199    ; 4 uses
+  %i.h = load ptr, ptr %1, align 8, !tbaa !199    ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.j = load <2 x ptr>, ptr %i.i, align 8, !tbaa !302
   %i.k = load ptr, ptr %i.i, align 8, !tbaa !198  ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %1, i8 0, i64 24, i1 false), !tbaa !302
-  store ptr %i.h, ptr %.sroa.0, align 8, !tbaa !98
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   %.not10 = icmp eq ptr %i.h, %i.k
   br i1 %.not10, label %.loopexit.thread13, label %.lr.ph
 
 .loopexit.thread13:                               ; preds = %bb.b
-  %5 = bitcast ptr %i.h to b64
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   store i8 %i.c, ptr %i.l, align 8
   br label %bb.j
@@ -350,25 +345,22 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   %.pre12 = load i8, ptr %.phi.trans.insert, align 8
   %i.ap = and i8 %.pre12, -2
   store i8 %i.ap, ptr %.phi.trans.insert, align 8
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0. = load b64, ptr %.sroa.0, align 8, !tbaa !98
   br label %bb.j
 
 bb.j:                                             ; preds = %.loopexit, %.loopexit.thread13
-  %.sroa.0.0..sroa.0.0.15 = phi b64 [ %5, %.loopexit.thread13 ], [ %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0., %.loopexit ]
   %i.aq = phi ptr [ %i.l, %.loopexit.thread13 ], [ %.phi.trans.insert, %.loopexit ]
   %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 8
   store <2 x ptr> %i.j, ptr %i.ar, align 8, !tbaa !302
   br label %_ZN4llvm8ExpectedIN13lldb_protocol3mcp18ReadResourceResultEEC2EOS4_.exit4
 
-_ZN4llvm8ExpectedIN13lldb_protocol3mcp18ReadResourceResultEEC2EOS4_.exit4: ; preds = %bb.j, %.loopexit.thread
-  %.sroa.0.0..sroa.0.0.11 = phi b64 [ %4, %.loopexit.thread ], [ %.sroa.0.0..sroa.0.0.15, %bb.j ]
-  %i.as = phi ptr [ %i.g, %.loopexit.thread ], [ %i.aq, %bb.j ]
-  store ptr null, ptr %.sroa.0, align 8, !tbaa !98
-  store b64 %.sroa.0.0..sroa.0.0.11, ptr %3, align 8, !tbaa !98
+_ZN4llvm8ExpectedIN13lldb_protocol3mcp18ReadResourceResultEEC2EOS4_.exit4: ; preds = %.loopexit.thread, %bb.j
+  %i.as = phi ptr [ %i.h, %bb.j ], [ %i.f, %.loopexit.thread ]
+  %4 = phi ptr [ %i.aq, %bb.j ], [ %i.g, %.loopexit.thread ]
+  store ptr %i.as, ptr %3, align 8, !tbaa !98
   %i.at = getelementptr inbounds nuw i8, ptr %.val, i64 24
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !195
   call void %i.au(ptr noundef nonnull align 8 dereferenceable(48) %.val, ptr noundef nonnull align 8 dereferenceable(32) %3) #20, !inline_history !1006
-  %i.av = load i8, ptr %i.as, align 8
+  %i.av = load i8, ptr %4, align 8
   %i.aw = trunc i8 %i.av to i1
   %i.ax = load ptr, ptr %3, align 8, !tbaa !98    ; 6 uses
   br i1 %i.aw, label %bb.m, label %bb.k
@@ -454,7 +446,6 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i: ; preds = %bb.m
 
 "_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedIN13lldb_protocol3mcp18ReadResourceResultEEEEEC1IZN8lldb_mcp11Multiplexer19HandleResourcesReadERKNS4_18ReadResourceParamsENS_15unique_functionIFvS6_EEEE3$_0SH_EET_NS7_8CalledAsIT0_EEENKUlPKS7_RS6_E_clESN_SO_.exit": ; preds = %bb.l, %_ZSt8_DestroyIPN13lldb_protocol3mcp20TextResourceContentsEEvT_S4_.exit.i, %bb.m, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
   ret void
 }
 

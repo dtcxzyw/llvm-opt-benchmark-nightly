@@ -205,19 +205,14 @@ _ZNK11OpenImageIO4v3_17ustring5emptyEv.exit:      ; preds = %bb.m
   %i.fi = getelementptr inbounds i8, ptr %.sroa.0.0.copyload.i119, i64 -24
   %i.fj = load i64, ptr %i.fi, align 8, !tbaa !880
   %i.fk = icmp eq i64 %i.fj, 0
-  br i1 %i.fk, label %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread, label %10
-
-10:                                               ; preds = %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit
-  %11 = bitcast ptr %.sroa.0.0.copyload.i119 to b64
-  br label %bb.n
+  br i1 %i.fk, label %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread, label %bb.n
 
 _ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread: ; preds = %bb.m, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit
-  %12 = load b64, ptr @_ZN11OpenImageIO4v3_119ImageCacheFootprint9uconstantE, align 8, !tbaa !792
+  %10 = load ptr, ptr @_ZN11OpenImageIO4v3_119ImageCacheFootprint9uconstantE, align 8, !tbaa !792
   br label %bb.n
 
-bb.n:                                             ; preds = %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread, %10
-  %storemerge = phi b64 [ %12, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread ], [ %11, %10 ] ; 4 uses
-  %13 = bitcast b64 %storemerge to i64            ; 6 uses
+bb.n:                                             ; preds = %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread
+  %11 = phi ptr [ %10, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread ], [ %.sroa.0.0.copyload.i119, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit ] ; 19 uses
   %i.fl = invoke noundef i64 @_ZNK11OpenImageIO4v3_114ImageCacheFile8heapsizeEv(ptr noundef nonnull align 8 dereferenceable(400) %i.fg)
           to label %bb.o unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -260,7 +255,8 @@ _ZN11OpenImageIO4v3_119ImageCacheFootprint11addInternalILNS0_17FileFootprintEnty
   store i64 %i.fs, ptr %i.fv, align 8, !tbaa !719
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.cq, i8 0, i64 80, i1 false)
-  store b64 %storemerge, ptr %6, align 8, !tbaa !792
+  %12 = ptrtoint ptr %11 to i64                   ; 3 uses
+  store i64 %12, ptr %6, align 8, !tbaa !792
   %i.fw = invoke { ptr, i8 } @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E11insert_implIS5_JS8_EEES2_INSL_14robin_iteratorILb0EEEbERKT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(80) %i.co, ptr noundef nonnull align 8 dereferenceable(88) %6, ptr noundef nonnull align 8 dereferenceable(88) %6)
           to label %.noexc123 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -344,7 +340,7 @@ _ZN11OpenImageIO4v3_119ImageCacheFootprint11addInternalILNS0_17FileFootprintEnty
   store i64 %i.gn, ptr %i.gr, align 8, !tbaa !719
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.cs, i8 0, i64 80, i1 false)
-  store b64 %storemerge, ptr %4, align 8, !tbaa !792
+  store i64 %12, ptr %4, align 8, !tbaa !792
   %i.gs = invoke { ptr, i8 } @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E11insert_implIS5_JS8_EEES2_INSL_14robin_iteratorILb0EEEbERKT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(80) %i.co, ptr noundef nonnull align 8 dereferenceable(88) %4, ptr noundef nonnull align 8 dereferenceable(88) %4)
           to label %.noexc134 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -384,9 +380,8 @@ bb.r:                                             ; preds = %.lr.ph.i.i.preheade
   br i1 %.not15341652, label %._crit_edge1656, label %.lr.ph1655
 
 .lr.ph1655:                                       ; preds = %bb.r
-  %14 = inttoptr i64 %13 to ptr                   ; 4 uses
-  %.not.i.i255 = icmp eq i64 %13, 0
-  %i.he = getelementptr inbounds i8, ptr %14, i64 -64
+  %.not.i.i255 = icmp eq ptr %11, null
+  %i.he = getelementptr inbounds i8, ptr %11, i64 -64
   br label %bb.s
 
 ._crit_edge1656:                                  ; preds = %bb.bm, %bb.r
@@ -398,9 +393,8 @@ bb.r:                                             ; preds = %.lr.ph.i.i.preheade
   br i1 %.not15351657, label %._crit_edge1661, label %.lr.ph1660
 
 .lr.ph1660:                                       ; preds = %._crit_edge1656
-  %15 = inttoptr i64 %13 to ptr                   ; 4 uses
-  %.not.i.i299 = icmp eq i64 %13, 0
-  %i.hj = getelementptr inbounds i8, ptr %15, i64 -64
+  %.not.i.i299 = icmp eq ptr %11, null
+  %i.hj = getelementptr inbounds i8, ptr %11, i64 -64
   br label %bb.bo
 
 bb.s:                                             ; preds = %.lr.ph1655, %bb.bm
@@ -803,7 +797,7 @@ bb.ax:                                            ; preds = %bb.aw
   %.03052.i = phi i16 [ %i.pr, %bb.ay ], [ 0, %_ZNK3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E8hash_keyIS5_EEmRKT_.exit.i ]
   %i.pn = getelementptr inbounds nuw i8, ptr %i.pm, i64 8
   %i.po = load ptr, ptr %i.pn, align 8, !tbaa !700
-  %i.pp = icmp eq ptr %i.po, %14
+  %i.pp = icmp eq ptr %i.po, %11
   br i1 %i.pp, label %._ZSt4fillIPmmEvT_S1_RKT0_.exit_crit_edge.i148, label %bb.ay
 
 bb.ay:                                            ; preds = %.lr.ph.i257
@@ -907,7 +901,7 @@ bb.bf:                                            ; preds = %bb.be
   br i1 %i.rc, label %bb.bg, label %bb.bh
 
 bb.bg:                                            ; preds = %._crit_edge.i
-  store ptr %14, ptr %i.re, align 8
+  store ptr %11, ptr %i.re, align 8
   %.sroa.10981.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.qz, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.10981.0..sroa_idx, i8 0, i64 80, i1 false)
   store i32 %i.rd, ptr %i.qz, align 8, !tbaa !1279
@@ -917,7 +911,7 @@ bb.bg:                                            ; preds = %._crit_edge.i
 bb.bh:                                            ; preds = %._crit_edge.i
   %i.rf = load i64, ptr %i.re, align 8, !tbaa !792
   %i.rg = inttoptr i64 %i.rf to ptr               ; 2 uses
-  store ptr %14, ptr %i.re, align 8, !tbaa !792
+  store ptr %11, ptr %i.re, align 8, !tbaa !792
   %i.rh = getelementptr inbounds nuw i8, ptr %i.qz, i64 16 ; 2 uses
   %i.ri = load i64, ptr %i.rh, align 8, !tbaa !719 ; 2 uses
   %i.rj = getelementptr inbounds nuw i8, ptr %i.qz, i64 24
@@ -1320,7 +1314,7 @@ bb.cs:                                            ; preds = %bb.cr
   %.03052.i306 = phi i16 [ %i.acp, %bb.ct ], [ 0, %_ZNK3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E8hash_keyIS5_EEmRKT_.exit.i300 ]
   %i.acl = getelementptr inbounds nuw i8, ptr %i.ack, i64 8
   %i.acm = load ptr, ptr %i.acl, align 8, !tbaa !700
-  %i.acn = icmp eq ptr %i.acm, %15
+  %i.acn = icmp eq ptr %i.acm, %11
   br i1 %i.acn, label %._ZSt4fillIPmmEvT_S1_RKT0_.exit_crit_edge176, label %bb.ct
 
 bb.ct:                                            ; preds = %.lr.ph.i304
@@ -1424,7 +1418,7 @@ bb.da:                                            ; preds = %bb.cz
   br i1 %i.aea, label %bb.db, label %bb.dc
 
 bb.db:                                            ; preds = %._crit_edge.i312
-  store ptr %15, ptr %i.aec, align 8
+  store ptr %11, ptr %i.aec, align 8
   %.sroa.101119.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.adx, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.101119.0..sroa_idx, i8 0, i64 80, i1 false)
   store i32 %i.aeb, ptr %i.adx, align 8, !tbaa !1279
@@ -1434,7 +1428,7 @@ bb.db:                                            ; preds = %._crit_edge.i312
 bb.dc:                                            ; preds = %._crit_edge.i312
   %i.aed = load i64, ptr %i.aec, align 8, !tbaa !792
   %i.aee = inttoptr i64 %i.aed to ptr             ; 2 uses
-  store ptr %15, ptr %i.aec, align 8, !tbaa !792
+  store ptr %11, ptr %i.aec, align 8, !tbaa !792
   %i.aef = getelementptr inbounds nuw i8, ptr %i.adx, i64 16 ; 2 uses
   %i.aeg = load i64, ptr %i.aef, align 8, !tbaa !719 ; 2 uses
   %i.aeh = getelementptr inbounds nuw i8, ptr %i.adx, i64 24
@@ -1679,7 +1673,7 @@ _ZN11OpenImageIO4v3_119ImageCacheFootprint11addInternalILNS0_17FileFootprintEnty
   store i64 %i.ahj, ptr %i.ahn, align 8, !tbaa !719
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.dc, i8 0, i64 80, i1 false)
-  store b64 %storemerge, ptr %2, align 8, !tbaa !792
+  store i64 %12, ptr %2, align 8, !tbaa !792
   %i.aho = invoke { ptr, i8 } @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E11insert_implIS5_JS8_EEES2_INSL_14robin_iteratorILb0EEEbERKT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(80) %i.co, ptr noundef nonnull align 8 dereferenceable(88) %2, ptr noundef nonnull align 8 dereferenceable(88) %2)
           to label %.noexc201 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -1724,9 +1718,8 @@ bb.di:                                            ; preds = %.lr.ph.i.i.preheade
   br i1 %i.aif, label %.lr.ph1669, label %._crit_edge1670
 
 .lr.ph1669:                                       ; preds = %bb.di
-  %16 = inttoptr i64 %13 to ptr                   ; 7 uses
-  %.not.i.i369 = icmp eq i64 %13, 0               ; 2 uses
-  %i.aig = getelementptr inbounds i8, ptr %16, i64 -64 ; 2 uses
+  %.not.i.i369 = icmp eq ptr %11, null            ; 2 uses
+  %i.aig = getelementptr inbounds i8, ptr %11, i64 -64 ; 2 uses
   %wide.trip.count = and i64 %i.aid, 2147483647
   br label %bb.dj
 
@@ -2129,7 +2122,7 @@ bb.eq:                                            ; preds = %bb.ep
   %.03052.i376 = phi i16 [ %i.asu, %bb.er ], [ 0, %_ZNK3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E8hash_keyIS5_EEmRKT_.exit.i370 ]
   %i.asq = getelementptr inbounds nuw i8, ptr %i.asp, i64 8
   %i.asr = load ptr, ptr %i.asq, align 8, !tbaa !700
-  %i.ass = icmp eq ptr %i.asr, %16
+  %i.ass = icmp eq ptr %i.asr, %11
   br i1 %i.ass, label %._ZSt4fillIPmmEvT_S1_RKT0_.exit_crit_edge221, label %bb.er
 
 bb.er:                                            ; preds = %.lr.ph.i374
@@ -2241,7 +2234,7 @@ bb.ey:                                            ; preds = %bb.ex
   br i1 %i.aug, label %bb.ez, label %bb.fa
 
 bb.ez:                                            ; preds = %._crit_edge.i382
-  store ptr %16, ptr %i.aui, align 8
+  store ptr %11, ptr %i.aui, align 8
   %.sroa.101257.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aud, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.101257.0..sroa_idx, i8 0, i64 80, i1 false)
   store i32 %i.auh, ptr %i.aud, align 8, !tbaa !1279
@@ -2251,7 +2244,7 @@ bb.ez:                                            ; preds = %._crit_edge.i382
 bb.fa:                                            ; preds = %._crit_edge.i382
   %i.auj = load i64, ptr %i.aui, align 8, !tbaa !792
   %i.auk = inttoptr i64 %i.auj to ptr             ; 2 uses
-  store ptr %16, ptr %i.aui, align 8, !tbaa !792
+  store ptr %11, ptr %i.aui, align 8, !tbaa !792
   %i.aul = getelementptr inbounds nuw i8, ptr %i.aud, i64 16 ; 2 uses
   %i.aum = load i64, ptr %i.aul, align 8, !tbaa !719 ; 2 uses
   %i.aun = getelementptr inbounds nuw i8, ptr %i.aud, i64 24
@@ -2654,7 +2647,7 @@ bb.gl:                                            ; preds = %bb.gk
   %.03052.i446 = phi i16 [ %i.bfs, %bb.gm ], [ 0, %_ZNK3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E8hash_keyIS5_EEmRKT_.exit.i440 ]
   %i.bfo = getelementptr inbounds nuw i8, ptr %i.bfn, i64 8
   %i.bfp = load ptr, ptr %i.bfo, align 8, !tbaa !700
-  %i.bfq = icmp eq ptr %i.bfp, %16
+  %i.bfq = icmp eq ptr %i.bfp, %11
   br i1 %i.bfq, label %._ZSt4fillIPmmEvT_S1_RKT0_.exit_crit_edge243, label %bb.gm
 
 bb.gm:                                            ; preds = %.lr.ph.i444
@@ -2785,7 +2778,7 @@ bb.gt:                                            ; preds = %bb.gs
   br i1 %i.bhs, label %bb.gu, label %bb.gv
 
 bb.gu:                                            ; preds = %._crit_edge.i452
-  store ptr %16, ptr %i.bhu, align 8
+  store ptr %11, ptr %i.bhu, align 8
   %.sroa.101395.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bhp, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.101395.0..sroa_idx, i8 0, i64 80, i1 false)
   store i32 %i.bht, ptr %i.bhp, align 8, !tbaa !1279
@@ -2795,7 +2788,7 @@ bb.gu:                                            ; preds = %._crit_edge.i452
 bb.gv:                                            ; preds = %._crit_edge.i452
   %i.bhv = load i64, ptr %i.bhu, align 8, !tbaa !792
   %i.bhw = inttoptr i64 %i.bhv to ptr             ; 2 uses
-  store ptr %16, ptr %i.bhu, align 8, !tbaa !792
+  store ptr %11, ptr %i.bhu, align 8, !tbaa !792
   %i.bhx = getelementptr inbounds nuw i8, ptr %i.bhp, i64 16 ; 2 uses
   %i.bhy = load i64, ptr %i.bhx, align 8, !tbaa !719 ; 2 uses
   %i.bhz = getelementptr inbounds nuw i8, ptr %i.bhp, i64 24

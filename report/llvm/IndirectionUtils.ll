@@ -202,14 +202,13 @@ bb.e:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_10OrcAArch64EEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.d, %bb.e, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_10OrcAArch64EEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.093.0.in = phi ptr [ %i.at, %bb.e ], [ %i.at, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_10OrcAArch64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.as, %bb.d ]
   %.sroa.794.0 = phi i8 [ 1, %bb.e ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_10OrcAArch64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.d ]
-  %.sroa.093.0 = ptrtoint ptr %.sroa.093.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #26, !noalias !716
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bc = load i8, ptr %i.bb, align 8
   %i.bd = and i8 %i.bc, -2
   %i.be = or disjoint i8 %i.bd, %.sroa.794.0
   store i8 %i.be, ptr %i.bb, align 8
-  store i64 %.sroa.093.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.093.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.f:                                             ; preds = %bb.a
@@ -241,14 +240,13 @@ bb.g:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_7OrcI386EEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.f, %bb.g, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_7OrcI386EEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.089.0.in = phi ptr [ %i.bg, %bb.g ], [ %i.bg, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_7OrcI386EEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.bf, %bb.f ]
   %.sroa.790.0 = phi i8 [ 1, %bb.g ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_7OrcI386EEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.f ]
-  %.sroa.089.0 = ptrtoint ptr %.sroa.089.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #26, !noalias !718
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bp = load i8, ptr %i.bo, align 8
   %i.bq = and i8 %i.bp, -2
   %i.br = or disjoint i8 %i.bq, %.sroa.790.0
   store i8 %i.br, ptr %i.bo, align 8
-  store i64 %.sroa.089.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.089.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.h:                                             ; preds = %bb.a
@@ -280,14 +278,13 @@ bb.i:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_14OrcLoongArch64EEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.h, %bb.i, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_14OrcLoongArch64EEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.786.0 = phi i8 [ 1, %bb.i ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_14OrcLoongArch64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.h ]
   %.sroa.085.0.in = phi ptr [ %i.bt, %bb.i ], [ %i.bt, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_14OrcLoongArch64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.bs, %bb.h ]
-  %.sroa.085.0 = ptrtoint ptr %.sroa.085.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #26, !noalias !720
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.cc = load i8, ptr %i.cb, align 8
   %i.cd = and i8 %i.cc, -2
   %i.ce = or disjoint i8 %i.cd, %.sroa.786.0
   store i8 %i.ce, ptr %i.cb, align 8
-  store i64 %.sroa.085.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.085.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.j:                                             ; preds = %bb.a
@@ -319,14 +316,13 @@ bb.k:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_11OrcMips32BeEEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.j, %bb.k, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_11OrcMips32BeEEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.782.0 = phi i8 [ 1, %bb.k ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_11OrcMips32BeEEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.j ]
   %.sroa.081.0.in = phi ptr [ %i.cg, %bb.k ], [ %i.cg, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_11OrcMips32BeEEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.cf, %bb.j ]
-  %.sroa.081.0 = ptrtoint ptr %.sroa.081.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #26, !noalias !722
   %i.co = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.cp = load i8, ptr %i.co, align 8
   %i.cq = and i8 %i.cp, -2
   %i.cr = or disjoint i8 %i.cq, %.sroa.782.0
   store i8 %i.cr, ptr %i.co, align 8
-  store i64 %.sroa.081.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.081.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.l:                                             ; preds = %bb.a
@@ -358,14 +354,13 @@ bb.m:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_11OrcMips32LeEEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.l, %bb.m, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_11OrcMips32LeEEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.778.0 = phi i8 [ 1, %bb.m ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_11OrcMips32LeEEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.l ]
   %.sroa.077.0.in = phi ptr [ %i.ct, %bb.m ], [ %i.ct, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_11OrcMips32LeEEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.cs, %bb.l ]
-  %.sroa.077.0 = ptrtoint ptr %.sroa.077.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #26, !noalias !724
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.dc = load i8, ptr %i.db, align 8
   %i.dd = and i8 %i.dc, -2
   %i.de = or disjoint i8 %i.dd, %.sroa.778.0
   store i8 %i.de, ptr %i.db, align 8
-  store i64 %.sroa.077.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.077.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.n:                                             ; preds = %bb.a, %bb.a
@@ -397,14 +392,13 @@ bb.o:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_9OrcMips64EEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.n, %bb.o, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_9OrcMips64EEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.774.0 = phi i8 [ 1, %bb.o ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_9OrcMips64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.n ]
   %.sroa.073.0.in = phi ptr [ %i.dg, %bb.o ], [ %i.dg, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_9OrcMips64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.df, %bb.n ]
-  %.sroa.073.0 = ptrtoint ptr %.sroa.073.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26, !noalias !726
   %i.do = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.dp = load i8, ptr %i.do, align 8
   %i.dq = and i8 %i.dp, -2
   %i.dr = or disjoint i8 %i.dq, %.sroa.774.0
   store i8 %i.dr, ptr %i.do, align 8
-  store i64 %.sroa.073.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.073.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.p:                                             ; preds = %bb.a
@@ -436,14 +430,13 @@ bb.q:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_10OrcRiscv64EEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.p, %bb.q, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_10OrcRiscv64EEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.770.0 = phi i8 [ 1, %bb.q ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_10OrcRiscv64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.p ]
   %.sroa.069.0.in = phi ptr [ %i.dt, %bb.q ], [ %i.dt, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_10OrcRiscv64EEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.ds, %bb.p ]
-  %.sroa.069.0 = ptrtoint ptr %.sroa.069.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26, !noalias !728
   %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ec = load i8, ptr %i.eb, align 8
   %i.ed = and i8 %i.ec, -2
   %i.ee = or disjoint i8 %i.ed, %.sroa.770.0
   store i8 %i.ee, ptr %i.eb, align 8
-  store i64 %.sroa.069.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.069.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.r:                                             ; preds = %bb.a
@@ -481,14 +474,13 @@ bb.t:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_15OrcX86_64_Win32EEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.s, %bb.t, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_15OrcX86_64_Win32EEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.766.0 = phi i8 [ 1, %bb.t ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_15OrcX86_64_Win32EEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.s ]
   %.sroa.065.0.in = phi ptr [ %i.ej, %bb.t ], [ %i.ej, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_15OrcX86_64_Win32EEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.ei, %bb.s ]
-  %.sroa.065.0 = ptrtoint ptr %.sroa.065.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #26, !noalias !730
   %i.er = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.es = load i8, ptr %i.er, align 8
   %i.et = and i8 %i.es, -2
   %i.eu = or disjoint i8 %i.et, %.sroa.766.0
   store i8 %i.eu, ptr %i.er, align 8
-  store i64 %.sroa.065.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.065.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.u:                                             ; preds = %bb.r
@@ -520,14 +512,13 @@ bb.v:                                             ; preds = %_ZNSt10unique_ptrIN
 _ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_14OrcX86_64_SysVEEESt14default_deleteIS5_EEED2Ev.exit: ; preds = %bb.u, %bb.v, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_14OrcX86_64_SysVEEESt14default_deleteIS4_EED2Ev.exit.i
   %.sroa.7.0 = phi i8 [ 1, %bb.v ], [ 1, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_14OrcX86_64_SysVEEESt14default_deleteIS4_EED2Ev.exit.i ], [ 0, %bb.u ]
   %.sroa.0.0.in = phi ptr [ %i.ew, %bb.v ], [ %i.ew, %_ZNSt10unique_ptrIN4llvm3orc30LocalJITCompileCallbackManagerINS1_14OrcX86_64_SysVEEESt14default_deleteIS4_EED2Ev.exit.i ], [ %i.ev, %bb.u ]
-  %.sroa.0.0 = ptrtoint ptr %.sroa.0.0.in to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26, !noalias !732
   %i.fe = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ff = load i8, ptr %i.fe, align 8
   %i.fg = and i8 %i.ff, -2
   %i.fh = or disjoint i8 %i.fg, %.sroa.7.0
   store i8 %i.fh, ptr %i.fe, align 8
-  store i64 %.sroa.0.0, ptr %0, align 8, !tbaa !109
+  store ptr %.sroa.0.0.in, ptr %0, align 8, !tbaa !109
   br label %bb.w
 
 bb.w:                                             ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_14OrcX86_64_SysVEEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_15OrcX86_64_Win32EEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_10OrcRiscv64EEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_9OrcMips64EEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_11OrcMips32LeEEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_11OrcMips32BeEEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_14OrcLoongArch64EEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_7OrcI386EEESt14default_deleteIS5_EEED2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_3orc30LocalJITCompileCallbackManagerINS2_10OrcAArch64EEESt14default_deleteIS5_EEED2Ev.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29

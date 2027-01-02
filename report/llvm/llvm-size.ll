@@ -202,25 +202,24 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #24
   call void @_ZNK4llvm6object20MachOUniversalBinary13ObjectForArch15getAsObjectFileEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.101") align 8 %41, ptr noundef nonnull align 8 dereferenceable(64) %38) #24
   %i.qq = load i8, ptr %i.od, align 8
-  %.sink.i1146 = load i64, ptr %41, align 8, !tbaa !89 ; 4 uses
+  %.sink.i1156 = load ptr, ptr %41, align 8, !tbaa !89 ; 9 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %41) #24
   %i.qr = trunc i8 %i.qq to i1
   br i1 %i.qr, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i549, label %bb.cg
 
 bb.cg:                                            ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
-  %112 = inttoptr i64 %.sink.i1146 to ptr         ; 6 uses
-  %i.qs = getelementptr inbounds nuw i8, ptr %112, i64 8
+  %i.qs = getelementptr inbounds nuw i8, ptr %.sink.i1156, i64 8
   %i.qt = load i32, ptr %i.qs, align 8, !tbaa !97
   %i.qu = add i32 %i.qt, -17
   %spec.select.i512 = icmp ult i32 %i.qu, 4
-  %spec.select3.i513 = select i1 %spec.select.i512, ptr %112, ptr null ; 2 uses
+  %spec.select3.i513 = select i1 %spec.select.i512, ptr %.sink.i1156, ptr null ; 2 uses
   %i.qv = load i32, ptr @_ZL12OutputFormat, align 4, !tbaa !28 ; 2 uses
   %i.qw = icmp eq i32 %i.qv, 1
   br i1 %i.qw, label %bb.ch, label %bb.cn
 
 bb.ch:                                            ; preds = %bb.cg
   %i.qx = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24 ; 5 uses
-  %i.qy = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %112) #24 ; 2 uses
+  %i.qy = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i1156) #24 ; 2 uses
   %i.qz = extractvalue { ptr, i64 } %i.qy, 0      ; 2 uses
   %i.ra = extractvalue { ptr, i64 } %i.qy, 1      ; 5 uses
   %i.rb = getelementptr inbounds nuw i8, ptr %i.qx, i64 24
@@ -295,7 +294,7 @@ bb.cp:                                            ; preds = %bb.co
 
 bb.cq:                                            ; preds = %bb.cp, %bb.co
   %i.sh = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24 ; 5 uses
-  %i.si = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %112) #24 ; 2 uses
+  %i.si = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i1156) #24 ; 2 uses
   %i.sj = extractvalue { ptr, i64 } %i.si, 0      ; 2 uses
   %i.sk = extractvalue { ptr, i64 } %i.si, 1      ; 5 uses
   %i.sl = getelementptr inbounds nuw i8, ptr %i.sh, i64 24
@@ -392,10 +391,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit531: ; preds = %_Z
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit519
 
 _ZN4llvm11raw_ostreamlsEPKc.exit519:              ; preds = %bb.cm, %bb.cl, %bb.cn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit531, %bb.cp
-  call fastcc void @_ZL23printObjectSectionSizesPN4llvm6object10ObjectFileE(ptr noundef %112)
+  call fastcc void @_ZL23printObjectSectionSizesPN4llvm6object10ObjectFileE(ptr noundef %.sink.i1156)
   %i.tz = load i32, ptr @_ZL12OutputFormat, align 4, !tbaa !28
   %i.ua = icmp eq i32 %i.tz, 0
-  br i1 %i.ua, label %bb.cy, label %.critedge426
+  br i1 %i.ua, label %bb.cy, label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i
 
 bb.cy:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit519
   %i.ub = icmp eq ptr %spec.select3.i513, null
@@ -415,7 +414,7 @@ bb.cz:                                            ; preds = %bb.cy
 
 bb.da:                                            ; preds = %bb.cz, %bb.cy
   %i.uk = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24 ; 5 uses
-  %i.ul = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %112) #24 ; 2 uses
+  %i.ul = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i1156) #24 ; 2 uses
   %i.um = extractvalue { ptr, i64 } %i.ul, 0      ; 2 uses
   %i.un = extractvalue { ptr, i64 } %i.ul, 1      ; 5 uses
   %i.uo = getelementptr inbounds nuw i8, ptr %i.uk, i64 24
@@ -519,19 +518,18 @@ bb.di:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.dj:                                            ; preds = %bb.di
   %i.wf = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.vz, ptr noundef nonnull @.str.54, i64 noundef 1) #24 ; 0 uses
-  br label %.critedge426
+  br label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i
 
 bb.dk:                                            ; preds = %bb.di
   store i8 10, ptr %i.wd, align 1
   %i.wg = load ptr, ptr %i.wc, align 8, !tbaa !49
   %i.wh = getelementptr inbounds nuw i8, ptr %i.wg, i64 1
   store ptr %i.wh, ptr %i.wc, align 8, !tbaa !49
-  br label %.critedge426
+  br label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i549: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #24
-  %113 = inttoptr i64 %.sink.i1146 to ptr
-  store ptr %113, ptr %45, align 8, !tbaa !93, !alias.scope !338
+  store ptr %.sink.i1156, ptr %45, align 8, !tbaa !93, !alias.scope !338
   call void @_ZN4llvm6object31isNotObjectErrorInvalidFileTypeENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %44, ptr nofree noundef nonnull align 8 dereferenceable(8) %45) #24
   %i.wi = load ptr, ptr %45, align 8, !tbaa !93   ; 3 uses
   %i.wj = icmp eq ptr %i.wi, null
@@ -934,20 +932,15 @@ _ZN4llvm5ErrorD2Ev.exit696:                       ; preds = %_ZN4llvm5ErrorD2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %44) #24
   br i1 %.not1147, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit700
 
-.critedge426:                                     ; preds = %bb.dk, %bb.dj, %_ZN4llvm11raw_ostreamlsEPKc.exit519
-  %.not.i.i697 = icmp eq i64 %.sink.i1146, 0
-  br i1 %.not.i.i697, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit, label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i
-
-_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i: ; preds = %.critedge426
-  %114 = inttoptr i64 %.sink.i1146 to ptr         ; 2 uses
-  %i.amw = load ptr, ptr %114, align 8, !tbaa !34
+_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i: ; preds = %bb.dk, %bb.dj, %_ZN4llvm11raw_ostreamlsEPKc.exit519
+  %i.amw = load ptr, ptr %.sink.i1156, align 8, !tbaa !34
   %i.amx = getelementptr inbounds nuw i8, ptr %i.amw, i64 8
   %i.amy = load ptr, ptr %i.amx, align 8
-  call void %i.amy(ptr noundef nonnull align 8 dereferenceable(8) %114) #24, !inline_history !270
+  call void %i.amy(ptr noundef nonnull align 8 dereferenceable(8) %.sink.i1156) #24, !inline_history !270
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit: ; preds = %_ZN4llvm5ErrorD2Ev.exit696, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i, %.critedge426, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %.1383 = phi i1 [ %.03821180, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ true, %.critedge426 ], [ true, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i ], [ true, %_ZN4llvm5ErrorD2Ev.exit696 ] ; 2 uses
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit: ; preds = %_ZN4llvm5ErrorD2Ev.exit696, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
+  %.1383 = phi i1 [ %.03821180, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ true, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i ], [ true, %_ZN4llvm5ErrorD2Ev.exit696 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #24
   %i.amz = load ptr, ptr %38, align 8, !tbaa !114, !noalias !349
   %i.ana = load i32, ptr %i.nz, align 8, !tbaa !350, !noalias !349
@@ -1079,25 +1072,24 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @_ZNK4llvm6object20MachOUniversalBinary13ObjectForArch15getAsObjectFileEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.101") align 8 %67, ptr noundef nonnull align 8 dereferenceable(64) %64) #24
   %i.aoo = getelementptr inbounds nuw i8, ptr %67, i64 8
   %i.aop = load i8, ptr %i.aoo, align 8
-  %.sink.i7121152 = load i64, ptr %67, align 8, !tbaa !89 ; 4 uses
+  %.sink.i7121162 = load ptr, ptr %67, align 8, !tbaa !89 ; 9 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %67) #24
   %i.aoq = trunc i8 %i.aop to i1
   br i1 %i.aoq, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i726, label %bb.gt
 
 bb.gt:                                            ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit715
-  %115 = inttoptr i64 %.sink.i7121152 to ptr      ; 6 uses
-  %i.aor = getelementptr inbounds nuw i8, ptr %115, i64 8
+  %i.aor = getelementptr inbounds nuw i8, ptr %.sink.i7121162, i64 8
   %i.aos = load i32, ptr %i.aor, align 8, !tbaa !97
   %i.aot = add i32 %i.aos, -17
   %spec.select.i716 = icmp ult i32 %i.aot, 4
-  %spec.select3.i717 = select i1 %spec.select.i716, ptr %115, ptr null ; 2 uses
+  %spec.select3.i717 = select i1 %spec.select.i716, ptr %.sink.i7121162, ptr null ; 2 uses
   %i.aou = load i32, ptr @_ZL12OutputFormat, align 4, !tbaa !28 ; 2 uses
   %i.aov = icmp eq i32 %i.aou, 1
   br i1 %i.aov, label %bb.gu, label %bb.gv
 
 bb.gu:                                            ; preds = %bb.gt
   %i.aow = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24
-  %i.aox = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %115) #24 ; 2 uses
+  %i.aox = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i7121162) #24 ; 2 uses
   %i.aoy = extractvalue { ptr, i64 } %i.aox, 0
   %i.aoz = extractvalue { ptr, i64 } %i.aox, 1
   %i.apa = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostreamlsENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(48) %i.aow, ptr %i.aoy, i64 %i.aoz)
@@ -1115,7 +1107,7 @@ bb.gv:                                            ; preds = %bb.gt
 
 bb.gw:                                            ; preds = %bb.gv
   %i.apg = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24
-  %i.aph = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %115) #24 ; 2 uses
+  %i.aph = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i7121162) #24 ; 2 uses
   %i.api = extractvalue { ptr, i64 } %i.aph, 0
   %i.apj = extractvalue { ptr, i64 } %i.aph, 1
   %i.apk = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostreamlsENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(48) %i.apg, ptr %i.api, i64 %i.apj)
@@ -1143,10 +1135,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit720: ; preds = %bb
   br label %bb.gx
 
 bb.gx:                                            ; preds = %bb.gv, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit720, %bb.gu
-  call fastcc void @_ZL23printObjectSectionSizesPN4llvm6object10ObjectFileE(ptr noundef %115)
+  call fastcc void @_ZL23printObjectSectionSizesPN4llvm6object10ObjectFileE(ptr noundef %.sink.i7121162)
   %i.apw = load i32, ptr @_ZL12OutputFormat, align 4, !tbaa !28
   %i.apx = icmp eq i32 %i.apw, 0
-  br i1 %i.apx, label %bb.gy, label %117
+  br i1 %i.apx, label %bb.gy, label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804
 
 bb.gy:                                            ; preds = %bb.gx
   %i.apy = icmp eq ptr %spec.select3.i717, null
@@ -1157,7 +1149,7 @@ bb.gy:                                            ; preds = %bb.gx
 
 bb.gz:                                            ; preds = %bb.gy
   %i.aqb = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24
-  %i.aqc = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %115) #24 ; 2 uses
+  %i.aqc = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink.i7121162) #24 ; 2 uses
   %i.aqd = extractvalue { ptr, i64 } %i.aqc, 0
   %i.aqe = extractvalue { ptr, i64 } %i.aqc, 1
   %i.aqf = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostreamlsENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(48) %i.aqb, ptr %i.aqd, i64 %i.aqe)
@@ -1187,12 +1179,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit723: ; preds = %bb
 bb.ha:                                            ; preds = %bb.gy, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit723
   %i.aqr = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24
   %i.aqs = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(48) %i.aqr, ptr noundef nonnull @.str.54) ; 0 uses
-  br label %117
+  br label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i726: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit715
   call void @llvm.lifetime.start.p0(ptr nonnull %70) #24
-  %116 = inttoptr i64 %.sink.i7121152 to ptr
-  store ptr %116, ptr %71, align 8, !tbaa !93, !alias.scope !354
+  store ptr %.sink.i7121162, ptr %71, align 8, !tbaa !93, !alias.scope !354
   call void @_ZN4llvm6object31isNotObjectErrorInvalidFileTypeENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %70, ptr nofree noundef nonnull align 8 dereferenceable(8) %71) #24
   %i.aqt = load ptr, ptr %71, align 8, !tbaa !93  ; 3 uses
   %i.aqu = icmp eq ptr %i.aqt, null
@@ -1595,19 +1586,14 @@ bb.ie:                                            ; preds = %_ZN4llvm5ErrorD2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %70) #24
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit805
 
-117:                                              ; preds = %bb.ha, %bb.gx
-  %.not.i.i803 = icmp eq i64 %.sink.i7121152, 0
-  br i1 %.not.i.i803, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit805, label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804
-
-_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804: ; preds = %117
-  %118 = inttoptr i64 %.sink.i7121152 to ptr      ; 2 uses
-  %i.azk = load ptr, ptr %118, align 8, !tbaa !34
+_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804: ; preds = %bb.gx, %bb.ha
+  %i.azk = load ptr, ptr %.sink.i7121162, align 8, !tbaa !34
   %i.azl = getelementptr inbounds nuw i8, ptr %i.azk, i64 8
   %i.azm = load ptr, ptr %i.azl, align 8
-  call void %i.azm(ptr noundef nonnull align 8 dereferenceable(8) %118) #24, !inline_history !270
+  call void %i.azm(ptr noundef nonnull align 8 dereferenceable(8) %.sink.i7121162) #24, !inline_history !270
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit805
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit805: ; preds = %.thread, %117, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit805: ; preds = %.thread, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i804
   call void @llvm.lifetime.end.p0(ptr nonnull %65) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #24
   br label %.critedge434
@@ -1699,25 +1685,24 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteI
   call void @llvm.lifetime.start.p0(ptr nonnull %90) #24
   call void @_ZNK4llvm6object20MachOUniversalBinary13ObjectForArch15getAsObjectFileEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.101") align 8 %90, ptr noundef nonnull align 8 dereferenceable(64) %88) #24
   %i.bbu = load i8, ptr %i.bah, align 8
-  %.sink1158 = load i64, ptr %90, align 8, !tbaa !89 ; 4 uses
+  %.sink1168 = load ptr, ptr %90, align 8, !tbaa !89 ; 9 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %90) #24
   %i.bbv = trunc i8 %i.bbu to i1
   br i1 %i.bbv, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i848, label %bb.ig
 
 bb.ig:                                            ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit807
-  %119 = inttoptr i64 %.sink1158 to ptr           ; 6 uses
-  %i.bbw = getelementptr inbounds nuw i8, ptr %119, i64 8
+  %i.bbw = getelementptr inbounds nuw i8, ptr %.sink1168, i64 8
   %i.bbx = load i32, ptr %i.bbw, align 8, !tbaa !97
   %i.bby = add i32 %i.bbx, -17
   %spec.select.i808 = icmp ult i32 %i.bby, 4
-  %spec.select3.i809 = select i1 %spec.select.i808, ptr %119, ptr null ; 2 uses
+  %spec.select3.i809 = select i1 %spec.select.i808, ptr %.sink1168, ptr null ; 2 uses
   %i.bbz = load i32, ptr @_ZL12OutputFormat, align 4, !tbaa !28 ; 2 uses
   %i.bca = icmp eq i32 %i.bbz, 1
   br i1 %i.bca, label %bb.ih, label %bb.in
 
 bb.ih:                                            ; preds = %bb.ig
   %i.bcb = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24 ; 5 uses
-  %i.bcc = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %119) #24 ; 2 uses
+  %i.bcc = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink1168) #24 ; 2 uses
   %i.bcd = extractvalue { ptr, i64 } %i.bcc, 0    ; 2 uses
   %i.bce = extractvalue { ptr, i64 } %i.bcc, 1    ; 5 uses
   %i.bcf = getelementptr inbounds nuw i8, ptr %i.bcb, i64 24
@@ -1784,7 +1769,7 @@ bb.io:                                            ; preds = %bb.in
 
 bb.ip:                                            ; preds = %bb.io
   %i.bdf = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24 ; 5 uses
-  %i.bdg = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %119) #24 ; 2 uses
+  %i.bdg = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink1168) #24 ; 2 uses
   %i.bdh = extractvalue { ptr, i64 } %i.bdg, 0    ; 2 uses
   %i.bdi = extractvalue { ptr, i64 } %i.bdg, 1    ; 5 uses
   %i.bdj = getelementptr inbounds nuw i8, ptr %i.bdf, i64 24
@@ -1901,10 +1886,10 @@ bb.iz:                                            ; preds = %bb.ix
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit815
 
 _ZN4llvm11raw_ostreamlsEPKc.exit815:              ; preds = %bb.iz, %bb.iy, %bb.im, %bb.il, %bb.in
-  call fastcc void @_ZL23printObjectSectionSizesPN4llvm6object10ObjectFileE(ptr noundef %119)
+  call fastcc void @_ZL23printObjectSectionSizesPN4llvm6object10ObjectFileE(ptr noundef %.sink1168)
   %i.bfg = load i32, ptr @_ZL12OutputFormat, align 4, !tbaa !28
   %i.bfh = icmp eq i32 %i.bfg, 0
-  br i1 %i.bfh, label %bb.ja, label %.critedge432
+  br i1 %i.bfh, label %bb.ja, label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994
 
 bb.ja:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit815
   %i.bfi = icmp eq ptr %spec.select3.i809, null
@@ -1916,7 +1901,7 @@ bb.ja:                                            ; preds = %_ZN4llvm11raw_ostre
 
 bb.jb:                                            ; preds = %bb.ja
   %i.bfl = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #24 ; 5 uses
-  %i.bfm = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %119) #24 ; 2 uses
+  %i.bfm = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %.sink1168) #24 ; 2 uses
   %i.bfn = extractvalue { ptr, i64 } %i.bfm, 0    ; 2 uses
   %i.bfo = extractvalue { ptr, i64 } %i.bfm, 1    ; 5 uses
   %i.bfp = getelementptr inbounds nuw i8, ptr %i.bfl, i64 24
@@ -2020,19 +2005,18 @@ bb.jj:                                            ; preds = %bb.ja, %_ZNSt7__cxx
 
 bb.jk:                                            ; preds = %bb.jj
   %i.bhg = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.bha, ptr noundef nonnull @.str.54, i64 noundef 1) #24 ; 0 uses
-  br label %.critedge432
+  br label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994
 
 bb.jl:                                            ; preds = %bb.jj
   store i8 10, ptr %i.bhe, align 1
   %i.bhh = load ptr, ptr %i.bhd, align 8, !tbaa !49
   %i.bhi = getelementptr inbounds nuw i8, ptr %i.bhh, i64 1
   store ptr %i.bhi, ptr %i.bhd, align 8, !tbaa !49
-  br label %.critedge432
+  br label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i848: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6object15MachOObjectFileESt14default_deleteIS3_EEED2Ev.exit807
   call void @llvm.lifetime.start.p0(ptr nonnull %93) #24
-  %120 = inttoptr i64 %.sink1158 to ptr
-  store ptr %120, ptr %94, align 8, !tbaa !93, !alias.scope !364
+  store ptr %.sink1168, ptr %94, align 8, !tbaa !93, !alias.scope !364
   call void @_ZN4llvm6object31isNotObjectErrorInvalidFileTypeENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %93, ptr nofree noundef nonnull align 8 dereferenceable(8) %94) #24
   %i.bhj = load ptr, ptr %94, align 8, !tbaa !93  ; 3 uses
   %i.bhk = icmp eq ptr %i.bhj, null
@@ -2435,19 +2419,14 @@ _ZN4llvm5ErrorD2Ev.exit992:                       ; preds = %_ZN4llvm5ErrorD2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %93) #24
   br i1 %.not1159, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit995, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit997
 
-.critedge432:                                     ; preds = %bb.jl, %bb.jk, %_ZN4llvm11raw_ostreamlsEPKc.exit815
-  %.not.i.i993 = icmp eq i64 %.sink1158, 0
-  br i1 %.not.i.i993, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit995, label %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994
-
-_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994: ; preds = %.critedge432
-  %121 = inttoptr i64 %.sink1158 to ptr           ; 2 uses
-  %i.bwy = load ptr, ptr %121, align 8, !tbaa !34
+_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994: ; preds = %bb.jl, %bb.jk, %_ZN4llvm11raw_ostreamlsEPKc.exit815
+  %i.bwy = load ptr, ptr %.sink1168, align 8, !tbaa !34
   %i.bwz = getelementptr inbounds nuw i8, ptr %i.bwy, i64 8
   %i.bxa = load ptr, ptr %i.bwz, align 8
-  call void %i.bxa(ptr noundef nonnull align 8 dereferenceable(8) %121) #24, !inline_history !270
+  call void %i.bxa(ptr noundef nonnull align 8 dereferenceable(8) %.sink1168) #24, !inline_history !270
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit995
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit995: ; preds = %_ZN4llvm5ErrorD2Ev.exit992, %.critedge432, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object10ObjectFileESt14default_deleteIS3_EEED2Ev.exit995: ; preds = %_ZN4llvm5ErrorD2Ev.exit992, %_ZNSt10unique_ptrIN4llvm6object10ObjectFileESt14default_deleteIS2_EED2Ev.exit.sink.split.i994
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
   %i.bxb = load ptr, ptr %88, align 8, !tbaa !114, !noalias !375
   %i.bxc = load i32, ptr %i.azz, align 8, !tbaa !350, !noalias !375
