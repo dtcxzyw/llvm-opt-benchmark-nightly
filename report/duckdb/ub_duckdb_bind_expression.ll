@@ -204,12 +204,12 @@ bb.ic:                                            ; preds = %bb.ib
           to label %.noexc564 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2022 ; 2 uses
 
 .noexc564:                                        ; preds = %.noexc563
-  %92 = load i64, ptr %i.acr, align 8, !tbaa !367, !noalias !2022
+  %92 = load ptr, ptr %i.acr, align 8, !tbaa !367, !noalias !2022
   store ptr null, ptr %i.acr, align 8, !tbaa !367, !noalias !2022
   br label %bb.id
 
 bb.id:                                            ; preds = %.noexc564, %bb.ib
-  %93 = phi i64 [ %92, %.noexc564 ], [ 0, %bb.ib ] ; 4 uses
+  %93 = phi ptr [ %92, %.noexc564 ], [ null, %bb.ib ] ; 5 uses
   %i.acs = getelementptr inbounds nuw i8, ptr %i.aco, i64 128 ; 2 uses
   %i.act = getelementptr inbounds nuw i8, ptr %i.aco, i64 136 ; 3 uses
   %i.acu = load ptr, ptr %i.act, align 8, !tbaa !400 ; 6 uses
@@ -219,7 +219,8 @@ bb.id:                                            ; preds = %.noexc564, %bb.ib
   br i1 %.not.i.i565, label %bb.if, label %bb.ie
 
 bb.ie:                                            ; preds = %bb.id
-  store i64 %93, ptr %i.acu, align 8, !tbaa !367
+  %94 = ptrtoint ptr %93 to i64
+  store i64 %94, ptr %i.acu, align 8, !tbaa !367
   %i.acx = getelementptr inbounds nuw i8, ptr %i.acu, i64 8
   store ptr %i.acx, ptr %i.act, align 8, !tbaa !400
   br label %_ZNSt10unique_ptrIN6duckdb10ExpressionESt14default_deleteIS1_EED2Ev.exit583
@@ -254,7 +255,8 @@ _ZNKSt6vectorIN6duckdb10unique_ptrINS0_10ExpressionESt14default_deleteIS2_ELb1EE
 
 .noexc579:                                        ; preds = %_ZNKSt6vectorIN6duckdb10unique_ptrINS0_10ExpressionESt14default_deleteIS2_ELb1EEESaIS5_EE12_M_check_lenEmPKc.exit.i.i566
   %i.adk = getelementptr inbounds nuw i8, ptr %i.adj, i64 %i.adb
-  store i64 %93, ptr %i.adk, align 8, !tbaa !367
+  %95 = ptrtoint ptr %93 to i64
+  store i64 %95, ptr %i.adk, align 8, !tbaa !367
   %.not10.i.i.i569 = icmp eq ptr %i.acy, %i.acu
   br i1 %.not10.i.i.i569, label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_10ExpressionESt14default_deleteIS2_ELb1EEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit17.i.i574, label %.lr.ph.i.i.i570.preheader
 
@@ -349,15 +351,14 @@ _ZNSt10unique_ptrIN6duckdb10ExpressionESt14default_deleteIS1_EED2Ev.exit583: ; p
 .loopexit.split-lp1038.loopexit.split-lp:         ; preds = %_ZNKSt6vectorIN6duckdb10unique_ptrINS0_10ExpressionESt14default_deleteIS2_ELb1EEESaIS5_EE12_M_check_lenEmPKc.exit.i.i566, %bb.ig
   %lpad.loopexit.split-lp1508 = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %.not.i584 = icmp eq i64 %93, 0
+  %.not.i584 = icmp eq ptr %93, null
   br i1 %.not.i584, label %_ZNSt10unique_ptrIN6duckdb10ExpressionESt14default_deleteIS1_EED2Ev.exit586, label %_ZNKSt14default_deleteIN6duckdb10ExpressionEEclEPS1_.exit.i585
 
 _ZNKSt14default_deleteIN6duckdb10ExpressionEEclEPS1_.exit.i585: ; preds = %.loopexit.split-lp1038.loopexit.split-lp
-  %94 = inttoptr i64 %93 to ptr                   ; 2 uses
-  %i.aeg = load ptr, ptr %94, align 8, !tbaa !359
+  %i.aeg = load ptr, ptr %93, align 8, !tbaa !359
   %i.aeh = getelementptr inbounds nuw i8, ptr %i.aeg, i64 8
   %i.aei = load ptr, ptr %i.aeh, align 8
-  call void %i.aei(ptr noundef nonnull align 8 dereferenceable(88) %94) #23, !inline_history !4
+  call void %i.aei(ptr noundef nonnull align 8 dereferenceable(88) %93) #23, !inline_history !4
   br label %_ZNSt10unique_ptrIN6duckdb10ExpressionESt14default_deleteIS1_EED2Ev.exit586
 
 bb.ii:                                            ; preds = %._crit_edge1125

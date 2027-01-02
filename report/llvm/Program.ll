@@ -202,28 +202,31 @@ bb.ai:                                            ; preds = %_ZNK5clang13StringL
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   %i.km = zext i32 %i.er to i64                   ; 2 uses
   store i32 %spec.store.select80, ptr %i.dm, align 8, !tbaa !124
-  br i1 %i.df, label %_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit, label %_ZN4llvm5APIntC2Ejmbb.exit
+  br i1 %i.df, label %_ZN4llvm5APIntC2Ejmbb.exit.thread, label %_ZN4llvm5APIntC2Ejmbb.exit
+
+_ZN4llvm5APIntC2Ejmbb.exit.thread:                ; preds = %bb.ai
+  %storemerge35.cast = inttoptr i64 %i.km to ptr
+  br label %_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit
 
 _ZN4llvm5APIntC2Ejmbb.exit:                       ; preds = %bb.ai
   call void @_ZN4llvm5APInt12initSlowCaseEmb(ptr noundef nonnull align 8 dereferenceable(12) %4, i64 noundef %i.km, i1 noundef zeroext false) #14
-  %.pr = load i32, ptr %i.dm, align 8, !tbaa !124 ; 3 uses
-  %storemerge = load b64, ptr %4, align 8         ; 2 uses
-  %7 = bitcast b64 %storemerge to i64             ; 2 uses
-  %8 = icmp ult i32 %.pr, 65
-  %9 = bitcast b64 %storemerge to ptr             ; 2 uses
-  %10 = icmp eq ptr %9, null
-  %or.cond = select i1 %8, i1 true, i1 %10
-  br i1 %or.cond, label %_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit, label %bb.aj
+  %.pr = load i32, ptr %i.dm, align 8, !tbaa !124 ; 4 uses
+  %storemerge4 = load ptr, ptr %4, align 8        ; 4 uses
+  %7 = icmp ugt i32 %.pr, 64
+  br i1 %7, label %8, label %_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit
 
-bb.aj:                                            ; preds = %_ZN4llvm5APIntC2Ejmbb.exit
-  call void @_ZdaPv(ptr noundef nonnull %9) #17
+8:                                                ; preds = %_ZN4llvm5APIntC2Ejmbb.exit
+  %9 = icmp eq ptr %storemerge4, null
+  br i1 %9, label %_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit, label %bb.aj
+
+bb.aj:                                            ; preds = %8
+  call void @_ZdaPv(ptr noundef nonnull %storemerge4) #17
   br label %_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit
 
-_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit: ; preds = %bb.aj, %_ZN4llvm5APIntC2Ejmbb.exit, %bb.ai
-  %.sroa.0.sroa.0.0 = phi i64 [ %7, %_ZN4llvm5APIntC2Ejmbb.exit ], [ %i.km, %bb.ai ], [ %7, %bb.aj ]
-  %11 = phi i32 [ %.pr, %_ZN4llvm5APIntC2Ejmbb.exit ], [ %spec.store.select80, %bb.ai ], [ %.pr, %bb.aj ]
+_ZN5clang6interp10IntegralAPILb0EE4fromIjEES2_T_j.exit: ; preds = %bb.aj, %8, %_ZN4llvm5APIntC2Ejmbb.exit, %_ZN4llvm5APIntC2Ejmbb.exit.thread
+  %10 = phi ptr [ %storemerge35.cast, %_ZN4llvm5APIntC2Ejmbb.exit.thread ], [ %storemerge4, %_ZN4llvm5APIntC2Ejmbb.exit ], [ null, %8 ], [ %storemerge4, %bb.aj ]
+  %11 = phi i32 [ %spec.store.select80, %_ZN4llvm5APIntC2Ejmbb.exit.thread ], [ %.pr, %_ZN4llvm5APIntC2Ejmbb.exit ], [ %.pr, %8 ], [ %.pr, %bb.aj ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
-  %12 = inttoptr i64 %.sroa.0.sroa.0.0 to ptr
   %i.kn = load ptr, ptr %i.dk, align 8, !tbaa !60, !noalias !282 ; 3 uses
   %i.ko = load i32, ptr %i.dl, align 8, !tbaa !60, !noalias !282 ; 3 uses
   %i.kp = load ptr, ptr %i.kn, align 8, !tbaa !104 ; 2 uses
@@ -249,7 +252,7 @@ _ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit: ; preds = %_Z
   %i.lc = getelementptr inbounds nuw i8, ptr %i.kn, i64 40
   %i.ld = zext i32 %i.lb to i64
   %i.le = getelementptr inbounds nuw i8, ptr %i.lc, i64 %i.ld ; 2 uses
-  store ptr %12, ptr %i.le, align 8, !tbaa !60
+  store ptr %10, ptr %i.le, align 8, !tbaa !60
   %.sroa.47.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.le, i64 8
   store i32 %11, ptr %.sroa.47.0..sroa_idx, align 8, !tbaa !59
   br label %bb.aq

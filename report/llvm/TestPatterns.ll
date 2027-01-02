@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define internal range(i8 0, 2) i8 @_ZNK12_GLOBAL__N_126TestTypeConversionProducer15matchAndRewriteEN4test18TestTypeProducerOpENS1_25TestTypeProducerOpAdaptorERN4mlir25ConversionPatternRewriterE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(104) %0, ptr %1, ptr nofree noundef readnone byval(%"class.test::TestTypeProducerOpAdaptor") align 8 captures(none) %2, ptr noundef nonnull align 8 dereferenceable(48) %3) unnamed_addr #0 align 2 {
 bb.a:
-  %4 = alloca %"class.mlir::Type", align 8        ; 7 uses
+  %4 = alloca %"class.mlir::Type", align 8        ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   %i.a = getelementptr inbounds i8, ptr %1, i64 -8
   %.0.copyload.i = load i64, ptr %i.a, align 8
@@ -222,7 +222,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge.in = phi ptr [ %i.f, %bb.b ], [ %i.c, %bb.a ] ; 2 uses
+  %storemerge.in = phi ptr [ %i.f, %bb.b ], [ %i.c, %bb.a ] ; 3 uses
   %i.g = load ptr, ptr %i.c, align 8, !tbaa !133  ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load atomic i8, ptr @_ZGVZN4mlir6detail14TypeIDResolverINS_9FloatTypeEvE13resolveTypeIDEvE2id acquire, align 8
@@ -288,7 +288,8 @@ _ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit: ; preds = %bb.f
 bb.g:                                             ; preds = %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ad = tail call { ptr, ptr } @_ZN4mlir7Builder10getF64TypeEv(ptr noundef nonnull align 8 dereferenceable(8) %i.ac) #30
-  %i.ae = extractvalue { ptr, ptr } %i.ad, 0
+  %i.ae = extractvalue { ptr, ptr } %i.ad, 0      ; 2 uses
+  store ptr %i.ae, ptr %4, align 8, !tbaa !428
   br label %bb.l
 
 _ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread: ; preds = %_ZN4llvm11lower_boundIRKNS_11SmallVectorISt4pairIN4mlir6TypeIDEPvELj3EEERS4_ZNKS3_6detail12InterfaceMap6lookupES4_EUlRKT_S4_E_EEDaOSD_OT0_T1_.exit.i, %bb.f, %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit
@@ -297,7 +298,8 @@ _ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread: ; preds = %_ZN4l
 
 bb.h:                                             ; preds = %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread
   %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.ah = call ptr @_ZN4mlir7Builder14getIntegerTypeEj(ptr noundef nonnull align 8 dereferenceable(8) %i.ag, i32 noundef 64) #30
+  %i.ah = call ptr @_ZN4mlir7Builder14getIntegerTypeEj(ptr noundef nonnull align 8 dereferenceable(8) %i.ag, i32 noundef 64) #30 ; 2 uses
+  store ptr %i.ah, ptr %4, align 8, !tbaa !428
   br label %bb.l
 
 bb.i:                                             ; preds = %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread
@@ -324,13 +326,17 @@ _ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit: ; preds = %b
   %.sroa.01.0.copyload.i13 = load ptr, ptr @_ZZN4mlir6detail14TypeIDResolverIN4test17TestRecursiveTypeEvE13resolveTypeIDEvE2id, align 8, !tbaa !135
   %i.ao = icmp eq ptr %.sroa.0.0.copyload1, %.sroa.01.0.copyload.i13
   %.sroa.01.0.copyload = load ptr, ptr %4, align 8
-  %i.ap = icmp ne ptr %.sroa.01.0.copyload, %storemerge.in
+  %i.ap = icmp ne ptr %storemerge.in, %.sroa.01.0.copyload
   %or.cond = select i1 %i.ao, i1 %i.ap, i1 false
-  br i1 %or.cond, label %bb.l, label %bb.m
+  br i1 %or.cond, label %5, label %bb.m
 
-bb.l:                                             ; preds = %_ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit, %bb.h, %bb.g
-  %.sink = phi ptr [ %i.ah, %bb.h ], [ %i.ae, %bb.g ], [ %storemerge.in, %_ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit ] ; 2 uses
-  store ptr %.sink, ptr %4, align 8, !tbaa !428
+5:                                                ; preds = %_ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit
+  %6 = ptrtoint ptr %storemerge.in to i64
+  store i64 %6, ptr %4, align 8, !tbaa !428
+  br label %bb.l
+
+bb.l:                                             ; preds = %bb.h, %5, %bb.g
+  %.sink = phi ptr [ %i.ah, %bb.h ], [ %storemerge.in, %5 ], [ %i.ae, %bb.g ]
   %i.aq = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 24
   %.sroa.0.0.copyload.i = load ptr, ptr %i.ar, align 8
