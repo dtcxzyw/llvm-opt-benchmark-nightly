@@ -205,7 +205,7 @@ bb.jj:                                            ; preds = %_ZN4llvm11raw_ostre
 
 _ZN4llvm11raw_ostreamlsEPKc.exit241:              ; preds = %bb.jj, %bb.ji
   %i.bzj = load ptr, ptr %i.bae, align 8, !tbaa !23 ; 3 uses
-  %.not537714 = icmp eq ptr %i.bac, %i.bzj        ; 2 uses
+  %.not537714 = icmp eq ptr %i.bzj, %i.bac        ; 2 uses
   br i1 %6, label %bb.jk, label %bb.jn
 
 bb.jk:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit241
@@ -247,7 +247,7 @@ bb.jm:                                            ; preds = %._crit_edge712
 
 _ZN11VarCoverageD2Ev.exit243:                     ; preds = %bb.jm, %._crit_edge712
   call void @llvm.lifetime.end.p0(ptr nonnull %53) #18
-  %.not537 = icmp eq ptr %i.bac, %i.bzu
+  %.not537 = icmp eq ptr %i.bzu, %i.bac
   br i1 %.not537, label %.loopexit, label %bb.jl, !llvm.loop !289
 
 .lr.ph711:                                        ; preds = %bb.jl, %.lr.ph711

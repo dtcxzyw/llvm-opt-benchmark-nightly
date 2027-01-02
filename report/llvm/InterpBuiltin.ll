@@ -205,21 +205,21 @@ _ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit: ; preds = %bb
   store i32 128, ptr %i.gb, align 8, !tbaa !642
   call void @_ZN4llvm5APInt12initSlowCaseEmb(ptr noundef nonnull align 8 dereferenceable(12) %5, i64 noundef %i.acx, i1 noundef zeroext false) #21
   %.pr = load i32, ptr %i.gb, align 8, !tbaa !642 ; 2 uses
-  %storemerge.i210 = load b64, ptr %5, align 8    ; 2 uses
-  %33 = bitcast b64 %storemerge.i210 to i64
-  %34 = icmp ult i32 %.pr, 65
-  %35 = bitcast b64 %storemerge.i210 to ptr       ; 2 uses
-  %36 = icmp eq ptr %35, null
-  %or.cond = select i1 %34, i1 true, i1 %36
-  br i1 %or.cond, label %_ZN5clang6interp10IntegralAPILb0EE4fromIS2_EES2_T_j.exit, label %bb.dv
+  %storemerge.i3 = load ptr, ptr %5, align 8      ; 4 uses
+  %33 = icmp ugt i32 %.pr, 64
+  br i1 %33, label %34, label %_ZN5clang6interp10IntegralAPILb0EE4fromIS2_EES2_T_j.exit
 
-bb.dv:                                            ; preds = %_ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit
-  call void @_ZdaPv(ptr noundef nonnull %35) #24
+34:                                               ; preds = %_ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit
+  %35 = icmp eq ptr %storemerge.i3, null
+  br i1 %35, label %_ZN5clang6interp10IntegralAPILb0EE4fromIS2_EES2_T_j.exit, label %bb.dv
+
+bb.dv:                                            ; preds = %34
+  call void @_ZdaPv(ptr noundef nonnull %storemerge.i3) #24
   br label %_ZN5clang6interp10IntegralAPILb0EE4fromIS2_EES2_T_j.exit
 
-_ZN5clang6interp10IntegralAPILb0EE4fromIS2_EES2_T_j.exit: ; preds = %bb.dv, %_ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit
+_ZN5clang6interp10IntegralAPILb0EE4fromIS2_EES2_T_j.exit: ; preds = %bb.dv, %34, %_ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit
+  %36 = phi ptr [ %storemerge.i3, %bb.dv ], [ %storemerge.i3, %_ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit ], [ null, %34 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #21
-  %37 = inttoptr i64 %33 to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   %i.acy = load ptr, ptr %i.ft, align 8, !tbaa !33, !noalias !2470 ; 3 uses
   %i.acz = load i32, ptr %i.fu, align 8, !tbaa !33, !noalias !2470 ; 3 uses
@@ -246,7 +246,7 @@ _ZNK5clang6interp7Pointer4elemINS0_10IntegralAPILb0EEEEERT_j.exit213: ; preds = 
   %i.adn = getelementptr inbounds nuw i8, ptr %i.acy, i64 40
   %i.ado = zext i32 %i.adm to i64
   %i.adp = getelementptr inbounds nuw i8, ptr %i.adn, i64 %i.ado ; 2 uses
-  store ptr %37, ptr %i.adp, align 8, !tbaa !33
+  store ptr %36, ptr %i.adp, align 8, !tbaa !33
   %.sroa.414.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.adp, i64 8
   store i32 %.pr, ptr %.sroa.414.0..sroa_idx, align 8, !tbaa !647
   %i.adq = icmp ult i32 %i.acv, 65
@@ -649,11 +649,11 @@ bb.lr:                                            ; preds = %bb.e
   unreachable
 
 _ZN4llvm5APIntD2Ev.exit362.sink.split:            ; preds = %_ZN4llvm5APIntD2Ev.exit428, %_ZN4llvm5APIntD2Ev.exit422, %_ZN4llvm5APIntD2Ev.exit417, %_ZN4llvm5APIntD2Ev.exit409, %_ZN4llvm5APIntD2Ev.exit401, %_ZN4llvm5APIntD2Ev.exit393, %_ZN4llvm5APIntD2Ev.exit385, %_ZN4llvm5APIntD2Ev.exit377, %_ZN4llvm5APIntD2Ev.exit369, %_ZN4llvm5APIntD2Ev.exit361
-  %.sink = phi ptr [ %i.bdw, %_ZN4llvm5APIntD2Ev.exit422 ], [ %i.bcu, %_ZN4llvm5APIntD2Ev.exit417 ], [ %i.bbj, %_ZN4llvm5APIntD2Ev.exit409 ], [ %i.azy, %_ZN4llvm5APIntD2Ev.exit401 ], [ %i.aym, %_ZN4llvm5APIntD2Ev.exit393 ], [ %i.axa, %_ZN4llvm5APIntD2Ev.exit385 ], [ %i.avo, %_ZN4llvm5APIntD2Ev.exit377 ], [ %i.auc, %_ZN4llvm5APIntD2Ev.exit369 ], [ %i.asq, %_ZN4llvm5APIntD2Ev.exit361 ], [ %i.bfk, %_ZN4llvm5APIntD2Ev.exit428 ]
+  %.sink = phi ptr [ %i.bbj, %_ZN4llvm5APIntD2Ev.exit409 ], [ %i.azy, %_ZN4llvm5APIntD2Ev.exit401 ], [ %i.aym, %_ZN4llvm5APIntD2Ev.exit393 ], [ %i.axa, %_ZN4llvm5APIntD2Ev.exit385 ], [ %i.avo, %_ZN4llvm5APIntD2Ev.exit377 ], [ %i.auc, %_ZN4llvm5APIntD2Ev.exit369 ], [ %i.bdw, %_ZN4llvm5APIntD2Ev.exit422 ], [ %i.bcu, %_ZN4llvm5APIntD2Ev.exit417 ], [ %i.asq, %_ZN4llvm5APIntD2Ev.exit361 ], [ %i.bfk, %_ZN4llvm5APIntD2Ev.exit428 ]
   call void @_ZdaPv(ptr noundef nonnull %.sink) #24
   br label %_ZN4llvm5APIntD2Ev.exit362
 
-_ZN4llvm5APIntD2Ev.exit362:                       ; preds = %_ZN4llvm5APIntD2Ev.exit362.sink.split, %_ZN4llvm5APIntD2Ev.exit428, %_ZN4llvm5APIntD2Ev.exit422, %_ZN4llvm5APIntD2Ev.exit417, %_ZN4llvm5APIntD2Ev.exit409, %_ZN4llvm5APIntD2Ev.exit401, %_ZN4llvm5APIntD2Ev.exit393, %_ZN4llvm5APIntD2Ev.exit385, %_ZN4llvm5APIntD2Ev.exit377, %_ZN4llvm5APIntD2Ev.exit369, %_ZN4llvm5APIntD2Ev.exit361
+_ZN4llvm5APIntD2Ev.exit362:                       ; preds = %_ZN4llvm5APIntD2Ev.exit362.sink.split, %_ZN4llvm5APIntD2Ev.exit417, %_ZN4llvm5APIntD2Ev.exit409, %_ZN4llvm5APIntD2Ev.exit401, %_ZN4llvm5APIntD2Ev.exit393, %_ZN4llvm5APIntD2Ev.exit385, %_ZN4llvm5APIntD2Ev.exit377, %_ZN4llvm5APIntD2Ev.exit428, %_ZN4llvm5APIntD2Ev.exit422, %_ZN4llvm5APIntD2Ev.exit369, %_ZN4llvm5APIntD2Ev.exit361
   %i.bfm = add i32 %.0112190, 1
   %i.bfn = load i32, ptr %i.ax, align 8, !tbaa !642
   %i.bfo = icmp ugt i32 %i.bfn, 64

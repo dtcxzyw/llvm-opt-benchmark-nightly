@@ -204,11 +204,6 @@ _ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit: ; preds = %bb.x
   call void @_ZdlPv(ptr noundef nonnull %i.ce) #40
   br label %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit63
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ag, %bb.ae, %bb.k, %bb.ac, %bb.aa, %bb.q, %bb.i, %bb.s
-  %lpad.loopexit.split-lp301 = landingpad { ptr, i32 }
-          cleanup
-  br label %.body65
-
 _ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit63: ; preds = %bb.x, %_ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit, %bb.r
   %.130 = phi i64 [ %.029, %bb.r ], [ 0, %_ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit ], [ 0, %bb.x ]
   %i.cf = load ptr, ptr %7, align 8, !tbaa !2130  ; 2 uses
@@ -351,6 +346,11 @@ _ZNK6duckdb10unique_ptrINS_9DataChunkESt14default_deleteIS1_ELb1EEptEv.exit: ; p
   %i.dp = sdiv exact i64 %i.do, 104
   %.not44 = icmp ult i64 %.0167, %i.dp
   br i1 %.not44, label %bb.an, label %.critedge46
+
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ae, %bb.ag, %bb.s, %bb.k, %bb.i, %bb.q, %bb.aa, %bb.ac
+  %lpad.loopexit.split-lp301 = landingpad { ptr, i32 }
+          cleanup
+  br label %.body65
 
 bb.an:                                            ; preds = %_ZNK6duckdb10unique_ptrINS_9DataChunkESt14default_deleteIS1_ELb1EEptEv.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #28
@@ -592,8 +592,8 @@ _ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit92: ; pred
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #28
   br label %_ZStneINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEbRKSt6vectorIT_T0_ESC_.exit.thread
 
-.body65:                                          ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.o, %bb.al, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i, %.body74
-  %.pn.pn.pn.pn = phi { ptr, i32 } [ %i.df, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i ], [ %.pn.pn, %.body74 ], [ %i.bq, %bb.o ], [ %i.cd, %bb.w ], [ %i.df, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %.pn9.i, %bb.al ], [ %lpad.loopexit.split-lp301, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.body65:                                          ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.al, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i, %bb.w, %bb.o, %.body74
+  %.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn.pn, %.body74 ], [ %i.cd, %bb.w ], [ %i.bq, %bb.o ], [ %i.df, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i ], [ %.pn9.i, %bb.al ], [ %i.df, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %lpad.loopexit.split-lp301, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev(ptr noundef nonnull align 8 dereferenceable(8) %8) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #28
   call void @_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev(ptr noundef nonnull align 8 dereferenceable(8) %7) #28

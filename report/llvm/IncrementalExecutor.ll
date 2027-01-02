@@ -204,15 +204,15 @@ _ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_delete
   %i.if = getelementptr inbounds nuw i8, ptr %43, i64 8
   %i.ig = load i8, ptr %i.if, align 8, !noalias !342
   %i.ih = load i64, ptr %43, align 8, !noalias !341
+  %51 = inttoptr i64 %i.ih to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #21, !noalias !342
-  %51 = trunc i8 %i.ig to i1
-  %52 = inttoptr i64 %i.ih to ptr
+  %52 = trunc i8 %i.ig to i1
   br label %bb.aa
 
 bb.aa:                                            ; preds = %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i, %_ZN4llvm5ErrorD2Ev.exit6.i.i
-  %.sroa.084.1.i = phi ptr [ %52, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ %i.by, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
+  %.sroa.084.1.i = phi ptr [ %51, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ %i.by, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
   %.sroa.10.0.i = phi i32 [ %i.cb, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ undef, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
-  %.sroa.1286.0.i = phi i1 [ %51, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ true, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
+  %.sroa.1286.0.i = phi i1 [ %52, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ true, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #21, !noalias !342
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #21, !noalias !342
   br label %_ZN5clangL14launchExecutorEN4llvm9StringRefESt8functionIFvvEE.exit.i
@@ -615,8 +615,8 @@ bb.at:                                            ; preds = %_ZStneIcSt11char_tr
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i40.i: ; preds = %bb.at
   %i.qq = load i64, ptr %8, align 8, !tbaa !37, !noalias !425
-  store ptr null, ptr %8, align 8, !tbaa !37, !noalias !425
   %53 = inttoptr i64 %i.qq to ptr
+  store ptr null, ptr %8, align 8, !tbaa !37, !noalias !425
   br label %bb.bj
 
 bb.au:                                            ; preds = %bb.at

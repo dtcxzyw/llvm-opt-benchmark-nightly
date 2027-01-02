@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %_ZStplIcSt11char_tr
   br i1 %i.fp, label %.lr.ph.split.us.i.i.i, label %_ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16SmallSetIteratorIlLj4ESt4lessIlEEEZNK12_GLOBAL__N_117AAPointerInfoImpl8getAsStrB5cxx11EPNS_10AttributorEEUllE_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES5_St20forward_iterator_tagSG_lPSG_SG_EppEv.exit.i.i.i
 
 .lr.ph.split.us.i.i.i:                            ; preds = %.lr.ph.i.i.i
-  %.promoted14.i.i.i = ptrtoint ptr %.sink1.i.i.i.i14.i120 to i64
+  %.promoted14.i.i.i = ptrtoaddr ptr %.sink1.i.i.i.i14.i120 to i64
   %.0.val13.i.i.i = ptrtoaddr ptr %i.fu to i64
   %reass.sub = sub i64 %.0.val13.i.i.i, %.promoted14.i.i.i
   %i.fz = add i64 %reass.sub, -8
@@ -514,7 +514,7 @@ _ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16SmallSetIteratorIlLj4E
   br i1 %i.kj, label %._crit_edge.i.i.i, label %bb.af, !llvm.loop !4053
 
 bb.aq:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i
-  %storemerge.i.i24.i.i = phi ptr [ %storemerge.i.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64.i.i.i ], [ %.sink1.i.i.i.i14.i120, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i ] ; 2 uses
+  %storemerge.i.i24.i.i = phi ptr [ %.sink1.i.i.i.i14.i120, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i ], [ %storemerge.i.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64.i.i.i ] ; 2 uses
   br i1 %i.fp, label %bb.ar, label %bb.as
 
 bb.ar:                                            ; preds = %bb.aq
@@ -917,7 +917,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = load i8, ptr %i.a, align 8, !tbaa !1280, !range !141, !noundef !142 ; 3 uses
-  %i.d = load ptr, ptr %1, align 8                ; 4 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !161    ; 4 uses
   %i.e = ptrtoaddr ptr %i.d to i64
   %i.f = load i8, ptr %i.b, align 8, !tbaa !1280, !range !141, !noundef !142 ; 3 uses
   %i.g = load ptr, ptr %2, align 8, !tbaa !161    ; 4 uses
@@ -984,7 +984,7 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit:      ; preds = %_ZSt10__distanceIN4
   %i.ai = ptrtoaddr ptr %i.ah to i64
   %i.aj = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %.pre-phi ; 7 uses
   %.not.i.i3 = icmp ne i8 %i.ae, %i.ac
-  %i.ak = icmp ne ptr %i.ab, %i.ad
+  %i.ak = icmp ne ptr %i.ad, %i.ab
   %.0.i.not.i4 = select i1 %.not.i.i3, i1 true, i1 %i.ak
   br i1 %.0.i.not.i4, label %.lr.ph3, label %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_16SmallSetIteratorIlLj4ESt4lessIlEEEPlEEvT_S8_T0_.exit
 

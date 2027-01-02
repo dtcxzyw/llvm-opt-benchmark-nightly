@@ -202,7 +202,7 @@ _ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.ex
   %.not10.us34 = icmp eq ptr %storemerge.i.i.us24, null
   br i1 %.not10.us34, label %._crit_edge15, label %.lr.ph.i.preheader.us18, !llvm.loop !298
 
-._crit_edge15:                                    ; preds = %.preheader.i.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us, %.lr.ph.i.preheader.lr.ph.split, %bb.a
+._crit_edge15:                                    ; preds = %.preheader.i.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us, %bb.a, %.lr.ph.i.preheader.lr.ph.split
   ret void
 
 .split.us:                                        ; preds = %_ZNK4llvm9StringRef13find_first_ofEcm.exit29.us

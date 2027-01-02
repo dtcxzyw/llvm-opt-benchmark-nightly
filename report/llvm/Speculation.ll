@@ -204,14 +204,18 @@ bb.b:                                             ; preds = %_ZN4llvm8ExpectedIN
   call void %i.j(ptr noundef nonnull align 8 dereferenceable(40) %i.h, ptr noundef nonnull align 8 dereferenceable(8) %2) #14, !inline_history !379
   %i.k = load ptr, ptr %2, align 8, !tbaa !57     ; 3 uses
   %i.l = icmp eq ptr %i.k, null
-  br i1 %i.l, label %3, label %bb.c
+  br i1 %i.l, label %_ZN4llvm5ErrorD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.m = load ptr, ptr %i.k, align 8, !tbaa !98
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   %i.o = load ptr, ptr %i.n, align 8
   call void %i.o(ptr noundef nonnull align 8 dereferenceable(8) %i.k) #14, !inline_history !380
-  br label %3
+  br label %_ZN4llvm5ErrorD2Ev.exit
+
+_ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.c, %bb.b
+  call void @llvm.lifetime.end.p0(ptr nonnull %2)
+  br label %_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_10Speculator13launchCompileENS4_12ExecutorAddrEEUlSC_E_SH_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESN_SO_.exit
 
 _ZZN4llvm3orc10Speculator13launchCompileENS0_12ExecutorAddrEENKUlNS_8ExpectedINS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEE_clESD_.exit: ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -280,11 +284,7 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbo
   tail call void @_ZN4llvm17deallocate_bufferEPvmm(ptr noundef %i.d, i64 noundef %i.ap, i64 noundef 8) #14
   br label %_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_10Speculator13launchCompileENS4_12ExecutorAddrEEUlSC_E_SH_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESN_SO_.exit
 
-3:                                                ; preds = %bb.b, %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %2)
-  br label %_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_10Speculator13launchCompileENS4_12ExecutorAddrEEUlSC_E_SH_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESN_SO_.exit
-
-_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_10Speculator13launchCompileENS4_12ExecutorAddrEEUlSC_E_SH_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESN_SO_.exit: ; preds = %_ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S6_S9_E10destroyAllEv.exit.i.i, %_ZZN4llvm3orc10Speculator13launchCompileENS0_12ExecutorAddrEENKUlNS_8ExpectedINS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEE_clESD_.exit, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEE9takeErrorEv.exit, %3
+_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_10Speculator13launchCompileENS4_12ExecutorAddrEEUlSC_E_SH_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESN_SO_.exit: ; preds = %_ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S6_S9_E10destroyAllEv.exit.i.i, %_ZZN4llvm3orc10Speculator13launchCompileENS0_12ExecutorAddrEENKUlNS_8ExpectedINS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEE_clESD_.exit, %_ZN4llvm5ErrorD2Ev.exit, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEE9takeErrorEv.exit
   ret void
 }
 

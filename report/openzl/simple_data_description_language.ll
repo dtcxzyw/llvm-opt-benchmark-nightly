@@ -205,9 +205,9 @@ ZL_SDDL_Program_decodeExpr_addDebugInfo.exit.thread: ; preds = %bb.fl, %bb.fx
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
   br label %.thread291
 
-ZL_SDDL_Program_decodeExpr_addDebugInfo.exit:     ; preds = %bb.fu, %bb.fw, %bb.fs, %bb.fk, %.thread101, %bb.fm, %.thread
-  %.sroa.039.7 = phi i32 [ %i.ano, %bb.fk ], [ %i.aol, %.thread101 ], [ %i.anx, %bb.fm ], [ %i.aob, %.thread ], [ %i.apa, %bb.fu ], [ %i.ape, %bb.fw ], [ %i.aow, %bb.fs ] ; 2 uses
-  %.sroa.12.7.in = phi ptr [ %i.anp, %bb.fk ], [ %i.aom, %.thread101 ], [ %i.any, %bb.fm ], [ %i.aoc, %.thread ], [ %i.apb, %bb.fu ], [ %i.apf, %bb.fw ], [ %i.aox, %bb.fs ]
+ZL_SDDL_Program_decodeExpr_addDebugInfo.exit:     ; preds = %bb.fk, %bb.fm, %.thread, %.thread101, %bb.fs, %bb.fw, %bb.fu
+  %.sroa.039.7 = phi i32 [ %i.ano, %bb.fk ], [ %i.aob, %.thread ], [ %i.anx, %bb.fm ], [ %i.apa, %bb.fu ], [ %i.ape, %bb.fw ], [ %i.aow, %bb.fs ], [ %i.aol, %.thread101 ] ; 2 uses
+  %.sroa.12.7.in = phi ptr [ %i.anp, %bb.fk ], [ %i.aoc, %.thread ], [ %i.any, %bb.fm ], [ %i.apb, %bb.fu ], [ %i.apf, %bb.fw ], [ %i.aox, %bb.fs ], [ %i.aom, %.thread101 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
   %.not185 = icmp eq i32 %.sroa.039.7, 0
@@ -610,9 +610,9 @@ bb.u:                                             ; preds = %bb.a
   br label %.critedge541
 
 bb.v:                                             ; preds = %bb.u
+  %15 = inttoptr i64 %i.bl to ptr
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, i8 0, i64 72, i1 false)
-  %.sroa.6106.0..sroa.6106.8..cast = inttoptr i64 %i.bl to ptr
-  %i.bm = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %9, i32 %i.bk, ptr %.sroa.6106.0..sroa.6106.8..cast, ptr null, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.248, i32 noundef 2554, ptr noundef nonnull @.str.12) #15 ; 2 uses
+  %i.bm = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %9, i32 %i.bk, ptr %15, ptr null, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.248, i32 noundef 2554, ptr noundef nonnull @.str.12) #15 ; 2 uses
   %i.bn = extractvalue { i32, ptr } %i.bm, 0
   store i32 %i.bn, ptr %0, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1015,8 +1015,8 @@ bb.i:                                             ; preds = %bb.g
   br i1 %.not42.i, label %bb.f, label %ZL_SDDL_State_sizeofRecord.exit, !llvm.loop !335
 
 ZL_SDDL_State_sizeofRecord.exit:                  ; preds = %bb.i, %.preheader, %.thread44, %bb.h, %.thread33
-  %.sroa.030.7.i = phi i32 [ %i.t, %.thread33 ], [ %i.ah, %bb.h ], [ %i.aa, %.thread44 ], [ 0, %.preheader ], [ 0, %bb.i ]
-  %.sroa.8.7.i = phi i64 [ %i.v, %.thread33 ], [ %i.aj, %bb.h ], [ %i.ac, %.thread44 ], [ 0, %.preheader ], [ %i.ak, %bb.i ]
+  %.sroa.030.7.i = phi i32 [ %i.t, %.thread33 ], [ %i.aa, %.thread44 ], [ %i.ah, %bb.h ], [ 0, %.preheader ], [ 0, %bb.i ]
+  %.sroa.8.7.i = phi i64 [ %i.v, %.thread33 ], [ %i.ac, %.thread44 ], [ %i.aj, %bb.h ], [ 0, %.preheader ], [ %i.ak, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #15
   br label %bb.u
 

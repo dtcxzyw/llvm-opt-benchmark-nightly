@@ -205,7 +205,7 @@ bb.ap:                                            ; preds = %ZL_AppendToOutputOp
   %i.ks = ptrtoint ptr %i.kr to i64
   br label %ZL_DecoderFusionState_maybeFuse.exit.thread409
 
-.thread384:                                       ; preds = %bb.ab, %bb.an, %bb.ao, %bb.ac, %.critedge
+.thread384:                                       ; preds = %bb.ab, %.critedge, %bb.an, %bb.ao, %bb.ac
   %i.kt = add nuw i64 %.0269478, 1                ; 2 uses
   %exitcond515.not = icmp eq i64 %i.kt, %i.o
   br i1 %exitcond515.not, label %.preheader436, label %bb.f, !llvm.loop !218

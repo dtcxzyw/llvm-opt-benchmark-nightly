@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.pre-phi16 = phi ptr [ %.pre15, %bb.b ], [ %i.b, %bb.a ] ; 2 uses
-  %.sroa.010.0..sroa.010.0.11.cast = phi ptr [ %i.g, %bb.b ], [ %0, %bb.a ]
+  %.pre-phi16 = phi ptr [ %i.b, %bb.a ], [ %.pre15, %bb.b ] ; 2 uses
+  %.sroa.010.0..sroa.010.0.11.cast = phi ptr [ %0, %bb.a ], [ %i.g, %bb.b ]
   %i.h = getelementptr inbounds nuw i8, ptr %.pre-phi16, i64 12 ; 2 uses
   %i.i = load i32, ptr %i.h, align 4, !tbaa !68
   %i.j = add i32 %i.i, -1

@@ -205,17 +205,17 @@ _ZN4llvm5APIntD2Ev.exit:                          ; preds = %bb.r, %bb.q
   %i.cu = phi i64 [ %.pre41, %bb.r ], [ 1, %bb.q ] ; 2 uses
   %i.cv = phi i32 [ %.pr, %bb.r ], [ %.sroa.210.0.copyload, %bb.q ] ; 2 uses
   store i32 0, ptr %i.cs, align 8, !tbaa !153
-  %16 = add i32 %.sroa.210.0.copyload, 1
-  %.sroa.0.0..sroa.0.0..cast = inttoptr i64 %i.cu to ptr ; 2 uses
+  %16 = inttoptr i64 %i.cu to ptr                 ; 2 uses
+  %17 = add i32 %.sroa.210.0.copyload, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   store ptr %.sroa.09.0.copyload, ptr %6, align 8
   %i.cw = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 %.sroa.210.0.copyload, ptr %i.cw, align 8
-  store ptr %.sroa.0.0..sroa.0.0..cast, ptr %7, align 8
+  store ptr %16, ptr %7, align 8
   %i.cx = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %i.cv, ptr %i.cx, align 8
-  %i.cy = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt5minusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %16, ptr noundef nonnull %9)
+  %i.cy = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt5minusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %17, ptr noundef nonnull %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %i.cz = icmp ult i32 %i.cv, 65
@@ -224,7 +224,7 @@ _ZN4llvm5APIntD2Ev.exit:                          ; preds = %bb.r, %bb.q
   br i1 %or.cond42, label %_ZN5clang6interp10IntegralAPILb0EE9decrementES2_PS2_.exit, label %bb.s
 
 bb.s:                                             ; preds = %_ZN4llvm5APIntD2Ev.exit
-  call void @_ZdaPv(ptr noundef nonnull %.sroa.0.0..sroa.0.0..cast) #24
+  call void @_ZdaPv(ptr noundef nonnull %16) #24
   br label %_ZN5clang6interp10IntegralAPILb0EE9decrementES2_PS2_.exit
 
 _ZN5clang6interp10IntegralAPILb0EE9decrementES2_PS2_.exit: ; preds = %bb.s, %_ZN4llvm5APIntD2Ev.exit
@@ -627,17 +627,17 @@ _ZN4llvm5APIntD2Ev.exit.i:                        ; preds = %bb.k, %bb.j
   %i.bq = phi i64 [ %.pre.i, %bb.k ], [ 1, %bb.j ] ; 2 uses
   %i.br = phi i32 [ %.pr.i, %bb.k ], [ %.sroa.210.0.copyload, %bb.j ] ; 2 uses
   store i32 0, ptr %i.bo, align 8, !tbaa !153
-  %16 = add i32 %.sroa.210.0.copyload, 1
-  %.sroa.0.0..sroa.0.0..cast.i = inttoptr i64 %i.bq to ptr ; 2 uses
+  %16 = inttoptr i64 %i.bq to ptr                 ; 2 uses
+  %17 = add i32 %.sroa.210.0.copyload, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   store ptr %.sroa.09.0.copyload, ptr %6, align 8
   %i.bs = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 %.sroa.210.0.copyload, ptr %i.bs, align 8
-  store ptr %.sroa.0.0..sroa.0.0..cast.i, ptr %7, align 8
+  store ptr %16, ptr %7, align 8
   %i.bt = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %i.br, ptr %i.bt, align 8
-  %i.bu = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt5minusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %16, ptr noundef nonnull %9)
+  %i.bu = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt5minusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %17, ptr noundef nonnull %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %i.bv = icmp ult i32 %i.br, 65
@@ -646,7 +646,7 @@ _ZN4llvm5APIntD2Ev.exit.i:                        ; preds = %bb.k, %bb.j
   br i1 %or.cond.i39, label %_ZN5clang6interp10IntegralAPILb0EE9decrementES2_PS2_.exit, label %bb.l
 
 bb.l:                                             ; preds = %_ZN4llvm5APIntD2Ev.exit.i
-  call void @_ZdaPv(ptr noundef nonnull %.sroa.0.0..sroa.0.0..cast.i) #24
+  call void @_ZdaPv(ptr noundef nonnull %16) #24
   br label %_ZN5clang6interp10IntegralAPILb0EE9decrementES2_PS2_.exit
 
 _ZN5clang6interp10IntegralAPILb0EE9decrementES2_PS2_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit.i, %bb.l
@@ -1049,17 +1049,17 @@ _ZN4llvm5APIntD2Ev.exit:                          ; preds = %bb.r, %bb.q
   %i.cu = phi i64 [ %.pre, %bb.r ], [ 1, %bb.q ]  ; 2 uses
   %i.cv = phi i32 [ %.pr, %bb.r ], [ %.sroa.210.0.copyload, %bb.q ] ; 2 uses
   store i32 0, ptr %i.cs, align 8, !tbaa !153
-  %16 = add i32 %.sroa.210.0.copyload, 1
-  %.sroa.0.0..sroa.0.0..cast = inttoptr i64 %i.cu to ptr ; 2 uses
+  %16 = inttoptr i64 %i.cu to ptr                 ; 2 uses
+  %17 = add i32 %.sroa.210.0.copyload, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   store ptr %.sroa.09.0.copyload, ptr %6, align 8
   %i.cw = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 %.sroa.210.0.copyload, ptr %i.cw, align 8
-  store ptr %.sroa.0.0..sroa.0.0..cast, ptr %7, align 8
+  store ptr %16, ptr %7, align 8
   %i.cx = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %i.cv, ptr %i.cx, align 8
-  %i.cy = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt4plusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %16, ptr noundef nonnull %9)
+  %i.cy = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt4plusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %17, ptr noundef nonnull %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %i.cz = icmp ult i32 %i.cv, 65
@@ -1068,7 +1068,7 @@ _ZN4llvm5APIntD2Ev.exit:                          ; preds = %bb.r, %bb.q
   br i1 %or.cond41, label %_ZN5clang6interp10IntegralAPILb0EE9incrementES2_PS2_.exit, label %bb.s
 
 bb.s:                                             ; preds = %_ZN4llvm5APIntD2Ev.exit
-  call void @_ZdaPv(ptr noundef nonnull %.sroa.0.0..sroa.0.0..cast) #24
+  call void @_ZdaPv(ptr noundef nonnull %16) #24
   br label %_ZN5clang6interp10IntegralAPILb0EE9incrementES2_PS2_.exit
 
 _ZN5clang6interp10IntegralAPILb0EE9incrementES2_PS2_.exit: ; preds = %bb.s, %_ZN4llvm5APIntD2Ev.exit
@@ -1471,17 +1471,17 @@ _ZN4llvm5APIntD2Ev.exit.i:                        ; preds = %bb.k, %bb.j
   %i.bq = phi i64 [ %.pre.i, %bb.k ], [ 1, %bb.j ] ; 2 uses
   %i.br = phi i32 [ %.pr.i, %bb.k ], [ %.sroa.210.0.copyload, %bb.j ] ; 2 uses
   store i32 0, ptr %i.bo, align 8, !tbaa !153
-  %16 = add i32 %.sroa.210.0.copyload, 1
-  %.sroa.0.0..sroa.0.0..cast.i = inttoptr i64 %i.bq to ptr ; 2 uses
+  %16 = inttoptr i64 %i.bq to ptr                 ; 2 uses
+  %17 = add i32 %.sroa.210.0.copyload, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   store ptr %.sroa.09.0.copyload, ptr %6, align 8
   %i.bs = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 %.sroa.210.0.copyload, ptr %i.bs, align 8
-  store ptr %.sroa.0.0..sroa.0.0..cast.i, ptr %7, align 8
+  store ptr %16, ptr %7, align 8
   %i.bt = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %i.br, ptr %i.bt, align 8
-  %i.bu = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt4plusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %16, ptr noundef nonnull %9)
+  %i.bu = call noundef zeroext i1 @_ZN5clang6interp10IntegralAPILb0EE16CheckAddSubMulUBISt4plusEEbRKS2_S6_jPS2_(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %17, ptr noundef nonnull %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %i.bv = icmp ult i32 %i.br, 65
@@ -1490,7 +1490,7 @@ _ZN4llvm5APIntD2Ev.exit.i:                        ; preds = %bb.k, %bb.j
   br i1 %or.cond.i39, label %_ZN5clang6interp10IntegralAPILb0EE9incrementES2_PS2_.exit, label %bb.l
 
 bb.l:                                             ; preds = %_ZN4llvm5APIntD2Ev.exit.i
-  call void @_ZdaPv(ptr noundef nonnull %.sroa.0.0..sroa.0.0..cast.i) #24
+  call void @_ZdaPv(ptr noundef nonnull %16) #24
   br label %_ZN5clang6interp10IntegralAPILb0EE9incrementES2_PS2_.exit
 
 _ZN5clang6interp10IntegralAPILb0EE9incrementES2_PS2_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit.i, %bb.l
@@ -1893,8 +1893,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.gg, ptr %i.fz, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit27, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit27 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit27, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit27 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -2297,8 +2297,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.fv, ptr %i.fo, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -2701,8 +2701,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.gg, ptr %i.fz, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit27, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit27 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit27, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit27 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -3105,8 +3105,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.fv, ptr %i.fo, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -3509,8 +3509,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.gf, ptr %i.fy, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit27, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit27 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit27, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit27 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -3913,8 +3913,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.fu, ptr %i.fn, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -4317,8 +4317,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.ge, ptr %i.fx, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit27, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit27 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit27, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit27 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -4721,8 +4721,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.ft, ptr %i.fm, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb0EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.ct, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -5125,8 +5125,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.gc, ptr %i.fv, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -5529,8 +5529,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.gc, ptr %i.fv, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -5933,8 +5933,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.gb, ptr %i.fu, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 
@@ -6337,8 +6337,8 @@ bb.ai:                                            ; preds = %_ZN5clang6interp11I
   store i64 %i.ga, ptr %i.ft, align 8, !tbaa !73
   br label %_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit
 
-_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit15, %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
-  %.1 = phi i1 [ true, %bb.ai ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ false, %_ZN4llvm5APIntD2Ev.exit15 ]
+_ZN5clang6interp11InterpStack4pushINS0_10IntegralAPILb1EEEJRS4_EEEvDpOT0_.exit: ; preds = %bb.ai, %bb.ah, %_ZN4llvm5APIntD2Ev.exit15, %_ZN4llvm5APIntD2Ev.exit25, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit
+  %.1 = phi i1 [ false, %_ZN4llvm5APIntD2Ev.exit15 ], [ false, %_ZN5clang18OptionalDiagnosticlsERKN4llvm6APSIntE.exit ], [ %i.cq, %_ZN4llvm5APIntD2Ev.exit25 ], [ true, %bb.ah ], [ true, %bb.ai ]
   ret i1 %.1
 }
 

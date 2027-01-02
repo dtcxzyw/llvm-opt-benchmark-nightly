@@ -202,9 +202,9 @@ bb.q:                                             ; preds = %._crit_edge492
   %.cast = bitcast b64 %.val433 to ptr
   %i.hm = getelementptr inbounds nuw [4 x i8], ptr %.cast, i64 %i.hd
   %.sink1.i.i.i3.i = select i1 %.not542, ptr %i.hm, ptr %i.ej ; 5 uses
-  %26 = getelementptr inbounds nuw i8, ptr %i.hc, i64 64 ; 2 uses
-  %.sroa.0396.0..sroa.0396.0..cast = bitcast b64 %.sink1.i.i.i7.i to ptr ; 4 uses
-  %.not435 = icmp eq ptr %.sink1.i.i.i3.i, %.sroa.0396.0..sroa.0396.0..cast
+  %26 = bitcast b64 %.sink1.i.i.i7.i to ptr       ; 4 uses
+  %27 = getelementptr inbounds nuw i8, ptr %i.hc, i64 64 ; 2 uses
+  %.not435 = icmp eq ptr %.sink1.i.i.i3.i, %26
   br i1 %.not435, label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit, label %.lr.ph.i254
 
 .lr.ph.i254:                                      ; preds = %bb.q
@@ -227,7 +227,7 @@ bb.q:                                             ; preds = %._crit_edge492
   br label %.lr.ph.i.i.us.i.us
 
 .lr.ph.i.i.us.i.us:                               ; preds = %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i.us, %.lr.ph.i.i.us.i.us.lr.ph
-  %i.hr = phi ptr [ %.sroa.0396.0..sroa.0396.0..cast, %.lr.ph.i.i.us.i.us.lr.ph ], [ %i.hy, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i.us ] ; 2 uses
+  %i.hr = phi ptr [ %26, %.lr.ph.i.i.us.i.us.lr.ph ], [ %i.hy, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i.us ] ; 2 uses
   %i.hs = phi b64 [ %.val433, %.lr.ph.i.i.us.i.us.lr.ph ], [ %i.hz, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i.us ]
   %i.ht = getelementptr inbounds nuw i8, ptr %i.hr, i64 %.idx.i.i255
   %i.hu = load i32, ptr %i.ht, align 4, !tbaa !60, !noalias !443
@@ -259,7 +259,7 @@ _ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i.us._ZN4l
   br label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit, !llvm.loop !129
 
 .lr.ph.split.us.i.preheader.split:                ; preds = %.lr.ph.split.us.i.preheader
-  %i.ia = load ptr, ptr %26, align 8, !tbaa !54, !noalias !443 ; 2 uses
+  %i.ia = load ptr, ptr %27, align 8, !tbaa !54, !noalias !443 ; 2 uses
   %.not10.i.us.i = icmp eq ptr %i.ia, null
   br i1 %.not10.i.us.i, label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit, label %.lr.ph.i.us.i
 
@@ -269,7 +269,7 @@ _ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i.us._ZN4l
   br label %.lr.ph.split.i
 
 .lr.ph.i.us.i:                                    ; preds = %.lr.ph.split.us.i.preheader.split, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i
-  %i.ib = phi ptr [ %i.il, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i ], [ %.sroa.0396.0..sroa.0396.0..cast, %.lr.ph.split.us.i.preheader.split ] ; 2 uses
+  %i.ib = phi ptr [ %i.il, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i ], [ %26, %.lr.ph.split.us.i.preheader.split ] ; 2 uses
   %i.ic = phi b64 [ %i.im, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i ], [ %.val433, %.lr.ph.split.us.i.preheader.split ] ; 2 uses
   %i.id = getelementptr inbounds nuw i8, ptr %i.ib, i64 %.idx.i.i255
   %i.ie = load i32, ptr %i.id, align 4, !tbaa !60, !noalias !443 ; 2 uses
@@ -306,7 +306,7 @@ _ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i: ; preds
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.split.i.preheader, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i
   %i.in = phi b64 [ %i.jg, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i ], [ %.val434, %.lr.ph.split.i.preheader ] ; 5 uses
-  %i.io = phi ptr [ %i.jf, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i ], [ %.sroa.0396.0..sroa.0396.0..cast, %.lr.ph.split.i.preheader ] ; 2 uses
+  %i.io = phi ptr [ %i.jf, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i ], [ %26, %.lr.ph.split.i.preheader ] ; 2 uses
   %i.ip = getelementptr inbounds nuw i8, ptr %i.io, i64 %.idx.i.i255 ; 2 uses
   br i1 %i.hh, label %bb.v, label %bb.y
 
@@ -331,7 +331,7 @@ bb.x:                                             ; preds = %bb.w
   br i1 %.not.i.i1.i, label %bb.aa, label %bb.w, !llvm.loop !0
 
 bb.y:                                             ; preds = %.lr.ph.split.i
-  %i.iw = load ptr, ptr %26, align 8, !tbaa !54, !noalias !443 ; 2 uses
+  %i.iw = load ptr, ptr %27, align 8, !tbaa !54, !noalias !443 ; 2 uses
   %.not10.i.i = icmp eq ptr %i.iw, null
   br i1 %.not10.i.i, label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit, label %.lr.ph.i.i256
 
@@ -734,9 +734,9 @@ bb.ax:                                            ; preds = %._crit_edge511
   %.cast441 = bitcast b64 %.val439 to ptr
   %i.nh = getelementptr inbounds nuw [4 x i8], ptr %.cast441, i64 %i.my
   %.sink1.i.i.i3 = select i1 %.not545, ptr %i.nh, ptr %i.es ; 4 uses
-  %27 = getelementptr inbounds nuw i8, ptr %i.mw, i64 64 ; 2 uses
-  %.sroa.0408.0..sroa.0408.0..cast = bitcast b64 %.sink1.i.i.i7 to ptr ; 3 uses
-  %.not442 = icmp eq ptr %.sink1.i.i.i3, %.sroa.0408.0..sroa.0408.0..cast
+  %28 = bitcast b64 %.sink1.i.i.i7 to ptr         ; 3 uses
+  %29 = getelementptr inbounds nuw i8, ptr %i.mw, i64 64 ; 2 uses
+  %.not442 = icmp eq ptr %.sink1.i.i.i3, %28
   br i1 %.not442, label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit135, label %.lr.ph.i262
 
 .lr.ph.i262:                                      ; preds = %bb.ax
@@ -748,12 +748,12 @@ bb.ax:                                            ; preds = %._crit_edge511
 
 .lr.ph.split.us.i287:                             ; preds = %.lr.ph.i262, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i300
   %i.nj = phi b64 [ %i.oc, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i300 ], [ %.val439, %.lr.ph.i262 ] ; 5 uses
-  %i.nk = phi ptr [ %i.ob, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i300 ], [ %.sroa.0408.0..sroa.0408.0..cast, %.lr.ph.i262 ] ; 2 uses
+  %i.nk = phi ptr [ %i.ob, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i300 ], [ %28, %.lr.ph.i262 ] ; 2 uses
   %i.nl = getelementptr inbounds nuw i8, ptr %i.nk, i64 %.idx.i.i263 ; 2 uses
   br i1 %i.nc, label %bb.ba, label %bb.ay
 
 bb.ay:                                            ; preds = %.lr.ph.split.us.i287
-  %i.nm = load ptr, ptr %27, align 8, !tbaa !54, !noalias !449 ; 2 uses
+  %i.nm = load ptr, ptr %29, align 8, !tbaa !54, !noalias !449 ; 2 uses
   %.not10.i.us.i288 = icmp eq ptr %i.nm, null
   br i1 %.not10.i.us.i288, label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit135, label %.lr.ph.i.us.i289
 
@@ -818,7 +818,7 @@ _ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.us.i300: ; pr
 
 .lr.ph.split.i264:                                ; preds = %.lr.ph.i262, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i277
   %i.od = phi b64 [ %i.ow, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i277 ], [ %.val440, %.lr.ph.i262 ] ; 5 uses
-  %i.oe = phi ptr [ %i.ov, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i277 ], [ %.sroa.0408.0..sroa.0408.0..cast, %.lr.ph.i262 ] ; 2 uses
+  %i.oe = phi ptr [ %i.ov, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj8ESt4lessIS1_EEppEv.exit.i277 ], [ %28, %.lr.ph.i262 ] ; 2 uses
   %i.of = getelementptr inbounds nuw i8, ptr %i.oe, i64 %.idx.i.i263 ; 2 uses
   br i1 %i.nc, label %bb.be, label %bb.bh
 
@@ -843,7 +843,7 @@ bb.bg:                                            ; preds = %bb.bf
   br i1 %.not.i.i1.i284, label %bb.bj, label %bb.bf, !llvm.loop !0
 
 bb.bh:                                            ; preds = %.lr.ph.split.i264
-  %i.om = load ptr, ptr %27, align 8, !tbaa !54, !noalias !449 ; 2 uses
+  %i.om = load ptr, ptr %29, align 8, !tbaa !54, !noalias !449 ; 2 uses
   %.not10.i.i265 = icmp eq ptr %i.om, null
   br i1 %.not10.i.i265, label %_ZN4llvmneINS_8RegisterELj8ELj8ESt4lessIS1_EEEbRKNS_8SmallSetIT_XT0_ET2_EERKNS4_IS5_XT1_ES6_EE.exit135, label %.lr.ph.i.i266
 

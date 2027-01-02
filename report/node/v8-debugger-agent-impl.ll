@@ -205,6 +205,11 @@ _ZNSt6vectorIhSaIhEED2Ev.exit:                    ; preds = %bb.a, %bb.b
   %i.r = call noundef zeroext i1 @_ZNK8v8_crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) %i.q, ptr noundef nonnull %2, ptr noundef nonnull %i.j) #18, !noalias !894
   br i1 %i.r, label %_ZNSt10unique_ptrIN12v8_inspector8protocol8Debugger8LocationESt14default_deleteIS3_EED2Ev.exit, label %_ZN8v8_crdtp28DeserializableProtocolObjectIN12v8_inspector8protocol8Debugger8LocationEE11DeserializeEPNS_17DeserializerStateE.exit.thread
 
+_ZNSt10unique_ptrIN12v8_inspector8protocol8Debugger8LocationESt14default_deleteIS3_EED2Ev.exit: ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit
+  %4 = ptrtoint ptr %i.j to i64
+  %5 = bitcast i64 %4 to b64
+  br label %bb.c
+
 _ZN8v8_crdtp28DeserializableProtocolObjectIN12v8_inspector8protocol8Debugger8LocationEE11DeserializeEPNS_17DeserializerStateE.exit.thread: ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit
   %i.s = load ptr, ptr %i.j, align 8, !noalias !894
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 16
@@ -213,11 +218,6 @@ _ZN8v8_crdtp28DeserializableProtocolObjectIN12v8_inspector8protocol8Debugger8Loc
   %i.v = call { i32, i64 } @_ZNK8v8_crdtp17DeserializerState6statusEv(ptr noundef nonnull align 8 dereferenceable(136) %2) #18 ; 2 uses
   %i.w = extractvalue { i32, i64 } %i.v, 0
   %i.x = extractvalue { i32, i64 } %i.v, 1
-  br label %bb.c
-
-_ZNSt10unique_ptrIN12v8_inspector8protocol8Debugger8LocationESt14default_deleteIS3_EED2Ev.exit: ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit
-  %4 = ptrtoint ptr %i.j to i64
-  %5 = bitcast i64 %4 to b64
   br label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt10unique_ptrIN12v8_inspector8protocol8Debugger8LocationESt14default_deleteIS3_EED2Ev.exit, %_ZN8v8_crdtp28DeserializableProtocolObjectIN12v8_inspector8protocol8Debugger8LocationEE11DeserializeEPNS_17DeserializerStateE.exit.thread

@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %A1C_Item_tryGetByte
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !50
   br label %.critedge180
 
-.critedge180:                                     ; preds = %.split416.us, %.split423.us, %.split420.us, %.split.us, %.split408.us, %.split405.us, %.split402.us, %.split399.us, %bb.i, %bb.m, %bb.b, %bb.f, %.critedge190, %.critedge178, %.critedge198
+.critedge180:                                     ; preds = %bb.i, %bb.m, %bb.b, %bb.f, %.critedge190, %.split420.us, %.split423.us, %.split416.us, %.critedge178, %.split399.us, %.split402.us, %.split405.us, %.split408.us, %.split.us, %.critedge198
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
   ret void
 }
