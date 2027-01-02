@@ -204,16 +204,19 @@ _ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb0E
   %i.p = load i64, ptr %6, align 8, !tbaa !73, !noalias !484 ; 2 uses
   store ptr null, ptr %6, align 8, !tbaa !73, !noalias !484
   %.not.i = icmp eq i64 %i.p, 0
-  br i1 %.not.i, label %bb.f, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit
+  br i1 %.not.i, label %bb.f, label %.thread.i
 
 bb.f:                                             ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb0EEEEEE9takeErrorEv.exit.i, %bb.e
-  %i.q = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !485 ; 2 uses
+  %i.q = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !485 ; 4 uses
   call void @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEEC2EOS5_(ptr noundef nonnull align 8 dereferenceable(209) %i.q, ptr noundef nonnull align 8 dereferenceable(209) %6), !noalias !485
-  %11 = ptrtoint ptr %i.q to i64                  ; 3 uses
   %.pre.i = load i8, ptr %i.m, align 8, !noalias !483
   %.pre10.i = load ptr, ptr %6, align 8, !noalias !483 ; 4 uses
   %i.r = trunc i8 %.pre.i to i1
   br i1 %i.r, label %bb.h, label %bb.g
+
+.thread.i:                                        ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb0EEEEEE9takeErrorEv.exit.i
+  %11 = inttoptr i64 %i.p to ptr
+  br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit
 
 bb.g:                                             ; preds = %bb.f
   %i.s = load ptr, ptr %.pre10.i, align 8, !noalias !483
@@ -231,16 +234,16 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i: ; preds = %bb.h
   call void %i.v(ptr noundef nonnull align 8 dereferenceable(8) %.pre10.i) #19, !noalias !483, !inline_history !432
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb0EEEEEE9takeErrorEv.exit.i, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i, %bb.h, %bb.g
-  %.sroa.058.0 = phi i64 [ %11, %bb.h ], [ %11, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i ], [ %11, %bb.g ], [ %i.p, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb0EEEEEE9takeErrorEv.exit.i ]
-  %.sroa.759.0 = phi i8 [ 0, %bb.h ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i ], [ 0, %bb.g ], [ 1, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb0EEEEEE9takeErrorEv.exit.i ]
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i, %bb.h, %bb.g, %.thread.i
+  %.sroa.058.0 = phi ptr [ %i.q, %bb.h ], [ %i.q, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i ], [ %i.q, %bb.g ], [ %11, %.thread.i ]
+  %.sroa.759.0 = phi i8 [ 0, %bb.h ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i ], [ 0, %bb.g ], [ 1, %.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #19, !noalias !483
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.x = load i8, ptr %i.w, align 8
   %i.y = and i8 %i.x, -2
   %i.z = or disjoint i8 %i.y, %.sroa.759.0
   store i8 %i.z, ptr %i.w, align 8
-  store i64 %.sroa.058.0, ptr %0, align 8, !tbaa !74
+  store ptr %.sroa.058.0, ptr %0, align 8, !tbaa !74
   br label %bb.v
 
 bb.i:                                             ; preds = %bb.d
@@ -255,16 +258,19 @@ _ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb0E
   %i.ad = load i64, ptr %5, align 8, !tbaa !73, !noalias !487 ; 2 uses
   store ptr null, ptr %5, align 8, !tbaa !73, !noalias !487
   %.not.i17 = icmp eq i64 %i.ad, 0
-  br i1 %.not.i17, label %bb.j, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit
+  br i1 %.not.i17, label %bb.j, label %.thread.i18
 
 bb.j:                                             ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb0EEEEEE9takeErrorEv.exit.i, %bb.i
-  %i.ae = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !488 ; 2 uses
+  %i.ae = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !488 ; 4 uses
   call void @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEEC2EOS5_(ptr noundef nonnull align 8 dereferenceable(209) %i.ae, ptr noundef nonnull align 8 dereferenceable(209) %5), !noalias !488
-  %12 = ptrtoint ptr %i.ae to i64                 ; 3 uses
   %.pre.i13 = load i8, ptr %i.aa, align 8, !noalias !486
   %.pre10.i14 = load ptr, ptr %5, align 8, !noalias !486 ; 4 uses
   %i.af = trunc i8 %.pre.i13 to i1
   br i1 %i.af, label %bb.l, label %bb.k
+
+.thread.i18:                                      ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb0EEEEEE9takeErrorEv.exit.i
+  %12 = inttoptr i64 %i.ad to ptr
+  br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit
 
 bb.k:                                             ; preds = %bb.j
   %i.ag = load ptr, ptr %.pre10.i14, align 8, !noalias !486
@@ -282,16 +288,16 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16: ; preds = %bb.
   call void %i.aj(ptr noundef nonnull align 8 dereferenceable(8) %.pre10.i14) #19, !noalias !486, !inline_history !440
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb0EEEEEE9takeErrorEv.exit.i, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16, %bb.l, %bb.k
-  %.sroa.754.0 = phi i8 [ 0, %bb.l ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16 ], [ 0, %bb.k ], [ 1, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb0EEEEEE9takeErrorEv.exit.i ]
-  %.sroa.053.0 = phi i64 [ %12, %bb.l ], [ %12, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16 ], [ %12, %bb.k ], [ %i.ad, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb0EEEEEE9takeErrorEv.exit.i ]
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb0EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16, %bb.l, %bb.k, %.thread.i18
+  %.sroa.754.0 = phi i8 [ 0, %bb.l ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16 ], [ 0, %bb.k ], [ 1, %.thread.i18 ]
+  %.sroa.053.0 = phi ptr [ %i.ae, %bb.l ], [ %i.ae, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i16 ], [ %i.ae, %bb.k ], [ %12, %.thread.i18 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19, !noalias !486
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.al = load i8, ptr %i.ak, align 8
   %i.am = and i8 %i.al, -2
   %i.an = or disjoint i8 %i.am, %.sroa.754.0
   store i8 %i.an, ptr %i.ak, align 8
-  store i64 %.sroa.053.0, ptr %0, align 8, !tbaa !74
+  store ptr %.sroa.053.0, ptr %0, align 8, !tbaa !74
   br label %bb.v
 
 _ZN4llvm5ErrorD2Ev.exit21:                        ; preds = %bb.d
@@ -331,16 +337,19 @@ _ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1E
   %i.ay = load i64, ptr %4, align 8, !tbaa !73, !noalias !492 ; 2 uses
   store ptr null, ptr %4, align 8, !tbaa !73, !noalias !492
   %.not.i26 = icmp eq i64 %i.ay, 0
-  br i1 %.not.i26, label %bb.o, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit
+  br i1 %.not.i26, label %bb.o, label %.thread.i27
 
 bb.o:                                             ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEEEE9takeErrorEv.exit.i, %bb.n
-  %i.az = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !493 ; 2 uses
+  %i.az = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !493 ; 4 uses
   call void @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEEC2EOS5_(ptr noundef nonnull align 8 dereferenceable(209) %i.az, ptr noundef nonnull align 8 dereferenceable(209) %4), !noalias !493
-  %13 = ptrtoint ptr %i.az to i64                 ; 3 uses
   %.pre.i22 = load i8, ptr %i.av, align 8, !noalias !491
   %.pre10.i23 = load ptr, ptr %4, align 8, !noalias !491 ; 4 uses
   %i.ba = trunc i8 %.pre.i22 to i1
   br i1 %i.ba, label %bb.q, label %bb.p
+
+.thread.i27:                                      ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEEEE9takeErrorEv.exit.i
+  %13 = inttoptr i64 %i.ay to ptr
+  br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit
 
 bb.p:                                             ; preds = %bb.o
   %i.bb = load ptr, ptr %.pre10.i23, align 8, !noalias !491
@@ -358,16 +367,16 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25: ; preds = %bb.
   call void %i.be(ptr noundef nonnull align 8 dereferenceable(8) %.pre10.i23) #19, !noalias !491, !inline_history !456
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEEEE9takeErrorEv.exit.i, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25, %bb.q, %bb.p
-  %.sroa.747.0 = phi i8 [ 0, %bb.q ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25 ], [ 0, %bb.p ], [ 1, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEEEE9takeErrorEv.exit.i ]
-  %.sroa.046.0 = phi i64 [ %13, %bb.q ], [ %13, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25 ], [ %13, %bb.p ], [ %i.ay, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEEEE9takeErrorEv.exit.i ]
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE1ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25, %bb.q, %bb.p, %.thread.i27
+  %.sroa.747.0 = phi i8 [ 0, %bb.q ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25 ], [ 0, %bb.p ], [ 1, %.thread.i27 ]
+  %.sroa.046.0 = phi ptr [ %i.az, %bb.q ], [ %i.az, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i25 ], [ %i.az, %bb.p ], [ %13, %.thread.i27 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #19, !noalias !491
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bg = load i8, ptr %i.bf, align 8
   %i.bh = and i8 %i.bg, -2
   %i.bi = or disjoint i8 %i.bh, %.sroa.747.0
   store i8 %i.bi, ptr %i.bf, align 8
-  store i64 %.sroa.046.0, ptr %0, align 8, !tbaa !74
+  store ptr %.sroa.046.0, ptr %0, align 8, !tbaa !74
   br label %bb.v
 
 bb.r:                                             ; preds = %bb.m
@@ -382,16 +391,19 @@ _ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb1E
   %i.bm = load i64, ptr %3, align 8, !tbaa !73, !noalias !495 ; 2 uses
   store ptr null, ptr %3, align 8, !tbaa !73, !noalias !495
   %.not.i34 = icmp eq i64 %i.bm, 0
-  br i1 %.not.i34, label %bb.s, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit
+  br i1 %.not.i34, label %bb.s, label %.thread.i35
 
 bb.s:                                             ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb1EEEEEE9takeErrorEv.exit.i, %bb.r
-  %i.bn = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !496 ; 2 uses
+  %i.bn = call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #20, !noalias !496 ; 4 uses
   call void @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEEC2EOS5_(ptr noundef nonnull align 8 dereferenceable(209) %i.bn, ptr noundef nonnull align 8 dereferenceable(209) %3), !noalias !496
-  %14 = ptrtoint ptr %i.bn to i64                 ; 3 uses
   %.pre.i30 = load i8, ptr %i.bj, align 8, !noalias !494
   %.pre10.i31 = load ptr, ptr %3, align 8, !noalias !494 ; 4 uses
   %i.bo = trunc i8 %.pre.i30 to i1
   br i1 %i.bo, label %bb.u, label %bb.t
+
+.thread.i35:                                      ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb1EEEEEE9takeErrorEv.exit.i
+  %14 = inttoptr i64 %i.bm to ptr
+  br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit
 
 bb.t:                                             ; preds = %bb.s
   %i.bp = load ptr, ptr %.pre10.i31, align 8, !noalias !494
@@ -409,16 +421,16 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33: ; preds = %bb.
   call void %i.bs(ptr noundef nonnull align 8 dereferenceable(8) %.pre10.i31) #19, !noalias !494, !inline_history !464
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit
 
-_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb1EEEEEE9takeErrorEv.exit.i, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33, %bb.u, %bb.t
-  %.sroa.7.0 = phi i8 [ 0, %bb.u ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33 ], [ 0, %bb.t ], [ 1, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb1EEEEEE9takeErrorEv.exit.i ]
-  %.sroa.043.0 = phi i64 [ %14, %bb.u ], [ %14, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33 ], [ %14, %bb.t ], [ %i.bm, %_ZN4llvm8ExpectedINS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE0ELb1EEEEEE9takeErrorEv.exit.i ]
+_ZN4llvm8ExpectedISt10unique_ptrINS_6object13ELFObjectFileINS2_7ELFTypeILNS_10endiannessE0ELb1EEEEESt14default_deleteIS7_EEED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33, %bb.u, %bb.t, %.thread.i35
+  %.sroa.7.0 = phi i8 [ 0, %bb.u ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33 ], [ 0, %bb.t ], [ 1, %.thread.i35 ]
+  %.sroa.043.0 = phi ptr [ %i.bn, %bb.u ], [ %i.bn, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i33 ], [ %i.bn, %bb.t ], [ %14, %.thread.i35 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19, !noalias !494
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bu = load i8, ptr %i.bt, align 8
   %i.bv = and i8 %i.bu, -2
   %i.bw = or disjoint i8 %i.bv, %.sroa.7.0
   store i8 %i.bw, ptr %i.bt, align 8
-  store i64 %.sroa.043.0, ptr %0, align 8, !tbaa !74
+  store ptr %.sroa.043.0, ptr %0, align 8, !tbaa !74
   br label %bb.v
 
 _ZN4llvm5ErrorD2Ev.exit38:                        ; preds = %bb.m

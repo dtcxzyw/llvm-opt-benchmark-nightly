@@ -202,9 +202,9 @@ bb.at:                                            ; preds = %.lr.ph177, %_ZNSt6v
   %.sroa.0106.2 = phi ptr [ %.sroa.0106.1, %.lr.ph177 ], [ %.sroa.0106.3, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 7 uses
   %.sroa.6108.2 = phi ptr [ %.sroa.6108.1, %.lr.ph177 ], [ %.sroa.6108.3, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 8 uses
   %.sroa.9.2 = phi ptr [ %.sroa.9.1, %.lr.ph177 ], [ %.sroa.9.3, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 3 uses
-  %.sroa.0118.0..sroa.0118.0..sroa.0118.0. = phi ptr [ null, %.lr.ph177 ], [ %i.ly, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 2 uses
-  %.069175 = phi ptr [ %i.ev, %.lr.ph177 ], [ %i.mv, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 2 uses
-  %i.jk = load ptr, ptr %.069175, align 8, !tbaa !109 ; 5 uses
+  %.sroa.0118.0..sroa.0118.0..sroa.0118.0. = phi ptr [ %i.ev, %.lr.ph177 ], [ %i.mv, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 2 uses
+  %.069175 = phi ptr [ null, %.lr.ph177 ], [ %i.ly, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit ] ; 2 uses
+  %i.jk = load ptr, ptr %.sroa.0118.0..sroa.0118.0..sroa.0118.0., align 8, !tbaa !109 ; 5 uses
   %i.jl = getelementptr inbounds nuw i8, ptr %i.jk, i64 48
   %i.jm = load ptr, ptr %i.jl, align 8, !tbaa !221 ; 4 uses
   %i.jn = getelementptr inbounds i8, ptr %i.jm, i64 -24 ; 2 uses
@@ -244,7 +244,7 @@ _ZN4llvm4User8operandsEv.exit90:                  ; preds = %bb.au, %bb.av
   br i1 %.not391169, label %.lr.ph172, label %._crit_edge173
 
 ._crit_edge173:                                   ; preds = %_ZN4llvm7PHINode11addIncomingEPNS_5ValueEPNS_10BasicBlockE.exit, %_ZN4llvm4User8operandsEv.exit90
-  %.not160 = icmp eq ptr %.sroa.0118.0..sroa.0118.0..sroa.0118.0., null
+  %.not160 = icmp eq ptr %.069175, null
   %i.kf = getelementptr inbounds nuw i8, ptr %i.jm, i64 24 ; 2 uses
   %i.kg = load ptr, ptr %i.kf, align 8, !tbaa !268 ; 2 uses
   br i1 %.not160, label %bb.bf, label %bb.be
@@ -348,7 +348,7 @@ _ZN4llvm7PHINode11addIncomingEPNS_5ValueEPNS_10BasicBlockE.exit: ; preds = %_ZN4
   br i1 %.not391, label %.lr.ph172, label %._crit_edge173
 
 bb.be:                                            ; preds = %._crit_edge173
-  %i.lx = call ptr @_ZN4llvm8DebugLoc17getMergedLocationES0_S0_(ptr nonnull %.sroa.0118.0..sroa.0118.0..sroa.0118.0., ptr %i.kg) #20
+  %i.lx = call ptr @_ZN4llvm8DebugLoc17getMergedLocationES0_S0_(ptr nonnull %.069175, ptr %i.kg) #20
   br label %bb.bf
 
 bb.bf:                                            ; preds = %._crit_edge173, %bb.be
@@ -431,7 +431,7 @@ _ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE9push_backEOS5_.exit:
   %.sroa.0106.3 = phi ptr [ %.sroa.0106.2, %bb.bf ], [ %i.mp, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.cont ], [ %.sroa.0106.2, %.cont121.cont ] ; 3 uses
   %.sroa.6108.3 = phi ptr [ %.sroa.6108.2, %bb.bf ], [ %i.mt, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.cont ], [ %i.me, %.cont121.cont ] ; 3 uses
   %.sroa.9.3 = phi ptr [ %.sroa.9.2, %bb.bf ], [ %i.mu, %_ZNSt6vectorIN4llvm3cfg6UpdateIPNS0_10BasicBlockEEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.cont ], [ %.sroa.9.2, %.cont121.cont ] ; 3 uses
-  %i.mv = getelementptr inbounds nuw i8, ptr %.069175, i64 8 ; 2 uses
+  %i.mv = getelementptr inbounds nuw i8, ptr %.sroa.0118.0..sroa.0118.0..sroa.0118.0., i64 8 ; 2 uses
   %.not7182 = icmp eq ptr %i.mv, %i.ir
   br i1 %.not7182, label %bb.bh, label %bb.at
 

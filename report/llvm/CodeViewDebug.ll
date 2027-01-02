@@ -205,7 +205,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = load i8, ptr %i.a, align 8, !tbaa !806, !range !247, !noundef !248 ; 3 uses
-  %i.d = load ptr, ptr %1, align 8                ; 4 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !103    ; 4 uses
   %i.e = ptrtoaddr ptr %i.d to i64
   %i.f = load i8, ptr %i.b, align 8, !tbaa !806, !range !247, !noundef !248 ; 3 uses
   %i.g = load ptr, ptr %2, align 8, !tbaa !103    ; 4 uses
@@ -271,7 +271,7 @@ _ZN4llvm15SmallVectorImplINS_8codeview9TypeIndexEE7reserveEm.exit: ; preds = %_Z
   %i.ah = ptrtoaddr ptr %i.ag to i64
   %i.ai = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %.pre-phi ; 7 uses
   %.not4 = icmp ne i8 %i.ad, %i.ab                ; 3 uses
-  %i.aj = icmp ne ptr %i.aa, %i.ac
+  %i.aj = icmp ne ptr %i.ac, %i.aa
   %.0.not5 = select i1 %.not4, i1 true, i1 %i.aj
   br i1 %.0.not5, label %.lr.ph.preheader, label %_ZN4llvm23SmallVectorTemplateBaseINS_8codeview9TypeIndexELb1EE18uninitialized_copyINS_16SmallSetIteratorIS2_Lj1ESt4lessIS2_EEEPS2_EEvT_SA_T0_.exit
 

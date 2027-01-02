@@ -202,17 +202,16 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #19, !noalias !669
   call void @_ZN5clang11ASTImporter6ImportEPNS_4DeclE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %12, ptr noundef nonnull align 8 dereferenceable(280400) %i.n, ptr noundef nonnull %.sroa.06.013.i) #19, !noalias !669
   %i.x = load i8, ptr %i.s, align 8, !noalias !669
-  %13 = load i64, ptr %12, align 8, !tbaa !523, !noalias !669
+  %13 = load ptr, ptr %12, align 8, !tbaa !523, !noalias !669
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #19, !noalias !669
   %i.y = trunc i8 %i.x to i1
   br i1 %i.y, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, label %_ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit.i
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %bb.e
-  %14 = inttoptr i64 %13 to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
   call void @llvm.lifetime.start.p0(ptr nonnull %10)
-  store ptr %14, ptr %10, align 8, !tbaa !518
+  store ptr %13, ptr %10, align 8, !tbaa !518
   call void @_ZN4llvm12handleErrorsIJZNS_12consumeErrorENS_5ErrorEEUlRKNS_13ErrorInfoBaseEE_EEES1_S1_DpOT_(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %9, ptr nofree noundef nonnull align 8 dereferenceable(8) %10, ptr noundef nonnull align 1 dereferenceable(1) %11)
   %i.z = load ptr, ptr %10, align 8, !tbaa !518   ; 3 uses
   %i.aa = icmp eq ptr %i.z, null
@@ -382,17 +381,16 @@ bb.t:                                             ; preds = %.lr.ph
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19, !noalias !670
   call void @_ZN5clang11ASTImporter6ImportEPNS_4DeclE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %8, ptr noundef nonnull align 8 dereferenceable(280400) %i.ch, ptr noundef nonnull %.sroa.06.013) #19, !noalias !670
   %i.cn = load i8, ptr %i.al, align 8, !noalias !670
-  %15 = load i64, ptr %8, align 8, !tbaa !523, !noalias !670
+  %14 = load ptr, ptr %8, align 8, !tbaa !523, !noalias !670
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19, !noalias !670
   %i.co = trunc i8 %i.cn to i1
   br i1 %i.co, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %_ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.t
-  %16 = inttoptr i64 %15 to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
-  store ptr %16, ptr %6, align 8, !tbaa !518
+  store ptr %14, ptr %6, align 8, !tbaa !518
   call void @_ZN4llvm12handleErrorsIJZNS_12consumeErrorENS_5ErrorEEUlRKNS_13ErrorInfoBaseEE_EEES1_S1_DpOT_(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %5, ptr nofree noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull align 1 dereferenceable(1) %7)
   %i.cp = load ptr, ptr %6, align 8, !tbaa !518   ; 3 uses
   %i.cq = icmp eq ptr %i.cp, null

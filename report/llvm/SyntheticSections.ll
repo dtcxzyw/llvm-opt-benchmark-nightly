@@ -205,7 +205,7 @@ bb.a:
   %i.f = load i8, ptr %i.e, align 8, !tbaa !348, !range !112, !noundef !113
   %i.g = load ptr, ptr %1, align 8, !tbaa !126    ; 3 uses
   %.not4 = icmp ne i8 %i.c, %i.f                  ; 3 uses
-  %i.h = icmp ne ptr %i.g, %i.d
+  %i.h = icmp ne ptr %i.d, %i.g
   %.0.not5 = select i1 %.not4, i1 true, i1 %i.h
   br i1 %.0.not5, label %.lr.ph.preheader, label %_ZSt16__do_uninit_copyIN4llvm16SmallSetIteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELj8ESt4lessIS7_EEEPS7_ET0_T_SD_SC_.exit
 

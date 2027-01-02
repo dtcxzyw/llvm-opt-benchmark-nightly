@@ -205,7 +205,7 @@ define dso_local void @_ZN3tev9ImageData27convertToDesiredPixelFormatEi(ptr dead
   store ptr @_ZN3tev9ImageData27convertToDesiredPixelFormatEi.destroy, ptr %destroy.addr, align 8
   %.reload.addr = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 7 uses
   %.reload.addr203 = getelementptr inbounds nuw i8, ptr %i.a, i64 72 ; 6 uses
-  %.reload.addr204.a = getelementptr inbounds nuw i8, ptr %i.a, i64 96 ; 9 uses
+  %.reload.addr204.a = getelementptr inbounds nuw i8, ptr %i.a, i64 96 ; 10 uses
   %.reload.addr206 = getelementptr inbounds nuw i8, ptr %i.a, i64 120 ; 3 uses
   %.reload.addr207 = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 7 uses
   store i32 %2, ptr %.reload.addr206, align 8, !tbaa !308
@@ -274,29 +274,27 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %3) #44, !noalias !1924
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #44, !noalias !1924
-  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 80 ; 14 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 80 ; 13 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.s, i8 0, i64 16, i1 false), !tbaa !148
   store ptr %i.s, ptr %.reload.addr203, align 8, !tbaa !281
   %i.t = load ptr, ptr %1, align 8, !tbaa !201    ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !202  ; 2 uses
   %.not6781 = icmp eq ptr %i.t, %i.v
-  %5 = ptrtoint ptr %i.s to i64
-  br i1 %.not6781, label %._crit_edge, label %.from..lr.ph83.a
+  br i1 %.not6781, label %.from..lr.ph83.a, label %._crit_edge.from.._crit_edge.loopexit
 
 .from..lr.ph83.a:                                 ; preds = %bb.e
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 88 ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.reload.addr204.a, i8 0, i64 24, i1 false), !tbaa !346
+  br label %._crit_edge89
+
+._crit_edge.from.._crit_edge.loopexit:            ; preds = %bb.e
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 88 ; 2 uses
   br label %.from.150
 
-._crit_edge.from.._crit_edge.loopexit:            ; preds = %bb.j
-  %storemerge6884.pre = load i64, ptr %.reload.addr203, align 8, !tbaa !281
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %bb.e, %._crit_edge.from.._crit_edge.loopexit
-  %storemerge6884 = phi i64 [ %storemerge6884.pre, %._crit_edge.from.._crit_edge.loopexit ], [ %5, %bb.e ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.j
+  %storemerge6884.pre = load ptr, ptr %.reload.addr203, align 8, !tbaa !281 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.reload.addr204.a, i8 0, i64 24, i1 false), !tbaa !346
-  %7 = inttoptr i64 %storemerge6884 to ptr        ; 2 uses
-  %.not6985 = icmp eq ptr %i.s, %7
+  %.not6985 = icmp eq ptr %storemerge6884.pre, %i.s
   br i1 %.not6985, label %._crit_edge89, label %.from..lr.ph88
 
 .from..lr.ph88:                                   ; preds = %._crit_edge
@@ -304,8 +302,8 @@ bb.e:                                             ; preds = %bb.c, %bb.b
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 112 ; 3 uses
   br label %bb.n
 
-.from.150:                                        ; preds = %bb.j, %.from..lr.ph83.a
-  %.sroa.060.082 = phi ptr [ %i.t, %.from..lr.ph83.a ], [ %i.av, %bb.j ] ; 4 uses
+.from.150:                                        ; preds = %bb.j, %._crit_edge.from.._crit_edge.loopexit
+  %.sroa.060.082 = phi ptr [ %i.t, %._crit_edge.from.._crit_edge.loopexit ], [ %i.av, %bb.j ] ; 4 uses
   %i.y = invoke noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #46
           to label %.noexc23 unwind label %.from.188, !noalias !1925 ; 7 uses
 
@@ -378,19 +376,19 @@ bb.i:                                             ; preds = %_ZNSt3__16__treeINS
 bb.j:                                             ; preds = %_ZNSt3__16__treeINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS3_7ChannelEEENS_19__map_value_compareIS5_S8_NS_4lessIS5_EELb1EEENS_9allocatorIS8_EEE16__find_leaf_highERPNS_15__tree_end_nodeIPNS_16__tree_node_baseIPvEEEERKS5_.exit, %bb.i
   %i.as = load ptr, ptr %i.s, align 8, !tbaa !293
   call void @_ZNSt3__127__tree_balance_after_insertB8ne180100IPNS_16__tree_node_baseIPvEEEEvT_S5_(ptr noundef %i.as, ptr noundef nonnull %i.y) #44
-  %i.at = load i64, ptr %6, align 8, !tbaa !207
+  %i.at = load i64, ptr %5, align 8, !tbaa !207
   %i.au = add i64 %i.at, 1
-  store i64 %i.au, ptr %6, align 8, !tbaa !207
+  store i64 %i.au, ptr %5, align 8, !tbaa !207
   %i.av = getelementptr inbounds nuw i8, ptr %.sroa.060.082, i64 72 ; 2 uses
   %.not67 = icmp eq ptr %i.av, %i.v
-  br i1 %.not67, label %._crit_edge.from.._crit_edge.loopexit, label %.from.150
+  br i1 %.not67, label %._crit_edge, label %.from.150
 
 .from.188:                                        ; preds = %.from.150
   %i.aw = landingpad { ptr, i32 }
           catch ptr null
   br label %.from._ZNSt3__16vectorINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EENS_9allocatorISI_EEED2B8ne180100Ev.exit41
 
-._crit_edge89:                                    ; preds = %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i, %._crit_edge
+._crit_edge89:                                    ; preds = %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i, %.from..lr.ph83.a, %._crit_edge
   %i.ax = load atomic i8, ptr @_ZGVZN3tev10ThreadPool6globalEvE4pool acquire, align 8
   %i.ay = icmp eq i8 %i.ax, 0
   br i1 %i.ay, label %bb.k, label %_ZN3tev10ThreadPool6globalEv.exit, !prof !252
@@ -417,8 +415,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i, %.from..lr.ph88
   %i.bc = phi ptr [ null, %.from..lr.ph88 ], [ %.032, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i ] ; 5 uses
-  %i.bd = phi ptr [ %7, %.from..lr.ph88 ], [ %8, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i ]
-  %storemerge6886 = phi i64 [ %storemerge6884, %.from..lr.ph88 ], [ %storemerge68, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i ] ; 2 uses
+  %i.bd = phi ptr [ %storemerge6884.pre, %.from..lr.ph88 ], [ %storemerge68, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i ] ; 3 uses
   %i.be = load ptr, ptr %i.s, align 8, !tbaa !293 ; 2 uses
   %.not11 = icmp eq ptr %i.be, null
   br i1 %.not11, label %_ZNSt3__18multimapINS_10shared_ptrIN3tev11PixelBufferEEEPNS2_7ChannelENS_4lessIS4_EENS_9allocatorINS_4pairIKS4_S6_EEEEE11upper_boundB8ne180100ERSB_.exit, label %.from..lr.ph
@@ -451,7 +448,8 @@ _ZNSt3__18multimapINS_10shared_ptrIN3tev11PixelBufferEEEPNS2_7ChannelENS_4lessIS
   br i1 %i.bk, label %.from.179, label %bb.o
 
 .from.179:                                        ; preds = %_ZNSt3__18multimapINS_10shared_ptrIN3tev11PixelBufferEEEPNS2_7ChannelENS_4lessIS4_EENS_9allocatorINS_4pairIKS4_S6_EEEEE11upper_boundB8ne180100ERSB_.exit
-  store i64 %storemerge6886, ptr %i.bc, align 8, !tbaa !281
+  %6 = ptrtoint ptr %i.bd to i64
+  store i64 %6, ptr %i.bc, align 8, !tbaa !281
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
   %i.bm = ptrtoint ptr %.0.lcssa to i64
   store i64 %i.bm, ptr %i.bl, align 8, !tbaa !281
@@ -502,7 +500,8 @@ _ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorINS_4pairINS_14__map_itera
 .noexc35:                                         ; preds = %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS7_7ChannelEEEPNS_11__tree_nodeISC_PvEElEEEESI_EEEEEEDaRT_m.exit
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 %i.br ; 5 uses
   %i.cd = getelementptr inbounds nuw [16 x i8], ptr %i.cb, i64 %.010
-  store i64 %storemerge6886, ptr %i.cc, align 8, !tbaa !281
+  %7 = ptrtoint ptr %i.bd to i64
+  store i64 %7, ptr %i.cc, align 8, !tbaa !281
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   %i.cf = ptrtoint ptr %.0.lcssa to i64
   store i64 %i.cf, ptr %i.ce, align 8, !tbaa !281
@@ -544,9 +543,8 @@ _ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_1
   %.032 = phi ptr [ %i.bn, %.from.179 ], [ %i.cg, %.from.177 ], [ %i.cg, %_ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i ] ; 3 uses
   store ptr %.032, ptr %i.w, align 8, !tbaa !354
   %i.cq = getelementptr inbounds i8, ptr %.032, i64 -8
-  %storemerge68 = load i64, ptr %i.cq, align 8, !tbaa !281 ; 2 uses
-  %8 = inttoptr i64 %storemerge68 to ptr          ; 2 uses
-  %.not69 = icmp eq ptr %i.s, %8
+  %storemerge68 = load ptr, ptr %i.cq, align 8, !tbaa !281 ; 2 uses
+  %.not69 = icmp eq ptr %storemerge68, %i.s
   br i1 %.not69, label %._crit_edge89, label %bb.n, !llvm.loop !1919
 
 _ZN3tev10ThreadPool6globalEv.exit:                ; preds = %bb.m, %bb.k, %._crit_edge89
@@ -949,7 +947,7 @@ begin_hunk_1_@llvm.rint.v2f32
 !12970 = !{!"branch_weights", i32 -342680802, i32 1527199968}
 !12971 = distinct !{!12971, !203}
 !12972 = !{!"branch_weights", i32 -2004248167, i32 276281180}
-!12973 = !{!"branch_weights", i32 -1546238032, i32 1980991811}
+!12973 = !{!"branch_weights", i32 -1546208541, i32 1980966696}
 !12974 = distinct !{!12974, i1 true, !"_ZNSt3__16__moveB8ne180100INS_17_ClassicAlgPolicyENS_16reverse_iteratorIPN7nanogui5ArrayIiLm2EEEEES7_S7_EENS_4pairIT0_T2_EES9_T1_SA_"}
 !12975 = distinct !{!12975, !12974, !"_ZNSt3__16__moveB8ne180100INS_17_ClassicAlgPolicyENS_16reverse_iteratorIPN7nanogui5ArrayIiLm2EEEEES7_S7_EENS_4pairIT0_T2_EES9_T1_SA_: argument 0"}
 !12976 = distinct !{!12976, i1 true, !"_ZNSt3__123__dispatch_copy_or_moveB8ne180100INS_17_ClassicAlgPolicyENS_11__move_loopIS1_EENS_14__move_trivialENS_16reverse_iteratorIPN7nanogui5ArrayIiLm2EEEEESA_SA_EENS_4pairIT2_T4_EESC_T3_SD_"}

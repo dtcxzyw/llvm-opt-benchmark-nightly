@@ -205,8 +205,8 @@ _ZN12_GLOBAL__N_116DataRecordHandle13constructImplEPcRKNS0_5InputERKNS0_6LayoutE
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %_ZN12_GLOBAL__N_116DataRecordHandle6LayoutC2ERKNS0_5InputE.exit.i
   %i.dw = load i64, ptr %6, align 8, !tbaa !68, !noalias !618
-  store ptr null, ptr %6, align 8, !tbaa !68, !noalias !618
   %18 = inttoptr i64 %i.dw to ptr
+  store ptr null, ptr %6, align 8, !tbaa !68, !noalias !618
   br label %bb.au
 
 bb.au:                                            ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, %_ZN12_GLOBAL__N_116DataRecordHandle13constructImplEPcRKNS0_5InputERKNS0_6LayoutE.exit.i

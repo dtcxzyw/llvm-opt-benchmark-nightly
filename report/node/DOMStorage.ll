@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/DOMStorage?download=true
-inline.NumInlined: 715
-inline.NumDeleted: 452
+inline.NumInlined: 719
+inline.NumDeleted: 453
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -86,8 +86,6 @@ $_ZN4node9inspector8protocol10DOMStorage20DomainDispatcherImplD0Ev = comdat any
 $_ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_ = comdat any
 
 $_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv = comdat any
-
-$_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_ = comdat any
 
 $_ZNSt6vectorISt10unique_ptrIS_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EESt14default_deleteIS8_EESaISB_EED2Ev = comdat any
 
@@ -491,88 +489,104 @@ bb.f:                                             ; preds = %bb.e
 declare noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20), ptr noundef, ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_111clearParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !104 {
-bb.a:
-  %2 = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1)
-  ret i1 %2
-}
-
-; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr dso_local noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #2 comdat align 2 !guid !109 {
-  %3 = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #13, !noalias !110 ; 8 uses
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol10DOMStorage9StorageIdE, i64 16), ptr %3, align 8, !noalias !110
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_111clearParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef captures(none) %1) #0 align 2 !guid !107 {
+  %3 = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #13, !noalias !108 ; 7 uses
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol10DOMStorage9StorageIdE, i64 16), ptr %3, align 8, !noalias !108
   %4 = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i8 0, ptr %4, align 8, !noalias !110
+  store i8 0, ptr %4, align 8, !noalias !108
   %5 = getelementptr inbounds nuw i8, ptr %3, i64 80
-  store i8 0, ptr %5, align 8, !noalias !110
+  store i8 0, ptr %5, align 8, !noalias !108
   %6 = getelementptr inbounds nuw i8, ptr %3, i64 88
-  store i8 0, ptr %6, align 8, !noalias !110
-  %7 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !110
+  store i8 0, ptr %6, align 8, !noalias !108
+  %7 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !108
   %8 = icmp eq i8 %7, 0
   br i1 %8, label %9, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i, !prof !62
 
 9:                                                ; preds = %2
-  %10 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !110
+  %10 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !108
   %.not.i.i = icmp eq i32 %10, 0
   br i1 %.not.i.i, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i, label %11
 
 11:                                               ; preds = %9
-  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6fields, i64 noundef 3) #12, !noalias !110
-  %12 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc), !noalias !110 ; 0 uses
-  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !110
+  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6fields, i64 noundef 3) #12, !noalias !108
+  %12 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc), !noalias !108 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !108
   br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
 
 _ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i: ; preds = %11, %9, %2
-  %13 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #12, !noalias !110
-  br i1 %13, label %.thread.i, label %_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit.i.i
+  %13 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #12, !noalias !108 ; 2 uses
+  br i1 %13, label %14, label %bb.a
 
-.thread.i:                                        ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
-  %14 = ptrtoint ptr %3 to i64
-  %15 = bitcast i64 %14 to b64
-  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE.exit
+14:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
+  %15 = load ptr, ptr %1, align 8                 ; 2 uses
+  store ptr %3, ptr %1, align 8
+  %.not = icmp eq ptr %15, null
+  br i1 %.not, label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_111clearParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit", label %bb.a
 
-_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit.i.i: ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
-  %16 = load ptr, ptr %3, align 8, !noalias !110
+bb.a:                                             ; preds = %14, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i
+  %.sink10 = phi ptr [ %3, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i ], [ %15, %14 ] ; 2 uses
+  %16 = load ptr, ptr %.sink10, align 8
   %17 = getelementptr inbounds nuw i8, ptr %16, i64 16
-  %18 = load ptr, ptr %17, align 8, !noalias !110
-  tail call void %18(ptr noundef nonnull align 8 dereferenceable(89) %3) #12, !noalias !110, !inline_history !107
-  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE.exit
+  %18 = load ptr, ptr %17, align 8
+  tail call void %18(ptr noundef nonnull align 8 dereferenceable(89) %.sink10) #12, !inline_history !106
+  br label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_111clearParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit"
 
-_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE.exit: ; preds = %.thread.i, %_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit.i.i
-  %.sink.i = phi b64 [ %15, %.thread.i ], [ 0, %_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit.i.i ] ; 2 uses
-  %19 = bitcast b64 %.sink.i to ptr
-  %20 = icmp ne ptr %19, null                     ; 2 uses
-  br i1 %20, label %21, label %_ZNSt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS4_EED2Ev.exit
-
-21:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE.exit
-  %22 = load ptr, ptr %1, align 8                 ; 3 uses
-  store b64 %.sink.i, ptr %1, align 8
-  %.not = icmp eq ptr %22, null
-  br i1 %.not, label %_ZNSt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS4_EED2Ev.exit, label %_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit
-
-_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit: ; preds = %21
-  %23 = load ptr, ptr %22, align 8
-  %24 = getelementptr inbounds nuw i8, ptr %23, i64 16
-  %25 = load ptr, ptr %24, align 8
-  tail call void %25(ptr noundef nonnull align 8 dereferenceable(89) %22) #12, !inline_history !108
-  br label %_ZNSt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS4_EED2Ev.exit
-
-_ZNSt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS4_EED2Ev.exit: ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE.exit, %_ZNKSt14default_deleteIN4node9inspector8protocol10DOMStorage9StorageIdEEclEPS4_.exit, %21
-  ret i1 %20
+"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_111clearParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit": ; preds = %bb.a, %14
+  ret i1 %13
 }
 
 ; Function Attrs: nounwind
 declare void @_ZN5crdtp16DomainDispatcher7WeakPtrD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8)) unnamed_addr #6
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_124getDOMStorageItemsParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !111 {
-bb.a:
-  %2 = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1)
-  ret i1 %2
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_124getDOMStorageItemsParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef captures(none) %1) #0 align 2 !guid !112 {
+  %3 = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #13, !noalias !113 ; 7 uses
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol10DOMStorage9StorageIdE, i64 16), ptr %3, align 8, !noalias !113
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i8 0, ptr %4, align 8, !noalias !113
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 80
+  store i8 0, ptr %5, align 8, !noalias !113
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 88
+  store i8 0, ptr %6, align 8, !noalias !113
+  %7 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !113
+  %8 = icmp eq i8 %7, 0
+  br i1 %8, label %9, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i, !prof !62
+
+9:                                                ; preds = %2
+  %10 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !113
+  %.not.i.i.i = icmp eq i32 %10, 0
+  br i1 %.not.i.i.i, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i, label %11
+
+11:                                               ; preds = %9
+  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6fields, i64 noundef 3) #12, !noalias !113
+  %12 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc), !noalias !113 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !113
+  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+
+_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i: ; preds = %11, %9, %2
+  %13 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #12, !noalias !113 ; 2 uses
+  br i1 %13, label %14, label %bb.a
+
+14:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+  %15 = load ptr, ptr %1, align 8                 ; 2 uses
+  store ptr %3, ptr %1, align 8
+  %.not.i = icmp eq ptr %15, null
+  br i1 %.not.i, label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_124getDOMStorageItemsParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit", label %bb.a
+
+bb.a:                                             ; preds = %14, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+  %.sink10.i = phi ptr [ %3, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i ], [ %15, %14 ] ; 2 uses
+  %16 = load ptr, ptr %.sink10.i, align 8
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 16
+  %18 = load ptr, ptr %17, align 8
+  tail call void %18(ptr noundef nonnull align 8 dereferenceable(89) %.sink10.i) #12, !inline_history !111
+  br label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_124getDOMStorageItemsParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit"
+
+"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_124getDOMStorageItemsParams23deserializer_descriptorEvENK3$_0clEPN5crdtp17DeserializerStateEPv.exit": ; preds = %bb.a, %14
+  ret i1 %13
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr dso_local void @_ZNSt6vectorISt10unique_ptrIS_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EESt14default_deleteIS8_EESaISB_EED2Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #2 comdat align 2 !guid !114 {
+define linkonce_odr dso_local void @_ZNSt6vectorISt10unique_ptrIS_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EESt14default_deleteIS8_EESaISB_EED2Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #2 comdat align 2 !guid !116 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8                ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -609,7 +623,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit: ; pr
 _ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit: ; preds = %.lr.ph, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit
   %i.m = getelementptr inbounds nuw i8, ptr %.05, i64 32 ; 2 uses
   %.not5 = icmp eq ptr %i.m, %i.g
-  br i1 %.not5, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvT_S7_.exitthread-pre-split, label %.lr.ph, !llvm.loop !112
+  br i1 %.not5, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvT_S7_.exitthread-pre-split, label %.lr.ph, !llvm.loop !114
 
 _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvT_S7_.exitthread-pre-split: ; preds = %_ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit
   %.pr = load ptr, ptr %i.d, align 8
@@ -636,7 +650,7 @@ _ZNKSt14default_deleteISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESa
 _ZSt8_DestroyISt10unique_ptrISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EESt14default_deleteIS9_EEEvPT_.exit: ; preds = %.lr.ph8, %_ZNKSt14default_deleteISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EEEclEPS8_.exit
   %i.t = getelementptr inbounds nuw i8, ptr %.07, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.t, %i.c
-  br i1 %.not, label %_ZSt8_DestroyIPSt10unique_ptrISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EESt14default_deleteIS9_EEEvT_SE_.exitthread-pre-split, label %.lr.ph8, !llvm.loop !113
+  br i1 %.not, label %_ZSt8_DestroyIPSt10unique_ptrISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EESt14default_deleteIS9_EEEvT_SE_.exitthread-pre-split, label %.lr.ph8, !llvm.loop !115
 
 _ZSt8_DestroyIPSt10unique_ptrISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EESt14default_deleteIS9_EEEvT_SE_.exitthread-pre-split: ; preds = %_ZSt8_DestroyISt10unique_ptrISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EESt14default_deleteIS9_EEEvPT_.exit
   %.pr3 = load ptr, ptr %0, align 8
@@ -661,7 +675,7 @@ _ZNSt12_Vector_baseISt10unique_ptrISt6vectorINSt7__cxx1112basic_stringIcSt11char
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr dso_local void @_ZN5crdtp18ProtocolTypeTraitsISt6vectorISt10unique_ptrIS1_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EESt14default_deleteISA_EESaISD_EEvE9SerializeERKSF_PS1_IhSaIhEE(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef %1) local_unnamed_addr #2 comdat align 2 !guid !115 {
+define linkonce_odr dso_local void @_ZN5crdtp18ProtocolTypeTraitsISt6vectorISt10unique_ptrIS1_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EESt14default_deleteISA_EESaISD_EEvE9SerializeERKSF_PS1_IhSaIhEE(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef %1) local_unnamed_addr #2 comdat align 2 !guid !117 {
 bb.a:
   %2 = alloca %"class.crdtp::ContainerSerializer", align 8 ; 4 uses
   %3 = alloca %"class.crdtp::ContainerSerializer", align 8 ; 4 uses
@@ -709,7 +723,7 @@ _ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrISt6vectorINSt7__cxx1112basic_string
 declare noundef zeroext i8 @_ZN5crdtp4cbor32EncodeIndefiniteLengthArrayStartEv() local_unnamed_addr #4
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !116 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !118 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.b = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvE11DeserializeEPNS_17DeserializerStateEPS6_(ptr noundef %0, ptr noundef nonnull %i.a) #12
@@ -717,14 +731,54 @@ bb.a:
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !117 {
-bb.a:
-  %2 = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1)
-  ret i1 %2
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef captures(none) %1) #0 align 2 !guid !122 {
+  %3 = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #13, !noalias !123 ; 7 uses
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol10DOMStorage9StorageIdE, i64 16), ptr %3, align 8, !noalias !123
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i8 0, ptr %4, align 8, !noalias !123
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 80
+  store i8 0, ptr %5, align 8, !noalias !123
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 88
+  store i8 0, ptr %6, align 8, !noalias !123
+  %7 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !123
+  %8 = icmp eq i8 %7, 0
+  br i1 %8, label %9, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i, !prof !62
+
+9:                                                ; preds = %2
+  %10 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !123
+  %.not.i.i.i = icmp eq i32 %10, 0
+  br i1 %.not.i.i.i, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i, label %11
+
+11:                                               ; preds = %9
+  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6fields, i64 noundef 3) #12, !noalias !123
+  %12 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc), !noalias !123 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !123
+  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+
+_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i: ; preds = %11, %9, %2
+  %13 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #12, !noalias !123 ; 2 uses
+  br i1 %13, label %14, label %bb.a
+
+14:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+  %15 = load ptr, ptr %1, align 8                 ; 2 uses
+  store ptr %3, ptr %1, align 8
+  %.not.i = icmp eq ptr %15, null
+  br i1 %.not.i, label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvENK3$_1clEPN5crdtp17DeserializerStateEPv.exit", label %bb.a
+
+bb.a:                                             ; preds = %14, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+  %.sink10.i = phi ptr [ %3, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i ], [ %15, %14 ] ; 2 uses
+  %16 = load ptr, ptr %.sink10.i, align 8
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 16
+  %18 = load ptr, ptr %17, align 8
+  tail call void %18(ptr noundef nonnull align 8 dereferenceable(89) %.sink10.i) #12, !inline_history !121
+  br label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvENK3$_1clEPN5crdtp17DeserializerStateEPv.exit"
+
+"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_126removeDOMStorageItemParams23deserializer_descriptorEvENK3$_1clEPN5crdtp17DeserializerStateEPv.exit": ; preds = %bb.a, %14
+  ret i1 %13
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !118 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !124 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.b = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvE11DeserializeEPNS_17DeserializerStateEPS6_(ptr noundef %0, ptr noundef nonnull %i.a) #12
@@ -732,14 +786,54 @@ bb.a:
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !119 {
-bb.a:
-  %2 = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsISt10unique_ptrIN4node9inspector8protocol10DOMStorage9StorageIdESt14default_deleteIS6_EEvE11DeserializeEPNS_17DeserializerStateEPS9_(ptr noundef %0, ptr noundef %1)
-  ret i1 %2
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef captures(none) %1) #0 align 2 !guid !128 {
+  %3 = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #13, !noalias !129 ; 7 uses
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol10DOMStorage9StorageIdE, i64 16), ptr %3, align 8, !noalias !129
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i8 0, ptr %4, align 8, !noalias !129
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 80
+  store i8 0, ptr %5, align 8, !noalias !129
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 88
+  store i8 0, ptr %6, align 8, !noalias !129
+  %7 = load atomic i8, ptr @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc acquire, align 8, !noalias !129
+  %8 = icmp eq i8 %7, 0
+  br i1 %8, label %9, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i, !prof !62
+
+9:                                                ; preds = %2
+  %10 = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !129
+  %.not.i.i.i = icmp eq i32 %10, 0
+  br i1 %.not.i.i.i, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i, label %11
+
+11:                                               ; preds = %9
+  tail call void @_ZN5crdtp22DeserializerDescriptorC1EPKNS0_5FieldEm(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6fields, i64 noundef 3) #12, !noalias !129
+  %12 = tail call ptr @llvm.invariant.start.p0(i64 24, ptr nonnull @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc), !noalias !129 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc) #12, !noalias !129
+  br label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+
+_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i: ; preds = %11, %9, %2
+  %13 = tail call noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20) @_ZZN4node9inspector8protocol10DOMStorage9StorageId23deserializer_descriptorEvE6s_desc, ptr noundef %0, ptr noundef nonnull %3) #12, !noalias !129 ; 2 uses
+  br i1 %13, label %14, label %bb.a
+
+14:                                               ; preds = %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+  %15 = load ptr, ptr %1, align 8                 ; 2 uses
+  store ptr %3, ptr %1, align 8
+  %.not.i = icmp eq ptr %15, null
+  br i1 %.not.i, label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvENK3$_1clEPN5crdtp17DeserializerStateEPv.exit", label %bb.a
+
+bb.a:                                             ; preds = %14, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i
+  %.sink10.i = phi ptr [ %3, %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateEPS5_.exit.i.i ], [ %15, %14 ] ; 2 uses
+  %16 = load ptr, ptr %.sink10.i, align 8
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 16
+  %18 = load ptr, ptr %17, align 8
+  tail call void %18(ptr noundef nonnull align 8 dereferenceable(89) %.sink10.i) #12, !inline_history !127
+  br label %"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvENK3$_1clEPN5crdtp17DeserializerStateEPv.exit"
+
+"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvENK3$_1clEPN5crdtp17DeserializerStateEPv.exit": ; preds = %bb.a, %14
+  ret i1 %13
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvEN3$_28__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !120 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol10DOMStorage12_GLOBAL__N_123setDOMStorageItemParams23deserializer_descriptorEvEN3$_28__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #0 align 2 !guid !130 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.b = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvE11DeserializeEPNS_17DeserializerStateEPS6_(ptr noundef %0, ptr noundef nonnull %i.a) #12
@@ -873,21 +967,31 @@ attributes #13 = { builtin nounwind allocsize(0) }
 !101 = distinct !{null, null, null}
 !102 = !{i64 -7217487629289803899}
 !103 = !{i64 11451882021473223}
-!104 = !{i64 -8501392291302804191}
-!105 = distinct !{!105, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE"}
-!106 = distinct !{!106, !105, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
-!107 = distinct !{null, null, null}
-!108 = distinct !{null, null, null, null, null}
-!109 = !{i64 -4618664325320817625}
-!110 = !{!106}
-!111 = !{i64 -4484620318936698688}
-!112 = distinct !{!112, !63}
-!113 = distinct !{!113, !63}
-!114 = !{i64 -350548481842794267}
-!115 = !{i64 -425039933896152904}
-!116 = !{i64 -6139857295856158170}
-!117 = !{i64 -8125492287186256843}
-!118 = !{i64 -3259013416435243957}
-!119 = !{i64 -4057272492772797076}
-!120 = !{i64 3391516316871404105}
+!104 = distinct !{!104, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE"}
+!105 = distinct !{!105, !104, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
+!106 = distinct !{null, null}
+!107 = !{i64 -8501392291302804191}
+!108 = !{!105}
+!109 = distinct !{!109, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE"}
+!110 = distinct !{!110, !109, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
+!111 = distinct !{null, null}
+!112 = !{i64 -4484620318936698688}
+!113 = !{!110}
+!114 = distinct !{!114, !63}
+!115 = distinct !{!115, !63}
+!116 = !{i64 -350548481842794267}
+!117 = !{i64 -425039933896152904}
+!118 = !{i64 -6139857295856158170}
+!119 = distinct !{!119, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE"}
+!120 = distinct !{!120, !119, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
+!121 = distinct !{null, null}
+!122 = !{i64 -8125492287186256843}
+!123 = !{!120}
+!124 = !{i64 -3259013416435243957}
+!125 = distinct !{!125, i1 true, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE"}
+!126 = distinct !{!126, !125, !"_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol10DOMStorage9StorageIdEE11DeserializeEPNS_17DeserializerStateE: argument 0"}
+!127 = distinct !{null, null}
+!128 = !{i64 -4057272492772797076}
+!129 = !{!126}
+!130 = !{i64 3391516316871404105}
 end_hunk_1

@@ -204,6 +204,7 @@ bb.a:
   %.idx = mul nuw nsw i64 %2, 24
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
   %.not14 = icmp eq i64 %2, 0
+  %8 = bitcast ptr %i.a to b64
   br i1 %.not14, label %.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
@@ -213,24 +214,22 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %_ZN4llvm4bolt18PAuthGadgetScanner13PartialReportItED2Ev.exit
   %.pre = load i64, ptr %i.h, align 8, !tbaa !317, !noalias !694
+  %.val.pre = load b64, ptr %5, align 8           ; 2 uses
+  %.pre19 = load i64, ptr %i.b, align 8, !noalias !695
   %.pre.fr = freeze i64 %.pre
   %i.l = icmp eq i64 %.pre.fr, 0
-  br i1 %i.l, label %.split, label %bb.b
-
-.split:                                           ; preds = %._crit_edge
-  %.val.pre = load ptr, ptr %5, align 8           ; 2 uses
-  %.pre18 = load i64, ptr %i.b, align 8, !noalias !695
-  %8 = getelementptr inbounds nuw [2 x i8], ptr %.val.pre, i64 %.pre18
-  br label %.thread
+  %.cast41 = bitcast b64 %.val.pre to ptr
+  %9 = getelementptr inbounds nuw [2 x i8], ptr %.cast41, i64 %.pre19
+  br i1 %i.l, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %._crit_edge
-  %.val13.pre = load ptr, ptr %i.f, align 8
+  %.val14.pre = load b64, ptr %i.f, align 8
   br label %.thread
 
-.thread:                                          ; preds = %bb.a, %bb.b, %.split
-  %9 = phi ptr [ %.val13.pre, %bb.b ], [ %.val.pre, %.split ], [ %i.a, %bb.a ]
-  %spec.select2.i3035.shrunk = phi i8 [ 0, %bb.b ], [ 1, %.split ], [ 1, %bb.a ] ; 2 uses
-  %i.m = phi ptr [ %i.d, %bb.b ], [ %8, %.split ], [ %i.a, %bb.a ]
+.thread:                                          ; preds = %bb.b, %._crit_edge, %bb.a
+  %10 = phi b64 [ %.val14.pre, %bb.b ], [ %.val.pre, %._crit_edge ], [ %8, %bb.a ]
+  %spec.select2.i3035.shrunk = phi i8 [ 0, %bb.b ], [ 1, %._crit_edge ], [ 1, %bb.a ] ; 2 uses
+  %i.m = phi ptr [ %i.d, %bb.b ], [ %9, %._crit_edge ], [ %i.a, %bb.a ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -241,7 +240,7 @@ bb.b:                                             ; preds = %._crit_edge
   store i64 20, ptr %i.p, align 8, !tbaa !313
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i8 %spec.select2.i3035.shrunk, ptr %i.q, align 8, !tbaa !319
-  store ptr %9, ptr %3, align 8, !tbaa !256
+  store b64 %10, ptr %3, align 8, !tbaa !256
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i8 %spec.select2.i3035.shrunk, ptr %i.r, align 8, !tbaa !319
   store ptr %i.m, ptr %4, align 8, !tbaa !256
@@ -644,7 +643,7 @@ _ZN4llvm15SmallVectorImplItE7reserveEm.exit:      ; preds = %_ZSt10__distanceIN4
   %i.ag = ptrtoaddr ptr %i.af to i64
   %i.ah = getelementptr inbounds nuw [2 x i8], ptr %i.af, i64 %i.y ; 9 uses
   %.not3 = icmp ne i8 %i.ac, %i.aa
-  %i.ai = icmp ne ptr %i.z, %i.ab
+  %i.ai = icmp ne ptr %i.ab, %i.z
   %.0.not4 = select i1 %.not3, i1 true, i1 %i.ai
   br i1 %.0.not4, label %.lr.ph2, label %_ZN4llvm23SmallVectorTemplateBaseItLb1EE18uninitialized_copyINS_16SmallSetIteratorItLj4ESt4lessItEEEPtEEvT_S8_T0_.exit
 

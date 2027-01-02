@@ -202,7 +202,7 @@ bb.eq:                                            ; preds = %_ZNSt10unique_ptrIN
   br i1 %.not.i15, label %bb.er, label %_ZNSt10unique_ptrIN12_GLOBAL__N_121FunctionOutliningInfoESt14default_deleteIS1_EED2Ev.exit
 
 bb.er:                                            ; preds = %bb.eq
-  %i.bct = call noalias noundef nonnull dereferenceable(112) ptr @_Znwm(i64 noundef 112) #21, !noalias !503 ; 30 uses
+  %i.bct = call noalias noundef nonnull dereferenceable(112) ptr @_Znwm(i64 noundef 112) #21, !noalias !503 ; 32 uses
   %i.bcu = getelementptr inbounds nuw i8, ptr %i.bct, i64 16 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %i.bcu, i8 0, i64 96, i1 false), !noalias !503
   store ptr %i.bcu, ptr %i.bct, align 16, !tbaa !36, !noalias !503
@@ -605,7 +605,7 @@ _ZNK4llvm6detail12DenseSetImplIPNS_10BasicBlockENS_8DenseMapIS3_NS0_13DenseSetEm
   %.val4485.i = phi i32 [ %i.bla, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_5clEPNS_21FunctionOutliningInfoE.exit.loopexit.i" ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.thread.thread.i ]
   %i.blb = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZL18MaxNumInlineBlocks, i64 120), align 8, !tbaa !159, !noalias !502
   %i.blc = icmp ult i32 %.val4485.i, %i.blb
-  br i1 %i.blc, label %.lr.ph86.i, label %.loopexit54.i
+  br i1 %i.blc, label %.lr.ph86.i, label %.loopexit56.i
 
 .lr.ph86.i:                                       ; preds = %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_5clEPNS_21FunctionOutliningInfoE.exit.i"
   %i.bld = getelementptr inbounds nuw i8, ptr %i.bct, i64 72 ; 3 uses
@@ -769,7 +769,7 @@ bb.gi:                                            ; preds = %_ZN4llvm23SmallVect
 
 .thread.i:                                        ; preds = %bb.gd, %bb.gc, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_2clEPNS1_10BasicBlockES6_.exit67.i", %bb.gb, %.lr.ph62.i, %bb.fy, %.lr.ph.split.i, %bb.ga
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #19, !noalias !502
-  br label %.loopexit54.i
+  br label %.loopexit56.i
 
 bb.gj:                                            ; preds = %bb.gi, %bb.gh
   %i.boe = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_10BasicBlockENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS9_bEOT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(24) %58, ptr noundef nonnull align 8 dereferenceable(8) %i.f), !noalias !515 ; 0 uses
@@ -778,20 +778,13 @@ bb.gj:                                            ; preds = %bb.gi, %bb.gh
   %i.bof = add i32 %.val44.i, 1
   %i.bog = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZL18MaxNumInlineBlocks, i64 120), align 8, !tbaa !159, !noalias !502
   %i.boh = icmp ult i32 %i.bof, %i.bog
-  br i1 %i.boh, label %bb.fy, label %.loopexit54.i
+  br i1 %i.boh, label %bb.fy, label %.loopexit56.i
 
-.loopexit54.i:                                    ; preds = %bb.gj, %.thread.i, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_5clEPNS_21FunctionOutliningInfoE.exit.i"
-  %65 = ptrtoint ptr %i.bct to i64
-  %66 = bitcast i64 %65 to b64
-  br label %.loopexit56.i
-
-.loopexit56.i:                                    ; preds = %bb.fw, %.lr.ph.split.i.i, %bb.fx, %.loopexit54.i
-  %storemerge.i.ph = phi b64 [ 0, %.lr.ph.split.i.i ], [ %66, %.loopexit54.i ], [ 0, %bb.fx ], [ 0, %bb.fw ] ; 2 uses
-  %.sroa.019.0.i.ph = phi ptr [ %i.bct, %.lr.ph.split.i.i ], [ null, %.loopexit54.i ], [ %i.bct, %bb.fx ], [ %i.bct, %bb.fw ] ; 2 uses
+.loopexit56.i:                                    ; preds = %bb.gj, %bb.fw, %.lr.ph.split.i.i, %bb.fx, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_5clEPNS_21FunctionOutliningInfoE.exit.i", %.thread.i
+  %storemerge.i.ph = phi ptr [ %i.bct, %.thread.i ], [ %i.bct, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_5clEPNS_21FunctionOutliningInfoE.exit.i" ], [ null, %.lr.ph.split.i.i ], [ null, %bb.fx ], [ null, %bb.fw ], [ %i.bct, %bb.gj ] ; 2 uses
+  %.sroa.019.0.i.ph = phi ptr [ null, %.thread.i ], [ null, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_5clEPNS_21FunctionOutliningInfoE.exit.i" ], [ %i.bct, %.lr.ph.split.i.i ], [ %i.bct, %bb.fx ], [ %i.bct, %bb.fw ], [ null, %bb.gj ] ; 2 uses
   %.val1.i.pr = load i32, ptr %i.iv, align 4, !tbaa !278, !noalias !502 ; 2 uses
-  %67 = bitcast b64 %storemerge.i.ph to i64       ; 2 uses
   %i.boi = icmp eq i32 %.val1.i.pr, 0
-  %68 = bitcast b64 %storemerge.i.ph to ptr       ; 2 uses
   br i1 %i.boi, label %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEEN3$_4D2Ev.exit.i", label %bb.gk
 
 bb.gk:                                            ; preds = %.loopexit56.i
@@ -806,9 +799,8 @@ bb.gk:                                            ; preds = %.loopexit56.i
   br label %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEEN3$_4D2Ev.exit.i"
 
 "_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEEN3$_4D2Ev.exit.i": ; preds = %.lr.ph.i58.i, %bb.gk, %.loopexit56.i
-  %.sroa.0.sroa.0.0 = phi i64 [ %67, %.loopexit56.i ], [ %67, %bb.gk ], [ 0, %.lr.ph.i58.i ]
-  %i.bop = phi ptr [ %68, %.loopexit56.i ], [ %68, %bb.gk ], [ null, %.lr.ph.i58.i ]
-  %.sroa.019.0.i725 = phi ptr [ %.sroa.019.0.i.ph, %.loopexit56.i ], [ %.sroa.019.0.i.ph, %bb.gk ], [ %i.bct, %.lr.ph.i58.i ] ; 2 uses
+  %i.bop = phi ptr [ %.sroa.019.0.i.ph, %.loopexit56.i ], [ %.sroa.019.0.i.ph, %bb.gk ], [ %i.bct, %.lr.ph.i58.i ] ; 2 uses
+  %.sroa.019.0.i725 = phi ptr [ %storemerge.i.ph, %.loopexit56.i ], [ %storemerge.i.ph, %bb.gk ], [ null, %.lr.ph.i58.i ] ; 2 uses
   %i.boq = load i32, ptr %i.it, align 4, !tbaa !278, !noalias !502 ; 2 uses
   %i.bor = icmp eq i32 %i.boq, 0
   br i1 %i.bor, label %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEEN3$_5D2Ev.exit.i", label %bb.gl
@@ -860,12 +852,12 @@ bb.gn:                                            ; preds = %"_ZZNK12_GLOBAL__N_
 
 bb.go:                                            ; preds = %bb.gn, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEEN3$_4D2Ev.exit74.i"
   call void @llvm.lifetime.end.p0(ptr nonnull %58) #19, !noalias !502
-  %.not.i75.i = icmp eq ptr %.sroa.019.0.i725, null
+  %.not.i75.i = icmp eq ptr %i.bop, null
   br i1 %.not.i75.i, label %_ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit, label %.thread48.i
 
-.thread48.i:                                      ; preds = %bb.er, %.lr.ph83.i, %._crit_edge.i.i, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_0clEPNS1_10BasicBlockES6_.exit2.i.i", %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_3clEPNS1_10BasicBlockES6_.exit.i", %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.i, %bb.go
-  %.sroa.0.sroa.0.1 = phi i64 [ %.sroa.0.sroa.0.0, %bb.go ], [ 0, %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.i ], [ 0, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_3clEPNS1_10BasicBlockES6_.exit.i" ], [ 0, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_0clEPNS1_10BasicBlockES6_.exit2.i.i" ], [ 0, %._crit_edge.i.i ], [ 0, %.lr.ph83.i ], [ 0, %bb.er ]
-  %.sroa.019.151.i = phi ptr [ %.sroa.019.0.i725, %bb.go ], [ %i.bct, %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.i ], [ %i.bct, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_3clEPNS1_10BasicBlockES6_.exit.i" ], [ %i.bct, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_0clEPNS1_10BasicBlockES6_.exit2.i.i" ], [ %i.bct, %._crit_edge.i.i ], [ %i.bct, %.lr.ph83.i ], [ %i.bct, %bb.er ] ; 5 uses
+.thread48.i:                                      ; preds = %.lr.ph83.i, %._crit_edge.i.i, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_0clEPNS1_10BasicBlockES6_.exit2.i.i", %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_3clEPNS1_10BasicBlockES6_.exit.i", %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.i, %bb.er, %bb.go
+  %.sroa.0.0 = phi ptr [ %.sroa.019.0.i725, %bb.go ], [ null, %bb.er ], [ null, %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.i ], [ null, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_3clEPNS1_10BasicBlockES6_.exit.i" ], [ null, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_0clEPNS1_10BasicBlockES6_.exit2.i.i" ], [ null, %._crit_edge.i.i ], [ null, %.lr.ph83.i ]
+  %.sroa.019.151.i = phi ptr [ %i.bop, %bb.go ], [ %i.bct, %bb.er ], [ %i.bct, %_ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit53.i ], [ %i.bct, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_3clEPNS1_10BasicBlockES6_.exit.i" ], [ %i.bct, %"_ZZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionEENK3$_0clEPNS1_10BasicBlockES6_.exit2.i.i" ], [ %i.bct, %._crit_edge.i.i ], [ %i.bct, %.lr.ph83.i ] ; 5 uses
   %i.bpp = getelementptr inbounds nuw i8, ptr %.sroa.019.151.i, i64 64
   %i.bpq = load ptr, ptr %i.bpp, align 8, !tbaa !36, !noalias !502 ; 2 uses
   %i.bpr = getelementptr inbounds nuw i8, ptr %.sroa.019.151.i, i64 80
@@ -888,11 +880,10 @@ bb.gq:                                            ; preds = %_ZN4llvm11SmallVect
 
 _ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit.i.i: ; preds = %bb.gq, %_ZN4llvm11SmallVectorIPNS_10BasicBlockELj4EED2Ev.exit.i.i.i
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.019.151.i, i64 noundef 112) #22, !noalias !502
-  %69 = inttoptr i64 %.sroa.0.sroa.0.1 to ptr
   br label %_ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit
 
 _ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit: ; preds = %bb.go, %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit.i.i
-  %.sroa.0.0..sroa.0.0..sroa.0.0..val21.pr = phi ptr [ %i.bop, %bb.go ], [ %69, %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit.i.i ] ; 11 uses
+  %.sroa.0.0..sroa.0.0..sroa.0.0..val21.pr = phi ptr [ %.sroa.0.0, %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit.i.i ], [ %.sroa.019.0.i725, %bb.go ] ; 11 uses
   %.not52 = icmp eq ptr %.sroa.0.0..sroa.0.0..sroa.0.0..val21.pr, null
   br i1 %.not52, label %_ZNSt10unique_ptrIN12_GLOBAL__N_121FunctionOutliningInfoESt14default_deleteIS1_EED2Ev.exit, label %bb.gr
 
@@ -1295,7 +1286,7 @@ _ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit: ; p
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.0..sroa.0.0..sroa.0.0..val21.pr, i64 noundef 112) #22
   br label %_ZNSt10unique_ptrIN12_GLOBAL__N_121FunctionOutliningInfoESt14default_deleteIS1_EED2Ev.exit
 
-_ZNSt10unique_ptrIN12_GLOBAL__N_121FunctionOutliningInfoESt14default_deleteIS1_EED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit, %_ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit, %bb.eq, %.critedge
+_ZNSt10unique_ptrIN12_GLOBAL__N_121FunctionOutliningInfoESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb.eq, %_ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit, %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit, %.critedge
   %.sroa.037.2 = phi i1 [ true, %.critedge ], [ %.sroa.037.0, %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit ], [ false, %_ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit ], [ false, %bb.eq ] ; 3 uses
   %.sroa.11.2 = phi ptr [ null, %.critedge ], [ %.sroa.11.0, %_ZNKSt14default_deleteIN12_GLOBAL__N_121FunctionOutliningInfoEEclEPS1_.exit ], [ null, %_ZNK12_GLOBAL__N_118PartialInlinerImpl20computeOutliningInfoERN4llvm8FunctionE.exit ], [ null, %bb.eq ] ; 3 uses
   %i.cps = load ptr, ptr %i.nr, align 8, !tbaa !271 ; 3 uses

@@ -204,15 +204,14 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.i, %bb.j
   %storemerge.in = phi ptr [ %i.bk, %bb.j ], [ %i.bc, %bb.i ]
-  %storemerge174 = load i64, ptr %storemerge.in, align 8
-  %23 = inttoptr i64 %storemerge174 to ptr        ; 2 uses
+  %storemerge174 = load ptr, ptr %storemerge.in, align 8 ; 2 uses
   %i.bl = load i32, ptr %i.l, align 8, !tbaa !45  ; 2 uses
   %i.bm = load i32, ptr %i.m, align 4, !tbaa !46
   %.not.i = icmp ult i32 %i.bl, %i.bm
   br i1 %.not.i, label %bb.m, label %bb.l, !prof !32
 
 bb.l:                                             ; preds = %bb.k
-  call void @_ZN4llvm23SmallVectorTemplateBaseISt4pairIN5clang20CustomizableOptionalINS2_12FileEntryRefEEENS2_17DirectoryEntryRefEELb1EE15growAndPushBackES7_(ptr noundef nonnull align 8 dereferenceable(16) %18, ptr null, ptr %23)
+  call void @_ZN4llvm23SmallVectorTemplateBaseISt4pairIN5clang20CustomizableOptionalINS2_12FileEntryRefEEENS2_17DirectoryEntryRefEELb1EE15growAndPushBackES7_(ptr noundef nonnull align 8 dereferenceable(16) %18, ptr null, ptr %storemerge174)
   br label %_ZN4llvm23SmallVectorTemplateBaseISt4pairIN5clang20CustomizableOptionalINS2_12FileEntryRefEEENS2_17DirectoryEntryRefEELb1EE9push_backES7_.exit
 
 bb.m:                                             ; preds = %bb.k
@@ -221,7 +220,7 @@ bb.m:                                             ; preds = %bb.k
   %i.bp = getelementptr inbounds nuw [16 x i8], ptr %i.bo, i64 %i.bn ; 2 uses
   store ptr null, ptr %i.bp, align 1
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
-  store ptr %23, ptr %.sroa.3.0..sroa_idx.i, align 1
+  store ptr %storemerge174, ptr %.sroa.3.0..sroa_idx.i, align 1
   %i.bq = load i32, ptr %i.l, align 8, !tbaa !45
   %i.br = add i32 %i.bq, 1
   store i32 %i.br, ptr %i.l, align 8, !tbaa !45

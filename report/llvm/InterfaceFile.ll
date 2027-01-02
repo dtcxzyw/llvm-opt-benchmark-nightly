@@ -202,13 +202,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.b = load i8, ptr %i.a, align 8, !tbaa !171, !range !121, !noundef !122 ; 3 uses
   %i.c = load b64, ptr %1, align 8, !tbaa !48     ; 8 uses
+  %4 = bitcast b64 %i.c to ptr                    ; 7 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.e = load i8, ptr %i.d, align 8, !tbaa !171, !range !121, !noundef !122
   %i.f = load ptr, ptr %2, align 8, !tbaa !48     ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !519)
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 80
   %.not.i13.i = icmp ne i8 %i.b, %i.e             ; 4 uses
-  %4 = bitcast b64 %i.c to ptr                    ; 7 uses
   %i.h = icmp ne ptr %i.f, %4
   %.0.i.not14.i = select i1 %.not.i13.i, i1 true, i1 %i.h
   br i1 %.0.i.not14.i, label %.lr.ph15.i, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit
@@ -241,14 +241,14 @@ bb.a:
   br i1 %.not.i13.i, label %.lr.ph.i.us.us.us, label %.lr.ph.i.us.us
 
 .lr.ph.i.us.us.us:                                ; preds = %.lr.ph.i.us.lr.ph.split.us, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us
-  %i.u = phi ptr [ %i.aq, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us ], [ %4, %.lr.ph.i.us.lr.ph.split.us ]
-  %5 = phi ptr [ %i.as, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us ], [ %i.s, %.lr.ph.i.us.lr.ph.split.us ] ; 3 uses
-  %.pre2327.i.us8.us.us = phi b64 [ %i.ar, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us ], [ %i.c, %.lr.ph.i.us.lr.ph.split.us ]
-  %i.v = load i32, ptr %5, align 4, !tbaa !176, !noalias !519
-  %i.w = getelementptr inbounds nuw i8, ptr %5, i64 4
+  %i.u = phi ptr [ %i.as, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us ], [ %i.s, %.lr.ph.i.us.lr.ph.split.us ] ; 3 uses
+  %.pre2327.i.us9.us.us = phi b64 [ %i.ar, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us ], [ %i.c, %.lr.ph.i.us.lr.ph.split.us ]
+  %.sroa.05.0.us8.us.us = phi ptr [ %i.aq, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us ], [ %4, %.lr.ph.i.us.lr.ph.split.us ]
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !176, !noalias !519
+  %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 4
   %i.x = load i64, ptr %i.w, align 4, !noalias !519 ; 2 uses
   %i.y = trunc i64 %i.x to i32
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 12
+  %i.z = getelementptr inbounds nuw i8, ptr %i.u, i64 12
   %i.aa = load i64, ptr %i.z, align 4, !noalias !519
   br label %bb.b
 
@@ -286,20 +286,20 @@ bb.d:                                             ; preds = %_ZSteqIN4llvm5MachO
   br i1 %.not10.i.us.us.us, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us
 
 _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us.us: ; preds = %bb.d
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.u, i64 20 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %.sroa.05.0.us8.us.us, i64 20 ; 3 uses
   %i.ar = bitcast ptr %i.aq to b64
   %i.as = getelementptr inbounds nuw i8, ptr %i.aq, i64 %.idx.i
   br label %.lr.ph.i.us.us.us
 
 .lr.ph.i.us.us:                                   ; preds = %.lr.ph.i.us.lr.ph.split.us, %bb.e
-  %i.at = phi ptr [ %i.bq, %bb.e ], [ %4, %.lr.ph.i.us.lr.ph.split.us ]
-  %6 = phi ptr [ %i.ba, %bb.e ], [ %i.s, %.lr.ph.i.us.lr.ph.split.us ] ; 3 uses
-  %.pre2327.i.us8.us = phi b64 [ %i.br, %bb.e ], [ %i.c, %.lr.ph.i.us.lr.ph.split.us ]
-  %i.au = load i32, ptr %6, align 4, !tbaa !176, !noalias !519
-  %i.av = getelementptr inbounds nuw i8, ptr %6, i64 4
+  %i.at = phi ptr [ %i.ba, %bb.e ], [ %i.s, %.lr.ph.i.us.lr.ph.split.us ] ; 3 uses
+  %.pre2327.i.us9.us = phi b64 [ %i.br, %bb.e ], [ %i.c, %.lr.ph.i.us.lr.ph.split.us ]
+  %.sroa.05.0.us8.us = phi ptr [ %i.bq, %bb.e ], [ %4, %.lr.ph.i.us.lr.ph.split.us ]
+  %i.au = load i32, ptr %i.at, align 4, !tbaa !176, !noalias !519
+  %i.av = getelementptr inbounds nuw i8, ptr %i.at, i64 4
   %i.aw = load i64, ptr %i.av, align 4, !noalias !519 ; 2 uses
   %i.ax = trunc i64 %i.aw to i32
-  %i.ay = getelementptr inbounds nuw i8, ptr %6, i64 12
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.at, i64 12
   %i.az = load i64, ptr %i.ay, align 4, !noalias !519
   br label %bb.f
 
@@ -341,26 +341,23 @@ bb.h:                                             ; preds = %_ZSteqIN4llvm5MachO
   br i1 %.not10.i.us.us, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us
 
 _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us: ; preds = %bb.h
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.at, i64 20 ; 4 uses
+  %i.bq = getelementptr inbounds nuw i8, ptr %.sroa.05.0.us8.us, i64 20 ; 4 uses
   %.not92 = icmp eq ptr %i.bq, %i.f
   %i.br = bitcast ptr %i.bq to b64                ; 2 uses
-  br i1 %.not92, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split.us, label %bb.e, !llvm.loop !517
-
-_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split.us: ; preds = %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us
-  br label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, !llvm.loop !517
+  br i1 %.not92, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split, label %bb.e, !llvm.loop !517
 
 .lr.ph.i.us.lr.ph.split:                          ; preds = %.lr.ph.i.us.lr.ph
   br i1 %.not.i13.i, label %.lr.ph.i.us.us18, label %.lr.ph.i.us
 
 .lr.ph.i.us.us18:                                 ; preds = %.lr.ph.i.us.lr.ph.split, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27
-  %i.bs = phi ptr [ %i.co, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27 ], [ %4, %.lr.ph.i.us.lr.ph.split ]
-  %7 = phi ptr [ %i.cq, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27 ], [ %i.s, %.lr.ph.i.us.lr.ph.split ] ; 3 uses
-  %.pre2327.i.us8.us19 = phi b64 [ %i.cp, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27 ], [ %i.c, %.lr.ph.i.us.lr.ph.split ]
-  %i.bt = load i32, ptr %7, align 4, !tbaa !176, !noalias !519
-  %i.bu = getelementptr inbounds nuw i8, ptr %7, i64 4
+  %i.bs = phi ptr [ %i.cq, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27 ], [ %i.s, %.lr.ph.i.us.lr.ph.split ] ; 3 uses
+  %.pre2327.i.us9.us17 = phi b64 [ %i.cp, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27 ], [ %i.c, %.lr.ph.i.us.lr.ph.split ]
+  %.sroa.05.0.us8.us18 = phi ptr [ %i.co, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27 ], [ %4, %.lr.ph.i.us.lr.ph.split ]
+  %i.bt = load i32, ptr %i.bs, align 4, !tbaa !176, !noalias !519
+  %i.bu = getelementptr inbounds nuw i8, ptr %i.bs, i64 4
   %i.bv = load i64, ptr %i.bu, align 4, !noalias !519 ; 2 uses
   %i.bw = trunc i64 %i.bv to i32
-  %i.bx = getelementptr inbounds nuw i8, ptr %7, i64 12
+  %i.bx = getelementptr inbounds nuw i8, ptr %i.bs, i64 12
   %i.by = load i64, ptr %i.bx, align 4, !noalias !519
   br label %bb.i
 
@@ -398,7 +395,7 @@ bb.k:                                             ; preds = %_ZSteqIN4llvm5MachO
   br i1 %.not10.i.us.us26, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27
 
 _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us27: ; preds = %bb.k
-  %i.co = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %i.bs) #20, !noalias !519 ; 3 uses
+  %i.co = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.05.0.us8.us18) #20, !noalias !519 ; 3 uses
   %i.cp = bitcast ptr %i.co to b64
   %i.cq = getelementptr inbounds nuw i8, ptr %i.co, i64 %.idx.i
   br label %.lr.ph.i.us.us18
@@ -408,14 +405,14 @@ bb.l:                                             ; preds = %_ZN4llvm16SmallSetI
   br label %.lr.ph.i.us
 
 .lr.ph.i.us:                                      ; preds = %.lr.ph.i.us.lr.ph.split, %bb.l
-  %i.cs = phi ptr [ %i.do, %bb.l ], [ %4, %.lr.ph.i.us.lr.ph.split ]
-  %8 = phi ptr [ %i.cr, %bb.l ], [ %i.s, %.lr.ph.i.us.lr.ph.split ] ; 3 uses
-  %.pre2327.i.us8 = phi b64 [ %i.dp, %bb.l ], [ %i.c, %.lr.ph.i.us.lr.ph.split ]
-  %i.ct = load i32, ptr %8, align 4, !tbaa !176, !noalias !519
-  %i.cu = getelementptr inbounds nuw i8, ptr %8, i64 4
+  %i.cs = phi ptr [ %i.cr, %bb.l ], [ %i.s, %.lr.ph.i.us.lr.ph.split ] ; 3 uses
+  %.pre2327.i.us9 = phi b64 [ %i.dp, %bb.l ], [ %i.c, %.lr.ph.i.us.lr.ph.split ]
+  %.sroa.05.0.us8 = phi ptr [ %i.do, %bb.l ], [ %4, %.lr.ph.i.us.lr.ph.split ]
+  %i.ct = load i32, ptr %i.cs, align 4, !tbaa !176, !noalias !519
+  %i.cu = getelementptr inbounds nuw i8, ptr %i.cs, i64 4
   %i.cv = load i64, ptr %i.cu, align 4, !noalias !519 ; 2 uses
   %i.cw = trunc i64 %i.cv to i32
-  %i.cx = getelementptr inbounds nuw i8, ptr %8, i64 12
+  %i.cx = getelementptr inbounds nuw i8, ptr %i.cs, i64 12
   %i.cy = load i64, ptr %i.cx, align 4, !noalias !519
   br label %bb.m
 
@@ -453,12 +450,13 @@ bb.o:                                             ; preds = %_ZSteqIN4llvm5MachO
   br i1 %.not10.i.us, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us
 
 _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us: ; preds = %bb.o
-  %i.do = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %i.cs) #20, !noalias !519 ; 4 uses
+  %i.do = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.05.0.us8) #20, !noalias !519 ; 4 uses
   %.not = icmp eq ptr %i.do, %i.f
   %i.dp = bitcast ptr %i.do to b64                ; 2 uses
   br i1 %.not, label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split, label %bb.l, !llvm.loop !517
 
-_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split: ; preds = %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us
+_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split: ; preds = %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us
+  %.us-phi15 = phi b64 [ %i.br, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us.us ], [ %i.dp, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us ]
   br label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, !llvm.loop !517
 
 .lr.ph15.i.splitthread-pre-split:                 ; preds = %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i
@@ -467,9 +465,9 @@ _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj
 
 .lr.ph15.i.split:                                 ; preds = %.lr.ph15.i, %.lr.ph15.i.splitthread-pre-split
   %i.dq = phi i64 [ %.pr, %.lr.ph15.i.splitthread-pre-split ], [ 1, %.lr.ph15.i ]
-  %.sroa.05.0..sroa.05.0..sroa.05.0..pre23.pre.i = phi b64 [ %i.ex, %.lr.ph15.i.splitthread-pre-split ], [ %i.c, %.lr.ph15.i ] ; 3 uses
-  %storemerge.i7 = phi ptr [ %storemerge.i, %.lr.ph15.i.splitthread-pre-split ], [ %4, %.lr.ph15.i ] ; 3 uses
-  %i.dr = getelementptr inbounds nuw i8, ptr %storemerge.i7, i64 %.idx.i ; 4 uses
+  %.sroa.05.0 = phi ptr [ %storemerge.i, %.lr.ph15.i.splitthread-pre-split ], [ %4, %.lr.ph15.i ] ; 4 uses
+  %.pre2327.i = phi b64 [ %i.ex, %.lr.ph15.i.splitthread-pre-split ], [ %i.c, %.lr.ph15.i ] ; 2 uses
+  %i.dr = getelementptr inbounds nuw i8, ptr %.sroa.05.0, i64 %.idx.i ; 4 uses
   %i.ds = icmp eq i64 %i.dq, 0
   br i1 %i.ds, label %bb.p, label %.thread2.i
 
@@ -522,7 +520,11 @@ _ZSteqIN4llvm5MachO12PlatformTypeENS0_12VersionTupleEEbRKSt4pairIT_T0_ES9_.exit.
 .thread2.i:                                       ; preds = %.lr.ph15.i.split
   %i.es = tail call ptr @_ZNKSt8_Rb_treeISt4pairIN4llvm5MachO12PlatformTypeENS1_12VersionTupleEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE4findERKS5_(ptr noundef nonnull align 8 dereferenceable(48) %i.g, ptr noundef nonnull align 4 dereferenceable(20) %i.dr), !noalias !519
   %.not.i = icmp eq ptr %i.es, %i.j
-  br i1 %.not.i, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, label %.thread2._crit_edge.i
+  br i1 %.not.i, label %.thread2..thread9.loopexit_crit_edge.i, label %.thread2._crit_edge.i
+
+.thread2..thread9.loopexit_crit_edge.i:           ; preds = %.thread2.i
+  %5 = bitcast ptr %.sroa.05.0 to b64
+  br label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit
 
 bb.s:                                             ; preds = %_ZSteqIN4llvm5MachO12PlatformTypeENS0_12VersionTupleEEbRKSt4pairIT_T0_ES9_.exit.thread.i, %bb.r
   %.1.i = phi ptr [ %i.dw, %_ZSteqIN4llvm5MachO12PlatformTypeENS0_12VersionTupleEEbRKSt4pairIT_T0_ES9_.exit.thread.i ], [ %.0814.i, %bb.r ]
@@ -534,11 +536,11 @@ bb.s:                                             ; preds = %_ZSteqIN4llvm5MachO
   br i1 %i.l, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %.thread2._crit_edge.i
-  %i.eu = getelementptr inbounds nuw i8, ptr %storemerge.i7, i64 20
+  %i.eu = getelementptr inbounds nuw i8, ptr %.sroa.05.0, i64 20
   br label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i
 
 bb.u:                                             ; preds = %.thread2._crit_edge.i
-  %i.ev = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %storemerge.i7) #20, !noalias !519
+  %i.ev = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.05.0) #20, !noalias !519
   br label %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i
 
 _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i: ; preds = %bb.u, %bb.t
@@ -548,11 +550,11 @@ _ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj
   %i.ex = bitcast ptr %storemerge.i to b64        ; 2 uses
   br i1 %.0.i.not.i, label %.lr.ph15.i.splitthread-pre-split, label %_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit, !llvm.loop !518
 
-_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit: ; preds = %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i, %bb.s, %bb.p, %.thread2.i, %bb.o, %bb.k, %bb.h, %bb.d, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split.us, %.lr.ph15.i.split.us, %bb.a
-  %9 = phi b64 [ %i.c, %bb.a ], [ %.pre2327.i.us8.us, %bb.h ], [ %.pre2327.i.us8.us.us, %bb.d ], [ %i.br, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split.us ], [ %i.c, %.lr.ph15.i.split.us ], [ %.pre2327.i.us8, %bb.o ], [ %i.dp, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split ], [ %.pre2327.i.us8.us19, %bb.k ], [ %i.ex, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i ], [ %.sroa.05.0..sroa.05.0..sroa.05.0..pre23.pre.i, %bb.p ], [ %.sroa.05.0..sroa.05.0..sroa.05.0..pre23.pre.i, %bb.s ], [ %.sroa.05.0..sroa.05.0..sroa.05.0..pre23.pre.i, %.thread2.i ]
+_ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit: ; preds = %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i, %bb.s, %bb.p, %bb.o, %bb.k, %bb.h, %bb.d, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split, %.lr.ph15.i.split.us, %bb.a, %.thread2..thread9.loopexit_crit_edge.i
+  %6 = phi b64 [ %i.c, %bb.a ], [ %5, %.thread2..thread9.loopexit_crit_edge.i ], [ %.pre2327.i.us9.us17, %bb.k ], [ %i.c, %.lr.ph15.i.split.us ], [ %.us-phi15, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i.us._ZSt9__find_ifIN4llvm16SmallSetIteratorISt4pairINS0_5MachO12PlatformTypeENS0_12VersionTupleEELj3ESt4lessIS6_EEEN9__gnu_cxx5__ops12_Iter_negateIZNS0_eqIS6_Lj3ELj3ES8_EEbRKNS0_8SmallSetIT_XT0_ET2_EERKNSE_ISF_XT1_ESG_EEEUlRKS6_E_EEESF_SF_SF_T0_St18input_iterator_tag.exit.loopexit.split.us_crit_edge.split ], [ %.pre2327.i.us9, %bb.o ], [ %.pre2327.i.us9.us, %bb.h ], [ %.pre2327.i.us9.us.us, %bb.d ], [ %.pre2327.i, %bb.s ], [ %i.ex, %_ZN4llvm16SmallSetIteratorISt4pairINS_5MachO12PlatformTypeENS_12VersionTupleEELj3ESt4lessIS5_EEppEv.exit.i ], [ %.pre2327.i, %bb.p ]
   %i.ey = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %i.b, ptr %i.ey, align 8, !tbaa !171, !alias.scope !519
-  store b64 %9, ptr %0, align 8, !tbaa !48, !alias.scope !519
+  store b64 %6, ptr %0, align 8, !tbaa !48, !alias.scope !519
   ret void
 }
 

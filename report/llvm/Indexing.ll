@@ -204,10 +204,9 @@ bb.t:                                             ; preds = %bb.r
   br i1 %i.ct, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %10 = load i64, ptr %2, align 8, !tbaa !1396, !noalias !1394
+  %10 = load ptr, ptr %2, align 8, !tbaa !1396, !noalias !1394
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #24, !noalias !1394
-  %11 = inttoptr i64 %10 to ptr
-  call void @_ZN5clang7cxindex19CXIndexDataConsumer15enteredMainFileENS_20CustomizableOptionalINS_12FileEntryRefEEE(ptr noundef nonnull align 8 dereferenceable(228) %6, ptr %11) #24
+  call void @_ZN5clang7cxindex19CXIndexDataConsumer15enteredMainFileENS_20CustomizableOptionalINS_12FileEntryRefEEE(ptr noundef nonnull align 8 dereferenceable(228) %6, ptr %10) #24
   br label %_ZN4llvm8ExpectedIN5clang12FileEntryRefEED2Ev.exit
 
 bb.v:                                             ; preds = %bb.t
@@ -224,20 +223,19 @@ bb.v:                                             ; preds = %bb.t
   %.sroa.31.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.sroa.31.0.copyload.i = load ptr, ptr %.sroa.31.0..sroa_idx.i, align 8, !tbaa !1398, !noalias !1394
   call void @_ZN4llvm15createFileErrorERKNS_5TwineESt10error_code(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %3, ptr noundef nonnull align 8 dereferenceable(34) %4, i32 %.sroa.0.0.copyload.i, ptr %.sroa.31.0.copyload.i), !noalias !1394
-  %12 = load i64, ptr %3, align 8, !tbaa !563, !noalias !1399 ; 2 uses
+  %11 = load ptr, ptr %3, align 8, !tbaa !563, !noalias !1399 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #24, !noalias !1394
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24, !noalias !1394
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #24, !noalias !1394
   call void @_ZN5clang7cxindex19CXIndexDataConsumer15enteredMainFileENS_20CustomizableOptionalINS_12FileEntryRefEEE(ptr noundef nonnull align 8 dereferenceable(228) %6, ptr null) #24
-  %.not37 = icmp eq i64 %12, 0
+  %.not37 = icmp eq ptr %11, null
   br i1 %.not37, label %_ZN4llvm8ExpectedIN5clang12FileEntryRefEED2Ev.exit, label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit
 
 _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit: ; preds = %bb.v
-  %13 = inttoptr i64 %12 to ptr                   ; 2 uses
-  %i.cx = load ptr, ptr %13, align 8, !tbaa !153
+  %i.cx = load ptr, ptr %11, align 8, !tbaa !153
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 8
   %i.cz = load ptr, ptr %i.cy, align 8
-  call void %i.cz(ptr noundef nonnull align 8 dereferenceable(8) %13) #24, !inline_history !1377
+  call void %i.cz(ptr noundef nonnull align 8 dereferenceable(8) %11) #24, !inline_history !1377
   br label %_ZN4llvm8ExpectedIN5clang12FileEntryRefEED2Ev.exit
 
 _ZN4llvm8ExpectedIN5clang12FileEntryRefEED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit, %bb.v, %bb.u, %bb.s

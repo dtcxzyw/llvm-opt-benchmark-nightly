@@ -202,26 +202,26 @@ bb.e:                                             ; preds = %bb.d
   %i.al = extractvalue { i32, i64 } %i.ak, 0      ; 2 uses
   %i.am = extractvalue { i32, i64 } %i.ak, 1      ; 2 uses
   %.not.i38 = icmp eq i32 %i.al, 0
-  br i1 %.not.i38, label %.thread55, label %bb.f
+  br i1 %.not.i38, label %bb.f, label %.thread55
 
 .thread55:                                        ; preds = %bb.e
-  %3 = shl i64 %i.am, 4
-  %4 = load i64, ptr %0, align 8, !tbaa !22
-  %5 = or i64 %4, %3
-  store i64 %5, ptr %0, align 8, !tbaa !22
+  %3 = inttoptr i64 %i.am to ptr
+  %4 = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %2, i32 %i.al, ptr %3, ptr null, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.82, i32 noundef 498, ptr noundef nonnull @.str.83) #9 ; 2 uses
+  %5 = extractvalue { i32, ptr } %4, 0
+  %6 = extractvalue { i32, ptr } %4, 1
+  %7 = ptrtoint ptr %6 to i64
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %.sroa.5.0..sroa.5.8..cast = inttoptr i64 %i.am to ptr
-  %6 = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %2, i32 %i.al, ptr %.sroa.5.0..sroa.5.8..cast, ptr null, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.82, i32 noundef 498, ptr noundef nonnull @.str.83) #9 ; 2 uses
-  %7 = extractvalue { i32, ptr } %6, 0
-  %8 = extractvalue { i32, ptr } %6, 1
-  %9 = ptrtoint ptr %8 to i64
+  %8 = shl i64 %i.am, 4
+  %9 = load i64, ptr %0, align 8, !tbaa !22
+  %10 = or i64 %9, %8
+  store i64 %10, ptr %0, align 8, !tbaa !22
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.c, %.thread55, %bb.f, %.thread.a, %bb.b
-  %.sroa.026.3 = phi i32 [ %i.i, %bb.b ], [ %i.ae, %.thread.a ], [ %7, %bb.f ], [ 0, %.thread55 ], [ 0, %bb.c ]
-  %.sroa.6.3 = phi i64 [ %i.k, %bb.b ], [ %i.ag, %.thread.a ], [ %9, %bb.f ], [ 0, %.thread55 ], [ 0, %bb.c ]
+bb.g:                                             ; preds = %bb.c, %bb.f, %.thread55, %.thread.a, %bb.b
+  %.sroa.026.3 = phi i32 [ %i.i, %bb.b ], [ %i.ae, %.thread.a ], [ %5, %.thread55 ], [ 0, %bb.f ], [ 0, %bb.c ]
+  %.sroa.6.3 = phi i64 [ %i.k, %bb.b ], [ %i.ag, %.thread.a ], [ %7, %.thread55 ], [ 0, %bb.f ], [ 0, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   %.fca.0.insert = insertvalue { i32, i64 } poison, i32 %.sroa.026.3, 0
   %.fca.1.insert = insertvalue { i32, i64 } %.fca.0.insert, i64 %.sroa.6.3, 1

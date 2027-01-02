@@ -173,11 +173,11 @@ bb.j:                                             ; preds = %bb.h
   call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.ak, ptr %i.al, ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.8) #6
   br label %.thread96
 
-.thread96:                                        ; preds = %.thread93, %bb.i, %bb.g, %bb.j, %bb.f
-  %.sroa.0.0 = phi i64 [ %i.y, %bb.j ], [ %i.y, %bb.g ], [ 0, %bb.f ], [ %i.y, %bb.i ], [ %i.y, %.thread93 ]
-  %.sroa.9.0 = phi i64 [ %i.af, %bb.j ], [ %i.y, %bb.g ], [ 0, %bb.f ], [ 0, %bb.i ], [ 0, %.thread93 ]
-  %.sroa.064.7 = phi i32 [ 0, %bb.j ], [ 0, %bb.g ], [ %i.aa, %bb.f ], [ %i.ah, %bb.i ], [ %i.ak, %.thread93 ]
-  %.sroa.16.7 = phi ptr [ null, %bb.j ], [ null, %bb.g ], [ %i.ab, %bb.f ], [ %i.ai, %bb.i ], [ %i.al, %.thread93 ]
+.thread96:                                        ; preds = %bb.g, %bb.j, %.thread93, %bb.i, %bb.f
+  %.sroa.0.0 = phi i64 [ %i.y, %bb.j ], [ %i.y, %.thread93 ], [ 0, %bb.f ], [ %i.y, %bb.i ], [ %i.y, %bb.g ]
+  %.sroa.9.0 = phi i64 [ %i.af, %bb.j ], [ 0, %.thread93 ], [ 0, %bb.f ], [ 0, %bb.i ], [ %i.y, %bb.g ]
+  %.sroa.064.7 = phi i32 [ 0, %bb.j ], [ %i.ak, %.thread93 ], [ %i.aa, %bb.f ], [ %i.ah, %bb.i ], [ 0, %bb.g ]
+  %.sroa.16.7 = phi ptr [ null, %bb.j ], [ %i.al, %.thread93 ], [ %i.ab, %bb.f ], [ %i.ai, %bb.i ], [ null, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   br label %decodeHeader.exit
 

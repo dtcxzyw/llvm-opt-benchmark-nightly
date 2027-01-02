@@ -205,7 +205,6 @@ _ZN4llvm13SmallDenseMapIZL9hasHazardIZNS_19GCNHazardRecognizer22fixVALUMaskWrite
 define internal fastcc void @_ZN4llvm12DenseMapBaseINS_13SmallDenseMapIZL9hasHazardIZNS_19GCNHazardRecognizer22fixVALUMaskWriteHazardEPNS_12MachineInstrEE9StateTypeEbT_NS_12function_refIF14HazardFnResultRS7_RKS4_EEENS8_IFvSA_SC_EEEPKNS_17MachineBasicBlockENS_14ilist_iteratorINS_12ilist_detail12node_optionsIS4_Lb1ELb1EvLb0EvEELb1ELb1EEEE11StateMapKeyjLj8EZS2_IS6_EbS7_SE_SG_SJ_SO_E17StateMapKeyTraitsNS_6detail12DenseMapPairISP_jEEEESP_jSQ_ST_E8moveFromERSU_(ptr nofree noundef nonnull align 1 captures(none) dereferenceable(1) %0, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(208) %1) unnamed_addr #13 align 2 {
 bb.a:
   %i.a = alloca [256 x i8], align 8               ; 4 uses
-  %.sroa.027 = alloca ptr, align 8                ; 5 uses
   %i.b = load i32, ptr %1, align 8                ; 2 uses
   %i.c = and i32 %i.b, 1
   %.not = icmp eq i32 %i.c, 0                     ; 3 uses
@@ -268,7 +267,7 @@ bb.b:                                             ; preds = %.lr.ph44, %_ZZN4llv
   %i.an = icmp eq i64 %i.am, 0                    ; 4 uses
   %spec.select.idx.i.i.i = select i1 %i.an, i64 0, i64 48
   %spec.select.i.i.i = getelementptr inbounds nuw i8, ptr %i.ak, i64 %spec.select.idx.i.i.i
-  %.sink1.i.i.i5 = load b64, ptr %spec.select.i.i.i, align 8, !tbaa !397, !noalias !1447 ; 2 uses
+  %.sink1.i.i.i536 = load ptr, ptr %spec.select.i.i.i, align 8, !tbaa !397, !noalias !1447 ; 2 uses
   %i.ao = load ptr, ptr %i.ak, align 8, !noalias !1448
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
   %i.aq = load i32, ptr %i.ap, align 8, !noalias !1448
@@ -276,11 +275,8 @@ bb.b:                                             ; preds = %.lr.ph44, %_ZZN4llv
   %i.as = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %i.ar
   %i.at = getelementptr inbounds nuw i8, ptr %i.ak, i64 32
   %.sink1.i.i.i2 = select i1 %i.an, ptr %i.as, ptr %i.at ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.027)
-  store b64 %.sink1.i.i.i5, ptr %.sroa.027, align 8, !tbaa !390
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
-  %.sroa.027.0..sroa.027.0..cast = bitcast b64 %.sink1.i.i.i5 to ptr ; 2 uses
-  %.not36 = icmp eq ptr %.sink1.i.i.i2, %.sroa.027.0..sroa.027.0..cast
+  %.not36 = icmp eq ptr %.sink1.i.i.i536, %.sink1.i.i.i2
   br i1 %.not36, label %._crit_edge.thread.i, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %bb.b
@@ -292,7 +288,7 @@ bb.b:                                             ; preds = %.lr.ph44, %_ZZN4llv
   br label %_ZN4llvm7hashing6detail23hash_combine_range_implINS_16SmallSetIteratorINS_8RegisterELj2ESt4lessIS4_EEEEENS_9hash_codeET_S9_.exit
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i
-  %i.av = phi ptr [ %storemerge.i.i, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i ], [ %.sroa.027.0..sroa.027.0..cast, %.lr.ph.i.preheader ]
+  %i.av = phi ptr [ %storemerge.i.i, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i ], [ %.sink1.i.i.i536, %.lr.ph.i.preheader ] ; 3 uses
   %.01432.i = phi i64 [ %i.bi, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i ], [ 0, %.lr.ph.i.preheader ] ; 3 uses
   %.01531.i = phi i64 [ %.1.i, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i ], [ 256, %.lr.ph.i.preheader ] ; 3 uses
   %.01630.i = phi ptr [ %.117.i, %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i ], [ %i.a, %.lr.ph.i.preheader ] ; 2 uses
@@ -335,20 +331,18 @@ _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i: ; preds = %_ZNKSt14def
   %.1.i = phi i64 [ %.01531.i, %.lr.ph.i ], [ %.0.i17, %bb.c ], [ %.0.i17, %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i ]
   %i.bm = getelementptr inbounds nuw i8, ptr %.117.i, i64 %.01432.i
   store i64 %i.bh, ptr %i.bm, align 1
-  %.sroa.027.0..sroa.027.0..sroa.027.0..sroa.027.0.28 = load ptr, ptr %.sroa.027, align 8, !tbaa !390 ; 2 uses
   br i1 %i.an, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i
-  %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.027.0..sroa.027.0..sroa.027.0..sroa.027.0.28, i64 4
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.av, i64 4
   br label %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i
 
 bb.e:                                             ; preds = %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i
-  %i.bo = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.027.0..sroa.027.0..sroa.027.0..sroa.027.0.28) #27
+  %i.bo = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %i.av) #27
   br label %_ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i
 
 _ZN4llvm16SmallSetIteratorINS_8RegisterELj2ESt4lessIS1_EEppEv.exit.i: ; preds = %bb.e, %bb.d
-  %storemerge.i.i = phi ptr [ %i.bo, %bb.e ], [ %i.bn, %bb.d ] ; 3 uses
-  store ptr %storemerge.i.i, ptr %.sroa.027, align 8, !tbaa !390
+  %storemerge.i.i = phi ptr [ %i.bo, %bb.e ], [ %i.bn, %bb.d ] ; 2 uses
   %.not37 = icmp eq ptr %storemerge.i.i, %.sink1.i.i.i2
   br i1 %.not37, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !26
 
@@ -364,7 +358,6 @@ _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5v
 _ZN4llvm7hashing6detail23hash_combine_range_implINS_16SmallSetIteratorINS_8RegisterELj2ESt4lessIS4_EEEEENS_9hash_codeET_S9_.exit: ; preds = %._crit_edge.thread.i, %._crit_edge.i, %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit20.i
   %i.bq = phi i64 [ %i.au, %._crit_edge.thread.i ], [ %i.bp, %._crit_edge.i ], [ %i.bp, %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit20.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.027)
   %i.br = trunc i64 %i.bq to i32
   %i.bs = xor i32 %i.br, -313160499
   %i.bt = and i32 %i.bs, %i.x                     ; 3 uses

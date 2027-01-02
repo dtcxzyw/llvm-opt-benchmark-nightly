@@ -204,15 +204,15 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i.i: ; preds = %b
   br label %_ZN4llvm2rc8RCParser21parseLanguageResourceEv.exit
 
 _ZN4llvm2rc8RCParser21parseLanguageResourceEv.exit: ; preds = %.thread.i.i, %bb.e, %.thread8.i.i, %bb.f, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i.i
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sink.in.i = phi ptr [ %i.af, %.thread.i.i ], [ %i.v, %bb.f ], [ %i.v, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i.i ], [ %i.v, %bb.e ], [ %i.v, %.thread8.i.i ]
   %.sroa.7.0.i = phi i8 [ 1, %.thread.i.i ], [ 0, %bb.f ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i.i ], [ 0, %bb.e ], [ 0, %.thread8.i.i ]
+  %.sroa.0.0.i = phi ptr [ %i.af, %.thread.i.i ], [ %i.v, %bb.f ], [ %i.v, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i.i ], [ %i.v, %bb.e ], [ %i.v, %.thread8.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #17, !noalias !190
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.am = load i8, ptr %i.al, align 8, !alias.scope !189
   %i.an = and i8 %i.am, -2
   %i.ao = or disjoint i8 %i.an, %.sroa.7.0.i
   store i8 %i.ao, ptr %i.al, align 8, !alias.scope !189
-  store ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sink.in.i, ptr %0, align 8, !tbaa !53, !alias.scope !189
+  store ptr %.sroa.0.0.i, ptr %0, align 8, !tbaa !53, !alias.scope !189
   br label %bb.w
 
 _ZNK4llvm2rc11IntOrString11equalsLowerEPKc.exit.thread: ; preds = %_ZNK4llvm2rc11IntOrString11equalsLowerEPKc.exit._ZNK4llvm2rc11IntOrString11equalsLowerEPKc.exit.thread_crit_edge, %bb.b
@@ -615,15 +615,15 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i: ; preds = %bb.
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_2rc12OptionalStmtESt14default_deleteIS3_EEED2Ev.exit
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_2rc12OptionalStmtESt14default_deleteIS3_EEED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i, %bb.d, %.thread8.i, %bb.c, %.thread.i
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sink.in = phi ptr [ %i.p, %.thread.i ], [ %i.f, %bb.d ], [ %i.f, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i ], [ %i.f, %bb.c ], [ %i.f, %.thread8.i ]
   %.sroa.7.0 = phi i8 [ 1, %.thread.i ], [ 0, %bb.d ], [ 0, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i ], [ 0, %bb.c ], [ 0, %.thread8.i ]
+  %.sroa.0.0 = phi ptr [ %i.p, %.thread.i ], [ %i.f, %bb.d ], [ %i.f, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i ], [ %i.f, %bb.c ], [ %i.f, %.thread8.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #17, !noalias !213
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.w = load i8, ptr %i.v, align 8
   %i.x = and i8 %i.w, -2
   %i.y = or disjoint i8 %i.x, %.sroa.7.0
   store i8 %i.y, ptr %i.v, align 8
-  store ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sink.in, ptr %0, align 8, !tbaa !53
+  store ptr %.sroa.0.0, ptr %0, align 8, !tbaa !53
   ret void
 }
 
@@ -1026,15 +1026,15 @@ _ZN4llvm5ErrorD2Ev.exit33:                        ; preds = %_ZNK4llvm9StringRef
   store ptr @_ZZN4llvm2rc8RCParser13parseIntExpr3EvE8ErrorMsg, ptr %8, align 8, !tbaa !28
   store i8 3, ptr %i.cr, align 8, !tbaa !60
   %i.ct = load ptr, ptr %i.a, align 8, !noalias !560
-  %11 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !561 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.ct, i64 -24
+  %11 = getelementptr inbounds i8, ptr %i.ct, i64 -24
+  %12 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !561 ; 2 uses
   %.sroa.0.0.copyload.i.i.i32 = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !561
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %11, ptr noundef nonnull align 8 dereferenceable(34) %8, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i32) #17, !noalias !561
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %12, ptr noundef nonnull align 8 dereferenceable(34) %8, ptr nonnull %11, ptr %.sroa.0.0.copyload.i.i.i32) #17, !noalias !561
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.cv = load i8, ptr %i.cu, align 8
   %i.cw = or i8 %i.cv, 1
   store i8 %i.cw, ptr %i.cu, align 8
-  store ptr %11, ptr %0, align 8, !tbaa !38, !alias.scope !562
+  store ptr %12, ptr %0, align 8, !tbaa !38, !alias.scope !562
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #17
   br label %bb.q
 
@@ -1100,13 +1100,13 @@ define dso_local void @_ZN4llvm2rc8RCParser16getExpectedErrorERKNS_5TwineEb(ptr 
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.b = load ptr, ptr %i.a, align 8
+  %.idx = select i1 %3, i64 -24, i64 0
+  %4 = getelementptr inbounds i8, ptr %i.b, i64 %.idx
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !570)
   %i.d = tail call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !571 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.idx = select i1 %3, i64 -24, i64 0
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast = getelementptr inbounds i8, ptr %i.b, i64 %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.idx
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.c, align 8, !tbaa !32, !noalias !571
-  tail call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %i.d, ptr noundef nonnull align 8 dereferenceable(34) %2, ptr %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast, ptr %.sroa.0.0.copyload.i.i) #17, !noalias !571
+  tail call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %i.d, ptr noundef nonnull align 8 dereferenceable(34) %2, ptr %4, ptr %.sroa.0.0.copyload.i.i) #17, !noalias !571
   store ptr %i.d, ptr %0, align 8, !tbaa !114, !alias.scope !570
   ret void
 }
@@ -1509,15 +1509,15 @@ _ZN4llvm5ErrorD2Ev.exit17:                        ; preds = %_ZNK4llvm9StringRef
   store i8 1, ptr %i.bf, align 1, !tbaa !59
   store ptr %9, ptr %8, align 8, !tbaa !28
   %i.bg = load ptr, ptr %i.a, align 8, !noalias !870
-  %10 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !871 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.bg, i64 -24
+  %10 = getelementptr inbounds i8, ptr %i.bg, i64 -24
+  %11 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !871 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !871
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %10, ptr noundef nonnull align 8 dereferenceable(34) %8, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !871
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %11, ptr noundef nonnull align 8 dereferenceable(34) %8, ptr nonnull %10, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !871
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bi = load i8, ptr %i.bh, align 8
   %i.bj = or i8 %i.bi, 1
   store i8 %i.bj, ptr %i.bh, align 8
-  store ptr %10, ptr %0, align 8, !tbaa !38, !alias.scope !872
+  store ptr %11, ptr %0, align 8, !tbaa !38, !alias.scope !872
   %i.bk = load ptr, ptr %9, align 8, !tbaa !29    ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
   %i.bm = icmp eq ptr %i.bk, %i.bl
@@ -1920,15 +1920,15 @@ _ZN4llvm5ErrorD2Ev.exit17:                        ; preds = %_ZNK4llvm9StringRef
   store ptr @.str.59, ptr %8, align 8, !tbaa !28
   store i8 3, ptr %i.dn, align 8, !tbaa !60
   %i.dp = load ptr, ptr %i.a, align 8, !noalias !946
-  %9 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !947 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.dp, i64 -24
+  %9 = getelementptr inbounds i8, ptr %i.dp, i64 -24
+  %10 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !947 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !947
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %9, ptr noundef nonnull align 8 dereferenceable(34) %8, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !947
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %10, ptr noundef nonnull align 8 dereferenceable(34) %8, ptr nonnull %9, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !947
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.dr = load i8, ptr %i.dq, align 8
   %i.ds = or i8 %i.dr, 1
   store i8 %i.ds, ptr %i.dq, align 8
-  store ptr %9, ptr %0, align 8, !tbaa !38, !alias.scope !948
+  store ptr %10, ptr %0, align 8, !tbaa !38, !alias.scope !948
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #17
   br label %bb.t
 
@@ -2331,15 +2331,15 @@ _ZN4llvm5ErrorD2Ev.exit35:                        ; preds = %_ZNK4llvm9StringMap
   store ptr @.str.61, ptr %10, align 8, !tbaa !28
   store i8 3, ptr %i.ah, align 8, !tbaa !60
   %i.aj = load ptr, ptr %i.a, align 8, !noalias !1136
-  %18 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1137 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.aj, i64 -24
+  %18 = getelementptr inbounds i8, ptr %i.aj, i64 -24
+  %19 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1137 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !1137
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %18, ptr noundef nonnull align 8 dereferenceable(34) %10, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1137
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %19, ptr noundef nonnull align 8 dereferenceable(34) %10, ptr nonnull %18, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1137
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
   %i.al = load i8, ptr %i.ak, align 8
   %i.am = or i8 %i.al, 1
   store i8 %i.am, ptr %i.ak, align 8
-  store ptr %18, ptr %0, align 8, !tbaa !38, !alias.scope !1138
+  store ptr %19, ptr %0, align 8, !tbaa !38, !alias.scope !1138
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #17
   br label %_ZN4llvm8ExpectedINS_2rc5RCIntEED2Ev.exit142
 
@@ -2742,13 +2742,13 @@ _ZN4llvm5ErrorD2Ev.exit9:                         ; preds = %bb.c
   store ptr @.str.71, ptr %5, align 8, !tbaa !28
   store i8 3, ptr %i.bc, align 8, !tbaa !60
   %i.be = load ptr, ptr %i.ac, align 8, !noalias !1202
-  %9 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1203 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.be, i64 -24
+  %9 = getelementptr inbounds i8, ptr %i.be, i64 -24
+  %10 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1203 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.ad, align 8, !tbaa !32, !noalias !1203
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %9, ptr noundef nonnull align 8 dereferenceable(34) %5, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1203
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %10, ptr noundef nonnull align 8 dereferenceable(34) %5, ptr nonnull %9, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1203
   %i.bf = or i8 %.promoted68, 1
   store i8 %i.bf, ptr %i.am, align 8
-  store ptr %9, ptr %0, align 8, !tbaa !38, !alias.scope !1204
+  store ptr %10, ptr %0, align 8, !tbaa !38, !alias.scope !1204
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #17
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit26
 
@@ -2768,13 +2768,13 @@ _ZN4llvm5ErrorD2Ev.exit13:                        ; preds = %bb.d
   store ptr @.str.72, ptr %6, align 8, !tbaa !28
   store i8 3, ptr %i.bl, align 8, !tbaa !60
   %i.bn = load ptr, ptr %i.ac, align 8, !noalias !1205
-  %10 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1206 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i11 = getelementptr inbounds i8, ptr %i.bn, i64 -24
+  %11 = getelementptr inbounds i8, ptr %i.bn, i64 -24
+  %12 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1206 ; 2 uses
   %.sroa.0.0.copyload.i.i.i12 = load ptr, ptr %i.ad, align 8, !tbaa !32, !noalias !1206
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %10, ptr noundef nonnull align 8 dereferenceable(34) %6, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i11, ptr %.sroa.0.0.copyload.i.i.i12) #17, !noalias !1206
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %12, ptr noundef nonnull align 8 dereferenceable(34) %6, ptr nonnull %11, ptr %.sroa.0.0.copyload.i.i.i12) #17, !noalias !1206
   %i.bo = or i8 %.promoted68, 1
   store i8 %i.bo, ptr %i.am, align 8
-  store ptr %10, ptr %0, align 8, !tbaa !38, !alias.scope !1207
+  store ptr %12, ptr %0, align 8, !tbaa !38, !alias.scope !1207
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #17
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit26
 
@@ -3177,14 +3177,14 @@ _ZN4llvm5ErrorD2Ev.exit19:                        ; preds = %_ZNK4llvm9StringRef
   store ptr @.str.65, ptr %9, align 8, !tbaa !28
   store i8 3, ptr %i.s, align 8, !tbaa !60
   %i.bi = load ptr, ptr %i.a, align 8, !noalias !1370
-  %14 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1371 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.bi, i64 -24
+  %14 = getelementptr inbounds i8, ptr %i.bi, i64 -24
+  %15 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1371 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !1371
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %14, ptr noundef nonnull align 8 dereferenceable(34) %9, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1371
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %15, ptr noundef nonnull align 8 dereferenceable(34) %9, ptr nonnull %14, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1371
   %i.bj = load i8, ptr %i.u, align 8
   %i.bk = or i8 %i.bj, 1
   store i8 %i.bk, ptr %i.u, align 8
-  store ptr %14, ptr %0, align 8, !tbaa !38, !alias.scope !1372
+  store ptr %15, ptr %0, align 8, !tbaa !38, !alias.scope !1372
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #17
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit93.jt1
 
@@ -3375,14 +3375,14 @@ _ZN4llvm5ErrorD2Ev.exit36:                        ; preds = %bb.j, %_ZNK4llvm9St
   store ptr @.str.67, ptr %11, align 8, !tbaa !28
   store i8 3, ptr %i.y, align 8, !tbaa !60
   %i.dk = load ptr, ptr %i.a, align 8, !noalias !1383
-  %15 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1384 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i34 = getelementptr inbounds i8, ptr %i.dk, i64 -24
+  %16 = getelementptr inbounds i8, ptr %i.dk, i64 -24
+  %17 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1384 ; 2 uses
   %.sroa.0.0.copyload.i.i.i35 = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !1384
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %15, ptr noundef nonnull align 8 dereferenceable(34) %11, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i34, ptr %.sroa.0.0.copyload.i.i.i35) #17, !noalias !1384
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %17, ptr noundef nonnull align 8 dereferenceable(34) %11, ptr nonnull %16, ptr %.sroa.0.0.copyload.i.i.i35) #17, !noalias !1384
   %i.dl = load i8, ptr %i.u, align 8
   %i.dm = or i8 %i.dl, 1
   store i8 %i.dm, ptr %i.u, align 8
-  store ptr %15, ptr %0, align 8, !tbaa !38, !alias.scope !1385
+  store ptr %17, ptr %0, align 8, !tbaa !38, !alias.scope !1385
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #17
   br label %_ZNSt10unique_ptrIN4llvm2rc13MenuSeparatorESt14default_deleteIS2_EED2Ev.exit.jt1
 
@@ -3785,14 +3785,14 @@ _ZN4llvm5ErrorD2Ev.exit14:                        ; preds = %.split, %_ZNK4llvm9
   store ptr @.str.65, ptr %13, align 8, !tbaa !28
   store i8 3, ptr %i.s, align 8, !tbaa !60
   %i.bg = load ptr, ptr %i.a, align 8, !noalias !1502
-  %15 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1503 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.bg, i64 -24
+  %15 = getelementptr inbounds i8, ptr %i.bg, i64 -24
+  %16 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1503 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !1503
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %15, ptr noundef nonnull align 8 dereferenceable(34) %13, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1503
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %16, ptr noundef nonnull align 8 dereferenceable(34) %13, ptr nonnull %15, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1503
   %i.bh = load i8, ptr %i.u, align 8
   %i.bi = or i8 %i.bh, 1
   store i8 %i.bi, ptr %i.u, align 8
-  store ptr %15, ptr %0, align 8, !tbaa !38, !alias.scope !1504
+  store ptr %16, ptr %0, align 8, !tbaa !38, !alias.scope !1504
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #17
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.jt1
 
@@ -4195,15 +4195,15 @@ _ZN4llvm5ErrorD2Ev.exit52:                        ; preds = %bb.b, %bb.f, %_ZNK4
   store ptr @.str.70, ptr %10, align 8, !tbaa !28
   store i8 3, ptr %i.eu, align 8, !tbaa !60
   %i.ew = load ptr, ptr %i.a, align 8, !noalias !1617
-  %11 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1618 ; 2 uses
-  %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i = getelementptr inbounds i8, ptr %i.ew, i64 -24
+  %11 = getelementptr inbounds i8, ptr %i.ew, i64 -24
+  %12 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20, !noalias !1618 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.b, align 8, !tbaa !32, !noalias !1618
-  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %11, ptr noundef nonnull align 8 dereferenceable(34) %10, ptr nonnull %.sroa.0.0..sroa.0.0..sroa.01.0.copyload.i.i.cast.i, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1618
+  call void @_ZN4llvm2rc8RCParser11ParserErrorC1ERKNS_5TwineEN9__gnu_cxx17__normal_iteratorIPNS_7RCTokenESt6vectorIS8_SaIS8_EEEESD_(ptr noundef nonnull align 8 dereferenceable(40) %12, ptr noundef nonnull align 8 dereferenceable(34) %10, ptr nonnull %11, ptr %.sroa.0.0.copyload.i.i.i) #17, !noalias !1618
   %i.ex = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ey = load i8, ptr %i.ex, align 8
   %i.ez = or i8 %i.ey, 1
   store i8 %i.ez, ptr %i.ex, align 8
-  store ptr %11, ptr %0, align 8, !tbaa !38, !alias.scope !1619
+  store ptr %12, ptr %0, align 8, !tbaa !38, !alias.scope !1619
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #17
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit
 

@@ -204,7 +204,7 @@ bb.bx:                                            ; preds = %bb.bw, %bb.bv
   br i1 %.not520599, label %.loopexit529, label %.lr.ph602
 
 .lr.ph602:                                        ; preds = %bb.bx, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342
-  %.sroa.0389.0..sroa.0389.0..sroa.01.0.copyload.i326600 = phi ptr [ %.sroa.0389.0, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342 ], [ %i.rt, %bb.bx ] ; 7 uses
+  %.sroa.0389.0..sroa.0389.0..sroa.01.0.copyload.i326600 = phi ptr [ %.sroa.0389.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342 ], [ %i.rt, %bb.bx ] ; 7 uses
   br i1 %.0169554724, label %bb.by, label %_ZNK4llvm15SmallPtrSetImplIPN5clang9FieldDeclEE5countEPKS2_.exit.thread
 
 bb.by:                                            ; preds = %.lr.ph602
@@ -291,44 +291,33 @@ bb.cd:                                            ; preds = %bb.cc
   %i.ta = getelementptr inbounds nuw i8, ptr %.sroa.0389.0..sroa.0389.0..sroa.01.0.copyload.i326600, i64 8
   %.0.copyload.i.i337 = load i64, ptr %i.ta, align 8
   %i.tb = and i64 %.0.copyload.i.i337, -8         ; 2 uses
-  %i.tc = inttoptr i64 %i.tb to ptr               ; 4 uses
+  %i.tc = inttoptr i64 %i.tb to ptr               ; 2 uses
   %.not1.i338 = icmp eq i64 %i.tb, 0
-  br i1 %.not1.i338, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, label %.lr.ph.i339.preheader
+  br i1 %.not1.i338, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, label %.lr.ph.i339
 
-.lr.ph.i339.preheader:                            ; preds = %.critedge18
-  %24 = getelementptr inbounds nuw i8, ptr %i.tc, i64 28
-  %25 = load i32, ptr %24, align 4
-  %26 = and i32 %25, 127
-  %27 = add nsw i32 %26, -50
-  %28 = icmp ult i32 %27, 3
-  br i1 %28, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, label %.lr.ph596
-
-.lr.ph.i339:                                      ; preds = %.lr.ph596
-  %i.td = getelementptr inbounds nuw i8, ptr %i.tk, i64 28
+.lr.ph.i339:                                      ; preds = %.critedge18, %.lr.ph596
+  %.sroa.0389.1 = phi ptr [ %i.tk, %.lr.ph596 ], [ %i.tc, %.critedge18 ] ; 3 uses
+  %i.td = getelementptr inbounds nuw i8, ptr %.sroa.0389.1, i64 28
   %i.te = load i32, ptr %i.td, align 4
   %i.tf = and i32 %i.te, 127
   %i.tg = add nsw i32 %i.tf, -50
   %i.th = icmp ult i32 %i.tg, 3
-  br i1 %i.th, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, label %.lr.ph596, !llvm.loop !1
+  br i1 %i.th, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, label %.lr.ph596
 
-.lr.ph596:                                        ; preds = %.lr.ph.i339.preheader, %.lr.ph.i339
-  %29 = phi ptr [ %i.tk, %.lr.ph.i339 ], [ %i.tc, %.lr.ph.i339.preheader ]
-  %i.ti = getelementptr inbounds nuw i8, ptr %29, i64 8
+.lr.ph596:                                        ; preds = %.lr.ph.i339
+  %i.ti = getelementptr inbounds nuw i8, ptr %.sroa.0389.1, i64 8
   %.0.copyload.i1.i340 = load i64, ptr %i.ti, align 8
   %i.tj = and i64 %.0.copyload.i1.i340, -8        ; 2 uses
-  %i.tk = inttoptr i64 %i.tj to ptr               ; 4 uses
+  %i.tk = inttoptr i64 %i.tj to ptr               ; 2 uses
   %.not.i341 = icmp eq i64 %i.tj, 0
-  br i1 %.not.i341, label %._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342.loopexit_crit_edge, label %.lr.ph.i339, !llvm.loop !1
+  br i1 %.not.i341, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, label %.lr.ph.i339, !llvm.loop !1
 
-._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342.loopexit_crit_edge: ; preds = %.lr.ph596
-  br label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, !llvm.loop !1
-
-_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342: ; preds = %.lr.ph.i339, %.lr.ph.i339.preheader, %._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342.loopexit_crit_edge, %.critedge18
-  %.sroa.0389.0 = phi ptr [ %i.tc, %.critedge18 ], [ %i.tk, %._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342.loopexit_crit_edge ], [ %i.tc, %.lr.ph.i339.preheader ], [ %i.tk, %.lr.ph.i339 ] ; 2 uses
-  %.not520 = icmp eq ptr %.sroa.0389.0, null
+_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342: ; preds = %.lr.ph.i339, %.lr.ph596, %.critedge18
+  %.sroa.0389.2 = phi ptr [ %i.tc, %.critedge18 ], [ %.sroa.0389.1, %.lr.ph.i339 ], [ %i.tk, %.lr.ph596 ] ; 2 uses
+  %.not520 = icmp eq ptr %.sroa.0389.2, null
   br i1 %.not520, label %.loopexit529, label %.lr.ph602, !llvm.loop !1887
 
-.loopexit529:                                     ; preds = %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, %bb.cd, %bb.bx, %bb.bt, %bb.bs, %.thread495.thread
+.loopexit529:                                     ; preds = %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit342, %bb.bx, %bb.cd, %bb.bt, %bb.bs, %.thread495.thread
   %.not185 = icmp eq ptr %9, null                 ; 2 uses
   br i1 %.not185, label %bb.ce, label %.critedge22
 
@@ -484,7 +473,7 @@ bb.cq:                                            ; preds = %bb.cp, %bb.co
   br i1 %.not524620, label %.critedge204, label %.lr.ph623
 
 .lr.ph623:                                        ; preds = %bb.cq, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370
-  %.sroa.0383.0..sroa.0383.0..sroa.01.0.copyload.i362621 = phi ptr [ %36, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370 ], [ %i.vp, %bb.cq ] ; 2 uses
+  %.sroa.0383.0..sroa.0383.0..sroa.01.0.copyload.i362621 = phi ptr [ %.sroa.0383.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370 ], [ %i.vp, %bb.cq ] ; 2 uses
   %i.vq = load ptr, ptr %0, align 8, !tbaa !1152, !nonnull !711, !align !712
   %i.vr = getelementptr inbounds nuw i8, ptr %i.vq, i64 232
   %i.vs = load ptr, ptr %i.vr, align 8, !tbaa !710, !nonnull !711, !align !712
@@ -505,41 +494,30 @@ bb.cr:                                            ; preds = %.lr.ph623
   %i.vz = getelementptr inbounds nuw i8, ptr %.sroa.0383.0..sroa.0383.0..sroa.01.0.copyload.i362621, i64 8
   %.0.copyload.i.i365 = load i64, ptr %i.vz, align 8
   %i.wa = and i64 %.0.copyload.i.i365, -8         ; 2 uses
-  %i.wb = inttoptr i64 %i.wa to ptr               ; 4 uses
+  %i.wb = inttoptr i64 %i.wa to ptr               ; 2 uses
   %.not1.i366 = icmp eq i64 %i.wa, 0
-  br i1 %.not1.i366, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, label %.lr.ph.i367.preheader
+  br i1 %.not1.i366, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, label %.lr.ph.i367
 
-.lr.ph.i367.preheader:                            ; preds = %.critedge202
-  %30 = getelementptr inbounds nuw i8, ptr %i.wb, i64 28
-  %31 = load i32, ptr %30, align 4
-  %32 = and i32 %31, 127
-  %33 = add nsw i32 %32, -50
-  %34 = icmp ult i32 %33, 3
-  br i1 %34, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, label %.lr.ph614
-
-.lr.ph.i367:                                      ; preds = %.lr.ph614
-  %i.wc = getelementptr inbounds nuw i8, ptr %i.wj, i64 28
+.lr.ph.i367:                                      ; preds = %.critedge202, %.lr.ph614
+  %.sroa.0383.1 = phi ptr [ %i.wj, %.lr.ph614 ], [ %i.wb, %.critedge202 ] ; 3 uses
+  %i.wc = getelementptr inbounds nuw i8, ptr %.sroa.0383.1, i64 28
   %i.wd = load i32, ptr %i.wc, align 4
   %i.we = and i32 %i.wd, 127
   %i.wf = add nsw i32 %i.we, -50
   %i.wg = icmp ult i32 %i.wf, 3
-  br i1 %i.wg, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, label %.lr.ph614, !llvm.loop !1
+  br i1 %i.wg, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, label %.lr.ph614
 
-.lr.ph614:                                        ; preds = %.lr.ph.i367.preheader, %.lr.ph.i367
-  %35 = phi ptr [ %i.wj, %.lr.ph.i367 ], [ %i.wb, %.lr.ph.i367.preheader ]
-  %i.wh = getelementptr inbounds nuw i8, ptr %35, i64 8
+.lr.ph614:                                        ; preds = %.lr.ph.i367
+  %i.wh = getelementptr inbounds nuw i8, ptr %.sroa.0383.1, i64 8
   %.0.copyload.i1.i368 = load i64, ptr %i.wh, align 8
   %i.wi = and i64 %.0.copyload.i1.i368, -8        ; 2 uses
-  %i.wj = inttoptr i64 %i.wi to ptr               ; 4 uses
+  %i.wj = inttoptr i64 %i.wi to ptr               ; 2 uses
   %.not.i369 = icmp eq i64 %i.wi, 0
-  br i1 %.not.i369, label %._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370.loopexit_crit_edge, label %.lr.ph.i367, !llvm.loop !1
+  br i1 %.not.i369, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, label %.lr.ph.i367, !llvm.loop !1
 
-._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370.loopexit_crit_edge: ; preds = %.lr.ph614
-  br label %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, !llvm.loop !1
-
-_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370: ; preds = %.lr.ph.i367, %.lr.ph.i367.preheader, %._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370.loopexit_crit_edge, %.critedge202
-  %36 = phi ptr [ %i.wb, %.critedge202 ], [ %i.wj, %._ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370.loopexit_crit_edge ], [ %i.wb, %.lr.ph.i367.preheader ], [ %i.wj, %.lr.ph.i367 ] ; 2 uses
-  %.not524 = icmp eq ptr %36, null
+_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370: ; preds = %.lr.ph.i367, %.lr.ph614, %.critedge202
+  %.sroa.0383.2 = phi ptr [ %i.wb, %.critedge202 ], [ %.sroa.0383.1, %.lr.ph.i367 ], [ %i.wj, %.lr.ph614 ] ; 2 uses
+  %.not524 = icmp eq ptr %.sroa.0383.2, null
   br i1 %.not524, label %.critedge204, label %.lr.ph623, !llvm.loop !1891
 
 .critedge204:                                     ; preds = %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit370, %bb.cq, %.critedge22

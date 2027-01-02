@@ -202,31 +202,24 @@ bb.e:                                             ; preds = %bb.d
   ]
 
 bb.f:                                             ; preds = %bb.e
-  %i.be = load i64, ptr %16, align 8, !tbaa !54   ; 3 uses
+  %i.be = load i64, ptr %16, align 8, !tbaa !54   ; 2 uses
+  %23 = inttoptr i64 %i.be to ptr                 ; 3 uses
   store ptr null, ptr %16, align 8, !tbaa !54
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #18, !noalias !301
-  %23 = inttoptr i64 %i.be to ptr                 ; 3 uses
   call void @_ZNK4llvm12MemoryBuffer15getMemBufferRefEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::MemoryBufferRef") align 8 %7, ptr noundef nonnull align 8 dereferenceable(24) %23) #18, !noalias !301
   call void @_ZN4llvm3orc27checkMachORelocatableObjectENS_15MemoryBufferRefERKNS_6TripleEb(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %6, ptr noundef nonnull byval(%"class.llvm::MemoryBufferRef") align 8 %7, ptr noundef nonnull align 8 dereferenceable(56) %3, i1 noundef zeroext false), !noalias !301
   %i.bf = load ptr, ptr %6, align 8, !tbaa !43, !noalias !301 ; 2 uses
   %.not.i = icmp eq ptr %i.bf, null
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #18, !noalias !301
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
-  br i1 %.not.i, label %_ZNSt4pairISt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS2_EENS1_3orc16LinkableFileKindEED2Ev.exit, label %_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit
+  br i1 %.not.i, label %_ZNSt4pairISt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS2_EENS1_3orc16LinkableFileKindEED2Ev.exit, label %_ZN4llvm5ErrorD2Ev.exit21
 
-_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit: ; preds = %bb.f
-  %.not.i17 = icmp eq i64 %i.be, 0
-  br i1 %.not.i17, label %_ZN4llvm5ErrorD2Ev.exit21, label %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i
-
-_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i: ; preds = %_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit
+_ZN4llvm5ErrorD2Ev.exit21:                        ; preds = %bb.f
   %24 = load ptr, ptr %23, align 8, !tbaa !65
   %25 = getelementptr inbounds nuw i8, ptr %24, i64 8
   %26 = load ptr, ptr %25, align 8
   call void %26(ptr noundef nonnull align 8 dereferenceable(24) %23) #18, !inline_history !2
-  br label %_ZN4llvm5ErrorD2Ev.exit21
-
-_ZN4llvm5ErrorD2Ev.exit21:                        ; preds = %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i, %_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.bh = load i8, ptr %i.bg, align 8
   %i.bi = or i8 %i.bh, 1
@@ -296,7 +289,7 @@ _ZN4llvm5ErrorD2Ev.exit47:                        ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #18
   br label %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit28
 
-_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit28: ; preds = %_ZNSt4pairISt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS2_EENS1_3orc16LinkableFileKindEED2Ev.exit, %_ZN4llvm5ErrorD2Ev.exit21, %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i27, %bb.g, %_ZN4llvm5ErrorD2Ev.exit47, %_ZN4llvmplERKNS_5TwineES2_.exit
+_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit28: ; preds = %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i27, %bb.g, %_ZNSt4pairISt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS2_EENS1_3orc16LinkableFileKindEED2Ev.exit, %_ZN4llvm5ErrorD2Ev.exit21, %_ZN4llvm5ErrorD2Ev.exit47, %_ZN4llvmplERKNS_5TwineES2_.exit
   %i.cg = load i8, ptr %i.al, align 8
   %i.ch = trunc i8 %i.cg to i1
   br i1 %i.ch, label %"_ZN4llvm10scope_exitIZNS_3orc26loadMachORelocatableObjectENS_9StringRefERKNS_6TripleENS1_12LoadArchivesESt8optionalIS2_EE3$_0ED2Ev.exit", label %bb.h
@@ -589,31 +582,24 @@ bb.h:                                             ; preds = %bb.f
   br i1 %.not, label %_ZN4llvmplERKNS_5TwineES2_.exit75, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.be = load i64, ptr %12, align 8, !tbaa !54   ; 3 uses
+  %i.be = load i64, ptr %12, align 8, !tbaa !54   ; 2 uses
+  %21 = inttoptr i64 %i.be to ptr                 ; 3 uses
   store ptr null, ptr %12, align 8, !tbaa !54
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #18, !noalias !370
-  %21 = inttoptr i64 %i.be to ptr                 ; 3 uses
   call void @_ZNK4llvm12MemoryBuffer15getMemBufferRefEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::MemoryBufferRef") align 8 %8, ptr noundef nonnull align 8 dereferenceable(24) %21) #18, !noalias !370
   call void @_ZN4llvm3orc27checkMachORelocatableObjectENS_15MemoryBufferRefERKNS_6TripleEb(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %7, ptr noundef nonnull byval(%"class.llvm::MemoryBufferRef") align 8 %8, ptr noundef nonnull align 8 dereferenceable(56) %3, i1 noundef zeroext true), !noalias !370
   %i.bf = load ptr, ptr %7, align 8, !tbaa !43, !noalias !370 ; 2 uses
   %.not.i = icmp eq ptr %i.bf, null
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #18, !noalias !370
   call void @llvm.lifetime.end.p0(ptr nonnull %8)
-  br i1 %.not.i, label %_ZNSt4pairISt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS2_EENS1_3orc16LinkableFileKindEED2Ev.exit44, label %_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit
+  br i1 %.not.i, label %_ZNSt4pairISt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS2_EENS1_3orc16LinkableFileKindEED2Ev.exit44, label %_ZN4llvm5ErrorD2Ev.exit41
 
-_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit: ; preds = %bb.i
-  %.not.i37 = icmp eq i64 %i.be, 0
-  br i1 %.not.i37, label %_ZN4llvm5ErrorD2Ev.exit41, label %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i
-
-_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i: ; preds = %_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit
+_ZN4llvm5ErrorD2Ev.exit41:                        ; preds = %bb.i
   %22 = load ptr, ptr %21, align 8, !tbaa !65
   %23 = getelementptr inbounds nuw i8, ptr %22, i64 8
   %24 = load ptr, ptr %23, align 8
   call void %24(ptr noundef nonnull align 8 dereferenceable(24) %21) #18, !inline_history !2
-  br label %_ZN4llvm5ErrorD2Ev.exit41
-
-_ZN4llvm5ErrorD2Ev.exit41:                        ; preds = %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i, %_ZN4llvm3orc27checkMachORelocatableObjectESt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EERKNS_6TripleEb.exit
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.bh = load i8, ptr %i.bg, align 8
   %i.bi = or i8 %i.bh, 1

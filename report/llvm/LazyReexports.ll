@@ -205,7 +205,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.b = load i8, ptr %i.a, align 8
   %i.c = trunc i8 %i.b to i1                      ; 2 uses
-  %i.d = load ptr, ptr %1, align 8, !tbaa !112    ; 2 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !112    ; 5 uses
   br i1 %i.c, label %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEE9takeErrorEv.exit, label %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a
 
 _ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a: ; preds = %bb.a
@@ -220,15 +220,15 @@ _ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefE
   br label %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEE9takeErrorEv.exit
 
 _ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEE9takeErrorEv.exit: ; preds = %bb.a, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a
-  %.sroa.10.016 = phi i32 [ %i.i, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ undef, %bb.a ] ; 2 uses
-  %.sroa.7.014 = phi ptr [ %i.f, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ undef, %bb.a ]
-  %.sroa.0.0..sroa.0.0..sroa.0.0. = phi ptr [ %i.d, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ null, %bb.a ] ; 5 uses
-  %storemerge.i = phi ptr [ null, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ %i.d, %bb.a ]
+  %spec.select8 = phi ptr [ null, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ %i.d, %bb.a ]
+  %.sroa.7.014 = phi ptr [ %i.d, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ null, %bb.a ] ; 2 uses
+  %.sroa.0.0..sroa.0.0..sroa.0.0. = phi ptr [ %i.f, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ undef, %bb.a ]
+  %.sroa.10.0 = phi i32 [ %i.i, %_ZN4llvm8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEEEC2EOSB_.exit.a ], [ undef, %bb.a ] ; 2 uses
   store ptr null, ptr %1, align 8, !tbaa !112
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  store ptr %storemerge.i, ptr %3, align 8, !tbaa !100
+  store ptr %spec.select8, ptr %3, align 8, !tbaa !100
   call void @_ZN4llvm12handleErrorsIJZNS_12consumeErrorENS_5ErrorEEUlRKNS_13ErrorInfoBaseEE_EEES1_S1_DpOT_(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %2, ptr nofree noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 1 dereferenceable(1) %4)
   %i.j = load ptr, ptr %3, align 8, !tbaa !100    ; 3 uses
   %i.k = icmp eq ptr %i.j, null
@@ -248,18 +248,18 @@ bb.b:                                             ; preds = %_ZN4llvm8ExpectedIN
   br i1 %i.c, label %bb.f, label %bb.c
 
 bb.c:                                             ; preds = %"_ZZN4llvm3orc29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvENK3$_1clENS_8ExpectedINS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEE.exit"
-  %i.o = icmp eq i32 %.sroa.10.016, 0
+  %i.o = icmp eq i32 %.sroa.10.0, 0
   br i1 %i.o, label %"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvE3$_1SG_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESM_SN_.exit", label %.lr.ph7.preheader.i
 
 .lr.ph7.preheader.i:                              ; preds = %bb.c
-  %i.p = zext i32 %.sroa.10.016 to i64            ; 2 uses
+  %i.p = zext i32 %.sroa.10.0 to i64              ; 2 uses
   %i.q = add nuw nsw i64 %i.p, 31                 ; 2 uses
   %i.r = lshr i64 %i.q, 5
   br label %.lr.ph7.i
 
 .lr.ph7.i:                                        ; preds = %._crit_edge.i, %.lr.ph7.preheader.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph7.preheader.i ], [ %indvars.iv.next.i, %._crit_edge.i ] ; 3 uses
-  %i.s = getelementptr inbounds nuw [4 x i8], ptr %.sroa.7.014, i64 %indvars.iv.i
+  %i.s = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.0..sroa.0.0..sroa.0.0., i64 %indvars.iv.i
   %i.t = load i32, ptr %i.s, align 4, !tbaa !167  ; 2 uses
   %.not11.i2.i = icmp eq i32 %i.t, 0
   br i1 %.not11.i2.i, label %._crit_edge.i, label %.lr.ph.i
@@ -274,7 +274,7 @@ bb.d:                                             ; preds = %_ZZN4llvm12DenseMap
   %i.v = call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.0.i3.i, i1 true)
   %i.w = or disjoint i32 %i.v, %i.u
   %i.x = zext i32 %i.w to i64
-  %i.y = getelementptr inbounds nuw [24 x i8], ptr %.sroa.0.0..sroa.0.0..sroa.0.0., i64 %i.x
+  %i.y = getelementptr inbounds nuw [24 x i8], ptr %i.d, i64 %i.x
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !109  ; 2 uses
   %i.aa = ptrtoint ptr %i.z to i64
   %notsub.i.i.i.i = add i64 %i.aa, -1
@@ -302,18 +302,18 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbo
   %i.ah = lshr i64 %i.q, 3
   %i.ai = and i64 %i.ah, 1073741820
   %i.aj = add nuw nsw i64 %i.ai, %i.ag
-  call void @_ZN4llvm17deallocate_bufferEPvmm(ptr noundef %.sroa.0.0..sroa.0.0..sroa.0.0., i64 noundef %i.aj, i64 noundef 8) #24
+  call void @_ZN4llvm17deallocate_bufferEPvmm(ptr noundef %.sroa.7.014, i64 noundef %i.aj, i64 noundef 8) #24
   br label %"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvE3$_1SG_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESM_SN_.exit"
 
 bb.f:                                             ; preds = %"_ZZN4llvm3orc29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvENK3$_1clENS_8ExpectedINS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEE.exit"
-  %.not.i = icmp eq ptr %.sroa.0.0..sroa.0.0..sroa.0.0., null
+  %.not.i = icmp eq ptr %.sroa.7.014, null
   br i1 %.not.i, label %"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvE3$_1SG_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESM_SN_.exit", label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i
 
 _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i: ; preds = %bb.f
-  %i.ak = load ptr, ptr %.sroa.0.0..sroa.0.0..sroa.0.0., align 8, !tbaa !67
+  %i.ak = load ptr, ptr %i.d, align 8, !tbaa !67
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
   %i.am = load ptr, ptr %i.al, align 8
-  call void %i.am(ptr noundef nonnull align 8 dereferenceable(8) %.sroa.0.0..sroa.0.0..sroa.0.0.) #24, !inline_history !1664
+  call void %i.am(ptr noundef nonnull align 8 dereferenceable(8) %i.d) #24, !inline_history !1664
   br label %"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvE3$_1SG_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESM_SN_.exit"
 
 "_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS4_17ExecutorSymbolDefENS_12DenseMapInfoIS5_vEENS0_12DenseMapPairIS5_S6_EEEEEEEEC1IZNS4_29SimpleLazyReexportsSpeculator23doNextSpeculativeLookupEvE3$_1SG_EET_NSD_8CalledAsIT0_EEENKUlPKSD_RSC_E_clESM_SN_.exit": ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i, %bb.f, %_ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS2_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S6_S9_E10destroyAllEv.exit.i, %bb.c

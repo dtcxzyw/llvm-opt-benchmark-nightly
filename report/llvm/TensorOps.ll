@@ -205,7 +205,7 @@ bb.am:                                            ; preds = %.thread183, %_ZN4ll
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #26
   br label %bb.an
 
-bb.an:                                            ; preds = %bb.am, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit58, %_ZN4llvm6any_ofIN4mlir12OperandRangeEZNK12_GLOBAL__N_123InsertSliceOpCastFolderINS1_6tensor13InsertSliceOpEE15matchAndRewriteES6_RNS1_15PatternRewriterEEUlNS1_5ValueEE_EEbOT_T0_.exit
+bb.an:                                            ; preds = %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit58, %bb.am, %_ZN4llvm6any_ofIN4mlir12OperandRangeEZNK12_GLOBAL__N_123InsertSliceOpCastFolderINS1_6tensor13InsertSliceOpEE15matchAndRewriteES6_RNS1_15PatternRewriterEEUlNS1_5ValueEE_EEbOT_T0_.exit
   %.sroa.043.5 = phi i8 [ 0, %_ZN4llvm6any_ofIN4mlir12OperandRangeEZNK12_GLOBAL__N_123InsertSliceOpCastFolderINS1_6tensor13InsertSliceOpEE15matchAndRewriteES6_RNS1_15PatternRewriterEEUlNS1_5ValueEE_EEbOT_T0_.exit ], [ %.sroa.043.3, %bb.am ], [ 0, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit58 ]
   ret i8 %.sroa.043.5
 }
@@ -608,8 +608,8 @@ bb.q:                                             ; preds = %_ZN4llvm11SmallVect
 
 bb.r:                                             ; preds = %.lr.ph142, %.critedge
   %.0140 = phi i64 [ 0, %.lr.ph142 ], [ %.1, %.critedge ] ; 4 uses
-  %.sroa.7.0139 = phi i64 [ 0, %.lr.ph142 ], [ %i.hq, %.critedge ] ; 3 uses
-  %.sroa.097.0138 = phi ptr [ %i.er, %.lr.ph142 ], [ %i.hr, %.critedge ] ; 2 uses
+  %.sroa.097.0143 = phi ptr [ %i.er, %.lr.ph142 ], [ %i.hr, %.critedge ] ; 2 uses
+  %.sroa.7.0142 = phi i64 [ 0, %.lr.ph142 ], [ %i.hq, %.critedge ] ; 3 uses
   %i.ft = load i8, ptr %i.eo, align 8, !tbaa !280, !range !170, !noundef !171
   %i.fu = trunc nuw i8 %i.ft to i1
   br i1 %i.fu, label %_ZNRSt8optionalIN4llvm13SmallDenseSetIjLj4ENS0_12DenseMapInfoIjvEEEEE5valueEv.exit, label %bb.s
@@ -619,7 +619,7 @@ bb.s:                                             ; preds = %bb.r
   unreachable
 
 _ZNRSt8optionalIN4llvm13SmallDenseSetIjLj4ENS0_12DenseMapInfoIjvEEEEE5valueEv.exit: ; preds = %bb.r
-  %i.fv = trunc i64 %.sroa.7.0139 to i32          ; 2 uses
+  %i.fv = trunc i64 %.sroa.7.0142 to i32          ; 2 uses
   %i.fw = load i32, ptr %19, align 8, !noalias !1889
   %i.fx = and i32 %i.fw, 1
   %.not.i.i78 = icmp eq i32 %i.fx, 0              ; 3 uses
@@ -682,20 +682,20 @@ bb.v:                                             ; preds = %.loopexit
   %i.hh = load i64, ptr %i.hg, align 8, !tbaa !56
   %i.hi = call i64 @_ZN4mlir22getAsIndexOpFoldResultEPNS_11MLIRContextEl(ptr noundef %i.hd, i64 noundef %i.hh) #26
   %i.hj = load ptr, ptr %20, align 8, !tbaa !59
-  %i.hk = getelementptr inbounds nuw [8 x i8], ptr %i.hj, i64 %.sroa.7.0139
+  %i.hk = getelementptr inbounds nuw [8 x i8], ptr %i.hj, i64 %.sroa.7.0142
   store i64 %i.hi, ptr %i.hk, align 8
   %i.hl = add nsw i64 %.0140, 1
   %i.hm = call { ptr, i64 } @_ZNK4mlir16RankedTensorType8getShapeEv(ptr noundef nonnull align 8 dereferenceable(8) %16) #26
   %i.hn = extractvalue { ptr, i64 } %i.hm, 0
   %i.ho = getelementptr inbounds nuw [8 x i8], ptr %i.hn, i64 %i.gz
   %i.hp = load i64, ptr %i.ho, align 8, !tbaa !56
-  store i64 %i.hp, ptr %.sroa.097.0138, align 8, !tbaa !56
+  store i64 %i.hp, ptr %.sroa.097.0143, align 8, !tbaa !56
   br label %.critedge
 
 .critedge:                                        ; preds = %.lr.ph80, %bb.v, %.loopexit
   %.1 = phi i64 [ %.0140, %.loopexit ], [ %i.hl, %bb.v ], [ %.0140, %.lr.ph80 ]
-  %i.hq = add nuw nsw i64 %.sroa.7.0139, 1
-  %i.hr = getelementptr inbounds nuw i8, ptr %.sroa.097.0138, i64 8 ; 2 uses
+  %i.hq = add nuw nsw i64 %.sroa.7.0142, 1
+  %i.hr = getelementptr inbounds nuw i8, ptr %.sroa.097.0143, i64 8 ; 2 uses
   %.not136 = icmp eq ptr %i.hr, %i.eu
   br i1 %.not136, label %._crit_edge143, label %bb.r
 
@@ -899,7 +899,7 @@ bb.aj:                                            ; preds = %.thread177, %_ZN4ll
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #26
   br label %bb.ak
 
-bb.ak:                                            ; preds = %bb.aj, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor21ParallelInsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit61, %_ZN4llvm6any_ofIN4mlir12OperandRangeEZNK12_GLOBAL__N_123InsertSliceOpCastFolderINS1_6tensor21ParallelInsertSliceOpEE15matchAndRewriteES6_RNS1_15PatternRewriterEEUlNS1_5ValueEE_EEbOT_T0_.exit
+bb.ak:                                            ; preds = %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor21ParallelInsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit61, %bb.aj, %_ZN4llvm6any_ofIN4mlir12OperandRangeEZNK12_GLOBAL__N_123InsertSliceOpCastFolderINS1_6tensor21ParallelInsertSliceOpEE15matchAndRewriteES6_RNS1_15PatternRewriterEEUlNS1_5ValueEE_EEbOT_T0_.exit
   %.sroa.043.5 = phi i8 [ 0, %_ZN4llvm6any_ofIN4mlir12OperandRangeEZNK12_GLOBAL__N_123InsertSliceOpCastFolderINS1_6tensor21ParallelInsertSliceOpEE15matchAndRewriteES6_RNS1_15PatternRewriterEEUlNS1_5ValueEE_EEbOT_T0_.exit ], [ %.sroa.043.3, %bb.aj ], [ 0, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor21ParallelInsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit61 ]
   ret i8 %.sroa.043.5
 }

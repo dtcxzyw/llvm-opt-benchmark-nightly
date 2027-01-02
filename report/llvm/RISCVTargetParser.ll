@@ -204,12 +204,13 @@ bb.a:
   %i.i = load i64, ptr %i.h, align 8, !tbaa !62, !noalias !337
   %i.j = icmp eq i64 %i.i, 0                      ; 3 uses
   %spec.select2.i = zext i1 %i.j to i8            ; 2 uses
-  %.val = load ptr, ptr %5, align 8               ; 2 uses
-  %.val7 = load ptr, ptr %i.f, align 8
-  %.sink1.i = select i1 %i.j, ptr %.val, ptr %.val7
+  %.val = load b64, ptr %5, align 8               ; 2 uses
+  %.val8 = load b64, ptr %i.f, align 8
+  %.sink1.i7 = select i1 %i.j, b64 %.val, b64 %.val8
+  %.cast = bitcast b64 %.val to ptr
   %i.k = load i32, ptr %i.b, align 8, !noalias !338
   %i.l = zext i32 %i.k to i64
-  %i.m = getelementptr inbounds nuw [16 x i8], ptr %.val, i64 %i.l
+  %i.m = getelementptr inbounds nuw [16 x i8], ptr %.cast, i64 %i.l
   %.sink1.i3 = select i1 %i.j, ptr %i.m, ptr %i.d
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
@@ -217,7 +218,7 @@ bb.a:
   store i32 0, ptr %i.n, align 8, !tbaa !30
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i8 %spec.select2.i, ptr %i.o, align 8, !tbaa !74
-  store ptr %.sink1.i, ptr %3, align 8, !tbaa !38
+  store b64 %.sink1.i7, ptr %3, align 8, !tbaa !38
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i8 %spec.select2.i, ptr %i.p, align 8, !tbaa !74
   store ptr %.sink1.i3, ptr %4, align 8, !tbaa !38
@@ -620,8 +621,8 @@ bb.a:
   br i1 %.0, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.j = ptrtoaddr ptr %i.h to i64
-  %.sroa.032.0..sroa.032.0..cast53 = ptrtoaddr ptr %i.g to i64
+  %i.j = ptrtoaddr ptr %i.g to i64
+  %.sroa.032.0..sroa.032.0..cast53 = ptrtoaddr ptr %i.h to i64
   %i.k = select i1 %.not, i1 %i.i, i1 false
   br i1 %i.k, label %_ZSt10__distanceIN4llvm16SmallSetIteratorINS0_9StringRefELj4ESt4lessIS2_EEEENSt15iterator_traitsIT_E15difference_typeES7_S7_St18input_iterator_tag.exit, label %.lr.ph.i
 
@@ -632,8 +633,8 @@ bb.b:                                             ; preds = %bb.a
 _ZN4llvm16SmallSetIteratorINS_9StringRefELj4ESt4lessIS1_EEppEv.exit.us.i.preheader: ; preds = %.lr.ph.i
   %.not.i.i.us.i = icmp ne i8 %i.f, 0
   tail call void @llvm.assume(i1 %.not.i.i.us.i)
-  %i.m = add i64 %i.j, -16
-  %i.n = sub i64 %i.m, %.sroa.032.0..sroa.032.0..cast53
+  %i.m = add i64 %.sroa.032.0..sroa.032.0..cast53, -16
+  %i.n = sub i64 %i.m, %i.j
   %i.o = lshr i64 %i.n, 4
   br label %.lr.ph
 
@@ -994,7 +995,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = load i8, ptr %i.a, align 8, !tbaa !74, !range !24, !noundef !25 ; 3 uses
-  %i.d = load ptr, ptr %1, align 8                ; 4 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !38     ; 4 uses
   %i.e = ptrtoaddr ptr %i.d to i64
   %i.f = load i8, ptr %i.b, align 8, !tbaa !74, !range !24, !noundef !25 ; 3 uses
   %i.g = load ptr, ptr %2, align 8, !tbaa !38     ; 4 uses
@@ -1057,7 +1058,7 @@ _ZN4llvm15SmallVectorImplINS_9StringRefEE7reserveEm.exit: ; preds = %_ZSt10__dis
   %i.ae = load ptr, ptr %0, align 8, !tbaa !33
   %i.af = getelementptr inbounds nuw [16 x i8], ptr %i.ae, i64 %.pre-phi ; 4 uses
   %.not.i4 = icmp ne i8 %i.ad, %i.ab              ; 3 uses
-  %i.ag = icmp ne ptr %i.aa, %i.ac
+  %i.ag = icmp ne ptr %i.ac, %i.aa
   %.0.i.not5 = select i1 %.not.i4, i1 true, i1 %i.ag
   br i1 %.0.i.not5, label %.lr.ph.preheader, label %_ZN4llvm23SmallVectorTemplateBaseINS_9StringRefELb1EE18uninitialized_copyINS_16SmallSetIteratorIS1_Lj4ESt4lessIS1_EEEPS1_EEvT_S9_T0_.exit
 

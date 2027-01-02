@@ -205,17 +205,16 @@ bb.a:
   call void @_ZN5clang11ASTImporter6ImportEPNS_4DeclE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.1216") align 8 %6, ptr noundef nonnull align 8 dereferenceable(280400) %i.a, ptr noundef %2) #20, !noalias !1171
   %i.b = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.c = load i8, ptr %i.b, align 8, !noalias !1171
-  %8 = load i64, ptr %6, align 8, !tbaa !84, !noalias !1171
+  %8 = load ptr, ptr %6, align 8, !tbaa !84, !noalias !1171 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20, !noalias !1171
   %i.d = trunc i8 %i.c to i1
-  %9 = inttoptr i64 %8 to ptr                     ; 3 uses
   br i1 %i.d, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %bb.c
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  store ptr %9, ptr %5, align 8, !tbaa !581
+  store ptr %8, ptr %5, align 8, !tbaa !581
   call void @_ZN4llvm12handleErrorsIJZN5clang8cross_tu27CrossTranslationUnitContext20importDefinitionImplINS1_12FunctionDeclEEENS_8ExpectedIPKT_EES9_PNS1_7ASTUnitEEUlRKNS1_14ASTImportErrorEE_EEENS_5ErrorESH_DpOT_(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %4, ptr nofree noundef nonnull align 8 dereferenceable(8) %5, ptr noundef nonnull align 1 dereferenceable(1) %7)
   %i.e = load ptr, ptr %5, align 8, !tbaa !581    ; 3 uses
   %i.f = icmp eq ptr %i.e, null
@@ -263,7 +262,7 @@ _ZN4llvm5ErrorD2Ev.exit4:                         ; preds = %bb.b, %_ZNSt10uniqu
   br label %_ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.y = call noundef nonnull align 8 dereferenceable(23904) ptr @_ZNK5clang4Decl13getASTContextEv(ptr noundef nonnull align 8 dereferenceable(33) %9) #24
+  %i.y = call noundef nonnull align 8 dereferenceable(23904) ptr @_ZNK5clang4Decl13getASTContextEv(ptr noundef nonnull align 8 dereferenceable(33) %8) #24
   %i.z = call noundef nonnull align 8 dereferenceable(24) ptr @_ZN5clang10ASTContext19getParentMapContextEv(ptr noundef nonnull align 8 dereferenceable(23904) %i.y) #20
   call void @_ZN5clang16ParentMapContext5clearEv(ptr noundef nonnull align 8 dereferenceable(24) %i.z) #20
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -273,7 +272,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit
 
 _ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit:      ; preds = %_ZN4llvm5ErrorD2Ev.exit4, %bb.c
-  %storemerge = phi ptr [ %i.j, %_ZN4llvm5ErrorD2Ev.exit4 ], [ %9, %bb.c ]
+  %storemerge = phi ptr [ %i.j, %_ZN4llvm5ErrorD2Ev.exit4 ], [ %8, %bb.c ]
   store ptr %storemerge, ptr %0, align 8, !tbaa !84
   ret void
 }
@@ -297,17 +296,16 @@ bb.a:
   call void @_ZN5clang11ASTImporter6ImportEPNS_4DeclE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.1216") align 8 %6, ptr noundef nonnull align 8 dereferenceable(280400) %i.a, ptr noundef %2) #20, !noalias !1180
   %i.b = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.c = load i8, ptr %i.b, align 8, !noalias !1180
-  %8 = load i64, ptr %6, align 8, !tbaa !84, !noalias !1180
+  %8 = load ptr, ptr %6, align 8, !tbaa !84, !noalias !1180 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20, !noalias !1180
   %i.d = trunc i8 %i.c to i1
-  %9 = inttoptr i64 %8 to ptr                     ; 3 uses
   br i1 %i.d, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %bb.c
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  store ptr %9, ptr %5, align 8, !tbaa !581
+  store ptr %8, ptr %5, align 8, !tbaa !581
   call void @_ZN4llvm12handleErrorsIJZN5clang8cross_tu27CrossTranslationUnitContext20importDefinitionImplINS1_7VarDeclEEENS_8ExpectedIPKT_EES9_PNS1_7ASTUnitEEUlRKNS1_14ASTImportErrorEE_EEENS_5ErrorESH_DpOT_(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %4, ptr nofree noundef nonnull align 8 dereferenceable(8) %5, ptr noundef nonnull align 1 dereferenceable(1) %7)
   %i.e = load ptr, ptr %5, align 8, !tbaa !581    ; 3 uses
   %i.f = icmp eq ptr %i.e, null
@@ -355,7 +353,7 @@ _ZN4llvm5ErrorD2Ev.exit4:                         ; preds = %bb.b, %_ZNSt10uniqu
   br label %_ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.y = call noundef nonnull align 8 dereferenceable(23904) ptr @_ZNK5clang4Decl13getASTContextEv(ptr noundef nonnull align 8 dereferenceable(33) %9) #24
+  %i.y = call noundef nonnull align 8 dereferenceable(23904) ptr @_ZNK5clang4Decl13getASTContextEv(ptr noundef nonnull align 8 dereferenceable(33) %8) #24
   %i.z = call noundef nonnull align 8 dereferenceable(24) ptr @_ZN5clang10ASTContext19getParentMapContextEv(ptr noundef nonnull align 8 dereferenceable(23904) %i.y) #20
   call void @_ZN5clang16ParentMapContext5clearEv(ptr noundef nonnull align 8 dereferenceable(24) %i.z) #20
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -365,7 +363,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit
 
 _ZN4llvm8ExpectedIPKN5clang4DeclEED2Ev.exit:      ; preds = %_ZN4llvm5ErrorD2Ev.exit4, %bb.c
-  %storemerge = phi ptr [ %i.j, %_ZN4llvm5ErrorD2Ev.exit4 ], [ %9, %bb.c ]
+  %storemerge = phi ptr [ %i.j, %_ZN4llvm5ErrorD2Ev.exit4 ], [ %8, %bb.c ]
   store ptr %storemerge, ptr %0, align 8, !tbaa !84
   ret void
 }

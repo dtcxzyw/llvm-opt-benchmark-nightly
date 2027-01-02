@@ -204,7 +204,8 @@ bb.gm:                                            ; preds = %.lr.ph201
   %i.chj = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS2_17pdl_to_pdl_interp17RootOrderingEntryENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES3_S5_S7_SA_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPSA_bEOT_DpOT0_(ptr noundef nonnull align 1 dereferenceable(1) %i.chi, ptr noundef nonnull align 8 dereferenceable(8) %112)
   %.fca.0.extract204 = extractvalue { ptr, i8 } %i.chj, 0
   %i.chk = getelementptr inbounds nuw i8, ptr %.fca.0.extract204, i64 16
-  %i.chl = load i64, ptr %i.chk, align 8, !tbaa !59 ; 3 uses
+  %i.chl = load i64, ptr %i.chk, align 8, !tbaa !59 ; 2 uses
+  %114 = inttoptr i64 %i.chl to ptr               ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %113) #21
   %.val = load ptr, ptr %111, align 8             ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !767)
@@ -273,15 +274,10 @@ _ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpInde
   %i.ciy = load ptr, ptr %i.bga, align 8, !tbaa !224, !noalias !769 ; 2 uses
   %i.ciz = load i32, ptr %i.bgb, align 4, !tbaa !225, !noalias !769 ; 2 uses
   %i.cja = icmp eq i32 %i.ciz, 0
-  br i1 %i.cja, label %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit._ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211_crit_edge, label %bb.gq
-
-_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit._ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211_crit_edge: ; preds = %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit
-  %.pre546 = inttoptr i64 %i.chl to ptr
-  br label %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211
+  br i1 %i.cja, label %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211, label %bb.gq
 
 bb.gq:                                            ; preds = %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit
   %i.cjb = add i32 %i.ciz, -1                     ; 2 uses
-  %114 = inttoptr i64 %i.chl to ptr               ; 4 uses
   %i.cjc = xor i64 %i.chl, -49064778989728563     ; 2 uses
   %i.cjd = lshr i64 %i.cjc, 30
   %i.cje = xor i64 %i.cjd, %i.cjc
@@ -327,12 +323,11 @@ bb.gs:                                            ; preds = %.lr.ph.i209
   %i.ckh = load ptr, ptr %i.ckg, align 8, !tbaa !130
   br label %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211
 
-_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211: ; preds = %bb.gr, %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit._ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211_crit_edge, %bb.gs, %bb.gq
-  %.pre-phi547 = phi ptr [ %.pre546, %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit._ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211_crit_edge ], [ %114, %bb.gq ], [ %114, %bb.gs ], [ %114, %bb.gr ] ; 2 uses
-  %i.cki = phi ptr [ null, %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit._ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211_crit_edge ], [ null, %bb.gq ], [ %i.ckh, %bb.gs ], [ null, %bb.gr ]
+_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211: ; preds = %bb.gr, %bb.gs, %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit, %bb.gq
+  %i.cki = phi ptr [ %i.ckh, %bb.gs ], [ null, %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueENS1_IS3_N12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES7_NS9_IS3_SB_EEEES3_SB_S7_SC_E6lookupERKS3_.exit ], [ null, %bb.gq ], [ null, %bb.gr ]
   store ptr %i.cki, ptr %i.s, align 8, !tbaa !130
   %i.ckj = load ptr, ptr %111, align 8, !tbaa !719
-  %.not380469 = icmp eq ptr %i.ckj, %.pre-phi547
+  %.not380469 = icmp eq ptr %i.ckj, %114
   br i1 %.not380469, label %._crit_edge472, label %.lr.ph471
 
 .lr.ph471:                                        ; preds = %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E6lookupERKS3_.exit211
@@ -363,7 +358,7 @@ _ZN4llvm8DenseMapIN4mlir5ValueEN12_GLOBAL__N_17OpIndexENS_12DenseMapInfoIS2_vEEN
   br label %_ZNK4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueEPNS2_17pdl_to_pdl_interp8PositionENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E5countERKS3_.exit
 
 bb.gu:                                            ; preds = %.lr.ph471, %_ZL11visitUpwardRSt6vectorIN4mlir17pdl_to_pdl_interp19PositionalPredicateESaIS2_EEN12_GLOBAL__N_17OpIndexERNS1_16PredicateBuilderERN4llvm8DenseMapINS0_5ValueEPNS1_8PositionENSA_12DenseMapInfoISC_vEENSA_6detail12DenseMapPairISC_SE_EEEERSE_j.exit
-  %storemerge470 = phi ptr [ %.pre-phi547, %.lr.ph471 ], [ %.sroa.0.1, %_ZL11visitUpwardRSt6vectorIN4mlir17pdl_to_pdl_interp19PositionalPredicateESaIS2_EEN12_GLOBAL__N_17OpIndexERNS1_16PredicateBuilderERN4llvm8DenseMapINS0_5ValueEPNS1_8PositionENSA_12DenseMapInfoISC_vEENSA_6detail12DenseMapPairISC_SE_EEEERSE_j.exit ] ; 2 uses
+  %storemerge470 = phi ptr [ %114, %.lr.ph471 ], [ %.sroa.0.1, %_ZL11visitUpwardRSt6vectorIN4mlir17pdl_to_pdl_interp19PositionalPredicateESaIS2_EEN12_GLOBAL__N_17OpIndexERNS1_16PredicateBuilderERN4llvm8DenseMapINS0_5ValueEPNS1_8PositionENSA_12DenseMapInfoISC_vEENSA_6detail12DenseMapPairISC_SE_EEEERSE_j.exit ] ; 2 uses
   %i.ckw = load ptr, ptr %113, align 8, !tbaa !174, !noalias !770
   %i.ckx = load ptr, ptr %i.bge, align 8, !tbaa !175, !noalias !770 ; 2 uses
   %i.cky = load i32, ptr %i.bgf, align 4, !tbaa !176, !noalias !770 ; 2 uses

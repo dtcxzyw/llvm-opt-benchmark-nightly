@@ -202,10 +202,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.h = extractvalue { i64, i8 } %i.e, 0
+  %7 = inttoptr i64 %i.h to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
-  %.sroa.06.0..sroa.06.0.copyload.cast = inttoptr i64 %i.h to ptr
-  store ptr %.sroa.06.0..sroa.06.0.copyload.cast, ptr %4, align 8, !tbaa !30
+  store ptr %7, ptr %4, align 8, !tbaa !30
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 1, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
@@ -466,10 +466,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.h = extractvalue { i64, i8 } %i.e, 0
+  %7 = inttoptr i64 %i.h to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
-  %.sroa.04.0..sroa.04.0.copyload.cast = inttoptr i64 %i.h to ptr
-  store ptr %.sroa.04.0..sroa.04.0.copyload.cast, ptr %4, align 8, !tbaa !30
+  store ptr %7, ptr %4, align 8, !tbaa !30
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 1, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15

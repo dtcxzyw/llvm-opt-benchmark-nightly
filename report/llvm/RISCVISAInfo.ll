@@ -204,7 +204,6 @@ _ZN4llvm12RISCVISAInfo22postProcessAndCheckingEOSt10unique_ptrIS0_St14default_de
   %i.x = load i8, ptr %i.w, align 8, !alias.scope !223
   %i.y = and i8 %i.x, -2
   store i8 %i.y, ptr %i.w, align 8, !alias.scope !223
-  store ptr %i.a, ptr %0, align 8, !tbaa !68, !alias.scope !223
   br label %_ZNSt10unique_ptrIN4llvm12RISCVISAInfoESt14default_deleteIS1_EED2Ev.exit
 
 _ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i: ; preds = %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN4llvm13RISCVISAUtils16ExtensionVersionENS7_19ExtensionComparatorESaISt4pairIKS5_S8_EEEaSERKSE_.exit
@@ -213,13 +212,14 @@ _ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i: ; preds = %_ZNSt3ma
   %i.ab = or i8 %i.aa, 1
   store i8 %i.ab, ptr %i.z, align 8, !alias.scope !223
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19, !noalias !223
-  store ptr %i.v, ptr %0, align 8, !tbaa !68, !alias.scope !223
   %i.ac = load ptr, ptr %i.d, align 8, !tbaa !35
   call void @_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N4llvm13RISCVISAUtils16ExtensionVersionEESt10_Select1stISB_ENS9_19ExtensionComparatorESaISB_EE8_M_eraseEPSt13_Rb_tree_nodeISB_E(ptr noundef nonnull align 8 dereferenceable(48) %i.h, ptr noundef %i.ac)
   call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 72) #21
   br label %_ZNSt10unique_ptrIN4llvm12RISCVISAInfoESt14default_deleteIS1_EED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm12RISCVISAInfoESt14default_deleteIS1_EED2Ev.exit: ; preds = %_ZN4llvm12RISCVISAInfo22postProcessAndCheckingEOSt10unique_ptrIS0_St14default_deleteIS0_EE.exit.thread, %_ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i
+  %.sink11 = phi ptr [ %i.a, %_ZN4llvm12RISCVISAInfo22postProcessAndCheckingEOSt10unique_ptrIS0_St14default_deleteIS0_EE.exit.thread ], [ %i.v, %_ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i ]
+  store ptr %.sink11, ptr %0, align 8, !tbaa !68, !alias.scope !223
   ret void
 }
 
@@ -622,7 +622,6 @@ _ZN4llvm12RISCVISAInfo22postProcessAndCheckingEOSt10unique_ptrIS0_St14default_de
   %i.t = load i8, ptr %i.s, align 8, !alias.scope !278
   %i.u = and i8 %i.t, -2
   store i8 %i.u, ptr %i.s, align 8, !alias.scope !278
-  store ptr %i.c, ptr %0, align 8, !tbaa !68, !alias.scope !278
   br label %_ZNSt10unique_ptrIN4llvm12RISCVISAInfoESt14default_deleteIS1_EED2Ev.exit
 
 _ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i: ; preds = %._crit_edge
@@ -631,7 +630,6 @@ _ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i: ; preds = %._crit_e
   %i.x = or i8 %i.w, 1
   store i8 %i.x, ptr %i.v, align 8, !alias.scope !278
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19, !noalias !278
-  store ptr %i.r, ptr %0, align 8, !tbaa !68, !alias.scope !278
   %i.y = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.z = load ptr, ptr %i.f, align 8, !tbaa !35
   call void @_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N4llvm13RISCVISAUtils16ExtensionVersionEESt10_Select1stISB_ENS9_19ExtensionComparatorESaISB_EE8_M_eraseEPSt13_Rb_tree_nodeISB_E(ptr noundef nonnull align 8 dereferenceable(48) %i.y, ptr noundef %i.z)
@@ -639,6 +637,8 @@ _ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i: ; preds = %._crit_e
   br label %_ZNSt10unique_ptrIN4llvm12RISCVISAInfoESt14default_deleteIS1_EED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm12RISCVISAInfoESt14default_deleteIS1_EED2Ev.exit: ; preds = %_ZN4llvm12RISCVISAInfo22postProcessAndCheckingEOSt10unique_ptrIS0_St14default_deleteIS0_EE.exit.thread, %_ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i
+  %.sink = phi ptr [ %i.c, %_ZN4llvm12RISCVISAInfo22postProcessAndCheckingEOSt10unique_ptrIS0_St14default_deleteIS0_EE.exit.thread ], [ %i.r, %_ZNKSt14default_deleteIN4llvm12RISCVISAInfoEEclEPS1_.exit.i ]
+  store ptr %.sink, ptr %0, align 8, !tbaa !68, !alias.scope !278
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN4llvmneENS_9StringRefES0_.exit.thread

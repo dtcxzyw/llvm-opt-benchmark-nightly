@@ -202,7 +202,7 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_3cas6ondisk15OnDiskCASLoggerESt14default_del
   br label %_ZN4llvm5ErrorD2Ev.exit11.i
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_3cas6ondisk15OnDiskCASLoggerESt14default_deleteIS4_EEED2Ev.exit.i: ; preds = %bb.b
-  %i.l = load i64, ptr %4, align 8, !tbaa !28, !noalias !96 ; 5 uses
+  %i.l = load i64, ptr %4, align 8, !tbaa !28, !noalias !96 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #15, !noalias !94
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #15, !noalias !94
   %.not50.i = icmp eq i64 %i.l, 0
@@ -219,10 +219,8 @@ _ZN4llvm5ErrorD2Ev.exit11.i:                      ; preds = %_ZN4llvm8ExpectedIS
   call void @_ZN4llvm3cas6ondisk16OnDiskKeyValueDB4openENS_9StringRefES3_jS3_mPNS1_18UnifiedOnDiskCacheESt10shared_ptrINS1_15OnDiskCASLoggerEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.59") align 8 %6, ptr %1, i64 %2, ptr nonnull @.str, i64 6, i32 noundef 32, ptr noundef nonnull byval(%"class.llvm::StringRef") align 8 %7, i64 noundef 32, ptr noundef null, ptr nofree noundef nonnull align 8 dereferenceable(16) %8) #15, !noalias !94
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.p = load i8, ptr %i.o, align 8, !noalias !97
-  %i.q = trunc i8 %i.p to i1                      ; 2 uses
-  %i.r = load ptr, ptr %6, align 8                ; 4 uses
-  %.sroa.031.162.i = select i1 %i.q, ptr null, ptr %i.r ; 2 uses
-  %storemerge.i.i1343.i = select i1 %i.q, ptr %i.r, ptr null ; 2 uses
+  %i.q = trunc i8 %i.p to i1                      ; 3 uses
+  %i.r = load ptr, ptr %6, align 8                ; 6 uses
   store ptr null, ptr %6, align 8, !tbaa !26, !noalias !97
   %i.s = load ptr, ptr %i.n, align 8, !tbaa !25, !noalias !94 ; 8 uses
   %.not.i.i.i = icmp eq ptr %i.s, null
@@ -274,25 +272,24 @@ bb.i:                                             ; preds = %_ZN9__gnu_cxx27__ex
 
 _ZNSt12__shared_ptrIN4llvm3cas6ondisk15OnDiskCASLoggerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i: ; preds = %bb.i, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.e, %_ZN4llvm5ErrorD2Ev.exit11.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #15, !noalias !94
-  %.not51.i = icmp eq ptr %storemerge.i.i1343.i, null
-  br i1 %.not51.i, label %.thread.i, label %bb.j
+  %.not51.i9 = icmp ne ptr %i.r, null
+  %.not51.i.not = select i1 %i.q, i1 %.not51.i9, i1 false
+  br i1 %.not51.i.not, label %bb.j, label %.thread.i
 
 .thread.i:                                        ; preds = %_ZNSt12__shared_ptrIN4llvm3cas6ondisk15OnDiskCASLoggerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i
   %i.ai = call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #14, !noalias !94 ; 4 uses
-  %i.aj = ptrtoint ptr %.sroa.031.162.i to i64
+  %i.aj = ptrtoint ptr %i.r to i64
+  %9 = select i1 %i.q, i64 0, i64 %i.aj
   %i.ak = call noundef nonnull align 8 dereferenceable(8) ptr @_ZN4llvm3cas7builtin17BuiltinCASContext17getDefaultContextEv() #15, !noalias !94
   %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
   store ptr %i.ak, ptr %i.al, align 8, !tbaa !10, !noalias !94
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN12_GLOBAL__N_117OnDiskActionCacheE, i64 16), ptr %i.ai, align 8, !tbaa !12, !noalias !94
   %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
-  store i64 %i.aj, ptr %i.am, align 8, !tbaa !37, !noalias !94
-  %9 = ptrtoint ptr %i.ai to i64
+  store i64 %9, ptr %i.am, align 8, !tbaa !37, !noalias !94
   br label %_ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_deleteIS3_EEED2Ev.exit
 
 bb.j:                                             ; preds = %_ZNSt12__shared_ptrIN4llvm3cas6ondisk15OnDiskCASLoggerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i
-  %10 = ptrtoint ptr %storemerge.i.i1343.i to i64 ; 2 uses
-  %.not.i = icmp eq ptr %.sroa.031.162.i, null
-  br i1 %.not.i, label %_ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_deleteIS3_EEED2Ev.exit, label %_ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i
+  br i1 %i.q, label %_ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_deleteIS3_EEED2Ev.exit, label %_ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i
 
 _ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i: ; preds = %bb.j
   %i.an = getelementptr inbounds nuw i8, ptr %i.r, i64 8
@@ -301,6 +298,7 @@ _ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i: ; pr
   br label %_ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_deleteIS3_EEED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm3cas6ondisk16OnDiskKeyValueDBESt14default_deleteIS3_EED2Ev.exit23.i: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_3cas6ondisk15OnDiskCASLoggerESt14default_deleteIS4_EEED2Ev.exit.i
+  %10 = inttoptr i64 %i.l to ptr                  ; 4 uses
   %.not.i24.i = icmp eq ptr %.sroa.7.1.i, null
   br i1 %.not.i24.i, label %_ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_deleteIS3_EEED2Ev.exit, label %bb.k
 
@@ -350,7 +348,7 @@ bb.p:                                             ; preds = %_ZN9__gnu_cxx27__ex
 
 _ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_deleteIS3_EEED2Ev.exit: ; preds = %bb.p, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i, %bb.l, %_ZNSt10unique_ptrIN4llvm3cas6ondisk16OnDiskKeyValueDBESt14default_deleteIS3_EED2Ev.exit23.i, %_ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i, %bb.j, %.thread.i
   %.sroa.7.0 = phi i8 [ 0, %.thread.i ], [ 1, %bb.j ], [ 1, %_ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i ], [ 1, %_ZNSt10unique_ptrIN4llvm3cas6ondisk16OnDiskKeyValueDBESt14default_deleteIS3_EED2Ev.exit23.i ], [ 1, %bb.l ], [ 1, %bb.p ], [ 1, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i ]
-  %.sroa.0.0 = phi i64 [ %9, %.thread.i ], [ %10, %bb.j ], [ %10, %_ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i ], [ %i.l, %_ZNSt10unique_ptrIN4llvm3cas6ondisk16OnDiskKeyValueDBESt14default_deleteIS3_EED2Ev.exit23.i ], [ %i.l, %bb.l ], [ %i.l, %bb.p ], [ %i.l, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i ]
+  %.sroa.0.0 = phi ptr [ %i.ai, %.thread.i ], [ %i.r, %bb.j ], [ %i.r, %_ZNKSt14default_deleteIN4llvm3cas6ondisk16OnDiskKeyValueDBEEclEPS3_.exit.i ], [ %10, %_ZNSt10unique_ptrIN4llvm3cas6ondisk16OnDiskKeyValueDBESt14default_deleteIS3_EED2Ev.exit23.i ], [ %10, %bb.l ], [ %10, %bb.p ], [ %10, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   call void @llvm.lifetime.end.p0(ptr nonnull %8)
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -358,7 +356,7 @@ _ZN4llvm8ExpectedISt10unique_ptrIN12_GLOBAL__N_117OnDiskActionCacheESt14default_
   %i.bf = and i8 %i.be, -2
   %i.bg = or disjoint i8 %i.bf, %.sroa.7.0
   store i8 %i.bg, ptr %i.bd, align 8
-  store i64 %.sroa.0.0, ptr %0, align 8, !tbaa !26
+  store ptr %.sroa.0.0, ptr %0, align 8, !tbaa !26
   ret void
 }
 

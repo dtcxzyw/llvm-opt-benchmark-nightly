@@ -204,15 +204,14 @@ _ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux21IntelPTMultiCor
   call void @_ZN12lldb_private13process_linux21IntelPTMultiCoreTrace15StartOnAllCoresERKNS_24TraceIntelPTStartRequestERNS_21NativeProcessProtocolESt8optionalIiE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.70") align 8 %13, ptr noundef nonnull align 8 dereferenceable(116) %12, ptr noundef nonnull align 8 dereferenceable(340) %i.cj, i64 %.sroa.0100.0.insert.insert) #18
   %i.ck = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.cl = load i8, ptr %i.ck, align 8
-  %.sink120 = load i64, ptr %13, align 8, !tbaa !58
+  %.sink120 = load ptr, ptr %13, align 8, !tbaa !58 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #18
   %i.cm = trunc i8 %i.cl to i1
-  %21 = inttoptr i64 %.sink120 to ptr             ; 2 uses
   br i1 %i.cm, label %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit, label %bb.q
 
 bb.q:                                             ; preds = %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux21IntelPTMultiCoreTraceESt14default_deleteIS4_EEED2Ev.exit
   %i.cn = load ptr, ptr %i.g, align 8, !tbaa !47  ; 3 uses
-  store ptr %21, ptr %i.g, align 8, !tbaa !47
+  store ptr %.sink120, ptr %i.g, align 8, !tbaa !47
   %.not.i26 = icmp eq ptr %i.cn, null
   br i1 %.not.i26, label %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit, label %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit.i
 
@@ -224,7 +223,7 @@ _ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEP
   br label %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit
 
 _ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux21IntelPTMultiCoreTraceESt14default_deleteIS4_EEED2Ev.exit, %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit.i, %bb.q
-  %storemerge121 = phi ptr [ null, %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit.i ], [ null, %bb.q ], [ %21, %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux21IntelPTMultiCoreTraceESt14default_deleteIS4_EEED2Ev.exit ]
+  %storemerge121 = phi ptr [ null, %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit.i ], [ null, %bb.q ], [ %.sink120, %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux21IntelPTMultiCoreTraceESt14default_deleteIS4_EEED2Ev.exit ]
   store ptr %storemerge121, ptr %0, align 8, !tbaa !25
   %i.cr = load i8, ptr %i.bc, align 8, !tbaa !165, !range !51, !noundef !52
   %i.cs = trunc nuw i8 %i.cr to i1
@@ -308,10 +307,9 @@ _ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux28IntelPTPerThrea
   call void @_ZN12lldb_private13process_linux28IntelPTPerThreadProcessTrace5StartERKNS_24TraceIntelPTStartRequestEN4llvm8ArrayRefImEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.84") align 8 %14, ptr noundef nonnull align 8 dereferenceable(116) %2, ptr %.sroa.085.0.lcssa, i64 %i.dr) #18
   %i.ds = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.dt = load i8, ptr %i.ds, align 8
-  %.sink35119 = load i64, ptr %14, align 8, !tbaa !58
+  %.sink35119 = load ptr, ptr %14, align 8, !tbaa !58 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #18
   %i.du = trunc i8 %i.dt to i1
-  %22 = inttoptr i64 %.sink35119 to ptr           ; 2 uses
   br i1 %i.du, label %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit45, label %bb.ab
 
 .lr.ph132:                                        ; preds = %_ZNK12lldb_private21NativeProcessProtocol7ThreadsEv.exit.preheader, %_ZNSt6vectorImSaImEE9push_backEOm.exit
@@ -383,7 +381,7 @@ _ZNSt6vectorImSaImEE9push_backEOm.exit:           ; preds = %_ZNSt6vectorImSaImE
 
 bb.ab:                                            ; preds = %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux28IntelPTPerThreadProcessTraceESt14default_deleteIS4_EEED2Ev.exit
   %i.en = load ptr, ptr %i.g, align 8, !tbaa !47  ; 3 uses
-  store ptr %22, ptr %i.g, align 8, !tbaa !47
+  store ptr %.sink35119, ptr %i.g, align 8, !tbaa !47
   %.not38 = icmp eq ptr %i.en, null
   br i1 %.not38, label %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit45, label %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit
 
@@ -395,7 +393,7 @@ _ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEP
   br label %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit45
 
 _ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux19IntelPTProcessTraceESt14default_deleteIS4_EEED2Ev.exit45: ; preds = %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux28IntelPTPerThreadProcessTraceESt14default_deleteIS4_EEED2Ev.exit, %bb.ab, %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit
-  %storemerge = phi ptr [ null, %bb.ab ], [ null, %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit ], [ %22, %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux28IntelPTPerThreadProcessTraceESt14default_deleteIS4_EEED2Ev.exit ]
+  %storemerge = phi ptr [ null, %bb.ab ], [ null, %_ZNKSt14default_deleteIN12lldb_private13process_linux19IntelPTProcessTraceEEclEPS2_.exit ], [ %.sink35119, %_ZN4llvm8ExpectedISt10unique_ptrIN12lldb_private13process_linux28IntelPTPerThreadProcessTraceESt14default_deleteIS4_EEED2Ev.exit ]
   store ptr %storemerge, ptr %0, align 8, !tbaa !25
   %.not.i46 = icmp eq ptr %.sroa.085.0.lcssa, null
   br i1 %.not.i46, label %_ZNSt6vectorImSaImEED2Ev.exit, label %bb.ac
